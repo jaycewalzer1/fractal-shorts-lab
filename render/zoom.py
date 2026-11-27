@@ -234,6 +234,49 @@ def find_target(kind, seed, depth, valley=(-0.7453, 0.1127)):
     return best[:3]
 
 
+def misiurewicz(seed, kmax=40, pmax=2, radius=0.03):
+    """Find a Misiurewicz point near `seed`: a c whose critical orbit lands, after k steps, exactly on a
+    repelling cycle of period p. Around such a point the Mandelbrot set is asymptotically self-similar
+    under multiplication by the cycle's multiplier lam (Tan Lei 1990), which is what makes an exact loop
+    possible. Returns (c, lam, k, p) preferring gentle spirals."""
+    found = []
+    for p in range(1, pmax + 1):
+        for k in range(2, kmax + 1):
+            c = seed
+            ok = False
+            for _ in range(60):
+                z, dz, zk, dzk = 0j, 0j, None, None
+                for n in range(k + p):
+                    if n == k:
+                        zk, dzk = z, dz
+                    dz = 2 * z * dz + 1
+                    z = z * z + c
+                    if abs(z) > 1e6:
+                        break
+                if abs(z) > 1e6 or zk is None or dz == dzk:
+                    break
+                step_ = (z - zk) / (dz - dzk)
+                c -= step_
+                if abs(step_) < 1e-16:
+                    ok = True
+                    break
+            if not ok or abs(c - seed) > radius:
+                continue
+            orb = [0j]
+            for n in range(k + p):
+                orb.append(orb[-1] ** 2 + c)
+            if min(abs(w) for w in orb[1:]) < 1e-7 or abs(orb[k - 1] - orb[k - 1 + p]) < 1e-9:
+                continue                      # periodic critical point, or preperiod shorter than k
+            lam = 1 + 0j
+            for w in orb[k:k + p]:
+                lam *= 2 * w
+            if abs(lam) > 1.02 and not any(abs(c - f[0]) < 1e-12 for f in found):
+                found.append((c, lam, k, p))
+    if not found:
+        raise SystemExit("no Misiurewicz point near seed")
+    return min(found, key=lambda f: (abs(abs(f[1]) - 1.12), abs(f[0] - seed)))
+
+
 # ---------- colour ----------
 PALETTES = {
     "rainbow": None,  # HSV cycle, built below
@@ -261,36 +304,74 @@ def build_lut(name, saturation=1.0, hue_shift=0.0, n=2048):
     return (out * 255).astype(np.uint8)
 
 
-def colorize(nu, lut, density, phase):
-    idx = ((np.sqrt(np.maximum(nu, 0)) * density + phase) % 1.0 * len(lut)).astype(np.int32) % len(lut)
+def colorize(nu, lut, density, phase, linear=False):
+    # linear mode: colour repeats every 1/density iterations, so a zoom that adds a whole number of
+    # palette cycles' worth of iterations comes back to exactly the same colours
+    v = np.maximum(nu, 0) if linear else np.sqrt(np.maximum(nu, 0))
+    idx = ((v * density + phase) % 1.0 * len(lut)).astype(np.int32) % len(lut)
     img = lut[idx]
     img[nu < 0] = 0
     return img
 
 
 # ---------- audio ----------
-def make_audio(path, dur, semitones=0.0, rate=1.0, sr=44100):
-    """Shepard-Risset riser: endlessly rising tone, so the audio loops with the picture.
-    semitones shifts the whole thing; rate is octaves climbed per second."""
-    t = np.arange(int(dur * sr)) / sr
+def make_audio(path, dur, semitones=0.0, rate=1.0, style="riser", bpm=120, sr=44100):
+    """Original synth audio, written so it loops exactly with the picture.
+    styles: riser (endless rising Shepard tone), pad (slow ambient chord), pulse (kick + bass),
+            arp (fast arpeggio), sfx (whoosh that builds to an impact right at the loop point).
+    Returns the bpm actually used (snapped so a whole number of beats fits the duration)."""
+    n = int(dur * sr)
+    t = np.arange(n) / sr
     base = 55.0 * 2 ** (semitones / 12)
-    sig = np.zeros_like(t)
-    n_oct = 7
-    for k in range(n_oct):
-        pos = (k + t * rate / 1.0 * (1 / 3)) % n_oct      # position in octaves
-        f = base * 2 ** pos
-        amp = np.exp(-0.5 * ((pos - n_oct / 2) / 1.3) ** 2)
-        phase = 2 * np.pi * np.cumsum(f) / sr
-        sig += amp * (np.sin(phase) + 0.25 * np.sin(2 * phase))
-    sig += 0.5 * np.sin(2 * np.pi * base * t) * 0.6          # low drone
+    beats = max(2, round(dur * bpm / 60))
+    bpm = beats * 60 / dur
+    bt = t * bpm / 60                                   # time in beats
+    sig = np.zeros(n)
+    if style == "riser":
+        octs = max(1, round(dur * rate / 3))             # whole octaves climbed, so the end meets the start
+        for k in range(7):
+            pos = (k + t / dur * octs) % 7
+            f = base * 2 ** pos
+            ph = 2 * np.pi * np.cumsum(f) / sr
+            sig += np.exp(-0.5 * ((pos - 3.5) / 1.3) ** 2) * (np.sin(ph) + 0.25 * np.sin(2 * ph))
+        sig += 0.3 * np.sin(2 * np.pi * base * t)
+    elif style == "pad":
+        for i, st in enumerate([0, 7, 12, 15, 19, 26]):  # minor add9 voicing
+            f = base * 2 * 2 ** (st / 12)
+            f = round(f * dur) / dur                     # whole cycles per loop
+            trem = 0.75 + 0.25 * np.sin(2 * np.pi * (i + 1) * t / dur)
+            sig += trem * (np.sin(2 * np.pi * f * t) + 0.3 * np.sin(4 * np.pi * f * t)) / (1 + i * 0.3)
+    elif style in ("pulse", "arp"):
+        ph = bt % 1
+        kick = np.sin(2 * np.pi * 50 * ph / (bpm / 60) * np.exp(-6 * ph) * 4) * np.exp(-9 * ph)
+        off = (bt + 0.5) % 1
+        bassf = base * 2
+        bass = np.sin(2 * np.pi * bassf * t) * np.exp(-5 * off) * 0.7
+        hat = np.random.default_rng(1).standard_normal(n) * np.exp(-40 * ((bt * 2) % 1)) * 0.12
+        sig = 1.2 * kick + bass + hat
+        if style == "arp":
+            notes = [0, 3, 7, 12, 15, 12, 7, 3]
+            step = (bt * 4).astype(int)
+            f = base * 4 * 2 ** (np.array(notes)[step % 8] / 12)
+            ph2 = 2 * np.pi * np.cumsum(f) / sr
+            sig = 0.6 * sig + 0.8 * np.sign(np.sin(ph2)) * np.exp(-6 * ((bt * 4) % 1)) * 0.5
+    elif style == "sfx":
+        x = t / dur
+        noise = np.random.default_rng(2).standard_normal(n)
+        k = np.cumsum(noise) ; k = k - np.linspace(k[0], k[-1], n)       # brown-ish noise
+        k /= np.abs(k).max()
+        f = base * 2 * 2 ** (3 * x ** 2)
+        whoosh = (0.4 * k * x ** 1.5 + 0.6 * np.sin(2 * np.pi * np.cumsum(f) / sr) * x ** 2)
+        hit = np.sin(2 * np.pi * 45 * t * np.exp(-3 * t)) * np.exp(-5 * t) * 1.5  # impact at the loop point (t=0)
+        sig = whoosh + hit
     sig /= np.abs(sig).max()
-    fade = int(0.04 * sr)
-    sig[:fade] *= np.linspace(0, 1, fade)
-    sig[-fade:] *= np.linspace(1, 0, fade)
+    fade = int(0.01 * sr)
+    sig[:fade] *= np.linspace(0, 1, fade); sig[-fade:] *= np.linspace(1, 0, fade)
     pcm = (sig * 0.7 * 32767).astype(np.int16)
     with wave.open(path, "w") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
         w.writeframes(pcm.tobytes())
+    return round(bpm, 1) if style in ("pulse", "arp") else 0
 
 
 # ---------- main ----------
@@ -298,6 +379,26 @@ def geometry(spec):
     """Where the zoom goes. Specs that share set/seed/depth/valley share keyframes."""
     kind = spec["set"]
     C0, W0 = OPEN[kind]
+    if spec.get("loop") == "exact":
+        # Exact loop: sit on a point where the set is self-similar under multiplication by lam, and zoom
+        # by exactly lam^m. Frame at t=1 is then the frame at t=0 (up to an error that shrinks with the
+        # starting scale), and each lam-step adds exactly p iterations to every pixel's escape count.
+        if kind == "julia":
+            jc = complex(*spec["julia_c"])
+            c0 = (1 - cmath.sqrt(1 - 4 * jc)) / 2
+            lam, k, p = 2 * c0, 0, 1
+        else:
+            jc = 0j
+            c0, lam, k, p = misiurewicz(complex(*spec["seed"]))
+        m = max(2, round(spec["depth_doublings"] * math.log(2) / math.log(abs(lam))))
+        theta = m * cmath.phase(lam)
+        j = round((spec.get("spin_turns", 0) * 2 * math.pi - theta) / (2 * math.pi))
+        L = complex(-m * math.log(abs(lam)), -(theta + 2 * math.pi * j))
+        D = -L.real / math.log(2)
+        cycles = spec.get("color_cycles") or max(1, round(m * p * 0.035))
+        return dict(kind=kind, C0=c0, W0=spec.get("start_width", 2e-3), jc=jc, nuc=c0, P=c0, L=L, D=D, period=p,
+                    nk=math.ceil(D) + 1, exact=dict(m=m, p=p, k=k, lam=[lam.real, lam.imag], density=cycles / (m * p),
+                                                    maxiter=int(600 + 4 * (k + math.log(1e3 / spec.get("start_width", 2e-3) * 2 ** D) / math.log(abs(lam)) * p))))
     if kind == "julia":
         jc = complex(*spec["julia_c"])
         nuc = P = (1 - cmath.sqrt(1 - 4 * jc)) / 2          # repelling fixed point: spirals all the way down
@@ -320,6 +421,8 @@ def keyframes(g, only=None):
     nk, L, P, C0 = g["nk"], g["L"], g["P"], g["C0"]
     u0 = g["W0"] / KW
     m_end = max(4000, 8 * g["period"]) if g["kind"] != "julia" else 1200
+    if g.get("exact"):
+        m_end = g["exact"]["maxiter"]
     out = []
     for k in (only or range(nk)):
         sk = cmath.exp(L * k / (nk - 1))
@@ -337,15 +440,25 @@ def render(spec, g=None, nus=None, preview=False):
     u0 = g["W0"] / KW
     lut = build_lut(spec["palette"], spec.get("saturation", 1.0), spec.get("hue_shift", 0.0))
     dens, phase = spec.get("color_density", 0.09), spec.get("color_phase", 0.0)
+    ex = g.get("exact")
+    if ex:
+        dens = ex["density"]
     if nus is None:
         nus = keyframes(g, [0, nk // 2, nk - 1] if preview else None)
-    kimgs = [Image.fromarray(colorize(nu, lut, dens, phase)) for nu in nus]
+    kimgs = [Image.fromarray(colorize(nu, lut, dens, phase, linear=bool(ex))) for nu in nus]
     out_dir = spec.get("out_dir", "out")
     os.makedirs(out_dir, exist_ok=True)
     vid = spec["id"]
     meta = dict(spec, depth_doublings_actual=round(D, 2), zoom_factor=float(f"{2 ** D:.3g}"),
                 speed_doublings_per_s=round(D / dur, 2), rotation_turns=round(L.imag / (2 * math.pi), 3),
                 target=[g["nuc"].real, g["nuc"].imag], target_period=g["period"], n_keyframes=nk)
+    if ex:
+        meta["exact_loop"] = ex
+    if not preview:
+        # the frame that would come right after the last one is keyframe nk-1; a perfect loop means it equals frame 0
+        a = np.asarray(kimgs[0].resize((OW, OH), Image.LANCZOS), np.float32)
+        b = np.asarray(kimgs[-1].resize((OW, OH), Image.LANCZOS), np.float32)
+        meta["loop_wrap_diff"] = round(float(np.abs(a - b).mean() / 255), 4)
     if preview:
         sheet = Image.new("RGB", (OW // 2 * 3, OH // 2))
         for i, im in enumerate(kimgs):
@@ -355,7 +468,9 @@ def render(spec, g=None, nus=None, preview=False):
         return meta
     nf = int(dur * FPS)
     wav = f"{out_dir}/{vid}.wav"
-    make_audio(wav, dur, spec.get("pitch_semitones", 0.0), D / dur / 3.5)
+    meta["audio_bpm"] = make_audio(wav, dur, spec.get("pitch_semitones", 0.0), D / dur / 3.5, spec.get("audio_style", "riser"), spec.get("bpm", 120))
+    meta["audio_style"] = spec.get("audio_style", "riser")
+    meta["loop_type"] = "exact" if ex else ("mini_match" if kind != "julia" else "none")
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{OW}x{OH}",
                            "-r", str(FPS), "-i", "-", "-i", wav, "-c:v", "libx264", "-preset", "medium", "-crf", "22",
                            "-maxrate", "6M", "-bufsize", "12M",

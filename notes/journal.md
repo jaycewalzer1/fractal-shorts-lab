@@ -44,3 +44,11 @@ Instead of modeling the algorithm, features are now grouped by the signal they s
 Observation behind `loops_in_14s`: average view duration is 12 to 16 seconds on every zoom whether it runs 9s or 27s (n=8). If attention is roughly fixed at about 14s, a shorter video converts the same attention into more loops. That is a hypothesis, not a result: the 6s and 7s videos (z105, z102, z109, z111) are its first test.
 
 Gap: measured features exist only for z101-z113. The earlier videos were not kept as files, so their rows have logged knobs only.
+
+## 2026-11-27: loops, sound, comment asks
+
+- **Exact loops.** New `loop: exact` mode. The zoom sits on a point where the set is self-similar (a Misiurewicz point in the Mandelbrot set, a repelling fixed point in a Julia set) and zooms by exactly a whole power of that point's multiplier, with the colour cycle matched to the iterations added. Measured wrap difference (frame after the last vs frame 0): 0.03 to 0.08, against 0.13 to 0.39 for the mini-match loops. Cost: these cannot open on the full set, and opening on the full set is one of the things the hit did. `loop_type` is now a logged feature (exact / mini_match / none), planned as a half-and-half split.
+- **Sound.** Every video up to z113 used the same rising synth tone with only pitch varied. Renderer now has five original styles (riser, pad, pulse, arp, sfx), each built to loop exactly with the picture. Logged as `audio_style` and `audio_bpm`, with measured loudness, brightness, onsets per second and dynamics.
+- **What comparable hits use.** Looked at the three most-viewed Mandelbrot zoom Shorts a YouTube search surfaced (932K, 585K, 577K views; 60s, 19s, 10s long). None credits a named track on its page, and all show the generic "original sound" link, same as ours. Could not listen to them, so their style is unknown. No evidence that a trending sound drives this niche.
+- **Comment asks.** Four new ones in rotation, logged in `cta`: color_request, fractal_request, how_its_made, equations_explainer. These create obligations: a color request has to actually get made.
+- **Length.** Batch y301-y308 adds two 4-second and two 60-second videos.

@@ -43,6 +43,18 @@ def detail(f):                             # edge density: how busy the picture 
     return float(np.abs(np.diff(g, axis=-1)).mean() + np.abs(np.diff(g, axis=-2)).mean())
 
 
+def onsets(a, dur, sr=22050):
+    """Beats per second, from jumps in short-window energy. 0 for drones and risers."""
+    if len(a) < sr:
+        return 0
+    hop = 512
+    e = np.array([np.sqrt((a[i:i + hop] ** 2).mean()) for i in range(0, len(a) - hop, hop)])
+    d = np.diff(e)
+    thr = d.std() * 2.5
+    peaks = [(i) for i in range(1, len(d) - 1) if d[i] > thr and d[i] >= d[i - 1] and d[i] >= d[i + 1]]
+    return round(len(peaks) / dur, 2)
+
+
 def measure(path):
     f = frames(path)
     n = len(f)
@@ -77,6 +89,8 @@ def measure(path):
         "look_colorfulness": round(colorfulness(f), 3),
         "look_detail": round(detail(f), 4),
         "audio_rms": round(float(np.sqrt((a ** 2).mean())) if len(a) else 0, 3),
+        "audio_onsets_per_s": onsets(a, dur),
+        "audio_dynamics": round(float(np.percentile(np.abs(a), 99) / max(np.sqrt((a ** 2).mean()), 1e-6)), 2) if len(a) else 0,
         "audio_centroid_hz": round(float((freqs * spec).sum() / max(spec.sum(), 1e-9)), 0),
     }
 

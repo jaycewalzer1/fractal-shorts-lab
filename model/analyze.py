@@ -11,14 +11,14 @@ import sys, math, random
 import numpy as np
 import pandas as pd
 
-CAT = ["set", "region", "palette", "title_style", "cta", "hashtags", "slot", "on_screen_text", "audio"]
+CAT = ["set", "region", "palette", "title_style", "cta", "hashtags", "slot", "on_screen_text", "loop_type", "audio_style"]
 NUM = ["duration_s", "speed_dbl_per_s", "depth_doublings", "pitch_semitones", "saturation", "hue_shift"]
 DERIVED = ["loops_in_14s", "title_len", "title_has_number", "title_has_time", "n_hashtags", "asks_comment", "asks_share",
            "post_hour", "weekend", "posts_same_day"]
 MEASURED = ["hook_black_frac", "hook_saturation", "hook_brightness", "hook_motion", "hook_detail",
             "hold_black_frac_mean", "hold_worst_black_second", "hold_motion_mean", "hold_motion_cv", "hold_color_change",
             "loop_seam_diff", "loop_end_black_center", "look_saturation", "look_brightness", "look_colorfulness",
-            "look_detail", "audio_rms", "audio_centroid_hz"]
+            "look_detail", "audio_rms", "audio_centroid_hz", "audio_onsets_per_s", "audio_dynamics"]
 PRIOR_N = 3      # shrinkage: a level needs ~3 videos before it is trusted over the global mean
 
 
