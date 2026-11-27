@@ -1,0 +1,30 @@
+{
+ "set": "mandelbrot",
+ "saturation": 1.2,
+ "hue_shift": 0.0,
+ "pitch_semitones": -7,
+ "spin_turns": 0,
+ "color_density": 0.09,
+ "audio": "synth_riser",
+ "id": "z107",
+ "region": "west_bulb",
+ "seed": [
+  -1.7687,
+  0.0017
+ ],
+ "depth_doublings": 32.3,
+ "duration_s": 9,
+ "palette": "neon",
+ "depth_doublings_actual": 31.74,
+ "zoom_factor": 3590000000.0,
+ "speed_doublings_per_s": 3.53,
+ "rotation_turns": 0.292,
+ "target": [
+  -1.3992928734635433,
+  0.0013449548060435847
+ ],
+ "target_period": 1440,
+ "n_keyframes": 33,
+ "black_frac_mean": 0.364,
+ "render_s": 33.2
+}

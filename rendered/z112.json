@@ -1,0 +1,29 @@
+{
+ "set": "julia",
+ "saturation": 1.0,
+ "hue_shift": 0.0,
+ "pitch_semitones": 0,
+ "spin_turns": 0,
+ "color_density": 0.09,
+ "audio": "synth_riser",
+ "id": "z112",
+ "region": "julia_spiral_a",
+ "julia_c": [
+  -0.8,
+  0.156
+ ],
+ "depth_doublings": 30,
+ "duration_s": 9,
+ "palette": "rainbow",
+ "depth_doublings_actual": 30.0,
+ "zoom_factor": 1070000000.0,
+ "speed_doublings_per_s": 3.33,
+ "rotation_turns": 0.0,
+ "target": [
+  -0.5275031186435346,
+  0.07591217835228786
+ ],
+ "target_period": 1,
+ "n_keyframes": 31,
+ "render_s": 30.0
+}

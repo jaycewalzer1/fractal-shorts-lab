@@ -23,3 +23,11 @@
 - Not building an algorithm simulator. Reasoning in `notes/algorithm.md`.
 
 **Known gaps.** The 11 zooms rendered on Nov 25 were made in a session whose spec files were not kept, so several of their knobs are `unknown` in the table. Everything from z101 on has a full spec.
+
+**Same day, after rendering.**
+- 13 videos rendered and scheduled (z101-z113), all with full specs. Queue is 3 zooms + 1 trial every day Nov 28 to Dec 4. Dec 5-7 have open zoom slots on purpose.
+- Burning Ship probe failed: the mini-set finder returned a bogus target and the end frames were noise. Replaced with a second Julia probe. Burning Ship needs its own target finder before it is worth trying again.
+- Region labels were corrected after looking at frames: the renderer slides each seed onto the set boundary, so "antenna" ended up at the west bulb and "lightning" at the north bulb.
+- Renderer fixes worth remembering: late keyframes need about 8x the target's period in iterations or the end of the zoom renders black; stretches that are mostly black interior are now sped through.
+- Videos are re-encoded to about 3.6 MB for upload (browser upload cap), so they are visibly more compressed than the masters. If quality reads as a problem in retention, upload masters by hand.
+- Review due Nov 30: first read on z101 (clone), z107 (neon, low pitch), z102 (fast), z105 (blue-gold, fast, high pitch).

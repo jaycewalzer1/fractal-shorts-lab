@@ -7,7 +7,7 @@
  "color_density": 0.09,
  "audio": "synth_riser",
  "id": "z105",
- "region": "seahorse_shallow",
+ "region": "cardioid_edge",
  "seed": [
   -0.748,
   0.09

@@ -86,10 +86,4 @@ Zoom videos with data: **9**. Treat everything below as a hint, not a result, un
 
 ## Sanity check
 
-Leave-one-out error of a 3-feature ridge model (duration, rainbow, time in title): **0.41** log10 views vs **0.45** for just predicting the average. The model beats the average, so its feature weights are worth reading.
-
-## Suggested next 3 (Thompson sampling: mostly exploit, some explore)
-
-1. set=mandelbrot, region=double_spiral, palette=rainbow, title_style=curiosity, cta=comment_where+send
-2. set=NEW (untested level), region=NEW (untested level), palette=rainbow, title_style=time_promise, cta=comment_where+send
-3. set=mandelbrot, region=NEW (untested level), palette=rainbow, title_style=time_promise, cta=palette_vote+send
+Leave-one-out error of a 3-feature ridge model (duration, rainbow, time in title): **0.41** log10 views vs **0.45** for just predicting the average. The model does NOT clearly beat the average, so do not trust model-picked settings yet; keep exploring.

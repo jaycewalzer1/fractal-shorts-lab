@@ -319,13 +319,13 @@ def geometry(spec):
 def keyframes(g, only=None):
     nk, L, P, C0 = g["nk"], g["L"], g["P"], g["C0"]
     u0 = g["W0"] / KW
-    m_end = max(1500, 3 * g["period"]) if g["kind"] != "julia" else 1200
+    m_end = max(4000, 8 * g["period"]) if g["kind"] != "julia" else 1200
     out = []
     for k in (only or range(nk)):
         sk = cmath.exp(L * k / (nk - 1))
         ck = P + (C0 - P) * sk
         u = u0 * sk
-        mi = int(300 + (m_end - 300) * (k / (nk - 1)) ** 1.5)
+        mi = int(500 + (m_end - 500) * k / (nk - 1))
         out.append(escape(ck.real, ck.imag, u.real, u.imag, KW, KH, mi, KINDS[g["kind"]], g["jc"].real, g["jc"].imag))
     return out
 
@@ -375,9 +375,15 @@ def render(spec, g=None, nus=None, preview=False):
         cy = KH / 2 + o.imag - d * KW / 2 - e2 * KH / 2
         return img.transform((KW, KH), Image.AFFINE, (a, b, cx, d, e2, cy), resample=resample)
 
+    # spend less time on stretches where the frame is mostly the black interior
+    black = np.array([float((nu < 0).mean()) for nu in nus])
+    seg = np.maximum(0.12, 1 - (black[:-1] + black[1:]) / 2) ** 1.5
+    cum = np.concatenate([[0], np.cumsum(seg)])
+    meta["black_frac_mean"] = round(float(black.mean()), 3)
     for f in range(nf):
-        x = f / nf * (nk - 1)
-        k = min(int(x), nk - 2)
+        tgt = f / nf * cum[-1]
+        k = min(int(np.searchsorted(cum, tgt, side="right")) - 1, nk - 2)
+        x = k + (tgt - cum[k]) / seg[k]
         r = cmath.exp(L * (x - k) / (nk - 1))
         r2 = cmath.exp(L * (x - k - 1) / (nk - 1))
         fr = warp(kimgs[k], r, Image.BICUBIC)
