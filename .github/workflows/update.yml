@@ -1,0 +1,22 @@
+name: Rebuild charts
+on:
+  push:
+    paths: ["data/**", "model/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install numpy pandas matplotlib scikit-learn
+      - run: python3 model/analyze.py > /dev/null && python3 model/charts.py
+      - run: |
+          git config user.name "charts-bot"
+          git config user.email "charts-bot@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Rebuild charts and README from data"
+          git push

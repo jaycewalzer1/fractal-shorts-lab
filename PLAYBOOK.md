@@ -6,7 +6,7 @@ Written for whoever picks this up next, human or LLM. The goal of a session is t
 Follow `tools/studio_scrape.md`. Append rows to `data/snapshots.csv`, never overwrite old ones. Update `status` in `data/videos.csv` for anything that went live.
 
 ## 2. Run the quant pass
-For any newly rendered files: `python3 features/extract.py out/<id>.mp4`. `python3 model/analyze.py --suggest 6`, then read `reports/latest.md`.
+Then `python3 model/charts.py` to rebuild the README graphs. For any newly rendered files: `python3 features/extract.py out/<id>.mp4`. `python3 model/analyze.py --suggest 6`, then read `reports/latest.md`.
 
 ## 3. Look at the videos, not just the table
 The table cannot see why something worked. For the top 2 and bottom 2 since the last session:
@@ -20,7 +20,7 @@ Rules of thumb, in priority order:
 1. **Do not conclude from one video.** A level needs 3+ videos before it moves the plan, 5+ before it becomes a default.
 2. **Change one or two knobs per video** against the current best, so the comparison means something.
 3. **Roughly 70% exploit, 30% explore.** Exploit means the current best recipe with small changes. Explore means a level we have under 3 videos on.
-4. **Rank by engaged signals first** (stayed to watch, % viewed, shares and subs per 1k views), raw views second. Views are an outcome of those plus luck.
+4. **Views are the metric being optimized** (set 2026-11-27). Stayed to watch, % viewed, shares and subs per 1k are tracked as explanations for why views moved, and as a check that a views gain is not only loop inflation (public views count every replay).
 5. **Keep videos different enough that a viewer who sees three in a row would not call them the same video.** See the repetitive-content section in `notes/algorithm.md`. New zoom targets count as different. A hue shift alone does not.
 6. Metadata (title, description, hashtags, CTA) is varied and logged but expected to matter less than the first second of video, because almost all views come from the Shorts feed.
 
