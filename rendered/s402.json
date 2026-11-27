@@ -3,7 +3,7 @@
  "hue_shift": 0.0,
  "pitch_semitones": 0,
  "spin_turns": 0,
- "audio_style": "silent",
+ "audio_style": "pulse",
  "id": "s402",
  "set": "mandelbrot",
  "region": "north_bulb",
@@ -16,6 +16,9 @@
  "beat_bpm": 126,
  "duration_s": 7.619,
  "track": "Justice - Flower In A Hurricane",
+ "audio_bpm": 126.0,
+ "bpm": 126,
+ "note": "originally a silent file for Justice - Flower In A Hurricane; reposted with synth audio at the track tempo",
  "depth_doublings_actual": 26.3,
  "zoom_factor": 82900000.0,
  "speed_doublings_per_s": 3.45,
@@ -26,9 +29,8 @@
  ],
  "target_period": 591,
  "n_keyframes": 28,
- "loop_wrap_diff": 0.3211,
- "audio_bpm": 0,
+ "loop_wrap_diff": 0.3228,
  "loop_type": "mini_match",
  "black_frac_mean": 0.57,
- "render_s": 32.3
+ "render_s": 79.6
 }

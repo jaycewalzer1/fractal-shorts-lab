@@ -3,7 +3,7 @@
  "hue_shift": 0.0,
  "pitch_semitones": 0,
  "spin_turns": 0,
- "audio_style": "silent",
+ "audio_style": "pulse",
  "id": "s402",
  "set": "mandelbrot",
  "region": "north_bulb",
@@ -15,5 +15,8 @@
  "palette": "rainbow",
  "beat_bpm": 126,
  "duration_s": 7.619,
- "track": "Justice - Flower In A Hurricane"
+ "track": "Justice - Flower In A Hurricane",
+ "audio_bpm": 126.3,
+ "bpm": 126,
+ "note": "originally a silent file for Justice - Flower In A Hurricane; reposted with synth audio at the track tempo"
 }

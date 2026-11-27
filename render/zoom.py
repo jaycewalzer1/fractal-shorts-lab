@@ -11,8 +11,10 @@ import numpy as np
 import numba as nb
 from PIL import Image
 
-KW, KH = 1080, 1920          # keyframe size
-OW, OH = 720, 1280           # output size
+# HQ=1 (default): 1080x1920 output from 1620x2880 keyframes. HQ=0: the old 720x1280 from 1080x1920.
+HQ = os.environ.get("HQ", "1") == "1"
+KW, KH = (1620, 2880) if HQ else (1080, 1920)   # keyframe size
+OW, OH = (1080, 1920) if HQ else (720, 1280)    # output size
 FPS = 30
 
 KINDS = {"mandelbrot": 0, "julia": 1, "burning_ship": 2, "multibrot3": 3, "newton": 4}
@@ -518,8 +520,8 @@ def render(spec, g=None, nus=None, preview=False):
     meta["audio_style"] = spec.get("audio_style", "riser")
     meta["loop_type"] = "exact" if ex else ("mini_match" if kind != "julia" and spec.get("loop") != "plain" else "none")
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{OW}x{OH}",
-                           "-r", str(FPS), "-i", "-", "-i", wav, "-c:v", "libx264", "-preset", "medium", "-crf", "22",
-                           "-maxrate", "6M", "-bufsize", "12M",
+                           "-r", str(FPS), "-i", "-", "-i", wav, "-c:v", "libx264", "-preset", "medium", "-crf", "16" if HQ else "22",
+                           "-maxrate", "16M" if HQ else "6M", "-bufsize", "32M" if HQ else "12M",
                            "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart",
                            f"{out_dir}/{vid}.mp4"], stdin=subprocess.PIPE)
     off0 = (C0 - P) / u0

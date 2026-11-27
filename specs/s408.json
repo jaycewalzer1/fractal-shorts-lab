@@ -3,7 +3,7 @@
  "hue_shift": 0.0,
  "pitch_semitones": 0,
  "spin_turns": 0,
- "audio_style": "silent",
+ "audio_style": "pulse",
  "id": "s408",
  "set": "mandelbrot",
  "region": "double_spiral",
@@ -14,5 +14,8 @@
  "depth_doublings": 24,
  "palette": "mono",
  "duration_s": 9,
- "track": "PIXY - LEGACY (slowed down)"
+ "track": "PIXY - LEGACY (slowed down)",
+ "audio_bpm": 80.0,
+ "bpm": 80,
+ "note": "originally a silent file for PIXY - LEGACY (slowed down); reposted with synth audio at the track tempo"
 }

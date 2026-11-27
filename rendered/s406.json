@@ -3,7 +3,7 @@
  "hue_shift": 0.0,
  "pitch_semitones": 0,
  "spin_turns": 0,
- "audio_style": "silent",
+ "audio_style": "arp",
  "id": "s406",
  "set": "julia",
  "region": "julia_spiral_a",
@@ -18,6 +18,9 @@
  "beat_bpm": 75,
  "duration_s": 6.4,
  "track": "Musical Youth - Pass The Dutchie",
+ "audio_bpm": 75.0,
+ "bpm": 75,
+ "note": "originally a silent file for Musical Youth - Pass The Dutchie; reposted with synth audio at the track tempo",
  "depth_doublings_actual": 22.0,
  "zoom_factor": 4190000.0,
  "speed_doublings_per_s": 3.44,
@@ -39,9 +42,8 @@
   "density": 0.03347280334728033,
   "maxiter": 2566
  },
- "loop_wrap_diff": 0.0211,
- "audio_bpm": 0,
+ "loop_wrap_diff": 0.0205,
  "loop_type": "exact",
  "black_frac_mean": 0.004,
- "render_s": 25.7
+ "render_s": 49.9
 }

@@ -3,7 +3,7 @@
  "hue_shift": 0.0,
  "pitch_semitones": 0,
  "spin_turns": 0,
- "audio_style": "silent",
+ "audio_style": "arp",
  "id": "s401",
  "set": "mandelbrot",
  "region": "seahorse_spiral_center",
@@ -40,7 +40,7 @@
   "maxiter": 3015
  },
  "loop_wrap_diff": 0.0751,
- "audio_bpm": 0,
+ "audio_bpm": 126.3,
  "loop_type": "exact",
  "black_frac_mean": 0.002,
  "render_s": 31.3

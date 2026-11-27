@@ -3,7 +3,7 @@
  "hue_shift": 0.0,
  "pitch_semitones": 0,
  "spin_turns": 0,
- "audio_style": "silent",
+ "audio_style": "sfx",
  "id": "s409",
  "set": "julia",
  "region": "julia_spiral_a",
@@ -17,6 +17,9 @@
  "start_width": 0.0001,
  "duration_s": 9,
  "track": "PIXY - LEGACY (slowed down)",
+ "audio_bpm": 0,
+ "bpm": 120,
+ "note": "originally a silent file for PIXY - LEGACY (slowed down); reposted with synth audio at the track tempo",
  "depth_doublings_actual": 22.0,
  "zoom_factor": 4190000.0,
  "speed_doublings_per_s": 2.44,
@@ -38,9 +41,8 @@
   "density": 0.03347280334728033,
   "maxiter": 2566
  },
- "loop_wrap_diff": 0.0319,
- "audio_bpm": 0,
+ "loop_wrap_diff": 0.0311,
  "loop_type": "exact",
  "black_frac_mean": 0.004,
- "render_s": 34.1
+ "render_s": 81.5
 }

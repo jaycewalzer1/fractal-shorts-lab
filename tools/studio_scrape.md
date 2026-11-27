@@ -22,3 +22,14 @@ Notes: the 28-day window ends yesterday, so same-day posts lag. The Content list
 ## Schedule times
 On the Content > Shorts list, each row element carries its data:
 `row.video.scheduledPublishingDetails.scheduledPublishings[0].scheduledTimeSeconds`
+
+## Full-quality uploads past the 3.8 MB tool cap
+
+The browser upload tool carries at most 3.8 MB per call, which is why early uploads were squeezed to 720p at ~3 Mbps (Studio shows them as SD). Workaround:
+
+1. `./run_hq.sh <ids>` renders 1080x1920 at ~16 Mbps into `out/hq/` and splits each file into 3.5 MB parts in `out/chunks/`.
+2. On the Studio page, add a throwaway `<input type=file>` that pushes each chosen file's bytes onto `window.__parts`.
+3. Send the parts to that input one call at a time.
+4. In the page: sort the parts by name, join them into one `File`, check the byte count against the local file, put it on Studio's own upload input with a `DataTransfer`, and fire `change`. Studio then uploads the stitched file as normal (checked once by SHA-256: identical to the local file).
+
+Keep each automation batch to one or two videos. Longer batches outlive the tool's timeout and keep running unseen.

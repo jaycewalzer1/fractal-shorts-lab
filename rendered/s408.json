@@ -3,7 +3,7 @@
  "hue_shift": 0.0,
  "pitch_semitones": 0,
  "spin_turns": 0,
- "audio_style": "silent",
+ "audio_style": "pulse",
  "id": "s408",
  "set": "mandelbrot",
  "region": "double_spiral",
@@ -15,6 +15,9 @@
  "palette": "mono",
  "duration_s": 9,
  "track": "PIXY - LEGACY (slowed down)",
+ "audio_bpm": 80.0,
+ "bpm": 80,
+ "note": "originally a silent file for PIXY - LEGACY (slowed down); reposted with synth audio at the track tempo",
  "depth_doublings_actual": 23.32,
  "zoom_factor": 10500000.0,
  "speed_doublings_per_s": 2.59,
@@ -25,9 +28,8 @@
  ],
  "target_period": 714,
  "n_keyframes": 25,
- "loop_wrap_diff": 0.2298,
- "audio_bpm": 0,
+ "loop_wrap_diff": 0.232,
  "loop_type": "mini_match",
  "black_frac_mean": 0.427,
- "render_s": 30.6
+ "render_s": 71.4
 }
