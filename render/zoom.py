@@ -285,6 +285,7 @@ PALETTES = {
     "ice": [(2, 6, 30), (20, 80, 160), (120, 220, 255), (245, 255, 255), (60, 40, 140)],
     "neon": [(10, 0, 30), (255, 0, 160), (40, 240, 255), (250, 255, 120), (90, 0, 200)],
     "forest": [(0, 12, 6), (10, 110, 60), (190, 240, 120), (255, 250, 220), (0, 60, 70)],
+    "rasta": [(10, 60, 20), (20, 160, 60), (250, 210, 30), (220, 40, 30), (40, 10, 5)],
     "mono": [(0, 0, 0), (90, 90, 100), (255, 255, 255), (150, 150, 160), (20, 20, 25)],
 }
 
@@ -327,7 +328,9 @@ def make_audio(path, dur, semitones=0.0, rate=1.0, style="riser", bpm=120, sr=44
     bpm = beats * 60 / dur
     bt = t * bpm / 60                                   # time in beats
     sig = np.zeros(n)
-    if style == "riser":
+    if style == "silent":
+        pass
+    elif style == "riser":
         octs = max(1, round(dur * rate / 3))             # whole octaves climbed, so the end meets the start
         for k in range(7):
             pos = (k + t / dur * octs) % 7
@@ -364,7 +367,7 @@ def make_audio(path, dur, semitones=0.0, rate=1.0, style="riser", bpm=120, sr=44
         whoosh = (0.4 * k * x ** 1.5 + 0.6 * np.sin(2 * np.pi * np.cumsum(f) / sr) * x ** 2)
         hit = np.sin(2 * np.pi * 45 * t * np.exp(-3 * t)) * np.exp(-5 * t) * 1.5  # impact at the loop point (t=0)
         sig = whoosh + hit
-    sig /= np.abs(sig).max()
+    sig /= max(np.abs(sig).max(), 1e-9)
     fade = int(0.01 * sr)
     sig[:fade] *= np.linspace(0, 1, fade); sig[-fade:] *= np.linspace(1, 0, fade)
     pcm = (sig * 0.7 * 32767).astype(np.int16)
@@ -495,8 +498,15 @@ def render(spec, g=None, nus=None, preview=False):
     seg = np.maximum(0.12, 1 - (black[:-1] + black[1:]) / 2) ** 1.5
     cum = np.concatenate([[0], np.cumsum(seg)])
     meta["black_frac_mean"] = round(float(black.mean()), 3)
+    # optional beat sync: the zoom surges on every beat of a track at `beat_bpm`, and the duration is
+    # snapped to a whole number of beats so the loop lands on the beat too
+    beats = round(dur * spec["beat_bpm"] / 60) if spec.get("beat_bpm") else 0
+    amp = spec.get("beat_strength", 0.8)
     for f in range(nf):
-        tgt = f / nf * cum[-1]
+        u = f / nf
+        if beats:
+            u = u + amp * math.sin(2 * math.pi * beats * u) / (2 * math.pi * beats)
+        tgt = u * cum[-1]
         k = min(int(np.searchsorted(cum, tgt, side="right")) - 1, nk - 2)
         x = k + (tgt - cum[k]) / seg[k]
         r = cmath.exp(L * (x - k) / (nk - 1))

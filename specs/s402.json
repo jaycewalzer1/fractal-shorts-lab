@@ -1,0 +1,19 @@
+{
+ "saturation": 1.0,
+ "hue_shift": 0.0,
+ "pitch_semitones": 0,
+ "spin_turns": 0,
+ "audio_style": "silent",
+ "id": "s402",
+ "set": "mandelbrot",
+ "region": "north_bulb",
+ "seed": [
+  -0.1592,
+  1.0338
+ ],
+ "depth_doublings": 27,
+ "palette": "rainbow",
+ "beat_bpm": 126,
+ "duration_s": 7.619,
+ "track": "Justice - Flower In A Hurricane"
+}

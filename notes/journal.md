@@ -52,3 +52,9 @@ Gap: measured features exist only for z101-z113. The earlier videos were not kep
 - **What comparable hits use.** Looked at the three most-viewed Mandelbrot zoom Shorts a YouTube search surfaced (932K, 585K, 577K views; 60s, 19s, 10s long). None credits a named track on its page, and all show the generic "original sound" link, same as ours. Could not listen to them, so their style is unknown. No evidence that a trending sound drives this niche.
 - **Comment asks.** Four new ones in rotation, logged in `cta`: color_request, fractal_request, how_its_made, equations_explainer. These create obligations: a color request has to actually get made.
 - **Length.** Batch y301-y308 adds two 4-second and two 60-second videos.
+
+## 2026-11-27: licensed-track test (s401-s409)
+
+Nine silent videos, three per track, to test popular music against the custom synth sounds: Justice "Flower In A Hurricane" (126 bpm), Musical Youth "Pass The Dutchie" (about 75 bpm), PIXY "LEGACY (slowed down)" (tempo not found). The tracks are not in the files. They are attached through YouTube's own sound picker in the phone app, which is the licensed route. For the two tracks with a known tempo the zoom surges on every beat and the length is a whole number of beats. Logged as `audio_style = track_*`.
+
+Read it with care: three videos per track is thin, each track also got its own palette, and phone posts land at different times than the scheduled grid. A clear win needs the track videos to beat the synth ones on stayed-to-watch and shares per 1k, not just views.

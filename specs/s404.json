@@ -1,0 +1,21 @@
+{
+ "saturation": 1.0,
+ "hue_shift": 0.0,
+ "pitch_semitones": 0,
+ "spin_turns": 0,
+ "audio_style": "silent",
+ "id": "s404",
+ "set": "mandelbrot",
+ "region": "double_spiral_center",
+ "seed": [
+  -0.7436,
+  0.1318
+ ],
+ "palette": "rasta",
+ "loop": "exact",
+ "depth_doublings": 20,
+ "start_width": 3e-05,
+ "beat_bpm": 75,
+ "duration_s": 6.4,
+ "track": "Musical Youth - Pass The Dutchie"
+}

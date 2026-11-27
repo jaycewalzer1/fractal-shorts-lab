@@ -1,0 +1,34 @@
+{
+ "saturation": 1.0,
+ "hue_shift": 0.0,
+ "pitch_semitones": 0,
+ "spin_turns": 0,
+ "audio_style": "silent",
+ "id": "s405",
+ "set": "mandelbrot",
+ "region": "elephant",
+ "seed": [
+  0.275,
+  0.007
+ ],
+ "depth_doublings": 25,
+ "palette": "rasta",
+ "beat_bpm": 75,
+ "duration_s": 6.4,
+ "track": "Musical Youth - Pass The Dutchie",
+ "depth_doublings_actual": 24.29,
+ "zoom_factor": 20500000.0,
+ "speed_doublings_per_s": 3.79,
+ "rotation_turns": -0.489,
+ "target": [
+  0.2723929336112868,
+  0.006933535156124079
+ ],
+ "target_period": 984,
+ "n_keyframes": 26,
+ "loop_wrap_diff": 0.2275,
+ "audio_bpm": 0,
+ "loop_type": "mini_match",
+ "black_frac_mean": 0.5,
+ "render_s": 28.8
+}
