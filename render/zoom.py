@@ -15,10 +15,10 @@ KW, KH = 1080, 1920          # keyframe size
 OW, OH = 720, 1280           # output size
 FPS = 30
 
-KINDS = {"mandelbrot": 0, "julia": 1, "burning_ship": 2, "multibrot3": 3}
+KINDS = {"mandelbrot": 0, "julia": 1, "burning_ship": 2, "multibrot3": 3, "newton": 4}
 # opening shot per set: (center, width of the 9:16 frame in the complex plane)
 OPEN = {"mandelbrot": (-0.75 + 0j, 3.0), "julia": (0j, 3.3),
-        "burning_ship": (-0.45 - 0.55j, 4.0), "multibrot3": (0j, 2.9)}
+        "burning_ship": (-0.45 - 0.55j, 4.0), "multibrot3": (0j, 2.9), "newton": (0j, 3.0)}
 
 
 @nb.njit(parallel=True, fastmath=True, cache=True)
@@ -32,6 +32,31 @@ def escape(cx0, cy0, ux, uy, W, H, maxiter, kind, jx, jy):
             b = j - H * 0.5
             x = cx0 + a * ux - b * uy
             y = cy0 + a * uy + b * ux
+            if kind == 4:
+                # Newton's method on z^3 - 1: colour by which root the point falls to and how fast
+                zx, zy = x, y
+                n = 0
+                f2 = 1.0
+                while n < maxiter:
+                    ax2 = zx * zx - zy * zy
+                    ay2 = 2 * zx * zy
+                    fx = ax2 * zx - ay2 * zy - 1.0
+                    fy = ax2 * zy + ay2 * zx
+                    f2 = fx * fx + fy * fy
+                    if f2 < 1e-12:
+                        break
+                    den = 3.0 * (ax2 * ax2 + ay2 * ay2)
+                    if den == 0.0:
+                        zx += 1e-9
+                        continue
+                    zx -= (fx * ax2 + fy * ay2) / den
+                    zy -= (fy * ax2 - fx * ay2) / den
+                    n += 1
+                frac = math.log2(max(math.log(max(f2, 1e-300)) / math.log(1e-12), 1.0))
+                ang = math.atan2(zy, zx)
+                root = 0.0 if abs(ang) < 1.0 else (1.0 if ang > 0 else 2.0)
+                out[j, i] = (n - frac) + 1000.0 * root
+                continue
             if kind == 1:
                 zx, zy, cx, cy = x, y, jx, jy
             else:
@@ -234,7 +259,7 @@ def find_target(kind, seed, depth, valley=(-0.7453, 0.1127)):
     return best[:3]
 
 
-def misiurewicz(seed, kmax=40, pmax=2, radius=0.03):
+def misiurewicz(seed, kmax=40, pmax=2, radius=0.03, d=2):
     """Find a Misiurewicz point near `seed`: a c whose critical orbit lands, after k steps, exactly on a
     repelling cycle of period p. Around such a point the Mandelbrot set is asymptotically self-similar
     under multiplication by the cycle's multiplier lam (Tan Lei 1990), which is what makes an exact loop
@@ -249,8 +274,8 @@ def misiurewicz(seed, kmax=40, pmax=2, radius=0.03):
                 for n in range(k + p):
                     if n == k:
                         zk, dzk = z, dz
-                    dz = 2 * z * dz + 1
-                    z = z * z + c
+                    dz = d * z ** (d - 1) * dz + 1
+                    z = z ** d + c
                     if abs(z) > 1e6:
                         break
                 if abs(z) > 1e6 or zk is None or dz == dzk:
@@ -264,12 +289,12 @@ def misiurewicz(seed, kmax=40, pmax=2, radius=0.03):
                 continue
             orb = [0j]
             for n in range(k + p):
-                orb.append(orb[-1] ** 2 + c)
+                orb.append(orb[-1] ** d + c)
             if min(abs(w) for w in orb[1:]) < 1e-7 or abs(orb[k - 1] - orb[k - 1 + p]) < 1e-9:
                 continue                      # periodic critical point, or preperiod shorter than k
             lam = 1 + 0j
             for w in orb[k:k + p]:
-                lam *= 2 * w
+                lam *= d * w ** (d - 1)
             if abs(lam) > 1.02 and not any(abs(c - f[0]) < 1e-12 for f in found):
                 found.append((c, lam, k, p))
     if not found:
@@ -305,10 +330,14 @@ def build_lut(name, saturation=1.0, hue_shift=0.0, n=2048):
     return (out * 255).astype(np.uint8)
 
 
-def colorize(nu, lut, density, phase, linear=False):
+def colorize(nu, lut, density, phase, linear=False, newton=False):
     # linear mode: colour repeats every 1/density iterations, so a zoom that adds a whole number of
     # palette cycles' worth of iterations comes back to exactly the same colours
     v = np.maximum(nu, 0) if linear else np.sqrt(np.maximum(nu, 0))
+    if newton:
+        root = np.floor(v / 1000.0)
+        v = v - 1000.0 * root
+        phase = phase + root / 3.0
     idx = ((v * density + phase) % 1.0 * len(lut)).astype(np.int32) % len(lut)
     img = lut[idx]
     img[nu < 0] = 0
@@ -390,9 +419,13 @@ def geometry(spec):
             jc = complex(*spec["julia_c"])
             c0 = (1 - cmath.sqrt(1 - 4 * jc)) / 2
             lam, k, p = 2 * c0, 0, 1
+        elif kind == "newton":
+            # near z=0 Newton's map for z^3-1 looks like 1/(3z^2), and far out it looks like 2z/3,
+            # so the picture around 0 repeats every time you zoom by sqrt(3/2), one iteration deeper
+            jc, c0, lam, k, p = 0j, 0j, complex(math.sqrt(1.5), 0), 0, 1
         else:
             jc = 0j
-            c0, lam, k, p = misiurewicz(complex(*spec["seed"]))
+            c0, lam, k, p = misiurewicz(complex(*spec["seed"]), radius=spec.get("search_radius", 0.03), d=3 if kind == "multibrot3" else 2)
         m = max(2, round(spec["depth_doublings"] * math.log(2) / math.log(abs(lam))))
         theta = m * cmath.phase(lam)
         j = round((spec.get("spin_turns", 0) * 2 * math.pi - theta) / (2 * math.pi))
@@ -402,6 +435,14 @@ def geometry(spec):
         return dict(kind=kind, C0=c0, W0=spec.get("start_width", 2e-3), jc=jc, nuc=c0, P=c0, L=L, D=D, period=p,
                     nk=math.ceil(D) + 1, exact=dict(m=m, p=p, k=k, lam=[lam.real, lam.imag], density=cycles / (m * p),
                                                     maxiter=int(600 + 4 * (k + math.log(1e3 / spec.get("start_width", 2e-3) * 2 ** D) / math.log(abs(lam)) * p))))
+    if spec.get("loop") == "plain":
+        # straight zoom from the full set to a chosen spot, no loop matching
+        center = complex(*spec["center"])
+        sc = spec["end_width"] / W0
+        P = (center - C0 * sc) / (1 - sc)
+        L = cmath.log(sc) + 2j * math.pi * spec.get("spin_turns", 0)
+        return dict(kind=kind, C0=C0, W0=W0, jc=0j, nuc=center, P=P, L=L, D=-L.real / math.log(2), period=1,
+                    nk=math.ceil(-L.real / math.log(2)) + 1, maxiter=spec.get("maxiter", 2000))
     if kind == "julia":
         jc = complex(*spec["julia_c"])
         nuc = P = (1 - cmath.sqrt(1 - 4 * jc)) / 2          # repelling fixed point: spirals all the way down
@@ -426,6 +467,8 @@ def keyframes(g, only=None):
     m_end = max(4000, 8 * g["period"]) if g["kind"] != "julia" else 1200
     if g.get("exact"):
         m_end = g["exact"]["maxiter"]
+    if g.get("maxiter"):
+        m_end = g["maxiter"]
     out = []
     for k in (only or range(nk)):
         sk = cmath.exp(L * k / (nk - 1))
@@ -448,7 +491,7 @@ def render(spec, g=None, nus=None, preview=False):
         dens = ex["density"]
     if nus is None:
         nus = keyframes(g, [0, nk // 2, nk - 1] if preview else None)
-    kimgs = [Image.fromarray(colorize(nu, lut, dens, phase, linear=bool(ex))) for nu in nus]
+    kimgs = [Image.fromarray(colorize(nu, lut, dens, phase, linear=bool(ex), newton=(kind == "newton"))) for nu in nus]
     out_dir = spec.get("out_dir", "out")
     os.makedirs(out_dir, exist_ok=True)
     vid = spec["id"]
@@ -473,7 +516,7 @@ def render(spec, g=None, nus=None, preview=False):
     wav = f"{out_dir}/{vid}.wav"
     meta["audio_bpm"] = make_audio(wav, dur, spec.get("pitch_semitones", 0.0), D / dur / 3.5, spec.get("audio_style", "riser"), spec.get("bpm", 120))
     meta["audio_style"] = spec.get("audio_style", "riser")
-    meta["loop_type"] = "exact" if ex else ("mini_match" if kind != "julia" else "none")
+    meta["loop_type"] = "exact" if ex else ("mini_match" if kind != "julia" and spec.get("loop") != "plain" else "none")
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{OW}x{OH}",
                            "-r", str(FPS), "-i", "-", "-i", wav, "-c:v", "libx264", "-preset", "medium", "-crf", "22",
                            "-maxrate", "6M", "-bufsize", "12M",

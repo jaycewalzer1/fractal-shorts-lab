@@ -1,0 +1,19 @@
+{
+ "saturation": 1.2,
+ "hue_shift": 0.0,
+ "pitch_semitones": 0,
+ "spin_turns": 0,
+ "duration_s": 9,
+ "id": "n510",
+ "set": "mandelbrot",
+ "region": "seahorse_spiral_center",
+ "seed": [
+  -0.7453,
+  0.1127
+ ],
+ "palette": "forest",
+ "audio_style": "sfx",
+ "loop": "exact",
+ "depth_doublings": 20,
+ "start_width": 3e-05
+}

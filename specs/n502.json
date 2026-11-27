@@ -1,0 +1,20 @@
+{
+ "saturation": 1.0,
+ "hue_shift": 0.0,
+ "pitch_semitones": 0,
+ "spin_turns": 0,
+ "duration_s": 9,
+ "id": "n502",
+ "set": "multibrot3",
+ "region": "cubic_spiral_b",
+ "seed": [
+  0.270295517940331,
+  0.743973583657962
+ ],
+ "search_radius": 0.002,
+ "palette": "blue_gold",
+ "audio_style": "pad",
+ "loop": "exact",
+ "depth_doublings": 20,
+ "start_width": 3e-05
+}

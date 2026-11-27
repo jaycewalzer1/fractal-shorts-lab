@@ -1,0 +1,16 @@
+{
+ "saturation": 1.0,
+ "hue_shift": 0.0,
+ "pitch_semitones": 0,
+ "spin_turns": 0,
+ "duration_s": 9,
+ "id": "n503",
+ "set": "newton",
+ "region": "newton_origin",
+ "loop": "exact",
+ "depth_doublings": 18,
+ "start_width": 0.002,
+ "palette": "rainbow",
+ "audio_style": "pulse",
+ "bpm": 120
+}

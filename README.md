@@ -2,7 +2,7 @@
 
 Fractal zoom Shorts run as an experiment. **The metric being optimized is views.** Every chart on this page is regenerated from `data/` by `python3 model/charts.py`.
 
-*Last updated 2026-11-27. 9 videos with view data, 41 more scheduled. Views are modeled on a log scale because one hit would otherwise decide every fit.*
+*Last updated 2026-11-27. 9 videos with view data, 51 more scheduled. Views are modeled on a log scale because one hit would otherwise decide every fit.*
 
 ## Where things stand
 

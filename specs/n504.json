@@ -1,0 +1,15 @@
+{
+ "saturation": 1.2,
+ "hue_shift": 0.0,
+ "pitch_semitones": 0,
+ "spin_turns": 0,
+ "duration_s": 7,
+ "id": "n504",
+ "set": "newton",
+ "region": "newton_origin",
+ "loop": "exact",
+ "depth_doublings": 18,
+ "start_width": 0.002,
+ "palette": "neon",
+ "audio_style": "sfx"
+}

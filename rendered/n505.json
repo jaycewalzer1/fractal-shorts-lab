@@ -1,0 +1,34 @@
+{
+ "saturation": 1.0,
+ "hue_shift": 0.0,
+ "pitch_semitones": 0,
+ "spin_turns": 0,
+ "duration_s": 6,
+ "id": "n505",
+ "set": "burning_ship",
+ "region": "antenna_mini_ship",
+ "loop": "plain",
+ "center": [
+  -1.9405,
+  -0.0035
+ ],
+ "end_width": 0.02,
+ "maxiter": 1500,
+ "palette": "ember",
+ "audio_style": "riser",
+ "depth_doublings_actual": 7.64,
+ "zoom_factor": 200.0,
+ "speed_doublings_per_s": 1.27,
+ "rotation_turns": 0.0,
+ "target": [
+  -1.9405,
+  -0.0035
+ ],
+ "target_period": 1,
+ "n_keyframes": 9,
+ "loop_wrap_diff": 0.1465,
+ "audio_bpm": 0,
+ "loop_type": "none",
+ "black_frac_mean": 0.03,
+ "render_s": 14.1
+}

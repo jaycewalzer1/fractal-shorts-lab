@@ -1,0 +1,45 @@
+{
+ "saturation": 1.2,
+ "hue_shift": 0.0,
+ "pitch_semitones": 0,
+ "spin_turns": 0,
+ "duration_s": 9,
+ "id": "n510",
+ "set": "mandelbrot",
+ "region": "seahorse_spiral_center",
+ "seed": [
+  -0.7453,
+  0.1127
+ ],
+ "palette": "forest",
+ "audio_style": "sfx",
+ "loop": "exact",
+ "depth_doublings": 20,
+ "start_width": 3e-05,
+ "depth_doublings_actual": 20.0,
+ "zoom_factor": 1050000.0,
+ "speed_doublings_per_s": 2.22,
+ "rotation_turns": -0.474,
+ "target": [
+  -0.7451580638016195,
+  0.1125749162054165
+ ],
+ "target_period": 2,
+ "n_keyframes": 22,
+ "exact_loop": {
+  "m": 128,
+  "p": 2,
+  "k": 28,
+  "lam": [
+   1.0193677447935134,
+   0.4502996648216692
+  ],
+  "density": 0.03515625,
+  "maxiter": 3015
+ },
+ "loop_wrap_diff": 0.0676,
+ "audio_bpm": 0,
+ "loop_type": "exact",
+ "black_frac_mean": 0.002,
+ "render_s": 39.8
+}
