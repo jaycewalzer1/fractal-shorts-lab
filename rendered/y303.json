@@ -1,0 +1,46 @@
+{
+ "saturation": 1.0,
+ "hue_shift": 0.4,
+ "pitch_semitones": 0,
+ "spin_turns": 0,
+ "id": "y303",
+ "set": "mandelbrot",
+ "loop": "exact",
+ "region": "double_spiral_center",
+ "seed": [
+  -0.7436,
+  0.1318
+ ],
+ "depth_doublings": 20,
+ "start_width": 3e-05,
+ "duration_s": 4,
+ "palette": "rainbow",
+ "audio_style": "arp",
+ "bpm": 150,
+ "depth_doublings_actual": 19.95,
+ "zoom_factor": 1010000.0,
+ "speed_doublings_per_s": 4.99,
+ "rotation_turns": -0.296,
+ "target": [
+  -0.7432918908524302,
+  0.1312405523087976
+ ],
+ "target_period": 2,
+ "n_keyframes": 21,
+ "exact_loop": {
+  "m": 97,
+  "p": 2,
+  "k": 24,
+  "lam": [
+   1.026832436590281,
+   0.5249622092351827
+  ],
+  "density": 0.03608247422680412,
+  "maxiter": 2443
+ },
+ "loop_wrap_diff": 0.0648,
+ "audio_bpm": 150.0,
+ "loop_type": "exact",
+ "black_frac_mean": 0.001,
+ "render_s": 17.1
+}
