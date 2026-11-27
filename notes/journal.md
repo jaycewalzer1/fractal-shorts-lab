@@ -31,3 +31,16 @@
 - Renderer fixes worth remembering: late keyframes need about 8x the target's period in iterations or the end of the zoom renders black; stretches that are mostly black interior are now sped through.
 - Videos are re-encoded to about 3.6 MB for upload (browser upload cap), so they are visibly more compressed than the masters. If quality reads as a problem in retention, upload masters by hand.
 - Review due Nov 30: first read on z101 (clone), z107 (neon, low pitch), z102 (fast), z105 (blue-gold, fast, high pitch).
+
+## 2026-11-27: feature engineering added
+
+Instead of modeling the algorithm, features are now grouped by the signal they should move:
+- **hook_*** (first second: black share, saturation, brightness, motion, detail) should move stayed-to-watch.
+- **hold_*** (black share over the video, worst black second, motion evenness, color change) should move percent viewed.
+- **loop_*** (seam difference between last and first frame, mini-set in the end frame, loops that fit in 14s) should move rewatch.
+- **look_*** (saturation, brightness, colorfulness, detail) and audio (loudness, spectral centroid) are style knobs.
+- Derived from logs: title length, number or time in title, hashtag count, comment ask, share ask, post hour, weekend, posts that day.
+
+Observation behind `loops_in_14s`: average view duration is 12 to 16 seconds on every zoom whether it runs 9s or 27s (n=8). If attention is roughly fixed at about 14s, a shorter video converts the same attention into more loops. That is a hypothesis, not a result: the 6s and 7s videos (z105, z102, z109, z111) are its first test.
+
+Gap: measured features exist only for z101-z113. The earlier videos were not kept as files, so their rows have logged knobs only.

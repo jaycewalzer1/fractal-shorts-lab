@@ -13,6 +13,12 @@ import pandas as pd
 
 CAT = ["set", "region", "palette", "title_style", "cta", "hashtags", "slot", "on_screen_text", "audio"]
 NUM = ["duration_s", "speed_dbl_per_s", "depth_doublings", "pitch_semitones", "saturation", "hue_shift"]
+DERIVED = ["loops_in_14s", "title_len", "title_has_number", "title_has_time", "n_hashtags", "asks_comment", "asks_share",
+           "post_hour", "weekend", "posts_same_day"]
+MEASURED = ["hook_black_frac", "hook_saturation", "hook_brightness", "hook_motion", "hook_detail",
+            "hold_black_frac_mean", "hold_worst_black_second", "hold_motion_mean", "hold_motion_cv", "hold_color_change",
+            "loop_seam_diff", "loop_end_black_center", "look_saturation", "look_brightness", "look_colorfulness",
+            "look_detail", "audio_rms", "audio_centroid_hz"]
 PRIOR_N = 3      # shrinkage: a level needs ~3 videos before it is trusted over the global mean
 
 
@@ -28,6 +34,21 @@ def load():
     d["score"] = np.log10(d["views"].clip(lower=1)) - np.log10(d["age_d"].clip(lower=0.25, upper=2) / 2)
     for c in NUM:
         d[c] = pd.to_numeric(d[c], errors="coerce")
+    # metadata and posting-context features, derived from what is already logged
+    d["title_len"] = d["title"].str.len()
+    d["title_has_number"] = d["title"].str.contains(r"\d").astype(float)
+    d["title_has_time"] = d["title"].str.contains(r"\d+ seconds", case=False).astype(float)
+    d["n_hashtags"] = d["hashtags"].str.count("#")
+    d["asks_comment"] = d["description"].str.contains("comment", case=False).astype(float)
+    d["asks_share"] = d["description"].str.contains("send this", case=False).astype(float)
+    d["post_hour"] = d["pub"].dt.hour + d["pub"].dt.minute / 60
+    d["weekend"] = (d["pub"].dt.dayofweek >= 5).astype(float)
+    d["posts_same_day"] = d.groupby(d["pub"].dt.date)["id"].transform("count")
+    d["loops_in_14s"] = 14 / d["duration_s"]
+    # measured-from-file features (features/extract.py), where the file was available
+    import os
+    if os.path.exists("data/features.csv"):
+        d = d.merge(pd.read_csv("data/features.csv"), on="id", how="left")
     return d
 
 
@@ -63,12 +84,23 @@ def main():
         L += [f"### {col}", "", "| level | n | median views | % viewed | stayed | vs avg |", "|---|---|---|---|---|---|"]
         L += [f"| {r['level']} | {r['n']} | {r['median_views']:,} | {r['pct_viewed']} | {r['stayed']} | {r['vs_avg']} |" for r in t] + [""]
     L += ["## Numeric knobs (Spearman rank correlation with score)", "", "| knob | n | rho | read |", "|---|---|---|---|"]
-    for c in NUM + ["pct_viewed", "stayed_pct"]:
+    waiting = []
+    for c in NUM + DERIVED + [m for m in MEASURED if m in z.columns] + ["pct_viewed", "stayed_pct"]:
         x = z[[c, "score"]].dropna()
         if len(x) >= 4 and x[c].nunique() > 1:
             rho = x[c].rank().corr(x["score"].rank())
             strength = "weak" if abs(rho) < 0.4 else ("moderate" if abs(rho) < 0.7 else "strong")
             L.append(f"| {c} | {len(x)} | {rho:+.2f} | {strength}{', small n' if len(x) < 10 else ''} |")
+        else:
+            waiting.append(c)
+    if waiting:
+        L += ["", "No data yet for: " + ", ".join(waiting) + "."]
+    # which signal does each feature move? (the three YouTube names, not just views)
+    L += ["", "## Feature vs signal (rank correlation; only shown at n >= 6)", "", "| feature | vs stayed | vs % viewed | n |", "|---|---|---|---|"]
+    for c in NUM + DERIVED + [m for m in MEASURED if m in z.columns]:
+        x = z[[c, "stayed_pct", "pct_viewed"]].dropna()
+        if len(x) >= 6 and x[c].nunique() > 1:
+            L.append(f"| {c} | {x[c].rank().corr(x['stayed_pct'].rank()):+.2f} | {x[c].rank().corr(x['pct_viewed'].rank()):+.2f} | {len(x)} |")
     # honest check: does a tiny ridge model beat "predict the average"?
     X = z[["duration_s"]].copy()
     X["rainbow"] = (z["palette"] == "rainbow").astype(float)

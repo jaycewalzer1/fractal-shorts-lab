@@ -20,6 +20,7 @@ Scope right now: fractal zoom videos only (Mandelbrot mostly, plus other sets wh
 | `specs/` | one JSON per rendered video |
 | `data/videos.csv` | one row per video: every creative and metadata knob, schedule, YouTube id |
 | `data/snapshots.csv` | dated performance pulls (views, avg view time, % viewed, stayed to watch, subs, shares, comments) |
+| `features/extract.py` | measures hook, hold, loop and look features from the video files into `data/features.csv` |
 | `model/analyze.py` | the quant pass, writes `reports/latest.md` |
 | `notes/journal.md` | dated observations, hypotheses, decisions. The memory of the project |
 | `notes/algorithm.md` | what is known about how Shorts get ranked, how our videos score against it, and whether modeling it is worth it |

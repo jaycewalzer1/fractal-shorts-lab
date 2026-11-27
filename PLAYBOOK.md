@@ -6,7 +6,7 @@ Written for whoever picks this up next, human or LLM. The goal of a session is t
 Follow `tools/studio_scrape.md`. Append rows to `data/snapshots.csv`, never overwrite old ones. Update `status` in `data/videos.csv` for anything that went live.
 
 ## 2. Run the quant pass
-`python3 model/analyze.py --suggest 6`, then read `reports/latest.md`.
+For any newly rendered files: `python3 features/extract.py out/<id>.mp4`. `python3 model/analyze.py --suggest 6`, then read `reports/latest.md`.
 
 ## 3. Look at the videos, not just the table
 The table cannot see why something worked. For the top 2 and bottom 2 since the last session:

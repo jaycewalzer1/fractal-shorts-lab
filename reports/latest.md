@@ -81,8 +81,34 @@ Zoom videos with data: **9**. Treat everything below as a hint, not a result, un
 | knob | n | rho | read |
 |---|---|---|---|
 | duration_s | 9 | -0.67 | moderate, small n |
+| loops_in_14s | 9 | +0.67 | moderate, small n |
+| title_len | 9 | +0.32 | weak, small n |
+| title_has_number | 9 | +0.35 | weak, small n |
+| title_has_time | 9 | +0.64 | moderate, small n |
+| n_hashtags | 9 | +0.61 | moderate, small n |
+| asks_comment | 9 | +0.55 | moderate, small n |
+| asks_share | 9 | +0.31 | weak, small n |
+| post_hour | 9 | +0.25 | weak, small n |
+| posts_same_day | 9 | +0.14 | weak, small n |
 | pct_viewed | 8 | +0.69 | moderate, small n |
 | stayed_pct | 9 | -0.20 | weak, small n |
+
+No data yet for: speed_dbl_per_s, depth_doublings, pitch_semitones, saturation, hue_shift, weekend, hook_black_frac, hook_saturation, hook_brightness, hook_motion, hook_detail, hold_black_frac_mean, hold_worst_black_second, hold_motion_mean, hold_motion_cv, hold_color_change, loop_seam_diff, loop_end_black_center, look_saturation, look_brightness, look_colorfulness, look_detail, audio_rms, audio_centroid_hz.
+
+## Feature vs signal (rank correlation; only shown at n >= 6)
+
+| feature | vs stayed | vs % viewed | n |
+|---|---|---|---|
+| duration_s | +0.03 | -0.93 | 8 |
+| loops_in_14s | -0.03 | +0.93 | 8 |
+| title_len | +0.17 | +0.21 | 8 |
+| title_has_number | +0.11 | +0.76 | 8 |
+| title_has_time | -0.28 | +0.85 | 8 |
+| n_hashtags | -0.09 | +0.44 | 8 |
+| asks_comment | +0.17 | +0.51 | 8 |
+| asks_share | +0.13 | +0.50 | 8 |
+| post_hour | -0.25 | +0.80 | 8 |
+| posts_same_day | +0.08 | +0.58 | 8 |
 
 ## Sanity check
 
