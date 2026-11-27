@@ -1,0 +1,18 @@
+{
+ "set": "mandelbrot",
+ "saturation": 1.0,
+ "hue_shift": 0.0,
+ "pitch_semitones": 4,
+ "spin_turns": 0,
+ "color_density": 0.09,
+ "audio": "synth_riser",
+ "id": "z102",
+ "region": "seahorse",
+ "seed": [
+  -0.7453,
+  0.1127
+ ],
+ "depth_doublings": 34,
+ "duration_s": 7,
+ "palette": "rainbow"
+}

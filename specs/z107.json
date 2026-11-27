@@ -1,0 +1,18 @@
+{
+ "set": "mandelbrot",
+ "saturation": 1.2,
+ "hue_shift": 0.0,
+ "pitch_semitones": -7,
+ "spin_turns": 0,
+ "color_density": 0.09,
+ "audio": "synth_riser",
+ "id": "z107",
+ "region": "antenna",
+ "seed": [
+  -1.7687,
+  0.0017
+ ],
+ "depth_doublings": 32.3,
+ "duration_s": 9,
+ "palette": "neon"
+}

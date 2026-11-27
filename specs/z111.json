@@ -1,0 +1,18 @@
+{
+ "set": "mandelbrot",
+ "saturation": 1.18,
+ "hue_shift": 0.0,
+ "pitch_semitones": 7,
+ "spin_turns": 0,
+ "color_density": 0.09,
+ "audio": "synth_riser",
+ "id": "z111",
+ "region": "double_spiral",
+ "seed": [
+  -0.7436,
+  0.1318
+ ],
+ "depth_doublings": 24,
+ "duration_s": 7,
+ "palette": "rainbow"
+}

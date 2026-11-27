@@ -1,0 +1,25 @@
+# Journal
+
+## 2026-11-27: repo start, queue rebuilt to 3 zooms + 1 trial
+
+**State.** 9 zoom Shorts live since Nov 18, 54 subs, about 101k views in 28 days. One hit ("Mandelbrot zoom in 9 seconds", about 50k) carries half of it.
+
+**What the data says.**
+- 9-10s zooms: 125-147% viewed. 14-27s zooms: 76-117%. Duration vs score rank correlation is -0.67 (n=9).
+- The hit has the lowest stayed-to-watch (27.5%) and the highest percent viewed (146.7%). Its two closest siblings (same length, similar target) got 11k and 6.6k with higher stayed-to-watch, so the hit's reach is partly luck of the seed audience.
+- Engagement is close to zero everywhere: 13 shares and 11 comments across 101k views.
+- First counting-format Short: 38 views in its first hour. Zooms were in the thousands by day 1. Too early to call.
+
+**What I think it means.** The loop works. The hook does not yet. Titles and descriptions are a side bet because 96% of views are feed views.
+
+**What would change my mind.** A 9s clone doing under 2k three times in a row would say the hit was a one-off and the format has a low ceiling.
+
+**Decisions.**
+- Daily grid: zooms at 9:30 AM, 3:30 PM, 6:30 PM PT. Trial slot at 12:30 PM PT.
+- The 10 queued counting Shorts moved into the trial slot, one per day Nov 28 to Dec 7. Nothing deleted.
+- New batch z101-z113 is a first sweep of knobs we have no data on: speed (7s/9s/11s on the same path), pitch (-7 to +7 semitones), saturation (0.55 to 1.2), hue shift, palette, zoom target, and two non-Mandelbrot sets (Julia, Burning Ship) as single probes.
+- Metadata is varied across four title styles, four hashtag sets and five CTAs, all logged in `data/videos.csv`.
+- Audio is still the synth riser on every video. Trending sounds are an open test (`audio` column). They have to be attached through YouTube's own sound picker, so those posts need a manual step.
+- Not building an algorithm simulator. Reasoning in `notes/algorithm.md`.
+
+**Known gaps.** The 11 zooms rendered on Nov 25 were made in a session whose spec files were not kept, so several of their knobs are `unknown` in the table. Everything from z101 on has a full spec.
