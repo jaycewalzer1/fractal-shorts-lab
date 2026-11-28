@@ -160,7 +160,7 @@
   "hashtags": "#mandelbrot #fractal #satisfying #shorts",
   "publish_pt": "2026-12-07 12:30",
   "replaces": null,
-  "status": "todo"
+  "status": "scheduled"
  },
  {
   "id": "fv01",
@@ -386,5 +386,37 @@
   "publish_pt": "2026-12-27 15:30",
   "replaces": null,
   "status": "todo"
+ },
+ {
+  "id": "gd01",
+  "format": "themed_tiedye",
+  "post": [
+   "plain",
+   "gd01",
+   "gd01"
+  ],
+  "title": "Tie-dye Mandelbrot zoom",
+  "description": "9.6 billion x into seahorse valley, tie-dye colors. Comment if you want to see how I actually make these vids.",
+  "hashtags": "#mandelbrot #tiedye #psychedelic #fractal #shorts",
+  "publish_pt": "2026-12-14 18:30",
+  "replaces": null,
+  "status": "queued_render",
+  "note": "Dead-inspired look; no logos, no band audio, band name kept out of video"
+ },
+ {
+  "id": "gd02",
+  "format": "themed_rose",
+  "post": [
+   "plain",
+   "gd02",
+   "gd02"
+  ],
+  "title": "Red, white and blue Mandelbrot zoom",
+  "description": "Same seahorse dive, rose colors. Comment if you want to see how I actually make these vids.",
+  "hashtags": "#mandelbrot #psychedelic #fractal #math #shorts",
+  "publish_pt": "2026-12-17 18:30",
+  "replaces": null,
+  "status": "queued_render",
+  "note": "Dead-inspired look; no logos, no band audio"
  }
 ]
