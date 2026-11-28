@@ -1,3 +1,8 @@
+<!-- total-views:start -->
+<h1 align="center">Total views: 98,175</h1>
+<p align="center"><sub>10 videos · count changed Nov 28, 2026 10:35 AM PT · latest Studio snapshot</sub></p>
+<!-- total-views:end -->
+
 # fractal-shorts-lab
 
 Fractal zoom Shorts run as an experiment. **The metric being optimized is views** (views at last check). Every chart on this page is regenerated from `data/` by `python3 model/charts.py`.

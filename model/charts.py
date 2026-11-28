@@ -258,6 +258,8 @@ def readme(d, z, regs, res, best, stable, ret=()):
           "## How this page updates", "", "1. New performance numbers get appended to `data/snapshots.csv` (recipe in `tools/studio_scrape.md`).", "2. `python3 model/charts.py` rebuilds every chart and this README.", "3. A GitHub Action runs step 2 on any push that touches `data/`, when the workflow is installed (`.github/workflows/update.yml`).", "",
           "## More", "", "- [What the repo is and how the loop works](docs/ABOUT.md)", "- [Playbook for a review session](PLAYBOOK.md)", "- [Journal](notes/journal.md)", "- [What is known about the Shorts algorithm](notes/algorithm.md)", "- [Current queue](queue.md)", "- [Text report](reports/latest.md)", ""]
     open("README.md", "w").write("\n".join(L))
+    import total_views
+    total_views.write_readme()
 
 
 if __name__ == "__main__":
