@@ -33,3 +33,7 @@ The browser upload tool carries at most 3.8 MB per call, which is why early uplo
 4. In the page: sort the parts by name, join them into one `File`, check the byte count against the local file, put it on Studio's own upload input with a `DataTransfer`, and fire `change`. Studio then uploads the stitched file as normal (checked once by SHA-256: identical to the local file).
 
 Keep each automation batch to one or two videos. Longer batches outlive the tool's timeout and keep running unseen.
+
+## Upload helpers (saved 2026-11-27)
+`tools/studio_helpers.js` holds the chunked-upload helpers. Exec its contents in the Studio tab after every full navigation.
+After `__done()`, wait until `__uploading()` returns `idle` before `__close()` or navigating, or the upload dies.
