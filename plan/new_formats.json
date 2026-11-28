@@ -1,0 +1,389 @@
+[
+ {
+  "id": "cr02",
+  "format": "color_race",
+  "post": [
+   "race",
+   "cr02",
+   "cr02a",
+   "cr02b",
+   "neon",
+   "forest"
+  ],
+  "title": "Neon vs forest: which side wins?",
+  "description": "Same Julia set zoom, two palettes. Comment left or right. #juliaset #fractal #satisfying #shorts ",
+  "hashtags": "#juliaset #fractal #satisfying #shorts",
+  "publish_pt": "2026-12-03 12:30",
+  "replaces": null,
+  "status": "todo"
+ },
+ {
+  "id": "zo03",
+  "format": "zoom_out",
+  "post": [
+   "reverse",
+   "zo03",
+   "zo03"
+  ],
+  "title": "Zooming OUT of the cubic Mandelbrot set",
+  "description": "Every fractal zoom goes in. This one goes out, forever. Comment what type of fractal I should do next. #fractal #mandelbrot #math #shorts ",
+  "hashtags": "#fractal #mandelbrot #math #shorts",
+  "publish_pt": "2026-12-04 12:30",
+  "replaces": null,
+  "status": "todo"
+ },
+ {
+  "id": "fv03",
+  "format": "fractal_versus",
+  "post": [
+   "versus",
+   "fv03",
+   "fv03m",
+   "fv03n",
+   "Mandelbrot",
+   "Newton fractal"
+  ],
+  "title": "Mandelbrot vs Newton fractal: which one wins?",
+  "description": "Same zoom speed, two fractals. Comment top or bottom. #mandelbrot #newtonfractal #fractal #shorts ",
+  "hashtags": "#mandelbrot #newtonfractal #fractal #shorts",
+  "publish_pt": "2026-12-05 12:30",
+  "replaces": null,
+  "status": "todo"
+ },
+ {
+  "id": "sd01",
+  "format": "spot_difference",
+  "post": [
+   "spot",
+   "sd01",
+   "sd01",
+   300,
+   700
+  ],
+  "title": "One thing changes in this fractal loop. Find it.",
+  "description": "It's a perfect loop except for one thing. Comment when you spot it. #juliaset #fractal #satisfying #shorts ",
+  "hashtags": "#juliaset #fractal #satisfying #shorts",
+  "publish_pt": "2026-12-05 15:30",
+  "replaces": "022HVa4hjXs",
+  "status": "todo"
+ },
+ {
+  "id": "sn01",
+  "format": "seasonal",
+  "post": [
+   "plain",
+   "sn01",
+   "sn01"
+  ],
+  "title": "Candy cane Mandelbrot zoom",
+  "description": "The Mandelbrot set in candy cane colors, on a perfect loop. Comment what color I should do next and I'll actually make it. #mandelbrot #fractal #christmas #shorts ",
+  "hashtags": "#mandelbrot #fractal #christmas #shorts",
+  "publish_pt": "2026-12-05 18:30",
+  "replaces": "Pi7nDQYyj2A",
+  "status": "todo"
+ },
+ {
+  "id": "gw01",
+  "format": "guess_where",
+  "post": [
+   "guess",
+   "gw01",
+   "gw01",
+   "A"
+  ],
+  "title": "Where does this Mandelbrot zoom end? A, B or C",
+  "description": "Guess before it lands. Comment A, B or C. #mandelbrot #fractal #math #shorts ",
+  "hashtags": "#mandelbrot #fractal #math #shorts",
+  "publish_pt": "2026-12-06 09:30",
+  "replaces": "Qtoq4fEM1T8",
+  "status": "todo"
+ },
+ {
+  "id": "cr03",
+  "format": "color_race",
+  "post": [
+   "race",
+   "cr03",
+   "cr03a",
+   "cr03b",
+   "ice",
+   "fire"
+  ],
+  "title": "Ice vs fire: which side wins?",
+  "description": "Same Mandelbrot zoom, two palettes. Comment left or right. #mandelbrot #fractal #satisfying #shorts ",
+  "hashtags": "#mandelbrot #fractal #satisfying #shorts",
+  "publish_pt": "2026-12-06 12:30",
+  "replaces": null,
+  "status": "todo"
+ },
+ {
+  "id": "sc01",
+  "format": "scale_counter",
+  "post": [
+   "scale",
+   "sc01",
+   "sc01"
+  ],
+  "title": "How small does a Mandelbrot zoom get?",
+  "description": "If the screen started a kilometer wide, here's how small it gets. Comment if you want to see an explanation of the equations behind these fractals. #mandelbrot #fractal #math #shorts ",
+  "hashtags": "#mandelbrot #fractal #math #shorts",
+  "publish_pt": "2026-12-06 18:30",
+  "replaces": "VLV3jd7YfIk",
+  "status": "todo"
+ },
+ {
+  "id": "zo01",
+  "format": "zoom_out",
+  "post": [
+   "reverse",
+   "zo01",
+   "zo01"
+  ],
+  "title": "Zooming OUT of the Mandelbrot set forever",
+  "description": "Every Mandelbrot zoom goes in. This one goes out, and it loops. Comment if you want to see how I actually make these vids. #mandelbrot #fractal #satisfying #shorts ",
+  "hashtags": "#mandelbrot #fractal #satisfying #shorts",
+  "publish_pt": "2026-12-07 09:30",
+  "replaces": "NBjkT_WZ8Uo",
+  "status": "todo"
+ },
+ {
+  "id": "bd01",
+  "format": "beat_drop",
+  "post": [
+   "drop",
+   "bd01",
+   "bd01"
+  ],
+  "title": "Wait for the drop (Mandelbrot zoom)",
+  "description": "Slow build, then the tiny copy lands. Comment what color I should do next and I'll actually make it. #mandelbrot #fractal #satisfying #shorts ",
+  "hashtags": "#mandelbrot #fractal #satisfying #shorts",
+  "publish_pt": "2026-12-07 12:30",
+  "replaces": null,
+  "status": "todo"
+ },
+ {
+  "id": "fv01",
+  "format": "fractal_versus",
+  "post": [
+   "versus",
+   "fv01",
+   "fv01m",
+   "fv01j",
+   "Mandelbrot",
+   "Julia set"
+  ],
+  "title": "Mandelbrot vs Julia set: which one wins?",
+  "description": "Same zoom speed, two fractals. Comment top or bottom. #mandelbrot #juliaset #fractal #shorts ",
+  "hashtags": "#mandelbrot #juliaset #fractal #shorts",
+  "publish_pt": "2026-12-07 18:30",
+  "replaces": "vaVnnNr5A_A",
+  "status": "todo"
+ },
+ {
+  "id": "sn02",
+  "format": "seasonal",
+  "post": [
+   "plain",
+   "sn02",
+   "sn02"
+  ],
+  "title": "Frosted Julia set spiral",
+  "description": "A Julia set spiral in frost colors, looping forever. Comment what color I should do next and I'll actually make it. #juliaset #fractal #winter #shorts ",
+  "hashtags": "#juliaset #fractal #winter #shorts",
+  "publish_pt": "2026-12-08 12:30",
+  "replaces": null,
+  "status": "todo"
+ },
+ {
+  "id": "sd02",
+  "format": "spot_difference",
+  "post": [
+   "spot",
+   "sd02",
+   "sd02",
+   820,
+   1250
+  ],
+  "title": "Something in this loop is wrong. Find it.",
+  "description": "A perfect loop of the cubic Mandelbrot set, except for one thing. Comment when you spot it. #fractal #mandelbrot #satisfying #shorts ",
+  "hashtags": "#fractal #mandelbrot #satisfying #shorts",
+  "publish_pt": "2026-12-09 12:30",
+  "replaces": null,
+  "status": "todo"
+ },
+ {
+  "id": "gw02",
+  "format": "guess_where",
+  "post": [
+   "guess",
+   "gw02",
+   "gw02",
+   "C"
+  ],
+  "title": "Guess where this zoom lands: A, B or C",
+  "description": "Three spots on the Mandelbrot set. Only one is where it ends. Comment A, B or C. #mandelbrot #fractal #math #shorts ",
+  "hashtags": "#mandelbrot #fractal #math #shorts",
+  "publish_pt": "2026-12-10 12:30",
+  "replaces": null,
+  "status": "todo"
+ },
+ {
+  "id": "cr01",
+  "format": "color_race",
+  "post": [
+   "race",
+   "cr01",
+   "cr01a",
+   "cr01b",
+   "rainbow",
+   "black & white"
+  ],
+  "title": "Rainbow vs black and white: which side wins?",
+  "description": "Same Mandelbrot zoom, two palettes. Comment left or right. #mandelbrot #fractal #satisfying #shorts ",
+  "hashtags": "#mandelbrot #fractal #satisfying #shorts",
+  "publish_pt": "2026-12-11 12:30",
+  "replaces": null,
+  "status": "todo"
+ },
+ {
+  "id": "sc02",
+  "format": "scale_counter",
+  "post": [
+   "scale",
+   "sc02",
+   "sc02"
+  ],
+  "title": "From a kilometer to a single cell in 10 seconds",
+  "description": "A Mandelbrot zoom with a ruler on it. Comment if you want to see an explanation of the equations behind these fractals. #mandelbrot #fractal #math #shorts ",
+  "hashtags": "#mandelbrot #fractal #math #shorts",
+  "publish_pt": "2026-12-12 12:30",
+  "replaces": null,
+  "status": "todo"
+ },
+ {
+  "id": "bd02",
+  "format": "beat_drop",
+  "post": [
+   "drop",
+   "bd02",
+   "bd02"
+  ],
+  "title": "The Mandelbrot set, but with a drop",
+  "description": "Watch the tiny copy land on the hit. Comment what type of fractal I should do next. #mandelbrot #fractal #shorts ",
+  "hashtags": "#mandelbrot #fractal #shorts",
+  "publish_pt": "2026-12-20 15:30",
+  "replaces": "NnTE4FGP68Y",
+  "status": "todo"
+ },
+ {
+  "id": "zo02",
+  "format": "zoom_out",
+  "post": [
+   "reverse",
+   "zo02",
+   "zo02"
+  ],
+  "title": "Zooming out of a Julia set (it never ends)",
+  "description": "A Julia set zoom played backwards. It still loops. Comment what type of fractal I should do next. #juliaset #fractal #math #shorts ",
+  "hashtags": "#juliaset #fractal #math #shorts",
+  "publish_pt": "2026-12-21 15:30",
+  "replaces": null,
+  "status": "todo"
+ },
+ {
+  "id": "fv02",
+  "format": "fractal_versus",
+  "post": [
+   "versus",
+   "fv02",
+   "fv02m",
+   "fv02c",
+   "Mandelbrot",
+   "cubic Mandelbrot"
+  ],
+  "title": "Mandelbrot vs cubic Mandelbrot: which one wins?",
+  "description": "z squared on top, z cubed on the bottom. Comment top or bottom. #mandelbrot #fractal #math #shorts ",
+  "hashtags": "#mandelbrot #fractal #math #shorts",
+  "publish_pt": "2026-12-22 15:30",
+  "replaces": null,
+  "status": "todo"
+ },
+ {
+  "id": "sn03",
+  "format": "seasonal",
+  "post": [
+   "plain",
+   "sn03",
+   "sn03"
+  ],
+  "title": "Christmas Mandelbrot zoom",
+  "description": "The Mandelbrot set in red, green and gold. Comment what color I should do next and I'll actually make it. #mandelbrot #fractal #christmas #shorts ",
+  "hashtags": "#mandelbrot #fractal #christmas #shorts",
+  "publish_pt": "2026-12-23 15:30",
+  "replaces": null,
+  "status": "todo"
+ },
+ {
+  "id": "sd03",
+  "format": "spot_difference",
+  "post": [
+   "spot",
+   "sd03",
+   "sd03",
+   360,
+   1095
+  ],
+  "title": "Find the glitch in this Newton fractal loop",
+  "description": "It loops perfectly except for one moment. Comment when you spot it. #newtonfractal #fractal #satisfying #shorts ",
+  "hashtags": "#newtonfractal #fractal #satisfying #shorts",
+  "publish_pt": "2026-12-24 15:30",
+  "replaces": null,
+  "status": "todo"
+ },
+ {
+  "id": "gw03",
+  "format": "guess_where",
+  "post": [
+   "guess",
+   "gw03",
+   "gw03",
+   "B"
+  ],
+  "title": "A, B or C: where does the Mandelbrot zoom end?",
+  "description": "Pick a spot before it lands. Comment A, B or C. #mandelbrot #fractal #math #shorts ",
+  "hashtags": "#mandelbrot #fractal #math #shorts",
+  "publish_pt": "2026-12-25 15:30",
+  "replaces": null,
+  "status": "todo"
+ },
+ {
+  "id": "sc03",
+  "format": "scale_counter",
+  "post": [
+   "scale",
+   "sc03",
+   "sc03"
+  ],
+  "title": "Zooming from a kilometer down to a cell",
+  "description": "How small the screen gets, if it started a kilometer wide. Comment if you want to see how I actually make these vids. #mandelbrot #fractal #math #shorts ",
+  "hashtags": "#mandelbrot #fractal #math #shorts",
+  "publish_pt": "2026-12-26 15:30",
+  "replaces": null,
+  "status": "todo"
+ },
+ {
+  "id": "bd03",
+  "format": "beat_drop",
+  "post": [
+   "drop",
+   "bd03",
+   "bd03"
+  ],
+  "title": "Slow build, then it lands",
+  "description": "A Mandelbrot zoom that drops right when the tiny copy fills the screen. Comment if you want to see an explanation of the equations behind these fractals. #mandelbrot #fractal #satisfying #shorts ",
+  "hashtags": "#mandelbrot #fractal #satisfying #shorts",
+  "publish_pt": "2026-12-27 15:30",
+  "replaces": null,
+  "status": "todo"
+ }
+]

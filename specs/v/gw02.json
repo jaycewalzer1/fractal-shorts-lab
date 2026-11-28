@@ -1,0 +1,17 @@
+{
+ "saturation": 1.0,
+ "hue_shift": 0.0,
+ "pitch_semitones": 0,
+ "spin_turns": 0,
+ "id": "gw02",
+ "set": "mandelbrot",
+ "region": "north_bulb",
+ "seed": [
+  -0.1592,
+  1.0338
+ ],
+ "depth_doublings": 26,
+ "palette": "neon",
+ "duration_s": 8,
+ "audio_style": "pulse"
+}

@@ -314,6 +314,10 @@ PALETTES = {
     "forest": [(0, 12, 6), (10, 110, 60), (190, 240, 120), (255, 250, 220), (0, 60, 70)],
     "rasta": [(10, 60, 20), (20, 160, 60), (250, 210, 30), (220, 40, 30), (40, 10, 5)],
     "mono": [(0, 0, 0), (90, 90, 100), (255, 255, 255), (150, 150, 160), (20, 20, 25)],
+    # seasonal
+    "candy_cane": [(255, 255, 255), (220, 20, 40), (255, 235, 235), (170, 0, 20), (40, 0, 5)],
+    "frost": [(5, 15, 40), (140, 190, 240), (250, 252, 255), (170, 220, 255), (30, 60, 120)],
+    "holiday": [(0, 40, 15), (20, 140, 60), (255, 210, 60), (200, 20, 30), (10, 5, 5)],
 }
 
 
@@ -547,6 +551,7 @@ def render(spec, g=None, nus=None, preview=False):
     # snapped to a whole number of beats so the loop lands on the beat too
     beats = round(dur * spec["beat_bpm"] / 60) if spec.get("beat_bpm") else 0
     amp = spec.get("beat_strength", 0.8)
+    meta["frame_zoom_log10"] = []      # zoom factor of every frame, for on-screen counters
     for f in range(nf):
         u = f / nf
         if beats:
@@ -554,6 +559,7 @@ def render(spec, g=None, nus=None, preview=False):
         tgt = u * cum[-1]
         k = min(int(np.searchsorted(cum, tgt, side="right")) - 1, nk - 2)
         x = k + (tgt - cum[k]) / seg[k]
+        meta["frame_zoom_log10"].append(round(-L.real * x / (nk - 1) / math.log(10), 4))
         r = cmath.exp(L * (x - k) / (nk - 1))
         r2 = cmath.exp(L * (x - k - 1) / (nk - 1))
         fr = warp(kimgs[k], r, Image.BICUBIC)

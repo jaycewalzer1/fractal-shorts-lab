@@ -1,0 +1,19 @@
+{
+ "saturation": 1.0,
+ "hue_shift": 0.0,
+ "pitch_semitones": 0,
+ "spin_turns": 0,
+ "id": "cr02b",
+ "set": "julia",
+ "region": "julia_spiral_a",
+ "julia_c": [
+  -0.8,
+  0.156
+ ],
+ "loop": "exact",
+ "depth_doublings": 22,
+ "start_width": 0.0001,
+ "palette": "forest",
+ "duration_s": 8,
+ "audio_style": "sfx"
+}

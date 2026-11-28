@@ -1,0 +1,17 @@
+{
+ "saturation": 1.2,
+ "hue_shift": 0.0,
+ "pitch_semitones": 0,
+ "spin_turns": 0,
+ "id": "gw01",
+ "set": "mandelbrot",
+ "region": "seahorse",
+ "seed": [
+  -0.7453,
+  0.1127
+ ],
+ "depth_doublings": 26,
+ "palette": "rainbow",
+ "duration_s": 8,
+ "audio_style": "riser"
+}
