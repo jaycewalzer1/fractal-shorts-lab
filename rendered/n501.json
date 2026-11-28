@@ -39,9 +39,9 @@
   "density": 0.030612244897959183,
   "maxiter": 1529
  },
- "loop_wrap_diff": 0.0491,
+ "loop_wrap_diff": 0.0504,
  "audio_bpm": 140.0,
  "loop_type": "exact",
  "black_frac_mean": 0.0,
- "render_s": 41.7
+ "render_s": 73.0
 }

@@ -26,9 +26,9 @@
  ],
  "target_period": 1,
  "n_keyframes": 9,
- "loop_wrap_diff": 0.1465,
+ "loop_wrap_diff": 0.1467,
  "audio_bpm": 0,
  "loop_type": "none",
  "black_frac_mean": 0.03,
- "render_s": 14.1
+ "render_s": 24.0
 }
