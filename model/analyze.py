@@ -11,7 +11,7 @@ import sys, math, random
 import numpy as np
 import pandas as pd
 
-CAT = ["set", "region", "palette", "title_style", "cta", "hashtags", "slot", "on_screen_text", "loop_type", "audio_style", "resolution", "cadence"]
+CAT = ["format", "set", "region", "palette", "title_style", "cta", "hashtags", "slot", "on_screen_text", "loop_type", "audio_style", "resolution", "cadence"]
 NUM = ["duration_s", "speed_dbl_per_s", "depth_doublings", "pitch_semitones", "saturation", "hue_shift"]
 DERIVED = ["loops_in_14s", "title_len", "title_has_number", "title_has_time", "n_hashtags", "asks_comment", "asks_share",
            "post_hour", "weekend", "posts_same_day"]
