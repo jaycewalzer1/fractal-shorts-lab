@@ -176,7 +176,7 @@ def versus(vid, raw_top, raw_bot, name_top, name_bot):
     save_meta(vid, "fractal_versus", [raw_top, raw_bot], dict(set=f"{meta(raw_top)['set']}+{meta(raw_bot)['set']}", on_screen_text="yes"))
 
 
-def spot(vid, raw, cx, cy, start=0.45, length=0.9):
+def spot(vid, raw, cx, cy, mode="swap", start=0.45, length=0.9):
     """Inside a 70 px circle at (cx, cy) the colours rotate for `length` seconds starting at `start` of the clip."""
     n = int(round(meta(raw)["duration_s"] * FPS)); a = int(start * n); b = min(n, a + int(length * FPS))
     yy, xx = np.mgrid[0:H, 0:W]
@@ -186,7 +186,8 @@ def spot(vid, raw, cx, cy, start=0.45, length=0.9):
         for i, f in enumerate(frames(f"{OUT}/{raw}.mp4")):
             if a <= i < b:
                 arr = np.asarray(f).astype(np.float32)
-                arr = arr * (1 - alpha) + arr[..., [2, 0, 1]] * alpha     # partial colour-channel swap inside the circle
+                other = arr[..., [2, 0, 1]] if mode == "swap" else np.repeat(arr.mean(axis=2, keepdims=True), 3, axis=2)
+                arr = arr * (1 - alpha) + other * alpha     # partial colour swap (or greyscale) inside the circle
                 f = Image.fromarray(arr.clip(0, 255).astype(np.uint8))
             else:
                 f = f.copy()
@@ -194,7 +195,7 @@ def spot(vid, raw, cx, cy, start=0.45, length=0.9):
             text(f, "find it", 220, 76, fill=(255, 225, 90))
             yield f
     encode(vid, it(), audio_src=f"{OUT}/{raw}.mp4")
-    save_meta(vid, "spot_difference", [raw], dict(on_screen_text="yes", anomaly=[cx, cy, round(a / FPS, 2), round(b / FPS, 2)]))
+    save_meta(vid, "spot_difference", [raw], dict(on_screen_text="yes", anomaly=[cx, cy, mode, round(a / FPS, 2), round(b / FPS, 2)]))
 
 
 def drop_audio(path, dur, sr=44100):

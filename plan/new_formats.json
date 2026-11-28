@@ -15,7 +15,7 @@
   "hashtags": "#juliaset #fractal #satisfying #shorts",
   "publish_pt": "2026-12-03 12:30",
   "replaces": null,
-  "status": "todo"
+  "status": "scheduled"
  },
  {
   "id": "zo03",
@@ -30,7 +30,7 @@
   "hashtags": "#fractal #mandelbrot #math #shorts",
   "publish_pt": "2026-12-04 12:30",
   "replaces": null,
-  "status": "todo"
+  "status": "scheduled"
  },
  {
   "id": "fv03",
@@ -57,15 +57,16 @@
    "spot",
    "sd01",
    "sd01",
-   300,
-   700
+   760,
+   560,
+   "gray"
   ],
   "title": "One thing changes in this fractal loop. Find it.",
   "description": "It's a perfect loop except for one thing. Comment when you spot it. #juliaset #fractal #satisfying #shorts ",
   "hashtags": "#juliaset #fractal #satisfying #shorts",
   "publish_pt": "2026-12-05 15:30",
   "replaces": "022HVa4hjXs",
-  "status": "todo"
+  "status": "scheduled"
  },
  {
   "id": "sn01",
@@ -192,7 +193,7 @@
   "hashtags": "#juliaset #fractal #winter #shorts",
   "publish_pt": "2026-12-08 12:30",
   "replaces": null,
-  "status": "todo"
+  "status": "scheduled"
  },
  {
   "id": "sd02",
@@ -209,7 +210,7 @@
   "hashtags": "#fractal #mandelbrot #satisfying #shorts",
   "publish_pt": "2026-12-09 12:30",
   "replaces": null,
-  "status": "todo"
+  "status": "scheduled"
  },
  {
   "id": "gw02",
@@ -288,7 +289,7 @@
   "hashtags": "#juliaset #fractal #math #shorts",
   "publish_pt": "2026-12-21 15:30",
   "replaces": null,
-  "status": "todo"
+  "status": "scheduled"
  },
  {
   "id": "fv02",
@@ -338,7 +339,7 @@
   "hashtags": "#newtonfractal #fractal #satisfying #shorts",
   "publish_pt": "2026-12-24 15:30",
   "replaces": null,
-  "status": "todo"
+  "status": "scheduled"
  },
  {
   "id": "gw03",
