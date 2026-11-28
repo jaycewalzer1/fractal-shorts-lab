@@ -95,7 +95,9 @@ def guess(vid, raw, answer):
     fr = list(frames(f"{OUT}/{raw}.mp4"))
     first = fr[0].copy(); d = ImageDraw.Draw(first)
     f = ImageFont.truetype(BOLD, 84)
-    for letter, (_, (re, im)) in SPOTS.items():
+    spots = {k: v[1] for k, v in SPOTS.items()}
+    spots[answer] = tuple(m["target"])          # the correct circle sits exactly where the zoom ends
+    for letter, (re, im) in spots.items():
         x, y = to_px(re, im)
         d.ellipse([x - 62, y - 62, x + 62, y + 62], outline=(255, 255, 255), width=9)
         d.ellipse([x - 62, y - 62, x + 62, y + 62], outline=(0, 0, 0), width=3)
