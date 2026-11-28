@@ -25,6 +25,10 @@
  ],
  "target_period": 1177,
  "n_keyframes": 35,
+ "loop_wrap_diff": 0.2734,
+ "audio_bpm": 0,
+ "audio_style": "riser",
+ "loop_type": "mini_match",
  "black_frac_mean": 0.217,
- "render_s": 38.4
+ "render_s": 88.9
 }

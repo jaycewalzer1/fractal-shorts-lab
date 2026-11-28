@@ -32,3 +32,21 @@ Journal entry format: date, what the data says, what I think it means, what woul
 - 2026-11-27: The hit won on rewatch and reach, not on hook. It has the lowest stayed-to-watch (27.5%) of any zoom, which is what broad distribution does to that number.
 - 2026-11-27: Counting format looks weak on day 1 (38 views in the first hour). Not enough data. It lives in the trial slot until it has 3 posts.
 - 2026-11-27: No evidence yet on pitch, saturation, hue, speed at fixed duration, or non-Mandelbrot sets. Batch z101-z113 is the first test of those.
+
+## Experiment rules (added 2026-11-27)
+
+1. **Noise floor first.** A few videos are posted twice as exact duplicates (same file, title, description, same time slot, a few days apart). `python3 model/pairs.py` reports how far apart identical videos land. No effect smaller than that gap counts as real.
+2. **Keep knobs off the clock.** Fractal type, sound and loop type are spread across the 9:30 AM, 3:30 PM and 6:30 PM slots. Before scheduling a batch, check the slot-by-feature table so one slot does not own a feature.
+3. **Compare at the same age.** The target is views at 48 hours (and 7 days), interpolated from daily snapshots by `analyze.fixed_age`. The charts switch to it automatically once 12 zooms have a 48-hour number. Early reads use stayed-to-watch % and average % viewed, which settle faster than views.
+4. **One twin, one change.** To test a single idea (a text hook, a sound, a colour), post the same video with and without it and record `twin_of` / `twin_kind`.
+5. **Cadence.** Through Dec 12 the channel posts up to four a day. From Dec 13 it posts one a day. Compare views per video and total views per day across the two blocks (`cadence` column). This is one before/after comparison, so it is weak evidence; round 2 should alternate blocks.
+6. **One slot a day is not a zoom.** The 12:30 PM slot carries other formats (`format` column): julia_morph, iteration_build, mandel_julia_map, multibrot_morph. One of each first, more of whichever holds viewers.
+7. **Every upload is 1080x1920.** 720p uploads are replaced: the new file takes the slot, the old video is set to private (not deleted).
+
+## Round 2 (after Dec 12)
+
+- Take the two or three factors with the biggest gaps in round 1 that also clear the noise floor.
+- Run each as its own arm with at least 10 videos, everything else held at the current best recipe.
+- Randomise which slot each arm gets. Post arms interleaved, never in blocks.
+- Decide before posting what result would make us drop the factor.
+- Write the plan to `reports/round2_plan.md` and get Jayce's OK before uploading.

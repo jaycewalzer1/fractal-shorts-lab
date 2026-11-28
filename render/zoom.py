@@ -521,7 +521,7 @@ def render(spec, g=None, nus=None, preview=False):
     meta["loop_type"] = "exact" if ex else ("mini_match" if kind != "julia" and spec.get("loop") != "plain" else "none")
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{OW}x{OH}",
                            "-r", str(FPS), "-i", "-", "-i", wav, "-c:v", "libx264", "-preset", "medium", "-crf", "16" if HQ else "22",
-                           "-maxrate", "16M" if HQ else "6M", "-bufsize", "32M" if HQ else "12M",
+                           "-maxrate", "12M" if HQ else "6M", "-bufsize", "24M" if HQ else "12M",
                            "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart",
                            f"{out_dir}/{vid}.mp4"], stdin=subprocess.PIPE)
     off0 = (C0 - P) / u0

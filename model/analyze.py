@@ -11,14 +11,14 @@ import sys, math, random
 import numpy as np
 import pandas as pd
 
-CAT = ["set", "region", "palette", "title_style", "cta", "hashtags", "slot", "on_screen_text", "loop_type", "audio_style"]
+CAT = ["set", "region", "palette", "title_style", "cta", "hashtags", "slot", "on_screen_text", "loop_type", "audio_style", "resolution", "cadence"]
 NUM = ["duration_s", "speed_dbl_per_s", "depth_doublings", "pitch_semitones", "saturation", "hue_shift"]
 DERIVED = ["loops_in_14s", "title_len", "title_has_number", "title_has_time", "n_hashtags", "asks_comment", "asks_share",
            "post_hour", "weekend", "posts_same_day"]
 MEASURED = ["hook_black_frac", "hook_saturation", "hook_brightness", "hook_motion", "hook_detail",
             "hold_black_frac_mean", "hold_worst_black_second", "hold_motion_mean", "hold_motion_cv", "hold_color_change",
             "loop_seam_diff", "loop_end_black_center", "look_saturation", "look_brightness", "look_colorfulness",
-            "look_detail", "audio_rms", "audio_centroid_hz", "audio_onsets_per_s", "audio_dynamics"]
+            "look_detail", "look_vivid", "hook_vivid", "audio_rms", "audio_centroid_hz", "audio_onsets_per_s", "audio_dynamics"]
 PRIOR_N = 3      # shrinkage: a level needs ~3 videos before it is trusted over the global mean
 
 
@@ -49,7 +49,35 @@ def load():
     import os
     if os.path.exists("data/features.csv"):
         d = d.merge(pd.read_csv("data/features.csv"), on="id", how="left")
+        # "vivid" = bright AND saturated at once (Jayce's hypothesis: brighter, more saturated screens hold viewers)
+        d["look_vivid"] = d["look_saturation"] * d["look_brightness"]
+        d["hook_vivid"] = d["hook_saturation"] * d["hook_brightness"]
+    d = d.merge(fixed_age(v), on="youtube_id", how="left")
     return d
+
+
+def fixed_age(v):
+    """Views at exactly 48 h and 7 d after publish, read off the daily snapshots by interpolating
+    (on a log scale) between the two snapshots either side of that age. Comparing videos at the same
+    age removes the head start older videos have. Empty until a video has snapshots on both sides."""
+    s = pd.read_csv("data/snapshots.csv")
+    when = s["snapshot_pt"] if "snapshot_pt" in s.columns else pd.Series([""] * len(s))
+    s["t"] = pd.to_datetime(when.where(when.notna() & (when != ""), s["snapshot_date"].astype(str) + " 10:00"), format="mixed")
+    s["v"] = s[["views_analytics_28d", "views_content_list"]].max(axis=1)
+    pub = dict(zip(v["youtube_id"], pd.to_datetime(v["publish_pt"], errors="coerce", format="mixed")))
+    rows = []
+    for yid, g in s.dropna(subset=["v"]).groupby("youtube_id"):
+        p = pub.get(yid)
+        if p is None or pd.isna(p):
+            continue
+        age = ((g["t"] - p).dt.total_seconds() / 3600).values
+        lv = np.log10(g["v"].clip(lower=1).values)
+        o = np.argsort(age); age, lv = age[o], lv[o]
+        r = {"youtube_id": yid}
+        for name, h in (("views_48h", 48), ("views_7d", 168)):
+            r[name] = round(10 ** float(np.interp(h, age, lv))) if len(age) >= 2 and age[0] <= h <= age[-1] else np.nan
+        rows.append(r)
+    return pd.DataFrame(rows, columns=["youtube_id", "views_48h", "views_7d"])
 
 
 def cat_table(z, col):

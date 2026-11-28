@@ -93,7 +93,7 @@ Zoom videos with data: **9**. Treat everything below as a hint, not a result, un
 | pct_viewed | 8 | +0.69 | moderate, small n |
 | stayed_pct | 9 | -0.20 | weak, small n |
 
-No data yet for: speed_dbl_per_s, depth_doublings, pitch_semitones, saturation, hue_shift, weekend, hook_black_frac, hook_saturation, hook_brightness, hook_motion, hook_detail, hold_black_frac_mean, hold_worst_black_second, hold_motion_mean, hold_motion_cv, hold_color_change, loop_seam_diff, loop_end_black_center, look_saturation, look_brightness, look_colorfulness, look_detail, audio_rms, audio_centroid_hz, audio_onsets_per_s, audio_dynamics.
+No data yet for: speed_dbl_per_s, depth_doublings, pitch_semitones, saturation, hue_shift, weekend, hook_black_frac, hook_saturation, hook_brightness, hook_motion, hook_detail, hold_black_frac_mean, hold_worst_black_second, hold_motion_mean, hold_motion_cv, hold_color_change, loop_seam_diff, loop_end_black_center, look_saturation, look_brightness, look_colorfulness, look_detail, look_vivid, hook_vivid, audio_rms, audio_centroid_hz, audio_onsets_per_s, audio_dynamics.
 
 ## Feature vs signal (rank correlation; only shown at n >= 6)
 

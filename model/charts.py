@@ -43,8 +43,50 @@ fmt_views = FuncFormatter(lambda v, _: f"{10 ** v:,.0f}" if v < 3 else (f"{10 **
 def data():
     d = analyze.load()
     z = d[(d["format"] == "zoom") & d["views"].notna() & (d["age_d"] > 0.5)].copy()
-    z["y"] = np.log10(z["views"].clip(lower=1))
+    # once enough videos have a same-age number, model that instead of "views whenever we last looked"
+    global TARGET
+    TARGET = "views at 48 hours" if z["views_48h"].notna().sum() >= 12 else "views at last check"
+    z["y"] = np.log10((z["views_48h"] if TARGET == "views at 48 hours" else z["views"]).clip(lower=1))
+    if TARGET == "views at 48 hours":
+        z = z[z["views_48h"].notna()].copy()
     return d, z
+
+
+TARGET = "views at last check"
+RETENTION = [("look_brightness", "Brightness, whole video"), ("look_saturation", "Saturation, whole video"),
+             ("look_vivid", "Bright x saturated, whole video"), ("hook_brightness", "Brightness, first second"),
+             ("hook_saturation", "Saturation, first second"), ("hook_vivid", "Bright x saturated, first second")]
+
+
+def chart_retention(z):
+    """Does a brighter, more saturated screen hold people? Each look feature against the two retention
+    numbers: % of the video watched on average, and % who stayed instead of swiping away."""
+    outs = [("pct_viewed", "Average % viewed"), ("stayed_pct", "Stayed to watch %")]
+    have = z.dropna(subset=["look_brightness"]) if "look_brightness" in z.columns else z.iloc[0:0]
+    rows = []
+    fig, axes = plt.subplots(len(outs), len(RETENTION), figsize=(16, 6.2), squeeze=False)
+    for i, (oc, on) in enumerate(outs):
+        for j, (fc, fn) in enumerate(RETENTION):
+            ax = axes[i][j]
+            x = have[[fc, oc]].apply(pd.to_numeric, errors="coerce").dropna() if fc in have.columns else pd.DataFrame(columns=[fc, oc])
+            ax.scatter(x[fc], x[oc], s=36, color=BLUE, edgecolor="white", linewidth=1.3, zorder=3)
+            lab = f"n = {len(x)}"
+            if len(x) >= 5 and x[fc].nunique() > 1:
+                m = LinearRegression().fit(x[[fc]], x[oc]); r = np.corrcoef(x[fc], x[oc])[0, 1]
+                xs = np.linspace(x[fc].min(), x[fc].max(), 20)
+                ax.plot(xs, m.predict(pd.DataFrame({fc: xs})), color=INK, linewidth=2)
+                lab = f"r² = {r * r:.2f}, n = {len(x)}"
+                rows.append(dict(feature=fn, outcome=on, r=r, r2=r * r, n=len(x)))
+            elif len(x) < 5:
+                ax.text(0.5, 0.5, "waiting for data", transform=ax.transAxes, ha="center", va="center", color=INK2, fontsize=9)
+            if i == 0:
+                ax.set_title(fn, loc="left", fontsize=9.5, fontweight="bold")
+            ax.set_xlabel(lab, fontsize=8.5, color=INK2)
+            if j == 0:
+                ax.set_ylabel(on)
+    fig.suptitle("Brightness and saturation against retention", x=0.01, ha="left", fontweight="bold")
+    fig.tight_layout(rect=(0, 0, 1, 0.96)); fig.savefig("charts/retention_look.png", dpi=140); plt.close(fig)
+    return rows
 
 
 def numeric_cols(z):
@@ -184,7 +226,7 @@ def chart_models(z):
     return res, best, stable
 
 
-def readme(d, z, regs, res, best, stable):
+def readme(d, z, regs, res, best, stable, ret=()):
     today = datetime.date.today().isoformat()
     n = len(z); sched = int((d["status"] == "scheduled").sum())
     base = 10 ** res["Guess the average"]; b = 10 ** res[best]
@@ -193,7 +235,7 @@ def readme(d, z, regs, res, best, stable):
                f"No model clearly beats guessing the average yet (best: {best}, off by {b:.1f}x vs {base:.1f}x). The fits below are hints, not findings.")
     top = sorted(regs, key=lambda r: -r["r2"])[:5]
     L = ["# fractal-shorts-lab", "",
-         "Fractal zoom Shorts run as an experiment. **The metric being optimized is views.** Every chart on this page is regenerated from `data/` by `python3 model/charts.py`.",
+         "Fractal zoom Shorts run as an experiment. **The metric being optimized is views** (" + TARGET + "). Every chart on this page is regenerated from `data/` by `python3 model/charts.py`.",
          "", f"*Last updated {today}. {n} videos with view data, {sched} more scheduled. Views are modeled on a log scale because one hit would otherwise decide every fit.*", "",
          "## Where things stand", "", verdict, "",
          "Strongest single relationships so far:", "", "| Feature | r² | Direction | Lowest to highest value changes views by | n |", "|---|---|---|---|---|"]
@@ -202,7 +244,13 @@ def readme(d, z, regs, res, best, stable):
     L += ["", f"With {n} videos, an r² under about {min(0.99, 4 / n):.2f} is indistinguishable from noise, and several of these features move together (the short videos also have the time-promise titles), so no single row is a clean cause.", ""]
     if stable:
         L += ["Features whose direction holds across resampled fits: " + ", ".join(f"{k} ({'up' if v > 0 else 'down'})" for k, v in stable) + ".", ""]
-    L += ["## Views per video", "", "![Views per video](charts/views_leaderboard.png)", "",
+    L += ["## Does a brighter, more saturated screen hold viewers?", "",
+          "Hypothesis from Jayce: the brighter and more saturated the screen, the higher the retention. Brightness and saturation are measured from each file (whole video, and the first second on its own), then set against average % viewed and stayed-to-watch %.", ""]
+    if ret:
+        L += ["| Feature | Outcome | Direction | r² | n |", "|---|---|---|---|---|"] + [f"| {r['feature']} | {r['outcome']} | {'higher holds better' if r['r'] > 0 else 'higher holds worse'} | {r['r2']:.2f} | {r['n']} |" for r in sorted(ret, key=lambda r: -r['r2'])] + [""]
+    else:
+        L += ["No verdict yet: the published videos so far came from an older renderer and were never measured. The first measured videos get retention numbers from Nov 28 on.", ""]
+    L += ["![Brightness and saturation against retention](charts/retention_look.png)", "", "## Views per video", "", "![Views per video](charts/views_leaderboard.png)", "",
           "## Linear regression, one feature at a time", "", "Each panel is one feature against views with a least-squares line. Panels are sorted by strength of fit. A feature appears once 5 videos with view data have it.", "", "![Regressions](charts/regressions.png)", "",
           "## Multi-feature linear model", "", "A ridge regression on all features at once, refit on 300 resamples of the videos. A bar that crosses zero means the direction is not settled.", "", "![Ridge weights](charts/ridge_weights.png)", "",
           "## Do more complicated models help?", "", "Each model predicts every video after training on all the others. Random forest and gradient boosting are included so that the day they start beating the straight line is visible.", "", "![Model comparison](charts/model_compare.png)", "", "![Predicted vs actual](charts/pred_vs_actual.png)", "",
@@ -219,5 +267,6 @@ if __name__ == "__main__":
     regs = chart_regressions(z)
     chart_categories(z)
     res, best, stable = chart_models(z)
-    readme(d, z, regs, res, best, stable)
+    ret = chart_retention(d[(d["format"] == "zoom") & d["views"].notna()])
+    readme(d, z, regs, res, best, stable, ret)
     print("charts + README rebuilt:", len(z), "videos;", {k: round(10 ** v, 2) for k, v in res.items()}, "best:", best)

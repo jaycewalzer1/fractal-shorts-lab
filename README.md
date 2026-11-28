@@ -1,8 +1,8 @@
 # fractal-shorts-lab
 
-Fractal zoom Shorts run as an experiment. **The metric being optimized is views.** Every chart on this page is regenerated from `data/` by `python3 model/charts.py`.
+Fractal zoom Shorts run as an experiment. **The metric being optimized is views** (views at last check). Every chart on this page is regenerated from `data/` by `python3 model/charts.py`.
 
-*Last updated 2026-11-27. 9 videos with view data, 60 more scheduled. Views are modeled on a log scale because one hit would otherwise decide every fit.*
+*Last updated 2026-11-27. 9 videos with view data, 56 more scheduled. Views are modeled on a log scale because one hit would otherwise decide every fit.*
 
 ## Where things stand
 
@@ -21,6 +21,14 @@ Strongest single relationships so far:
 With 9 videos, an r² under about 0.44 is indistinguishable from noise, and several of these features move together (the short videos also have the time-promise titles), so no single row is a clean cause.
 
 Features whose direction holds across resampled fits: Seconds named in title (0/1) (up).
+
+## Does a brighter, more saturated screen hold viewers?
+
+Hypothesis from Jayce: the brighter and more saturated the screen, the higher the retention. Brightness and saturation are measured from each file (whole video, and the first second on its own), then set against average % viewed and stayed-to-watch %.
+
+No verdict yet: the published videos so far came from an older renderer and were never measured. The first measured videos get retention numbers from Nov 28 on.
+
+![Brightness and saturation against retention](charts/retention_look.png)
 
 ## Views per video
 
