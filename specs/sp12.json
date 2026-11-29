@@ -1,0 +1,12 @@
+{
+ "id": "sp12",
+ "look": "darken",
+ "twin": "n506",
+ "params": {
+  "duration_s": 9.5
+ },
+ "spin": "noticed",
+ "caption": "something down there is awake / it saw you (0:06)",
+ "renderer": "render/looks.py",
+ "note": "caption drawn by the looks.caption stand-in; swap for post.apply_overlay at merge"
+}
