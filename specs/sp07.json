@@ -1,0 +1,28 @@
+{
+ "id": "sp07",
+ "twin_of": "n505",
+ "twin_kind": "name_it",
+ "ask_location": "screen",
+ "raw": "n505",
+ "spin": "name_it",
+ "title": "what do we call this thing?",
+ "caption": "name this. best one gets pinned",
+ "caption_kind": "question",
+ "hud": "none",
+ "payoff_end": "yes",
+ "view_mode": "zoom_2d",
+ "payoff": "freeze on the tiny ship with a blank name tag",
+ "overlays": [
+  {
+   "mode": "freeze_tag",
+   "hold": 3.0,
+   "cx": 500,
+   "cy": 1112
+  },
+  {
+   "mode": "caption",
+   "text": "name this. best one gets pinned"
+  }
+ ],
+ "note": "built by render/post.py build specs/sp07.json on the raw zoom of its twin; cue sounds not mixed (see out/hq/sp07.cues.json)"
+}

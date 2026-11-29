@@ -1,47 +1,1180 @@
-"""Turn raw zoom renders (out/<raw>.mp4, 1080x1920) into the finished new-format Shorts in out/hq/<id>.mp4.
+"""Overlay modes and finished-format builds on top of raw zoom renders (out/<raw>.mp4, 1080x1920, 30 fps).
 
-Formats:
-  guess   "where does it end? A, B or C": 2 s still of the full set with three labelled spots, the zoom, 1 s answer
-  scale   live readout of how small the screen is, if the opening frame were 1 km wide
-  reverse zoom OUT instead of in (an exact loop played backwards still loops)
-  race    the same zoom in two palettes, side by side: which side wins?
-  versus  two different fractals stacked, same zoom speed
-  spot    a perfect loop with one small thing that changes partway through: find it
-  drop    slow build, the mini set lands on a hit with a flash
-  plain   no change (seasonal palettes)
+API for other modules (march, looks, deep, ...)
+-----------------------------------------------
+    import post
+    clip = post.Clip.open("z102")                 # an id in out/ or a path to any mp4 (zoom log read from out/<id>.json)
+    clip = post.Clip.from_frames(frames, zl=None, audio=None)   # frames: list/iterable of PIL images or HxWx3 uint8 arrays
+    clip = post.apply_overlay(clip, "caption", text="one more zoom then bed")
+    clip = post.apply_overlay(clip, "hud", label="depth", start=0, end=412, unit="m", pos="bl")
+    clip.write("sp01")                            # out/hq/sp01.mp4 + out/hq/sp01.cues.json + out/sp01.json
+                                                  # + rendered/previews/overlay/sp01.jpg (first, middle, last frame)
+    frames = list(clip.iter())                    # or take the frames back instead of writing
 
-Usage: python3 render/post.py <format> <id> <raw> [raw2] [key=value ...]
+    apply_overlay(frames_or_path_or_clip, mode, **kw) always returns a Clip, so calls chain. Modes are lazy
+    (frames stream from ffmpeg), so a 15 s clip never sits in memory. Modes that add frames (tail, doors,
+    lowpower, freeze_tag, end_card, repeat, retime) update clip.n and clip.zl right away, so the overlays
+    applied after them see the final length.
+
+    Per-frame drawing, for code that renders its own frames (march's first-person HUDs):
+        post.draw_caption(img, text)                          -> bbox
+        post.draw_hud_value(img, label, value_text, pos="bl", slot=0)   -> bbox
+        post.draw_hud_bar(img, label, frac, value_text=None, pos="bl", slot=0) -> bbox
+        post.draw_battery(img, pct, pos="bl", slot=0, label=None)       -> bbox
+    img is an RGB PIL image, drawn in place. Every bbox is checked against the Shorts safe area.
+
+Safe area (Shorts UI): no text in the bottom 22% or the right 14% of the frame, and nothing in the top 7%
+(search and camera icons). SAFE = (x0, y0, x1, y1) below. Fonts are vendored OFL fonts in render/fonts/
+(Inter for captions, JetBrains Mono for HUD numbers).
+
+HUD style (ours, generic): thin white line art (3 px at 1080 wide), corner brackets instead of boxes,
+lower-case mono labels, mono numbers, a soft dark halo under every line so it reads on any fractal.
+
+New modes, CLI: python3 render/post.py <mode> <id> <raw> key=value ...
+  caption    text= [y=0.10] [style=plate|outline] [size=]            one line, big, inside the safe area
+  clock      start=2:07 end=5:58 [ampm=AM] [until=s] [flip=6:00 flip_at=s]   digital clock, colon blinks
+  bar        [label=loading] [stall_at=s] [top=99]                   progress bar that crawls and never passes 99%
+  floor      [end=4e9] [prefix=B]                                    elevator floor display tied to zoom depth
+  battery    [pos=bl]                                                battery 100% -> 1% tied to zoom depth
+  stopwatch  [to=9.0] [zoom=yes]                                     stopwatch 0.00 -> to, plus live zoom factor
+  hud        label= [start= end= unit= fmt=] [values=[...]] [bar=no] [icon=battery] [pos=bl] [slot=0]
+  split      b=<raw2> [layout=stack|side] [fake=a|b] [x_at=s] [label_a= label_b=]   red X lands on the fake
+  freeze_tag [hold=3.0] [cx= cy=]                                    freeze the last frame, blank name tag
+  end_card   text= [dur=1.5] [dim=0.4]                               card over the dimmed last frame, ^ = superscript
+  doors      [hold=2.0]                                              elevator doors close, ding, open on the last frame
+  lowpower   [hold=2.0]                                              "low power mode" toast, frame dims
+  tail       hold= [push=0.03]                                       hold the last frame (slow push) to reach a length
+  lift       [seconds=1.0] [fade=0.6] [tint=r,g,b]                   lift black pixels on the first frames only
+  warm       start=s [ramp=1.2]                                      sunrise gradient-map from start to the end
+  repeat     count=2                                                 play the clip N times (exact loops)
+  retime     to=s                                                    resample to an exact length (logs the speed change)
+Finished videos: python3 render/post.py build specs/<id>.json   (spec holds "raw" and an "overlays" list)
+Mode demo via the CLI writes its preview to rendered/previews/overlay/<mode>.jpg; build writes <id>.jpg.
+
+Raw helpers:
+  python3 render/post.py twin_raw specs/z102.json rendered/z102.json
+      re-render a twin's raw on its logged target. Boundary search is chaotic across machines, so a plain
+      re-render can land on a different mini-set (z102 and n507 did on this Mac); this pins the logged one.
+  python3 render/post.py fake_twin specs/n501.json 3.03 n501f
+      the same zoom settings with z^3.03 + c (the Misiurewicz point is followed to the new set), for sp06.
+
+Cues: modes that would carry a sound (ding, alarm, shutter...) do not mix audio. They log
+{"t": seconds, "cue": name} into out/hq/<id>.cues.json so the cue sounds can be mixed in later.
+
+Legacy formats (positional args, unchanged): guess scale reverse race versus spot drop plain
+  Usage: python3 render/post.py <format> <id> <raw> [raw2] [args ...]
 """
 import sys, os, json, math, subprocess, wave
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+import numba as nb
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import zoom
 
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.join(HERE, "..")
 OUT = os.path.join(ROOT, "out")
+PREV = os.path.join(ROOT, "rendered", "previews", "overlay")
 W, H, FPS = 1080, 1920, 30
-BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
-MONO = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"
-if not os.path.exists(BOLD):                       # macOS: same DejaVu files, shipped with matplotlib
-    import matplotlib
-    _mf = os.path.join(os.path.dirname(matplotlib.__file__), "mpl-data", "fonts", "ttf")
-    BOLD, MONO = os.path.join(_mf, "DejaVuSans-Bold.ttf"), os.path.join(_mf, "DejaVuSansMono-Bold.ttf")
+SR = 44100
+
+FONT_SANS = os.path.join(HERE, "fonts", "Inter-Variable.ttf")
+FONT_MONO = os.path.join(HERE, "fonts", "JetBrainsMono-Variable.ttf")
+_DJ = "/usr/share/fonts/truetype/dejavu/"
+# legacy formats keep DejaVu where it exists (the machine they were made on), else the vendored fonts
+if not os.path.exists(_DJ + "DejaVuSans-Bold.ttf"):     # macOS: same DejaVu files, shipped with matplotlib
+    try:
+        import matplotlib
+        _DJ = os.path.join(os.path.dirname(matplotlib.__file__), "mpl-data", "fonts", "ttf") + "/"
+    except ImportError:
+        pass
+BOLD = _DJ + "DejaVuSans-Bold.ttf" if os.path.exists(_DJ + "DejaVuSans-Bold.ttf") else FONT_SANS
+MONO = _DJ + "DejaVuSansMono-Bold.ttf" if os.path.exists(_DJ + "DejaVuSansMono-Bold.ttf") else FONT_MONO
+
+SAFE = (48, int(H * 0.07), int(W * 0.86), int(H * 0.78))      # x0, y0, x1, y1: 48, 134, 928, 1497
+WHITE, INK, RED = (255, 255, 255), (14, 14, 18), (235, 40, 40)
+LINE = 5
+BACK = (6, 8, 12, 120)          # translucent backing inside the brackets, so thin lines read on busy fractals
+
+_fonts = {}
+
+
+def font(kind="sans", size=64, weight=700):
+    """Vendored variable fonts at a given weight (cached)."""
+    key = (kind, int(size), weight)
+    if key not in _fonts:
+        path = FONT_SANS if kind == "sans" else FONT_MONO
+        f = ImageFont.truetype(path, int(size))
+        try:
+            f.set_variation_by_axes([32, weight] if kind == "sans" else [weight])
+        except Exception:
+            pass
+        _fonts[key] = f
+    return _fonts[key]
+
+
+# ---------------------------------------------------------------- frame io
+def probe_frames(path):
+    out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_packets", "-show_entries",
+                          "stream=nb_read_packets", "-of", "csv=p=0", path], capture_output=True, text=True).stdout
+    return int(out.strip())
 
 
 def frames(path):
     p = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-i", path, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
                          stdout=subprocess.PIPE)
     n = W * H * 3
-    while True:
-        b = p.stdout.read(n)
-        if len(b) < n:
+    try:
+        while True:
+            b = p.stdout.read(n)
+            if len(b) < n:
+                break
+            yield Image.frombuffer("RGB", (W, H), b).copy()
+    finally:
+        p.stdout.close(); p.kill(); p.wait()
+
+
+def read_audio(path, af=None):
+    cmd = ["ffmpeg", "-loglevel", "error", "-i", path, "-vn", "-ac", "1", "-ar", str(SR)]
+    if af:
+        cmd += ["-af", af]
+    raw = subprocess.run(cmd + ["-f", "f32le", "-"], capture_output=True).stdout
+    return np.frombuffer(raw, np.float32).copy()
+
+
+def resolve(raw):
+    """raw id or path -> (mp4 path, meta dict or {})."""
+    if os.path.exists(raw):
+        path = raw
+        rid = os.path.splitext(os.path.basename(raw))[0]
+    else:
+        rid, path = raw, f"{OUT}/{raw}.mp4"
+    m = {}
+    for cand in (f"{OUT}/{rid}.json", os.path.splitext(path)[0] + ".json"):
+        if os.path.exists(cand):
+            m = json.load(open(cand))
             break
-        yield Image.frombuffer("RGB", (W, H), b)
-    p.wait()
+    return path, rid, m
 
 
+class Clip:
+    """A lazy stream of frames plus what overlays need to know: length, per-frame zoom (log10), audio, cues."""
+
+    def __init__(self, gen_fn, n, zl=None, audio=None, meta=None, raw_ids=None):
+        self._gen = gen_fn          # zero-arg callable returning a fresh frame iterator
+        self.n = n
+        self.zl = list(zl) if zl is not None else None
+        self.audio = audio          # mono float32 at SR, or None
+        self.meta = dict(meta or {})
+        self.raw_ids = list(raw_ids or [])
+        self.cues, self.boxes, self.log = [], [], []
+        self.n_raw = n              # frames that are the raw zoom itself (before any added tail)
+        self.preview_mid = None     # a mode can point the preview's middle frame at its payoff
+
+    @classmethod
+    def open(cls, raw):
+        path, rid, m = resolve(raw)
+        zl = m.get("frame_zoom_log10")
+        n = len(zl) if zl else probe_frames(path)
+        return cls(lambda: frames(path), n, zl, read_audio(path), m, [rid])
+
+    @classmethod
+    def from_frames(cls, frs, zl=None, audio=None, meta=None):
+        frs = [f if isinstance(f, Image.Image) else Image.fromarray(np.asarray(f, np.uint8)) for f in frs]
+        return cls(lambda: (f.copy() for f in frs), len(frs), zl, audio, meta)
+
+    def iter(self):
+        return self._gen()
+
+    def then(self, fn):
+        """New lazy stage: fn(src_iterator) -> iterator."""
+        prev = self._gen
+        self._gen = lambda: fn(prev())
+        return self
+
+    def extend(self, k, zl_tail=None):
+        """k frames get added at the end: keep the zoom log in step."""
+        if self.zl is not None:
+            self.zl += list(zl_tail) if zl_tail is not None else [self.zl[-1]] * k
+        self.n += k
+
+    def t(self, i):
+        return i / FPS
+
+    def cue(self, name, t, note=""):
+        self.cues.append(dict(t=round(float(t), 3), cue=name, **({"note": note} if note else {})))
+
+    def zoom_frac(self, i):
+        """0 at the first frame, 1 where the zoom is deepest (log scale)."""
+        if not self.zl:
+            return min(1.0, i / max(1, self.n_raw - 1))
+        top = max(self.zl) or 1.0
+        return max(0.0, min(1.0, self.zl[min(i, len(self.zl) - 1)] / top))
+
+    def zoom_factor(self, i):
+        if not self.zl:
+            return float(self.meta.get("zoom_factor", 1.0)) ** self.zoom_frac(i)
+        return 10 ** self.zl[min(i, len(self.zl) - 1)]
+
+    # -------- output
+    def write(self, vid, preview=None, extra_meta=None):
+        os.makedirs(f"{OUT}/hq", exist_ok=True)
+        os.makedirs(PREV, exist_ok=True)
+        wav = f"{OUT}/hq/{vid}.wav"          # kept (gitignored): the bed the cue sounds get mixed onto
+        write_wav(wav, self.audio_out())
+        cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
+               "-i", "-", "-i", wav, "-map", "0:v", "-map", "1:a",
+               "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-maxrate", "12M", "-bufsize", "24M", "-pix_fmt", "yuv420p",
+               "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", f"{OUT}/hq/{vid}.mp4"]
+        ff = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+        mid = self.preview_mid if self.preview_mid is not None else self.n // 2
+        keep, k = {0: None, mid: None, self.n - 1: None}, 0
+        for k, fr in enumerate(self.iter()):
+            fr = fr.convert("RGB")
+            if fr.size != (W, H):
+                fr = fr.resize((W, H), Image.LANCZOS)
+            ff.stdin.write(fr.tobytes())
+            if k in keep:
+                keep[k] = fr.copy()
+        ff.stdin.close(); ff.wait()
+        sheet = Image.new("RGB", (3 * W // 3, H // 3), (0, 0, 0))
+        for j, (i, fr) in enumerate(sorted(keep.items())):
+            if fr is not None:
+                sheet.paste(fr.resize((W // 3, H // 3), Image.LANCZOS), (j * W // 3, 0))
+        ppath = preview or f"{PREV}/{vid}.jpg"
+        sheet.save(ppath, quality=86)
+        json.dump(dict(id=vid, cues=sorted(self.cues, key=lambda c: c["t"]), duration_s=round(self.n / FPS, 3),
+                       note="cue sounds are not mixed in; mix each at t seconds"),
+                  open(f"{OUT}/hq/{vid}.cues.json", "w"), indent=1)
+        m = {k_: v for k_, v in self.meta.items() if k_ != "frame_zoom_log10"}
+        m.update(id=vid, raw=self.raw_ids, resolution=f"{W}x{H}", duration_s=round(self.n / FPS, 3),
+                 overlay_log=self.log, text_boxes=self.boxes, cues=self.cues, **(extra_meta or {}))
+        json.dump(m, open(f"{OUT}/{vid}.json", "w"), indent=1)
+        print("done", vid, f"{self.n / FPS:.2f}s", f"{OUT}/hq/{vid}.mp4", ppath, flush=True)
+        return f"{OUT}/hq/{vid}.mp4"
+
+    def audio_out(self):
+        n = int(round(self.n / FPS * SR))
+        a = self.audio if self.audio is not None and len(self.audio) else np.zeros(SR, np.float32)
+        a = np.resize(a, n).astype(np.float32)          # cyclic: added tails continue the (looping) synth
+        f = int(0.030 * SR)              # 30 ms eased fades: a hard start makes AAC overshoot past 0 dBFS
+        a[:f] *= np.linspace(0, 1, f) ** 2; a[-f:] *= np.linspace(1, 0, f) ** 2
+        pk = np.abs(a).max()
+        if pk > 0.75:                    # -2.5 dBFS before AAC, so encoder overshoot stays under -1 dBFS
+            a *= 0.75 / pk
+        return a
+
+
+def write_wav(path, a):
+    pcm = (np.clip(a, -1, 1) * 32767).astype(np.int16)
+    with wave.open(path, "w") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
+
+
+# ---------------------------------------------------------------- drawing primitives
+def in_safe(b):
+    x0, y0, x1, y1 = SAFE
+    return b[0] >= x0 and b[1] >= y0 and b[2] <= x1 and b[3] <= y1
+
+
+def _check(b, what):
+    if not in_safe(b):
+        print(f"warning: {what} at {tuple(int(v) for v in b)} leaves the safe area {SAFE}", file=sys.stderr)
+    return tuple(int(v) for v in b)
+
+
+def composite(img, layer, box=None, halo=0.6, blur=4):
+    """Put an RGBA layer onto img with a soft dark halo under it (legibility on any background)."""
+    box = box or (0, 0, W, H)
+    box = (max(0, int(box[0]) - 16), max(0, int(box[1]) - 16), min(W, int(box[2]) + 16), min(H, int(box[3]) + 16))
+    sub = layer.crop(box)
+    a = sub.getchannel("A")
+    if halo > 0:
+        sh = a.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(blur)).point(lambda v: int(v * halo))
+        shadow = Image.new("RGBA", sub.size, (0, 0, 0, 0)); shadow.putalpha(sh)
+        base = img.crop(box).convert("RGBA")
+        base.alpha_composite(shadow); base.alpha_composite(sub)
+    else:
+        base = img.crop(box).convert("RGBA"); base.alpha_composite(sub)
+    img.paste(base.convert("RGB"), box[:2])
+
+
+def _layer():
+    return Image.new("RGBA", (W, H), (0, 0, 0, 0))
+
+
+def fit_size(text, kind, weight, max_w, start, lo):
+    d = ImageDraw.Draw(Image.new("L", (8, 8)))
+    s = start
+    while s > lo and d.textlength(text, font=font(kind, s, weight)) > max_w:
+        s -= 2
+    return s
+
+
+_cap_cache = {}
+
+
+def draw_caption(img, text, y=0.10, style="plate", size=None, max_size=92, min_size=62, weight=750):
+    """One line, big, high contrast, inside the safe area. Falls back to two lines only if one line
+    would need a font smaller than min_size (warns: rewrite the caption shorter)."""
+    key = (text, y, style, size, max_size, min_size, weight)
+    if key not in _cap_cache:
+        _cap_cache[key] = _caption_layer(*key)
+    L, box, halo, blur = _cap_cache[key]
+    composite(img, L, box, halo=halo, blur=blur)
+    return _check(box, "caption")
+
+
+def _caption_layer(text, y, style, size, max_size, min_size, weight):
+    x0, _, x1, _ = SAFE
+    pad_x, pad_y = 34, 22
+    avail = (x1 - x0) - 2 * pad_x
+    lines = [text]
+    s = size or fit_size(text, "sans", weight, avail, max_size, min_size)
+    d0 = ImageDraw.Draw(Image.new("L", (8, 8)))
+    if d0.textlength(text, font=font("sans", s, weight)) > avail:
+        words = text.split()
+        best = min(range(1, len(words)), key=lambda k: abs(len(" ".join(words[:k])) - len(" ".join(words[k:]))))
+        lines = [" ".join(words[:best]), " ".join(words[best:])]
+        s = size or min(fit_size(l, "sans", weight, avail, max_size, 40) for l in lines)
+        print(f"warning: caption '{text}' needs two lines at {s}px; one line would be under {min_size}px", file=sys.stderr)
+    f = font("sans", s, weight)
+    asc, desc = f.getmetrics()
+    lh = int(s * 1.12)
+    tw = max(d0.textlength(l, font=f) for l in lines)
+    bw, bh = tw + 2 * pad_x, lh * len(lines) + 2 * pad_y - (lh - s) // 2
+    cx = W / 2 if (W / 2 - bw / 2 >= x0 and W / 2 + bw / 2 <= x1) else (x0 + x1) / 2
+    top = int(H * y)
+    box = (cx - bw / 2, top, cx + bw / 2, top + bh)
+    L = _layer(); d = ImageDraw.Draw(L)
+    if style == "plate":
+        d.rounded_rectangle(box, radius=int(s * 0.32), fill=(255, 255, 255, 246))
+        for k, l in enumerate(lines):
+            lw = d.textlength(l, font=f)
+            d.text((cx - lw / 2, top + pad_y + k * lh - int(s * 0.06)), l, font=f, fill=INK + (255,))
+        return L, box, 0.35, 10
+    else:
+        for k, l in enumerate(lines):
+            lw = d.textlength(l, font=f)
+            d.text((cx - lw / 2, top + pad_y + k * lh), l, font=f, fill=WHITE + (255,), stroke_width=max(4, s // 11),
+                   stroke_fill=(0, 0, 0, 255))
+        return L, box, 0.5, 4
+
+
+def _hud_origin(pos, slot, w, h):
+    """Anchor a HUD block. pos: bl (above the Shorts UI band, left), tl (under the caption, left), tc, bc."""
+    x0, y0, x1, y1 = SAFE
+    gap = 26
+    if pos == "bl":
+        x, y = x0 + 22, y1 - 22 - h - slot * (h + gap)
+    elif pos == "br":
+        x, y = x1 - 22 - w, y1 - 22 - h - slot * (h + gap)
+    elif pos == "tl":
+        x, y = x0 + 22, int(H * 0.235) + slot * (h + gap)
+    elif pos == "tc":
+        x, y = (x0 + x1) / 2 - w / 2, int(H * 0.235) + slot * (h + gap)
+    elif pos == "bc":
+        x, y = (x0 + x1) / 2 - w / 2, y1 - 22 - h - slot * (h + gap)
+    elif pos == "c":
+        x, y = (x0 + x1) / 2 - w / 2, H * 0.45 - h / 2 + slot * (h + gap)
+    else:                                   # explicit "x,y"
+        x, y = (float(v) for v in str(pos).split(","))
+    return int(x), int(y)
+
+
+def brackets(d, box, arm=28, width=LINE, fill=WHITE + (255,), back=True):
+    """Corner brackets: the signature line-art frame of our HUD."""
+    x0, y0, x1, y1 = box
+    if back:
+        d.rectangle((x0 + 3, y0 + 3, x1 - 3, y1 - 3), fill=BACK)
+    for (cx, cy, sx, sy) in ((x0, y0, 1, 1), (x1, y0, -1, 1), (x0, y1, 1, -1), (x1, y1, -1, -1)):
+        d.line([(cx, cy + sy * arm), (cx, cy), (cx + sx * arm, cy)], fill=fill, width=width)
+
+
+def draw_hud_value(img, label, value, pos="bl", slot=0, size=84, min_w=0, color=WHITE, label_size=34):
+    """A labelled mono readout in corner brackets."""
+    fv, fl = font("mono", size, 700), font("mono", label_size, 600)
+    d0 = ImageDraw.Draw(Image.new("L", (8, 8)))
+    vw, lw = d0.textlength(value, font=fv), d0.textlength(label, font=fl)
+    pad = 22
+    w = int(max(vw, lw, min_w) + 2 * pad)
+    h = int(label_size + size + 2 * pad + 10)
+    x, y = _hud_origin(pos, slot, w, h)
+    L = _layer(); d = ImageDraw.Draw(L)
+    box = (x, y, x + w, y + h)
+    brackets(d, box)
+    d.text((x + pad, y + pad - 4), label, font=fl, fill=(255, 255, 255, 230))
+    d.text((x + pad, y + pad + label_size + 2), value, font=fv, fill=color + (255,))
+    composite(img, L, box)
+    return _check(box, f"hud {label}")
+
+
+def draw_hud_bar(img, label, frac, value=None, pos="bl", slot=0, w=620, color=WHITE, ticks=10, label_size=36):
+    """A labelled thin-outline bar, filled to frac (0..1), with tick marks."""
+    fl = font("mono", label_size, 600)
+    pad, bh = 22, 44
+    h = label_size + bh + 2 * pad + 14
+    x, y = _hud_origin(pos, slot, w, h)
+    L = _layer(); d = ImageDraw.Draw(L)
+    box = (x, y, x + w, y + h)
+    brackets(d, box)
+    d.text((x + pad, y + pad - 4), label, font=fl, fill=(255, 255, 255, 230))
+    if value is not None:
+        vw = d.textlength(value, font=fl)
+        d.text((x + w - pad - vw, y + pad - 4), value, font=fl, fill=color + (255,))
+    bx0, by0, bx1, by1 = x + pad, y + pad + label_size + 10, x + w - pad, y + pad + label_size + 10 + bh
+    d.rectangle((bx0, by0, bx1, by1), outline=WHITE + (255,), width=LINE)
+    fw = int((bx1 - bx0 - 10) * max(0.0, min(1.0, frac)))
+    if fw > 0:
+        d.rectangle((bx0 + 5, by0 + 5, bx0 + 5 + fw, by1 - 5), fill=color + (235,))
+    for k in range(1, ticks):
+        tx = bx0 + (bx1 - bx0) * k / ticks
+        d.line([(tx, by1 + 4), (tx, by1 + 12)], fill=(255, 255, 255, 190), width=2)
+    composite(img, L, box)
+    return _check(box, f"hud bar {label}")
+
+
+def draw_battery(img, pct, pos="bl", slot=0, label=None, size=1.0, show_pct=True):
+    """Line-art battery: outline, nub, fill (turns red under 20%), mono percent beside it."""
+    pct = max(0.0, min(100.0, pct))
+    bw, bh, pad = int(170 * size), int(78 * size), 22
+    fv = font("mono", int(66 * size), 700)
+    fl = font("mono", 34, 600)
+    d0 = ImageDraw.Draw(Image.new("L", (8, 8)))
+    txt = f"{pct:.0f}%"
+    tw = d0.textlength("100%", font=fv)
+    lab_h = 44 if label else 0
+    w = int(pad + bw + 16 + 18 + tw + pad)
+    h = int(lab_h + bh + 2 * pad)
+    x, y = _hud_origin(pos, slot, w, h)
+    L = _layer(); d = ImageDraw.Draw(L)
+    box = (x, y, x + w, y + h)
+    brackets(d, box)
+    if label:
+        d.text((x + pad, y + pad - 6), label, font=fl, fill=(255, 255, 255, 215))
+    bx, by = x + pad, y + pad + lab_h
+    d.rounded_rectangle((bx, by, bx + bw, by + bh), radius=int(12 * size), outline=WHITE + (255,), width=LINE + 1)
+    d.rounded_rectangle((bx + bw + 4, by + bh * 0.3, bx + bw + 16, by + bh * 0.7), radius=4, fill=WHITE + (255,))
+    col = RED if pct < 20 else WHITE
+    fw = (bw - 20) * pct / 100
+    if fw >= 1:
+        d.rounded_rectangle((bx + 10, by + 10, bx + 10 + fw, by + bh - 10), radius=int(6 * size), fill=col + (240,))
+    if show_pct:
+        d.text((bx + bw + 34, by + bh / 2 - fv.size * 0.62), txt, font=fv, fill=col + (255,))
+    composite(img, L, box)
+    return _check(box, "battery")
+
+
+def superscript(d, xy, text, f, f_small, fill):
+    """Draw text where '^' raises the following token. Returns width."""
+    x, y = xy
+    parts = text.split("^")
+    for k, p in enumerate(parts):
+        if k == 0:
+            d.text((x, y), p, font=f, fill=fill); x += d.textlength(p, font=f)
+        else:
+            tok, _, rest = p.partition(" ")
+            d.text((x + 2, y - f.size * 0.12), tok, font=f_small, fill=fill); x += d.textlength(tok, font=f_small) + 4
+            if rest:
+                rest = " " + rest
+                d.text((x, y), rest, font=f, fill=fill); x += d.textlength(rest, font=f)
+    return x - xy[0]
+
+
+def text_width_sup(text, f, fs):
+    d = ImageDraw.Draw(Image.new("L", (8, 8)))
+    return superscript(d, (0, 0), text, f, fs, 255)
+
+
+def ease(x):
+    x = max(0.0, min(1.0, x))
+    return x * x * (3 - 2 * x)
+
+
+def lum_of(arr):
+    return arr.mean(-1) / 255.0
+
+
+def lift_blacks(img, amount, tint=(34, 38, 78), knee=0.10):
+    """Lift near-black pixels toward tint (amount 0..1). Only dark pixels move; colour areas stay as rendered."""
+    if amount <= 0:
+        return img
+    a = np.asarray(img, np.float32)
+    w = np.clip(1 - lum_of(a) / knee, 0, 1)[..., None] * amount
+    a = a + w * np.array(tint, np.float32)
+    return Image.fromarray(a.clip(0, 255).astype(np.uint8))
+
+
+SUNRISE = np.array([(52, 14, 40), (150, 40, 50), (240, 110, 50), (255, 190, 100), (255, 238, 200)], np.float32)
+
+
+def sunrise_map(img, p):
+    """Blend toward a dawn gradient map of the frame's own luminance (p 0..1)."""
+    if p <= 0:
+        return img
+    a = np.asarray(img, np.float32)
+    l = lum_of(a)
+    x = np.clip(l, 0, 1) * (len(SUNRISE) - 1)
+    i0 = np.floor(x).astype(np.int32).clip(0, len(SUNRISE) - 2)
+    fr = (x - i0)[..., None]
+    g = SUNRISE[i0] * (1 - fr) + SUNRISE[i0 + 1] * fr
+    a = a * (1 - 0.75 * p) + g * 0.75 * p
+    return Image.fromarray(a.clip(0, 255).astype(np.uint8))
+
+
+def push(img, s):
+    """Centre crop scale-up by s (>=1): a slow push-in on a held frame."""
+    if s <= 1.0001:
+        return img
+    cw, ch = W / s, H / s
+    return img.resize((W, H), Image.BICUBIC, box=((W - cw) / 2, (H - ch) / 2, (W + cw) / 2, (H + ch) / 2))
+
+
+def dim(img, k):
+    return Image.fromarray((np.asarray(img, np.float32) * k).clip(0, 255).astype(np.uint8))
+
+
+# ---------------------------------------------------------------- modes
+def m_caption(c, text, y=0.10, style="plate", size=None):
+    c.log.append(dict(mode="caption", text=text, y=y, style=style))
+    box = draw_caption(Image.new("RGB", (W, H)), text, y, style, size)
+    c.boxes.append(dict(what="caption", box=box, text=text))
+    c.meta["caption"] = text
+
+    def g(src):
+        for f in src:
+            draw_caption(f, text, y, style, size)
+            yield f
+    return c.then(g)
+
+
+def _clock_parse(s):
+    h, m = str(s).split(":")
+    return int(h) * 60 + int(m)
+
+
+def m_clock(c, start="2:07", end="5:58", ampm="AM", until=None, flip=None, flip_at=None, pos="bl", label="tonight"):
+    a, b = _clock_parse(start), _clock_parse(end)
+    nu = int(round(until * FPS)) if until is not None else c.n_raw
+    fl = int(round(flip_at * FPS)) if (flip and flip_at is not None) else None
+    if fl is not None:
+        c.cue("alarm", fl / FPS, f"clock flips to {flip} {ampm}")
+    c.log.append(dict(mode="clock", start=start, end=end, until_s=nu / FPS, flip=flip, flip_at=flip_at))
+    c.meta["hud"] = "clock"
+
+    def label_at(i):
+        if fl is not None and i >= fl:
+            mins = _clock_parse(flip)
+        else:
+            mins = a + (b - a) * min(1.0, i / max(1, nu - 1))
+        mins = int(mins)
+        hh = mins // 60 % 12 or 12
+        colon = ":" if (i // 15) % 2 == 0 or (fl is not None and i >= fl) else " "
+        return f"{hh}{colon}{mins % 60:02d} {ampm}"
+
+    def g(src):
+        for i, f in enumerate(src):
+            ringing = fl is not None and i >= fl and (i - fl) // 6 % 2 == 0
+            box = draw_hud_value(f, "alarm" if ringing else label, label_at(i), pos=pos, size=96, min_w=430,
+                                 color=(255, 225, 170) if ringing else WHITE)
+            if i == 0:
+                c.boxes.append(dict(what="clock", box=box))
+            yield f
+    return c.then(g)
+
+
+def m_bar(c, label="loading", stall_at=None, top=99, pos="bc"):
+    """Crawls with small stalls, slows into `top`% and sits there. The loop seam snaps it back to 0."""
+    n = c.n
+    st = int(round((stall_at if stall_at is not None else c.n / FPS - 1.7) * FPS))
+    st = max(2, min(st, n - 1))
+    rng = np.random.default_rng(7)
+    steps = rng.random(st) ** 3                   # bursty progress with stalls
+    steps[rng.random(st) < 0.18] = 0
+    curve = np.cumsum(steps); curve = curve / curve[-1]
+    curve = 1 - (1 - curve) ** 1.6                 # slows down toward the top
+    pct = np.concatenate([[0.0], top * curve[:-1], np.full(max(0, n - st + 1), float(top))])[:n]
+    c.log.append(dict(mode="bar", label=label, top=top, stall_at_s=round(st / FPS, 2)))
+    c.meta["hud"] = "bar"
+    c.cue("stuck", st / FPS, f"bar reaches {top}% and stops")
+
+    def g(src):
+        for i, f in enumerate(src):
+            dots = "." * (1 + (i // 10) % 3)
+            box = draw_hud_bar(f, f"{label}{dots:<3}", pct[i] / 100, f"{int(pct[i])}%", pos=pos, w=780, label_size=44)
+            if i == 0:
+                c.boxes.append(dict(what="bar", box=box))
+            yield f
+    return c.then(g)
+
+
+def m_floor(c, end=4e9, prefix="B", pos="tc", label="floor"):
+    """Elevator display. Floor number = end ** (zoom depth / max depth), so it tracks the real zoom."""
+    c.log.append(dict(mode="floor", end=end, prefix=prefix))
+    c.meta["hud"] = "floor"
+
+    def at(i):
+        v = max(1, int(round(float(end) ** c.zoom_frac(i))))
+        if i >= c.n_raw - 1:
+            v = int(float(end))
+        return f"▼ {prefix}{v:,}"
+
+    def g(src):
+        for i, f in enumerate(src):
+            box = draw_hud_value(f, label, at(i), pos=pos, size=76, min_w=660)
+            if i == 0:
+                c.boxes.append(dict(what="floor", box=box))
+            yield f
+    return c.then(g)
+
+
+def m_battery(c, pos="bl", start=100, end=1):
+    c.log.append(dict(mode="battery", start=start, end=end, tied_to="zoom depth"))
+    c.meta["hud"] = "battery"
+
+    def g(src):
+        for i, f in enumerate(src):
+            p = start + (end - start) * c.zoom_frac(i)
+            if i >= c.n_raw - 1:
+                p = end
+            box = draw_battery(f, p, pos=pos, size=1.25)
+            if i == 0:
+                c.boxes.append(dict(what="battery", box=box))
+            yield f
+    return c.then(g)
+
+
+def fmt_big(x):
+    if x < 1e6:
+        return f"{x:,.0f}"
+    return f"{x:,.0f}"
+
+
+def m_stopwatch(c, to=None, zoom="yes", pos="bl"):
+    to = float(to if to is not None else c.n / FPS)
+    final = float(c.meta.get("zoom_factor") or c.zoom_factor(c.n_raw - 1))
+    c.log.append(dict(mode="stopwatch", to=to, zoom=zoom, final_zoom=final))
+    c.meta["hud"] = "stopwatch"
+    c.cue("land", (c.n - 1) / FPS, "counter lands on the final number")
+
+    def g(src):
+        for i, f in enumerate(src):
+            t = to * i / max(1, c.n - 1)
+            b1 = draw_hud_value(f, "time", f"{t:05.2f} s", pos=pos, slot=1 if zoom == "yes" else 0, size=80, min_w=430)
+            if zoom == "yes":
+                z = final if i >= c.n_raw - 1 else c.zoom_factor(i)
+                landed = i >= c.n - int(0.5 * FPS)
+                b2 = draw_hud_value(f, "zoom", f"x{fmt_big(z)}", pos=pos, slot=0, size=80, min_w=760,
+                                    color=(255, 230, 120) if landed else WHITE)
+            if i == 0:
+                c.boxes.append(dict(what="stopwatch", box=b1))
+                if zoom == "yes":
+                    c.boxes.append(dict(what="zoom counter", box=b2))
+            yield f
+    return c.then(g)
+
+
+def m_hud(c, label="depth", start=0.0, end=100.0, unit="", fmt="{:,.0f}", values=None, bar="no", icon=None, pos="bl",
+          slot=0, tie="time", color=None):
+    """Generic HUD readout. values: per-frame list, or start..end over the clip (tie=time) or over zoom depth (tie=zoom).
+    bar=yes draws a bar of value/max(start,end) instead of a number box. icon=battery draws the battery icon."""
+    col = tuple(color) if color else WHITE
+    c.log.append(dict(mode="hud", label=label, start=start, end=end, unit=unit, bar=bar, icon=icon, pos=pos, slot=slot))
+    c.meta.setdefault("hud", label)
+
+    def val(i):
+        if values is not None:
+            return float(values[min(i, len(values) - 1)])
+        x = c.zoom_frac(i) if tie == "zoom" else i / max(1, c.n - 1)
+        return start + (end - start) * x
+
+    top = max(abs(float(start)), abs(float(end))) or 1.0
+
+    def g(src):
+        for i, f in enumerate(src):
+            v = val(i)
+            if icon == "battery":
+                box = draw_battery(f, v, pos=pos, slot=slot, label=label)
+            elif bar == "yes":
+                frac = v / top
+                box = draw_hud_bar(f, label, frac, f"{fmt.format(v)}{unit}", pos=pos, slot=slot,
+                                   color=RED if frac < 0.2 else col)
+            else:
+                box = draw_hud_value(f, label, f"{fmt.format(v)}{(' ' + unit) if unit else ''}", pos=pos, slot=slot, color=col)
+            if i == 0:
+                c.boxes.append(dict(what=f"hud {label}", box=box))
+            yield f
+    return c.then(g)
+
+
+def draw_x(img, box, p):
+    """Red X over box, p 0..1 scales it in with a small overshoot."""
+    x0, y0, x1, y1 = box
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    s = min(x1 - x0, y1 - y0) * 0.34 * (1.15 * ease(p * 1.4) - 0.15 * ease(p * 1.4 - 0.4) if p < 1 else 1.0)
+    L = _layer(); d = ImageDraw.Draw(L)
+    for sgn in (1, -1):
+        d.line([(cx - s, cy - sgn * s), (cx + s, cy + sgn * s)], fill=RED + (255,), width=46)
+    composite(img, L, (cx - s - 30, cy - s - 30, cx + s + 30, cy + s + 30), halo=0.7, blur=8)
+
+
+def m_split(c, b, layout="stack", fake="b", x_at=None, label_a=None, label_b=None):
+    """Two raws side by side (side) or stacked (stack), cropped from the centre. A red X lands on the fake."""
+    bpath, bid, bm = resolve(b)
+    c.raw_ids.append(bid)
+    xa = int(round((x_at if x_at is not None else c.n / FPS - 1.2) * FPS))
+    c.cue("x", xa / FPS, f"red X lands on {fake}")
+    c.log.append(dict(mode="split", b=bid, layout=layout, fake=fake, x_at_s=round(xa / FPS, 2)))
+    c.meta["view_mode"] = "split"
+    if layout == "stack":
+        boxes = [(0, 0, W, H // 2), (0, H // 2, W, H)]
+    else:
+        boxes = [(0, 0, W // 2, H), (W // 2, 0, W, H)]
+    fb = boxes[1] if fake == "b" else boxes[0]
+
+    def g(src):
+        for i, (fa, fbb) in enumerate(zip(src, frames(bpath))):
+            im = Image.new("RGB", (W, H))
+            if layout == "stack":
+                im.paste(fa.crop((0, H // 4, W, 3 * H // 4)), (0, 0))
+                im.paste(fbb.crop((0, H // 4, W, 3 * H // 4)), (0, H // 2))
+                ImageDraw.Draw(im).rectangle([0, H // 2 - 4, W, H // 2 + 3], fill=WHITE)
+            else:
+                im.paste(fa.crop((W // 4, 0, 3 * W // 4, H)), (0, 0))
+                im.paste(fbb.crop((W // 4, 0, 3 * W // 4, H)), (W // 2, 0))
+                ImageDraw.Draw(im).rectangle([W // 2 - 4, 0, W // 2 + 3, H], fill=WHITE)
+            for lab, bx in ((label_a, boxes[0]), (label_b, boxes[1])):
+                if lab:
+                    L = _layer(); d = ImageDraw.Draw(L); f = font("mono", 40, 560)
+                    d.text((bx[0] + 70, bx[3] - 120 if bx[3] < H else SAFE[3] - 80), lab, font=f, fill=WHITE + (255,))
+                    composite(im, L)
+            if i >= xa:
+                draw_x(im, fb, (i - xa) / 6)
+            yield im
+    return c.then(g)
+
+
+def tag_shape(d, x, y, w, h, fill, outline):
+    """Luggage-style tag pointing left, with a punched hole."""
+    k = h * 0.45
+    poly = [(x, y + h / 2), (x + k, y), (x + w, y), (x + w, y + h), (x + k, y + h)]
+    d.polygon(poly, fill=fill)
+    d.line(poly + [poly[0]], fill=outline, width=LINE + 1, joint="curve")
+    r = h * 0.09
+    hx, hy = x + k * 0.55, y + h / 2
+    d.ellipse((hx - r, hy - r, hx + r, hy + r), fill=(0, 0, 0, 0), outline=outline, width=LINE)
+    return hx, hy
+
+
+def m_freeze_tag(c, hold=3.0, cx=None, cy=None, label="name:"):
+    """Freeze on the last frame (a quick shutter flash), then a blank name tag slides in on a string to (cx, cy)."""
+    k = int(round(hold * FPS)); n0 = c.n
+    cx = W * 0.5 if cx is None else cx; cy = H * 0.5 if cy is None else cy
+    c.extend(k)
+    c.cue("shutter", n0 / FPS, "freeze frame")
+    c.log.append(dict(mode="freeze_tag", hold=hold, at_s=round(n0 / FPS, 2), target=[cx, cy]))
+    tw, th = 620, 200
+    tx, ty = SAFE[0] + 120, int(H * 0.62)
+    c.boxes.append(dict(what="name tag", box=_check((tx, ty, tx + tw, ty + th), "name tag")))
+
+    def g(src):
+        last = None
+        for f in src:
+            last = f
+            yield f
+        for j in range(k):
+            im = last.copy()
+            if j < 4:
+                im = Image.blend(im, Image.new("RGB", (W, H), WHITE), 0.55 * (1 - j / 4))
+            p = ease(j / 9)
+            L = _layer(); d = ImageDraw.Draw(L)
+            ox = tx - (1 - p) * (tw + 200)
+            hx, hy = ox + th * 0.45 * 0.55, ty + th / 2
+            # string from the hole to the structure, with a small ring on the structure
+            d.line([(hx, hy), (cx, cy)], fill=WHITE + (235,), width=LINE)
+            d.ellipse((cx - 22, cy - 22, cx + 22, cy + 22), outline=WHITE + (255,), width=LINE + 1)
+            tag_shape(d, ox, ty, tw, th, (250, 248, 240, 255), (30, 30, 34, 255))
+            fl = font("mono", 44, 560)
+            d.text((ox + th * 0.55, ty + 34), label, font=fl, fill=INK + (255,))
+            ux0, ux1, uy = ox + th * 0.55, ox + tw - 40, ty + th - 50
+            d.line([(ux0, uy), (ux1, uy)], fill=INK + (255,), width=LINE)
+            if (j // 12) % 2 == 0 and p >= 1:
+                d.rectangle((ux0 + 6, uy - 62, ux0 + 12, uy - 8), fill=INK + (255,))   # blinking cursor
+            composite(im, L, (min(ox, cx) - 30, min(ty, cy) - 30, max(ox + tw, cx) + 30, max(ty + th, cy) + 30), halo=0.5)
+            yield im
+    return c.then(g)
+
+
+def m_end_card(c, text="tomorrow: 10^24", dur=1.5, dim_to=0.4, size=None):
+    k = int(round(dur * FPS)); n0 = c.n
+    c.extend(k)
+    c.cue("end_card", n0 / FPS, text)
+    c.log.append(dict(mode="end_card", text=text, dur=dur, at_s=round(n0 / FPS, 2)))
+    x0, _, x1, _ = SAFE
+    s = size or 96
+    while s > 48 and text_width_sup(text, font("sans", s, 800), font("sans", int(s * 0.6), 800)) > (x1 - x0) - 60:
+        s -= 4
+    f, fs = font("sans", s, 800), font("sans", int(s * 0.6), 800)
+    tw = text_width_sup(text, f, fs)
+    bx = ((x0 + x1) / 2 - tw / 2, H * 0.42, (x0 + x1) / 2 + tw / 2, H * 0.42 + s * 1.2)
+    c.boxes.append(dict(what="end card", box=_check(bx, "end card"), text=text))
+
+    def g(src):
+        last = None
+        for f_ in src:
+            last = f_
+            yield f_
+        for j in range(k):
+            p = ease(j / 8)
+            im = dim(last, 1 - (1 - dim_to) * p)
+            L = _layer(); d = ImageDraw.Draw(L)
+            superscript(d, (bx[0], bx[1] + (1 - p) * 40), text, f, fs, WHITE + (int(255 * p),))
+            d.line([(bx[0], bx[3] + 18), (bx[0] + tw * p, bx[3] + 18)], fill=WHITE + (255,), width=LINE)
+            composite(im, L, (bx[0], bx[1], bx[2], bx[3] + 60), halo=0.4)
+            yield im
+    return c.then(g)
+
+
+def m_tail(c, hold=2.0, push_by=0.03):
+    """Hold the last frame for `hold` s with a slow push-in, so a payoff has room without changing the zoom."""
+    k = int(round(hold * FPS))
+    c.extend(k)
+    c.log.append(dict(mode="tail", hold=hold, push=push_by))
+
+    def g(src):
+        last = None
+        for f in src:
+            last = f
+            yield f
+        for j in range(k):
+            yield push(last, 1 + push_by * ease((j + 1) / k))
+    return c.then(g)
+
+
+def doors_frame(img, closed):
+    """Two brushed-metal doors meeting in the middle; closed 0 (open) .. 1 (shut)."""
+    if closed <= 0:
+        return img
+    im = img.copy()
+    half = int(W / 2 * closed)
+    grad = np.linspace(58, 92, W // 2)[None, :, None] * np.ones((H, 1, 1))
+    noise = np.random.default_rng(5).normal(0, 3, (H, 1, 1))
+    panel = np.clip(grad + noise + np.array([0, 2, 8]), 0, 255).astype(np.uint8)
+    left = Image.fromarray(panel[:, W // 2 - half:])
+    right = Image.fromarray(panel[:, ::-1][:, :half])
+    if half > 0:
+        im.paste(left, (0, 0)); im.paste(right, (W - half, 0))
+        d = ImageDraw.Draw(im)
+        d.line([(half - 2, 0), (half - 2, H)], fill=(220, 224, 232), width=LINE)
+        d.line([(W - half + 1, 0), (W - half + 1, H)], fill=(220, 224, 232), width=LINE)
+    return im
+
+
+def m_doors(c, hold=2.0):
+    """Doors close fast (0.33 s), stay shut a beat, ding, slide open on the held last frame."""
+    k = int(round(hold * FPS)); n0 = c.n
+    kc, ks = 10, 7
+    c.extend(k)
+    c.cue("ding", (n0 + kc) / FPS, "doors shut, then open on the mini set")
+    c.preview_mid = n0 + kc + ks + 8          # doors half open
+    c.log.append(dict(mode="doors", hold=hold, at_s=round(n0 / FPS, 2)))
+
+    def g(src):
+        last = None
+        for f in src:
+            last = f
+            yield f
+        ko = max(1, k - kc - ks - 6)
+        for j in range(k):
+            if j < kc:
+                cl = ease((j + 1) / kc)
+            elif j < kc + ks:
+                cl = 1.0
+            else:
+                cl = 1 - ease((j - kc - ks + 1) / ko)
+            yield doors_frame(push(last, 1 + 0.02 * ease(j / k)), cl)
+    return c.then(g)
+
+
+def m_lowpower(c, hold=2.0, text="low power mode", dim_to=0.5):
+    k = int(round(hold * FPS)); n0 = c.n
+    on = 6
+    c.extend(k)
+    c.cue("lowpower", (n0 + on) / FPS, "toast appears, frame dims")
+    c.log.append(dict(mode="lowpower", hold=hold, dim_to=dim_to, at_s=round(n0 / FPS, 2)))
+    f = font("mono", 54, 560)
+    tw = ImageDraw.Draw(Image.new("L", (8, 8))).textlength(text, font=f)
+    bx = ((SAFE[0] + SAFE[2]) / 2 - tw / 2 - 40, H * 0.44, (SAFE[0] + SAFE[2]) / 2 + tw / 2 + 40, H * 0.44 + 120)
+    c.boxes.append(dict(what="lowpower toast", box=_check(bx, "toast"), text=text))
+
+    def g(src):
+        last = None
+        for f_ in src:
+            last = f_
+            yield f_
+        for j in range(k):
+            p = ease((j - on) / 12) if j >= on else 0
+            im = dim(push(last, 1 + 0.015 * ease(j / k)), 1 - (1 - dim_to) * p)
+            if j >= on:
+                L = _layer(); d = ImageDraw.Draw(L)
+                a = int(255 * min(1, (j - on) / 5))
+                d.rounded_rectangle(bx, radius=18, fill=(10, 10, 14, int(a * 0.8)))
+                brackets(d, bx, fill=WHITE + (a,))
+                d.text((bx[0] + 40, bx[1] + 28), text, font=f, fill=WHITE + (a,))
+                composite(im, L, bx, halo=0.3)
+            yield im
+    return c.then(g)
+
+
+def m_lift(c, seconds=1.0, fade=0.6, tint=(34, 38, 78)):
+    """Frame-one rule fix: lift near-black pixels on the first `seconds`, fading out over `fade`.
+    This is a change against the twin and is logged as such."""
+    tint = tuple(int(v) for v in (tint.split(",") if isinstance(tint, str) else tint))
+    a, b = int(round(seconds * FPS)), int(round((seconds + fade) * FPS))
+    c.log.append(dict(mode="lift", seconds=seconds, fade=fade, tint=list(tint), frames=[0, b],
+                      change="near-black pixels (lum < 0.10) lifted toward tint on these frames only"))
+
+    def g(src):
+        for i, f in enumerate(src):
+            amt = 1.0 if i < a else (1 - ease((i - a) / max(1, b - a)) if i < b else 0.0)
+            yield lift_blacks(f, amt, tint) if amt > 0 else f
+    return c.then(g)
+
+
+def m_warm(c, start=None, ramp=1.2):
+    s = int(round((start if start is not None else c.n / FPS - 1.5) * FPS)); r = max(1, int(round(ramp * FPS)))
+    c.log.append(dict(mode="warm", start_s=round(s / FPS, 2), ramp=ramp,
+                      note="simple sunrise gradient map in post.py; the looks worker's sunrise grade can replace it"))
+
+    def g(src):
+        for i, f in enumerate(src):
+            yield sunrise_map(f, ease((i - s) / r)) if i >= s else f
+    return c.then(g)
+
+
+def m_repeat(c, count=2):
+    count = int(count)
+    n0 = c.n
+    if c.zl is not None:
+        c.zl = c.zl * count
+    c.n = n0 * count; c.n_raw = c.n
+    if c.audio is not None:
+        c.audio = np.tile(c.audio, count)
+    c.log.append(dict(mode="repeat", count=count))
+    prev = c._gen
+
+    def gen():
+        for _ in range(count):
+            for f in prev():
+                yield f
+    c._gen = gen
+    return c
+
+
+def m_retime(c, to=15.0):
+    """Resample frame indices so the clip is exactly `to` s. Logs the speed change (it is a change vs the twin)."""
+    n0, n1 = c.n, int(round(float(to) * FPS))
+    idx = [min(n0 - 1, int(round(j * n0 / n1))) for j in range(n1)]
+    speed = n0 / n1
+    if c.zl is not None:
+        c.zl = [c.zl[i] for i in idx]
+    if c.audio is not None and len(c.audio):
+        src_t = np.arange(int(n1 / FPS * SR)) * speed
+        c.audio = np.interp(src_t, np.arange(len(c.audio)), c.audio).astype(np.float32)
+    c.n = n1; c.n_raw = n1
+    c.log.append(dict(mode="retime", frames_in=n0, frames_out=n1, speed=round(speed, 4),
+                      change=f"played {100 * (speed - 1):+.2f}% speed (picture and sound) to land on {to} s"))
+    prev = c._gen
+
+    def gen():
+        it = prev(); cur, ci = None, -1
+        for j in idx:
+            while ci < j:
+                cur = next(it); ci += 1
+            yield cur.copy()
+    c._gen = gen
+    return c
+
+
+def m_audio(c, style="riser"):
+    """Replace the music bed with the renderer's own synth in `style`, made exactly as render/zoom.py makes it for
+    the raw (same duration, pitch and rate), so the spin matches a twin re-rendered with that audio_style.
+    Apply before repeat / retime. (arp is banned as of 2026-11-28: use riser.)"""
+    m = c.meta
+    dur = float(m.get("duration_s") or c.n / FPS)
+    D = float(m.get("depth_doublings_actual") or 0) or 1.0
+    tmp = f"{OUT}/_audio_{os.getpid()}.wav"
+    zoom.make_audio(tmp, dur, float(m.get("pitch_semitones", 0.0)), D / dur / 3.5, style, m.get("bpm", 120))
+    with wave.open(tmp) as w:
+        c.audio = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32767
+    os.replace(tmp, f"{OUT}/_audio_last.wav")                     # overwritten each time, gitignored
+    c.meta["audio_style"] = style
+    c.log.append(dict(mode="audio", style=style, change=f"music bed is zoom.make_audio style {style} (twin re-rendered with the same)"))
+    return c
+
+
+MODES = dict(audio=m_audio, caption=m_caption, clock=m_clock, bar=m_bar, floor=m_floor, battery=m_battery, stopwatch=m_stopwatch,
+             hud=m_hud, split=m_split, freeze_tag=m_freeze_tag, end_card=m_end_card, tail=m_tail, doors=m_doors,
+             lowpower=m_lowpower, lift=m_lift, warm=m_warm, repeat=m_repeat, retime=m_retime)
+
+
+def apply_overlay(src, mode, **kw):
+    """src: a Clip, a raw id / mp4 path, or a list of frames. Returns a Clip (lazy), so calls chain."""
+    if isinstance(src, Clip):
+        c = src
+    elif isinstance(src, str):
+        c = Clip.open(src)
+    else:
+        c = Clip.from_frames(src, zl=kw.pop("zl", None), audio=kw.pop("audio", None))
+    if mode == "tail" and "push" in kw:
+        kw["push_by"] = kw.pop("push")
+    if mode == "end_card" and "dim" in kw:
+        kw["dim_to"] = kw.pop("dim")
+    return MODES[mode](c, **kw)
+
+
+# ---------------------------------------------------------------- a fake twin: z^d + c with a real power d
+
+
+@nb.njit(parallel=True, fastmath=True, cache=True)
+def escape_power(cx0, cy0, ux, uy, Wd, Hd, maxiter, d):
+    """Same escape and smoothing as zoom.escape (kind 0/3), but z -> z^d + c for a real power d."""
+    out = np.empty((Hd, Wd), np.float32)
+    for j in nb.prange(Hd):
+        for i in range(Wd):
+            a = i - Wd * 0.5
+            b = j - Hd * 0.5
+            cx = cx0 + a * ux - b * uy
+            cy = cy0 + a * uy + b * ux
+            zx, zy = 0.0, 0.0
+            n = 0
+            esc = False
+            r2 = 0.0
+            while n < maxiter:
+                r2 = zx * zx + zy * zy
+                if r2 == 0.0:
+                    zx, zy = cx, cy
+                else:
+                    r = r2 ** (d * 0.5)
+                    th = math.atan2(zy, zx) * d
+                    zx, zy = r * math.cos(th) + cx, r * math.sin(th) + cy
+                n += 1
+                r2 = zx * zx + zy * zy
+                if r2 > 65536.0:
+                    esc = True
+                    break
+            if esc:
+                out[j, i] = n + 1 - math.log(0.5 * math.log(r2)) / math.log(d) + math.log(math.log(256.0)) / math.log(d)
+            else:
+                out[j, i] = -1.0
+    return out
+
+
+def render_power_twin(spec_path, power, new_id):
+    """Render the exact zoom path of spec_path (same keyframes, colours, audio) with z^power + c instead.
+    Used for sp06's fake: the picture moves the same way, the maths is slightly off."""
+    spec = json.load(open(spec_path))
+    note = ""
+    if spec.get("loop") == "exact" and spec["set"] in ("mandelbrot", "multibrot3"):
+        # The real twin sits on a Misiurewicz point (preperiod k, period p). The same point is not on the boundary
+        # of the z^power set (a deep zoom there shows an empty frame), so follow that point to the z^power set:
+        # Newton for the same (k, p) starting from the real one. Same depth, duration, colours and audio.
+        d0 = 3 if spec["set"] == "multibrot3" else 2
+        c, lam, k, p = zoom.misiurewicz(complex(*spec["seed"]), radius=spec.get("search_radius", 0.03), d=d0)
+        d = float(power)
+        for _ in range(100):
+            z, dz, zk, dzk = 0j, 0j, 0j, 0j
+            for n in range(k + p):
+                if n == k:
+                    zk, dzk = z, dz
+                dz = d * z ** (d - 1) * dz + 1
+                z = z ** d + c
+            s = (z - zk) / (dz - dzk)
+            c -= s
+            if abs(s) < 1e-16:
+                break
+        orb = [0j]
+        for n in range(k + p):
+            orb.append(orb[-1] ** d + c)
+        lam2 = 1 + 0j
+        for w in orb[k:k + p]:
+            lam2 *= d * w ** (d - 1)
+        note = f"; Misiurewicz point (k={k}, p={p}) followed from {c - 0:.6g} with multiplier {lam2:.4g} (real: {lam:.4g})"
+        orig = zoom.misiurewicz
+        zoom.misiurewicz = lambda *a, **kw: (c, lam2, k, p)
+        try:
+            g = zoom.geometry(spec)
+        finally:
+            zoom.misiurewicz = orig
+    else:
+        g = zoom.geometry(spec)
+    nk, L, P, C0 = g["nk"], g["L"], g["P"], g["C0"]
+    u0 = g["W0"] / zoom.KW
+    m_end = g["exact"]["maxiter"] if g.get("exact") else (g.get("maxiter") or max(4000, 8 * g["period"]))
+    nus = []
+    import cmath
+    for k in range(nk):
+        sk = cmath.exp(L * k / (nk - 1))
+        ck = P + (C0 - P) * sk
+        u = u0 * sk
+        mi = int(500 + (m_end - 500) * k / (nk - 1))
+        nus.append(escape_power(ck.real, ck.imag, u.real, u.imag, zoom.KW, zoom.KH, mi, float(power)))
+    s2 = dict(spec, id=new_id, power=float(power), note=f"fake twin of {spec['id']}: same settings and colours, z^{power}+c" + note)
+    return zoom.render(s2, g, nus)
+
+
+def rerender_logged(spec_path, logged_path):
+    """Re-render a raw on the exact path that was logged when it was first made.
+    Target finding walks the set's boundary, which is chaotic: a different machine (libm, CPU) can land on a
+    different mini-set from the same seed. This pins the logged target (nucleus refined from rendered/<id>.json,
+    logged period) so the re-render is the twin that was posted, not a new zoom."""
+    spec = json.load(open(spec_path))
+    lg = json.load(open(logged_path))
+    if spec["set"] == "mandelbrot" and spec.get("loop") not in ("exact", "plain"):
+        p = int(lg["target_period"])
+        nuc = zoom.nucleus(complex(*lg["target"]), p, "mandelbrot") or complex(*lg["target"])
+        s = zoom.mandel_size(nuc, p)
+        orig = zoom.find_target
+        zoom.find_target = lambda *a, **k: (nuc, s, p)
+        try:
+            g = zoom.geometry(spec)
+        finally:
+            zoom.find_target = orig
+    else:
+        g = zoom.geometry(spec)
+    D = g["D"]
+    print(spec["id"], "logged depth", lg.get("depth_doublings_actual"), "now", round(D, 2),
+          "logged rot", lg.get("rotation_turns"), "now", round(g["L"].imag / (2 * math.pi), 3), flush=True)
+    return zoom.render(spec, g, zoom.keyframes(g))
+
+
+# ---------------------------------------------------------------- build a finished video from a spec
+def build(spec_path):
+    sp = json.load(open(spec_path))
+    c = Clip.open(sp["raw"])
+    for step in sp["overlays"]:
+        step = dict(step)
+        mode = step.pop("mode")
+        c = apply_overlay(c, mode, **step)
+    extra = {k: sp[k] for k in ("twin_of", "twin_kind", "spin", "view_mode", "caption", "caption_kind", "hud",
+                                "payoff_end", "ask_location", "title") if k in sp}
+    path = c.write(sp["id"], extra_meta=extra)
+    return path, c
+
+
+def parse_kv(args):
+    kw = {}
+    for a in args:
+        k, _, v = a.partition("=")
+        try:
+            kw[k] = json.loads(v)
+        except ValueError:
+            kw[k] = v
+    return kw
+
+
+# ================================================================ legacy formats (unchanged behaviour)
 def text(img, s, y, size=64, font=BOLD, fill=(255, 255, 255), x=None):
     d = ImageDraw.Draw(img)
     f = ImageFont.truetype(font, size)
@@ -85,7 +1218,6 @@ def wav_of(path, dur, style, bpm=120):
     return path
 
 
-# ---------------------------------------------------------------- formats
 SPOTS = {"A": ("seahorse", (-0.7453, 0.1127)), "B": ("elephant", (0.275, 0.007)), "C": ("north_bulb", (-0.1592, 1.0338))}
 
 
@@ -245,8 +1377,26 @@ def plain(vid, raw):
     save_meta(vid, "seasonal", [raw])
 
 
+LEGACY = ("guess", "scale", "reverse", "race", "versus", "spot", "drop", "plain")
+
 if __name__ == "__main__":
     a = sys.argv[1:]
-    fn = globals()[a[0]]
-    args = [int(x) if x.lstrip("-").isdigit() else (float(x) if x.replace(".", "", 1).isdigit() else x) for x in a[1:]]
-    fn(*args)
+    if not a:
+        print(__doc__); sys.exit(0)
+    if a[0] == "build":
+        for p in a[1:]:
+            build(p)
+    elif a[0] == "fake_twin":                       # python3 render/post.py fake_twin specs/n501.json 3.03 n501f
+        render_power_twin(a[1], float(a[2]), a[3])
+    elif a[0] == "twin_raw":                        # python3 render/post.py twin_raw specs/z102.json rendered/z102.json
+        rerender_logged(a[1], a[2])
+    elif a[0] in MODES:                           # python3 render/post.py <mode> <id> <raw> key=value ...
+        vid, raw, kw = a[1], a[2], parse_kv(a[3:])
+        c = apply_overlay(raw, a[0], **kw)
+        c.write(vid, preview=f"{PREV}/{a[0]}.jpg")
+    elif a[0] in LEGACY:
+        fn = globals()[a[0]]
+        args = [int(x) if x.lstrip("-").isdigit() else (float(x) if x.replace(".", "", 1).isdigit() else x) for x in a[1:]]
+        fn(*args)
+    else:
+        raise SystemExit(f"unknown mode {a[0]}; modes: {', '.join(MODES)}; legacy: {', '.join(LEGACY)}")

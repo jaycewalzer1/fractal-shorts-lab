@@ -1,0 +1,6 @@
+{
+ "id": "sp05a",
+ "cues": [],
+ "duration_s": 15.0,
+ "note": "cue sounds are not mixed in; mix each at t seconds"
+}

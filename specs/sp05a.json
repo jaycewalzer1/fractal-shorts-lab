@@ -1,0 +1,35 @@
+{
+ "id": "sp05a",
+ "twin_of": "s403",
+ "twin_kind": "finals",
+ "ask_location": "title",
+ "raw": "s403",
+ "spin": "finals",
+ "title": "finals week brain, visualized",
+ "caption": "my brain at 3am before the final",
+ "caption_kind": "relatable",
+ "hud": "none",
+ "payoff_end": "no",
+ "view_mode": "zoom_2d",
+ "payoff": "none, exact loop",
+ "overlays": [
+  {
+   "mode": "audio",
+   "style": "riser"
+  },
+  {
+   "mode": "repeat",
+   "count": 2
+  },
+  {
+   "mode": "retime",
+   "to": 15.0
+  },
+  {
+   "mode": "caption",
+   "text": "my brain at 3am before the final"
+  }
+ ],
+ "note": "built by render/post.py build specs/sp05a.json on the raw zoom of its twin; cue sounds not mixed (see out/hq/sp05a.cues.json); music bed is riser (arp banned 2026-11-28); twin is the riser re-render of s403",
+ "audio_style": "riser"
+}

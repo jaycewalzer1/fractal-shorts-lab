@@ -1,0 +1,100 @@
+{
+ "saturation": 1.0,
+ "hue_shift": 0.6,
+ "pitch_semitones": 0,
+ "spin_turns": 0,
+ "audio_style": "riser",
+ "id": "sp05a",
+ "set": "julia",
+ "region": "julia_spiral_b",
+ "julia_c": [
+  -0.77,
+  0.22
+ ],
+ "palette": "rainbow",
+ "loop": "exact",
+ "depth_doublings": 22,
+ "start_width": 0.0001,
+ "beat_bpm": 126,
+ "duration_s": 15.0,
+ "track": "Justice - Flower In A Hurricane",
+ "audio_bpm": 126.0,
+ "bpm": 126,
+ "note": "originally a silent file for Justice - Flower In A Hurricane; reposted with synth audio at the track tempo",
+ "depth_doublings_actual": 21.99,
+ "zoom_factor": 4180000.0,
+ "speed_doublings_per_s": 2.89,
+ "rotation_turns": -0.447,
+ "target": [
+  -0.5157400742462726,
+  0.10829542201692223
+ ],
+ "target_period": 1,
+ "n_keyframes": 23,
+ "exact_loop": {
+  "m": 290,
+  "p": 1,
+  "k": 0,
+  "lam": [
+   -1.031480148492545,
+   0.21659084403384446
+  ],
+  "density": 0.034482758620689655,
+  "maxiter": 2986
+ },
+ "loop_wrap_diff": 0.0021,
+ "loop_type": "exact",
+ "black_frac_mean": 0.0,
+ "render_s": 276.8,
+ "caption": "my brain at 3am before the final",
+ "raw": [
+  "s403"
+ ],
+ "resolution": "1080x1920",
+ "overlay_log": [
+  {
+   "mode": "audio",
+   "style": "riser",
+   "change": "music bed is zoom.make_audio style riser (twin re-rendered with the same)"
+  },
+  {
+   "mode": "repeat",
+   "count": 2
+  },
+  {
+   "mode": "retime",
+   "frames_in": 456,
+   "frames_out": 450,
+   "speed": 1.0133,
+   "change": "played +1.33% speed (picture and sound) to land on 15.0 s"
+  },
+  {
+   "mode": "caption",
+   "text": "my brain at 3am before the final",
+   "y": 0.1,
+   "style": "plate"
+  }
+ ],
+ "text_boxes": [
+  {
+   "what": "caption",
+   "box": [
+    162,
+    192,
+    917,
+    437
+   ],
+   "text": "my brain at 3am before the final"
+  }
+ ],
+ "cues": [],
+ "twin_of": "s403",
+ "twin_kind": "finals",
+ "spin": "finals",
+ "view_mode": "zoom_2d",
+ "caption_kind": "relatable",
+ "hud": "none",
+ "payoff_end": "no",
+ "ask_location": "title",
+ "title": "finals week brain, visualized"
+}

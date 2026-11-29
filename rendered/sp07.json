@@ -1,0 +1,93 @@
+{
+ "saturation": 1.0,
+ "hue_shift": 0.0,
+ "pitch_semitones": 0,
+ "spin_turns": 0,
+ "duration_s": 9.0,
+ "id": "sp07",
+ "set": "burning_ship",
+ "region": "antenna_mini_ship",
+ "loop": "plain",
+ "center": [
+  -1.9405,
+  -0.0035
+ ],
+ "end_width": 0.02,
+ "maxiter": 1500,
+ "palette": "ember",
+ "audio_style": "riser",
+ "depth_doublings_actual": 7.64,
+ "zoom_factor": 200.0,
+ "speed_doublings_per_s": 1.27,
+ "rotation_turns": 0.0,
+ "target": [
+  -1.9405,
+  -0.0035
+ ],
+ "target_period": 1,
+ "n_keyframes": 9,
+ "loop_wrap_diff": 0.1467,
+ "audio_bpm": 0,
+ "loop_type": "none",
+ "black_frac_mean": 0.03,
+ "render_s": 201.5,
+ "caption": "name this. best one gets pinned",
+ "raw": [
+  "n505"
+ ],
+ "resolution": "1080x1920",
+ "overlay_log": [
+  {
+   "mode": "freeze_tag",
+   "hold": 3.0,
+   "at_s": 6.0,
+   "target": [
+    500,
+    1112
+   ]
+  },
+  {
+   "mode": "caption",
+   "text": "name this. best one gets pinned",
+   "y": 0.1,
+   "style": "plate"
+  }
+ ],
+ "text_boxes": [
+  {
+   "what": "name tag",
+   "box": [
+    168,
+    1190,
+    788,
+    1390
+   ]
+  },
+  {
+   "what": "caption",
+   "box": [
+    166,
+    192,
+    913,
+    437
+   ],
+   "text": "name this. best one gets pinned"
+  }
+ ],
+ "cues": [
+  {
+   "t": 6.0,
+   "cue": "shutter",
+   "note": "freeze frame"
+  }
+ ],
+ "twin_of": "n505",
+ "twin_kind": "name_it",
+ "spin": "name_it",
+ "view_mode": "zoom_2d",
+ "caption_kind": "question",
+ "hud": "none",
+ "payoff_end": "yes",
+ "ask_location": "screen",
+ "title": "what do we call this thing?"
+}

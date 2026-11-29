@@ -1,0 +1,40 @@
+{
+ "id": "sp03",
+ "twin_of": "z111",
+ "twin_kind": "elevator",
+ "ask_location": "title",
+ "raw": "z111",
+ "spin": "elevator",
+ "title": "this elevator only goes down 💀",
+ "caption": "this elevator only goes down",
+ "caption_kind": "relatable",
+ "hud": "floor",
+ "payoff_end": "yes",
+ "view_mode": "zoom_2d",
+ "payoff": "doors shut, ding, doors slide open on the mini set",
+ "overlays": [
+  {
+   "mode": "lift",
+   "seconds": 1.0,
+   "fade": 0.6,
+   "tint": [
+    44,
+    46,
+    58
+   ]
+  },
+  {
+   "mode": "doors",
+   "hold": 2.0
+  },
+  {
+   "mode": "floor",
+   "end": 4000000000.0
+  },
+  {
+   "mode": "caption",
+   "text": "this elevator only goes down"
+  }
+ ],
+ "note": "built by render/post.py build specs/sp03.json on the raw zoom of its twin; cue sounds not mixed (see out/hq/sp03.cues.json)"
+}

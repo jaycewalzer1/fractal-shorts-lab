@@ -1,0 +1,26 @@
+{
+ "id": "sp02",
+ "twin_of": "y302",
+ "twin_kind": "loading",
+ "ask_location": "title",
+ "raw": "y302",
+ "spin": "loading",
+ "title": "this has been loading since 1980",
+ "caption": "loading the bottom of the mandelbrot set",
+ "caption_kind": "relatable",
+ "hud": "bar",
+ "payoff_end": "yes",
+ "view_mode": "zoom_2d",
+ "payoff": "bar sits at 99% and snaps back to 0% at the exact loop seam",
+ "overlays": [
+  {
+   "mode": "bar",
+   "stall_at": 7.0
+  },
+  {
+   "mode": "caption",
+   "text": "loading the bottom of the mandelbrot set"
+  }
+ ],
+ "note": "built by render/post.py build specs/sp02.json on the raw zoom of its twin; cue sounds not mixed (see out/hq/sp02.cues.json)"
+}
