@@ -27,5 +27,7 @@
   "hygiene": false,
   "mix_cues": true
  },
- "raw_spec": "specs/finish/sp05br.json"
+ "raw_spec": "specs/finish/sp05br.json",
+ "audio_seed": 37053,
+ "final_file": "rendered/final/sp05b.mp4"
 }

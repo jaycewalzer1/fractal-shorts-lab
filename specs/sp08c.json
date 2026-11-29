@@ -10,7 +10,7 @@
  "spin": "flags",
  "caption": "which country is next?",
  "renderer": "render/looks.py",
- "note": "caption drawn with render/post.py caption mode (finish worker); built exactly as sp08a, twin s405, target pinned from rendered/s405.json, loop variant C; audio swapped to the glass family with tools/glass_swap.py",
+ "note": "caption drawn with render/post.py caption mode (finish worker); built exactly as sp08a, twin s405, target pinned from rendered/s405.json, loop variant C; audio swapped to the glass family with tools/glass_swap.py; raw rendered with riser (looks encode), final audio asmr_glass_tuned",
  "title": "the philippines as a mandelbrot zoom. which country next?",
  "caption_kind": "question",
  "description": "comment your country and it might be next.",
@@ -33,5 +33,9 @@
  "loop_hygiene": true,
  "twin_of": "s405",
  "twin_kind": "flags",
- "audio_style": "riser"
+ "audio_style": "asmr_glass_tuned",
+ "audio_seed": 89400,
+ "final_file": "rendered/final/sp08c.mp4",
+ "raw_audio_style": "riser",
+ "seam_xfade_frames": 5
 }

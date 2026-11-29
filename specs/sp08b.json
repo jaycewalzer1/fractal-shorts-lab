@@ -10,7 +10,7 @@
  "spin": "flags",
  "caption": "which country is next?",
  "renderer": "render/looks.py",
- "note": "caption drawn with render/post.py caption mode (finish worker); built exactly as sp08a, twin s402, target pinned from rendered/s402.json, loop variant C; audio swapped to the glass family with tools/glass_swap.py",
+ "note": "caption drawn with render/post.py caption mode (finish worker); built exactly as sp08a, twin s402, target pinned from rendered/s402.json, loop variant C; audio swapped to the glass family with tools/glass_swap.py; raw rendered with riser (looks encode), final audio asmr_glass_celesta",
  "title": "indonesia as a mandelbrot zoom. which country next?",
  "caption_kind": "question",
  "description": "comment your country and it might be next.",
@@ -33,5 +33,8 @@
  "loop_hygiene": true,
  "twin_of": "s402",
  "twin_kind": "flags",
- "audio_style": "riser"
+ "audio_style": "asmr_glass_celesta",
+ "audio_seed": 19521,
+ "final_file": "rendered/final/sp08b.mp4",
+ "raw_audio_style": "riser"
 }
