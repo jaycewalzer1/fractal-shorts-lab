@@ -358,7 +358,12 @@ def colorize(nu, lut, density, phase, linear=False, newton=False):
 
 # ---------- audio ----------
 # Styles that may not be rendered any more. make_audio raises on them so nothing can slip one into a video.
-BANNED_STYLES = {"arp": "arp is banned 2026-11-28, Jayce: sound sucks"}
+BANNED_STYLES = {"arp": "arp is banned 2026-11-28, Jayce: sound sucks",
+                 # 2026-11-28 night, on n503 (pulse): "really weird audio, enough of these". Riser is the only style
+                 # with a track record, so the other untested synth styles go too.
+                 "pulse": "pulse is banned 2026-11-28, Jayce: really weird audio, enough of these",
+                 "pad": "pad is banned 2026-11-28: riser only (Jayce: enough of these weird audios)",
+                 "sfx": "sfx is banned 2026-11-28: riser only (Jayce: enough of these weird audios)"}
 
 
 def make_audio(path, dur, semitones=0.0, rate=1.0, style="riser", bpm=120, sr=44100, n=None, seamless=False, fade=True):

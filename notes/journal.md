@@ -121,3 +121,21 @@ Also fixed while here: the audio now ends exactly with the video (it could run a
 ## 2026-11-28: words for the spin slate
 
 `plan/words.csv`: three titles, one caption, description and 3 hashtags for the 17 first videos (sp14 not rendered yet, left out). Every new caption is 24 chars or fewer and fits one line in the SAFE box with post.py caption mode (Inter 750, auto size 66 to 92 px). Facts fixed on the way: sp02, sp05a, sp10, sp11 are julia sets, sp07 and sp12 are burning ship, sp06 is z^3 vs z^3.03 (not z^2), so their hashtags and claims say that.
+
+## 2026-11-28: loop fix C, and the repack toward five a day
+
+Loop stutter in the Shorts player is the player, not our files: measured on desktop Chrome, it holds the last frame 1-2 extra frames and frame 0 for 85-260 ms, then resumes. Matching audio and video length exactly did not change it (A vs A0). What helps is hiding the hold: variant C eases the zoom into and out of the seam so the stop reads as part of the motion (simulated jerk 4.2 to about 0.25). Jayce picked C as the default (he did not watch the phone tests; C was the default offered). Every scheduled loop is being re-rendered with C and re-uploaded into its slot, old copy private. y305 first (y305c, D7UXe-7-fyw). The eased file is a new file of the same video, not a twin.
+
+Repack: kept videos fill 9:30, 12:30, 3:30 and 6:30 at four a day, Nov 29 to Dec 8 (`tools/repack.py`, `plan/repack.csv`), with no more than two plain zooms a day and no twin pair on one day. The 9:00 PM slot (Z4) is held for spins once Jayce approves them, which makes five. Nov 29 and ib01ra were frozen where they were. After Dec 8 the queue needs about 35 new videos a week to stay at five.
+
+## 2026-11-28: decided before the first spin posts (brief section 9)
+
+So the result cannot be argued with later:
+- A spin works if, at 48 hours, it beats its plain twin by more than the noise floor from `model/pairs.py` on views, in at least 5 of the first 8 twin pairs. If spins lose or tie in 5 of 8, the external pattern did not transfer and round 2 goes back to plain zooms with better titles. The noise floor drops the y303/y303d pair (they now differ in sound).
+- fp01 is judged against the channel median at 48 hours, since it has no twin. It earns fp02 and fp03 their slots only if it clears the median. One video proves nothing either way.
+- Cadence: baseline is the median 48-hour views of the two-a-day videos posted Nov 24 to 27. Once the first 15 videos posted at four or five a day have a 48-hour number, compare medians. If the new median is under half the baseline, drop to three a day and tell Jayce. If total views per day are higher at the new rate even with a lower per-video median, keep it. Both numbers go here.
+- Comments per 1,000 views is tracked next to views for every video with `ask_location` of `title` or `screen`.
+
+## 2026-11-28 night: riser only
+
+n503 went public at 6:30 PM with the `pulse` sound. Jayce: "the current video you are posting has a really weird audio enough of these". Second sound complaint in a day (arp first). Riser is the only style with a track record, so `pulse`, `pad` and `sfx` are banned in `render/zoom.py` and every scheduled video moves to riser with the same picture, same slot, old copy private. n503d (exact duplicate of n503) moves to riser too: Jayce's ear beats the noise-floor pair. beat_drop (bd02, bd03) is music by design and is held for Jayce to decide. n503 itself is public and stays as it is.
