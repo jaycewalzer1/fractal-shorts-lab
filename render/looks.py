@@ -677,7 +677,32 @@ def audio_for(vid, spec, dur):
     wav = os.path.join(OUT, f"{vid}.wav")
     P_rate = 1.0
     bpm = zoom.make_audio(wav, dur, spec.get("pitch_semitones", 0.0), P_rate, spec.get("audio_style", "riser"), spec.get("bpm", 120))
+    # zoom.make_audio peaks at -3 dBFS; AAC overshoot on the pulse kick can take that past -1 dBFS, so sit at -6
+    import wave as _w
+    with _w.open(wav) as r:
+        prm, pcm = r.getparams(), np.frombuffer(r.readframes(r.getnframes()), np.int16).astype(np.float32)
+    pcm = pcm / max(np.abs(pcm).max(), 1) * 0.5 * 32767
+    with _w.open(wav, "w") as w_:
+        w_.setparams(prm); w_.writeframes(pcm.astype(np.int16).tobytes())
     return wav, bpm
+
+
+def peak_dbfs(path):
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", path, "-f", "f32le", "-"], capture_output=True).stdout
+    pk = float(np.abs(np.frombuffer(raw, np.float32)).max()) if raw else 0.0
+    return 20 * math.log10(max(pk, 1e-9))
+
+
+def remux_audio(vid, spec, dur):
+    """Rebuild the audio of out/hq/<vid>.mp4 from the synth (video stream copied untouched)."""
+    path = f"{OUT}/hq/{vid}.mp4"
+    wav, _ = audio_for(vid, spec, dur)
+    tmp = path + ".tmp.mp4"
+    subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-i", path, "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+                           "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", tmp])
+    os.replace(tmp, path)
+    os.remove(wav)
+    return peak_dbfs(path)
 
 
 def encode(vid, job, spec):
@@ -792,6 +817,12 @@ def run(look, vid, twin, preview=False, **kv):
 
 
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["remux_audio"]:            # remux_audio <id>: rebuild audio from specs/<id>.json
+        for v in sys.argv[2:]:
+            sp = json.load(open(os.path.join(ROOT, "specs", f"{v}.json")))
+            m = json.load(open(f"{OUT}/{v}.json"))
+            print(v, round(remux_audio(v, load_spec(sp["twin"]), m["duration_s"]), 2), "dBFS")
+        raise SystemExit
     a = [x for x in sys.argv[1:] if x != "--preview"]
     pv = "--preview" in sys.argv
     if not a:
