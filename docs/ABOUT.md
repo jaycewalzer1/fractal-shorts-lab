@@ -23,6 +23,7 @@ Scope right now: fractal zoom videos only (Mandelbrot mostly, plus other sets wh
 | `features/extract.py` | measures hook, hold, loop and look features from the video files into `data/features.csv` |
 | `model/analyze.py` | the quant pass, writes `reports/latest.md` |
 | `notes/journal.md` | dated observations, hypotheses, decisions. The memory of the project |
+| `data/external/` | other channels' Shorts (stats, sampled frame measurements, what is on screen). Never read by the model. `model/external.py` writes `reports/external.md`, conclusions in `notes/external_findings.md` |
 | `notes/algorithm.md` | what is known about how Shorts get ranked, how our videos score against it, and whether modeling it is worth it |
 | `PLAYBOOK.md` | how to run a review session |
 | `queue.md` | the current posting schedule |
