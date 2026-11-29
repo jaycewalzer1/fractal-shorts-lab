@@ -10,6 +10,7 @@ Env EASE=B|C|E picks the seam strategy (default C).
 import sys, os, json
 
 EASES = {
+    "N": {},                       # hygiene only, no seam ease (picture kept, e.g. the n503d noise-floor pair)
     "C": dict(seam_ease=dict(half_s=0.5, floor=0.15)),
     "B": dict(seam_ease=dict(half_s=0.25, floor=0.3)),
     "E": dict(seam_ease=dict(half_s=0.4, floor=0.1), seam_pulse=[0.14, 0.06], seam_accent=dict(gain=0.55, duck=0.45)),

@@ -11,14 +11,11 @@
  "depth_doublings": 18,
  "start_width": 0.002,
  "palette": "rainbow",
- "audio_style": "pulse",
+ "audio_style": "riser",
  "bpm": 120,
+ "audio_style_was": "pulse",
  "loop_hygiene": true,
  "out_dir": "out/loopC",
  "loopC_source": "specs/n503.json",
- "seam_ease": {
-  "half_s": 0.5,
-  "floor": 0.15
- },
- "loop_variant": "C"
+ "loop_variant": "N"
 }
