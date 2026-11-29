@@ -24,6 +24,9 @@ JOBS = {
     # n506 (sound worker, same day) already went out as plain asmr_glass, which is this slot's pick on Dec 1;
     # cr02c takes the slot-0 pick (bowl) that n506 did not use, so the day still has no repeat.
     "cr02c": dict(src=("loopC", "rendered/loopC/cr02.mp4"), ease="C", style="asmr_glass_bowl"),
+    # n503d: the unchanged n503 picture (loopc_run: no ease); compare_picture n503d:n503 worst gap 0.0001.
+    # Coordinator 2026-11-28: give it glass, Jayce's ear beats keeping the noise-floor pair exact.
+    "n503d": dict(src=("loopC", "rendered/loopC/n503d.mp4"), ease="none", meta="n503"),
     "fv03c": dict(src=("loopC", "rendered/loopC/fv03.mp4"), ease="C"),
     "cr03c": dict(src=("loopC", "rendered/loopC/cr03s.mp4"), ease="C"),
     "z111c": dict(src=("loopC", "rendered/loopC/z111.mp4"), ease="C", meta="z111"),
