@@ -139,3 +139,5 @@ So the result cannot be argued with later:
 ## 2026-11-28 night: riser only
 
 n503 went public at 6:30 PM with the `pulse` sound. Jayce: "the current video you are posting has a really weird audio enough of these". Second sound complaint in a day (arp first). Riser is the only style with a track record, so `pulse`, `pad` and `sfx` are banned in `render/zoom.py` and every scheduled video moves to riser with the same picture, same slot, old copy private. n503d (exact duplicate of n503) moves to riser too: Jayce's ear beats the noise-floor pair. beat_drop (bd02, bd03) is music by design and is held for Jayce to decide. n503 itself is public and stays as it is.
+
+Later the same night, Jayce: "i really fucking hate the metronome sound effect the pulse audios all suck, the sounds should be 'satisfying' like asmr". So riser is the floor, not the goal. An `asmr` worker is building five original synthesized satisfying styles (sand, glass, bubbles, rain, velvet; no samples, no beat grid) as demos on real videos for Jayce to pick by ear. Loop C renders continue with riser; the chosen sound goes on afterwards as an audio-only swap (picture stream copied).
