@@ -1,0 +1,2 @@
+id,new_id,source,bytes,duration,audio_check,same_picture
+n506,n506g,"re-render of specs/n506.json (no source mp4 found; loop=plain so the path is fixed), video stream copied from that render",10606566,7.0,"pass: asmr_glass rate 0.3065 pitch 0; -14.0 LUFS, true peak -2.0 dBTP; audio 7.0 s = video 7.0 s (336000 samples at 48 kHz); md5 6b12be50bb3884245419afa1cceef55f","yes: frame hashes match the re-render; compare_picture worst gap hook_saturation 0.002 vs n506 features"
