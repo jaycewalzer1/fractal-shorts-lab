@@ -83,6 +83,17 @@ def warp_phase(u, spec, nf):
     return float(cum[i] + (cum[i + 1] - cum[i]) * (pos - i))
 
 
+def keyframe_maxiter(g, k, nk, m_end, default):
+    """Iteration cap for keyframe k. zoom.keyframes ramps 500 -> m_end. For an exact loop whose opening needs more
+    than 500 iterations (sd01, the Julia dendrite at width 1e-4) the first keyframes come out mostly black, so frame 0
+    is a small picture on black and the wrap jumps (seam step 8x). exact_full_iter: start at m_end and add the m*p
+    iterations the zoom adds, so every keyframe resolves the same detail and the loop closes."""
+    if g.get("full_iter") and g.get("exact"):
+        ex = g["exact"]
+        return int(m_end + ex["m"] * ex["p"] * k / (nk - 1))
+    return default
+
+
 def periodic_seg(seg, spec):
     """zoom.render spends less time on mostly-black keyframe segments (seg = time weight per segment, the
     zoom speed is 1/seg). Speed is then a step function that can differ a lot between the last and the first

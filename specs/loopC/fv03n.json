@@ -1,0 +1,23 @@
+{
+ "saturation": 1.0,
+ "hue_shift": 0.0,
+ "pitch_semitones": 0,
+ "spin_turns": 0,
+ "id": "fv03n",
+ "set": "newton",
+ "region": "newton_origin",
+ "loop": "exact",
+ "depth_doublings": 18,
+ "start_width": 0.002,
+ "palette": "neon",
+ "duration_s": 9.0,
+ "audio_style": "pulse",
+ "loop_hygiene": true,
+ "out_dir": "out/loopC",
+ "loopC_source": "specs/v/fv03n.json",
+ "seam_ease": {
+  "half_s": 0.5,
+  "floor": 0.15
+ },
+ "loop_variant": "C"
+}

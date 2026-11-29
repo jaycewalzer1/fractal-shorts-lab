@@ -11,6 +11,7 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 import loopc_spec
 
 PY = sys.executable
+FULL_ITER = {"sd01r"}   # scheduled sd01 opened on a small picture on black (keyframe cap 500); seam step 8.4x
 RISER = "riser"
 # id -> (kind, details). kind zoom: (source spec id, audio override). race/versus: raws + labels. spot: raw + args.
 JOBS = {
@@ -48,6 +49,9 @@ def raw(rid, src, audio=None):
     if os.path.exists(f"out/loopC/{rid}.mp4") and os.path.exists(f"out/loopC/{rid}.json"):
         return
     s = loopc_spec.build(rid, "C", src_id=src, audio_style=audio)
+    if rid in FULL_ITER:          # exact loop whose first keyframes came out black (see loop.keyframe_maxiter)
+        s["exact_full_iter"] = True
+        json.dump(s, open(f"specs/loopC/{rid}.json", "w"), indent=1)
     sh(PY, "render/zoom.py", f"specs/loopC/{rid}.json")
 
 

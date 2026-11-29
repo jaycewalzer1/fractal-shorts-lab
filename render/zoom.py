@@ -454,7 +454,7 @@ def geometry(spec):
         D = -L.real / math.log(2)
         cycles = spec.get("color_cycles") or max(1, round(m * p * 0.035))
         return dict(kind=kind, C0=c0, W0=spec.get("start_width", 2e-3), jc=jc, nuc=c0, P=c0, L=L, D=D, period=p,
-                    nk=math.ceil(D) + 1, exact=dict(m=m, p=p, k=k, lam=[lam.real, lam.imag], density=cycles / (m * p),
+                    nk=math.ceil(D) + 1, full_iter=bool(spec.get("exact_full_iter")), exact=dict(m=m, p=p, k=k, lam=[lam.real, lam.imag], density=cycles / (m * p),
                                                     maxiter=int(600 + 4 * (k + math.log(1e3 / spec.get("start_width", 2e-3) * 2 ** D) / math.log(abs(lam)) * p))))
     if spec.get("loop") == "plain":
         # straight zoom from the full set to a chosen spot, no loop matching
@@ -501,7 +501,7 @@ def keyframes(g, only=None):
         sk = cmath.exp(L * k / (nk - 1))
         ck = P + (C0 - P) * sk
         u = u0 * sk
-        mi = int(500 + (m_end - 500) * k / (nk - 1))
+        mi = seamloop.keyframe_maxiter(g, k, nk, m_end, int(500 + (m_end - 500) * k / (nk - 1)))
         out.append(escape(ck.real, ck.imag, u.real, u.imag, KW, KH, mi, KINDS[g["kind"]], g["jc"].real, g["jc"].imag))
     return out
 
