@@ -28,6 +28,10 @@ JOBS = {
     "sd01": ("spot", "sd01", ["760", "560", "gray"]), "sd02": ("spot", "sd02", ["820", "1250"]),
     "sd03": ("spot", "sd03", ["360", "1095"]),
     "tx01": ("text", "s405"),
+    "jm01": ("extras", "julia_morph", "C"), "mj01": ("extras", "mandel_julia_map", "C"),
+    "mb01": ("extras", "multibrot_morph", None),   # d = 4 - 2cos(2 pi u): its speed is already 0 at the seam
+    # spin concepts: (source spec of the raw, seam strategy, raw id)
+    "sp02": ("spin", "y302", "E", "y302E"), "sp04": ("spin", "n507a", "E", "n507aE"), "sp05a": ("spin", "s403a", "B", "s403aB"),
 }
 # the old features row a re-render is compared against (the scheduled upload's measured features)
 OLD = {"n503d": "n503d", "y302d": "y302d", "cr03s": "cr03", "fv02a": "fv02", "n501a": "n501", "y303da": "y303d",
@@ -75,6 +79,44 @@ def run(vid):
         extras.BOLD = post.BOLD          # the DejaVu Bold the original was drawn with (Linux path does not exist here)
         extras.text_hook(f"loopC/{vid}", src=f"loopC/{j[1]}")
         out, meta = f"out/hq/loopC/{vid}.mp4", f"out/loopC/{j[1]}.json"
+    elif kind == "spin":
+        # spin concept on a raw re-rendered with its seam strategy; post.py build draws the overlays exactly as
+        # in specs/<id>.json. Its writer fades the audio 30 ms at both ends, which is a dip at every wrap, so the
+        # bed is rebuilt as a seamless loop of the built length (same style, the raw's accent) and remuxed.
+        _, src, ease, raw_id = j
+        sys.path.insert(0, os.path.join(ROOT, "render"))
+        import loop
+        if not (os.path.exists(f"out/loopC/{raw_id}.mp4") and os.path.exists(f"out/loopC/{raw_id}.json")):
+            loopc_spec.build(raw_id, ease, src_id=src)
+            sh(PY, "render/zoom.py", f"specs/loopC/{raw_id}.json")
+        sp = json.load(open(f"specs/{vid}.json"))
+        sp["raw"] = f"out/loopC/{raw_id}.mp4"
+        sp["overlays"] = [o for o in sp["overlays"] if o["mode"] != "audio"]     # the raw already has the riser bed
+        json.dump(sp, open(f"specs/loopC/{vid}.json", "w"), indent=1)
+        sh(PY, "render/post.py", "build", f"specs/loopC/{vid}.json")
+        rs = json.load(open(f"specs/loopC/{raw_id}.json")); rm = json.load(open(f"out/loopC/{raw_id}.json"))
+        nb = int(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-count_packets", "-show_entries",
+                                 "stream=nb_read_packets", "-of", "csv=p=0", f"out/hq/{vid}.mp4"], capture_output=True, text=True).stdout)
+        reps = max(1, round(nb / rm["n_frames"]))
+        wav = f"out/loopC/{vid}_bed.wav"
+        loop.make_loop_audio(wav, rs, nb, rm["depth_doublings_actual"] * reps / (nb / 30) / 3.5)
+        out = f"out/hq/loopC/{vid}.mp4"
+        sh("ffmpeg", "-y", "-loglevel", "error", "-i", f"out/hq/{vid}.mp4", "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+           "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-movflags", "+faststart", out)
+        meta = f"out/loopC/{raw_id}.json"
+        old = src
+    elif kind == "extras":
+        sys.path.insert(0, os.path.join(ROOT, "render"))
+        import extras, post, loop, math
+        extras.BOLD, extras.MONO = post.BOLD, post.MONO   # DejaVu, as the originals were drawn
+        extras.LOOP_SPEC = dict(loop_hygiene=True, **({"seam_ease": loopc_spec.EASES[j[2]]["seam_ease"]} if j[2] else {}))
+        getattr(extras, j[1])(f"loopC/{vid}")
+        out = f"out/hq/loopC/{vid}.mp4"
+        n = int(round(json.load(open(f"out/loopC/{vid}.json"))["duration_s"] * 30))
+        spec = dict(extras.LOOP_SPEC, duration_s=n / 30)
+        x = [loop.warp_phase(f / n, spec, n) for f in range(n)]        # the morph parameter's progress per frame
+        meta = f"out/loopC/{vid}_phase.json"
+        json.dump({"depth_doublings_actual": 1.0, "frame_zoom_log10": [v * math.log10(2) for v in x]}, open(meta, "w"))
     sh(PY, "tools/loopc_finish.py", vid, out, meta, old, f"source {j[1]}")
     print("FINISHED", vid, flush=True)
 

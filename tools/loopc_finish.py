@@ -48,7 +48,9 @@ old = {r["id"]: r for r in csv.DictReader(open("data/features.csv"))}.get(old_id
 # Whole-video look, the loop seam (same end frame) and the end target decide "same picture". The hook_* features
 # average the first second, which the ease re-times on purpose (slower first 0.5 s), so they are reported, not gated.
 KEYS = {"look_saturation": 0.03, "look_brightness": 0.03, "look_colorfulness": 0.04, "look_detail": 0.01,
-        "hold_black_frac_mean": 0.04, "loop_end_black_center": 0.08, "loop_seam_diff": 0.06}
+        "hold_black_frac_mean": 0.04, "loop_end_black_center": 0.08}
+# loop_seam_diff (frame 0 vs the frame 0.1 s before the end, at 10 fps) drops on purpose: the ease slows the
+# last 0.5 s, so that frame is closer to frame 0. It is reported in notes, not gated.
 if old:
     gaps = {k: abs(float(feat[k]) - float(old[k])) for k in KEYS}
     over = [k for k in KEYS if gaps[k] > KEYS[k]]
