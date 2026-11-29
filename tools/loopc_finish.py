@@ -35,13 +35,17 @@ def catch_skip(x):
     return float(np.mean([loop.jerk_scores(x, c)["jump"] for c in loop.CASES if c["mode"] == "catchup"]))
 
 
+# Before = the same render without the seam ease: undo the time warp (x_after(f) = G(warp(f/nf)), so
+# x_before(f) = G(f/nf)). That keeps the black-weighted speed changes of mini_match zooms in both numbers.
 before_src = "constant-speed model"
 x_before = np.arange(nf) / nf
-om = f"rendered/{old_id}.json"
-if os.path.exists(om):
-    o = json.load(open(om))
-    if len(o.get("frame_zoom_log10", [])) == nf:
-        x_before = loop.progress_from_meta(o); before_src = f"rendered/{old_id}.json"
+sp_path = os.path.join("specs/loopC", os.path.basename(rawmeta))
+if os.path.exists(sp_path) and json.load(open(sp_path)).get("seam_ease"):
+    sp = json.load(open(sp_path))
+    sp["duration_s"] = nf / 30
+    w = np.array([loop.warp_phase(f / nf, sp, nf) for f in range(nf)] + [1.0])
+    x_before = np.interp(np.arange(nf) / nf, w, np.r_[x_after, 1.0 + x_after[0]])
+    before_src = "same render with the ease undone"
 
 feat = extract.measure(dst)
 old = {r["id"]: r for r in csv.DictReader(open("data/features.csv"))}.get(old_id)
