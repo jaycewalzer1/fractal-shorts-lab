@@ -30,3 +30,4 @@ gw03a,2026-12-08,rendered/glass/gw03ag.mp4,"local out/out/hq/gw03a.mp4; md5 9893
 s402,2026-12-07,rendered/glass/s402g.mp4,"origin/w/loopC rendered/loopC/s402.mp4; style set by hand (asmr_glass_kalimba), glass_variant pick was asmr_glass_tuned",asmr_glass_kalimba,22657,C,0.989,-14.1,-2.0,228,364800,True,0.176
 fv02a,2026-12-07,rendered/glass/fv02ag.mp4,"origin/w/loopC rendered/loopC/fv02a.mp4; style set by hand (asmr_glass_tuned), glass_variant pick was asmr_glass_tuned",asmr_glass_tuned,3060,C,0.635,-14.2,-2.0,270,432000,True,0.588
 sp14b,2026-12-02,rendered/final/sp14b.mp4,w/deep out/deep/sp14b.mp4,asmr_glass_harmonica,45025,none,1.0,-13.9,-2.5,390,624000,True,0.541
+sp14c,2026-12-03,rendered/final/sp14c.mp4,w/deep out/deep/sp14c.mp4,asmr_glass_tuned,92984,none,1.0,-14.0,-2.0,390,624000,True,0.068
