@@ -156,9 +156,9 @@ When the first finished video of each concept passes `qa`:
 
 ## 8. Scheduling (lead only, after approval)
 
-- 41 kept + up to 24 new. Run three a day (9:30 AM, 3:30 PM, 6:30 PM PT) from the first open day. Three a day is a judgement call between the current four and the external evidence against volume. If Jayce says a different number, use his.
-- A spin never shares a day with its twin. No two videos of the same `spin` on the same day, or the same slot on consecutive days. fp01-03 at least three days apart. sp14 episodes on consecutive days, same slot.
-- Spread `spin`, `view_mode` and `caption_kind` across the three slots (PLAYBOOK experiment rule 2). Print the slot-by-feature table before scheduling and fix any slot that owns a feature.
+- 41 kept + up to 24 new. Run **five a day** (9:30 AM, 12:30 PM, 3:30 PM, 6:30 PM, 9:00 PM PT) from the first open day. Jayce set this on Nov 28, up from four. It cuts against the external evidence on volume, so section 9 carries a cadence check. The 9:00 PM slot is new: log it as slot `Z4`.
+- A spin never shares a day with its twin. No two videos of the same `spin` on the same day, or the same slot on consecutive days. No more than two plain zooms on any one day, so a day never reads as five of the same video. fp01-03 at least three days apart. sp14 episodes on consecutive days, same slot.
+- Spread `spin`, `view_mode` and `caption_kind` across the five slots (PLAYBOOK experiment rule 2). Print the slot-by-feature table before scheduling and fix any slot that owns a feature.
 - Upload with the chunked full-quality route in `tools/studio_scrape.md`. Confirm each upload shows HD in Studio.
 - After scheduling: update `data/videos.csv`, rebuild `queue.md`, commit, push.
 
@@ -168,6 +168,7 @@ Write this into `notes/journal.md` before the first spin posts, so the result ca
 - A spin "works" if, at 48 hours, it beats its plain twin by more than the noise floor from `model/pairs.py` on views, in at least 5 of the first 8 twin pairs.
 - If spins lose or tie in 5 of 8, the external pattern did not transfer and round 2 goes back to plain zooms with better titles.
 - fp01 is judged against the channel median at 48 hours, since it has no twin. One video proves nothing either way. It earns fp02 and fp03 their slots only if it clears the median.
+- Cadence check, because five a day is the opposite of what the external channel's numbers suggest: take the median 48-hour views of the two-a-day videos (Nov 24 to 27) as the baseline. After the first 15 videos posted at five a day have a 48-hour number, compare medians. If five-a-day is under half the baseline, drop to three a day and say so to Jayce. If total views per day are higher at five even with a lower per-video median, keep five. Either way write the two numbers in the journal.
 - Comments per 1,000 views is tracked next to views for every video with `ask_location` of `title` or `screen`. That is the check on the comment finding.
 
 ## 10. Final report to Jayce
