@@ -11,6 +11,9 @@ import numpy as np
 import numba as nb
 from PIL import Image
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import loop as seamloop   # render/loop.py: loop hygiene, seam ease/pulse/accent
+
 # HQ=1 (default): 1080x1920 output from 1620x2880 keyframes. HQ=0: the old 720x1280 from 1080x1920.
 HQ = os.environ.get("HQ", "1") == "1"
 KW, KH = (1620, 2880) if HQ else (1080, 1920)   # keyframe size
@@ -354,7 +357,7 @@ def colorize(nu, lut, density, phase, linear=False, newton=False):
 
 
 # ---------- audio ----------
-def make_audio(path, dur, semitones=0.0, rate=1.0, style="riser", bpm=120, sr=44100):
+def make_audio(path, dur, semitones=0.0, rate=1.0, style="riser", bpm=120, sr=44100, fade=True):
     """Original synth audio, written so it loops exactly with the picture.
     styles: riser (endless rising Shepard tone), pad (slow ambient chord), pulse (kick + bass),
             arp (fast arpeggio), sfx (whoosh that builds to an impact right at the loop point).
@@ -406,8 +409,9 @@ def make_audio(path, dur, semitones=0.0, rate=1.0, style="riser", bpm=120, sr=44
         hit = np.sin(2 * np.pi * 45 * t * np.exp(-3 * t)) * np.exp(-5 * t) * 1.5  # impact at the loop point (t=0)
         sig = whoosh + hit
     sig /= max(np.abs(sig).max(), 1e-9)
-    fade = int(0.01 * sr)
-    sig[:fade] *= np.linspace(0, 1, fade); sig[-fade:] *= np.linspace(1, 0, fade)
+    if fade:   # loops pass fade=False: a fade to silence at both ends is a click/dip at every wrap
+        fn = int(0.01 * sr)
+        sig[:fn] *= np.linspace(0, 1, fn); sig[-fn:] *= np.linspace(1, 0, fn)
     pcm = (sig * 0.7 * 32767).astype(np.int16)
     with wave.open(path, "w") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
@@ -521,15 +525,20 @@ def render(spec, g=None, nus=None, preview=False):
         sheet.save(f"{out_dir}/{vid}_preview.jpg", quality=85)
         print(vid, "preview", meta["zoom_factor"], meta["target_period"], round(time.time() - t0, 1), "s", flush=True)
         return meta
-    nf = int(dur * FPS)
+    nf = seamloop.n_frames(spec)
     wav = f"{out_dir}/{vid}.wav"
-    meta["audio_bpm"] = make_audio(wav, dur, spec.get("pitch_semitones", 0.0), D / dur / 3.5, spec.get("audio_style", "riser"), spec.get("bpm", 120))
+    if seamloop.hygiene(spec):
+        dur = nf / FPS
+        meta["audio_bpm"], meta["audio_wrap_jump"], meta["audio_samples"] = seamloop.make_loop_audio(wav, spec, nf, D / dur / 3.5)
+        meta.update(duration_s=round(dur, 4), n_frames=nf, audio_sr=seamloop.SR, loop_hygiene=True)
+    else:
+        meta["audio_bpm"] = make_audio(wav, dur, spec.get("pitch_semitones", 0.0), D / dur / 3.5, spec.get("audio_style", "riser"), spec.get("bpm", 120))
     meta["audio_style"] = spec.get("audio_style", "riser")
     meta["loop_type"] = "exact" if ex else ("mini_match" if kind != "julia" and spec.get("loop") != "plain" else "none")
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{OW}x{OH}",
                            "-r", str(FPS), "-i", "-", "-i", wav, "-c:v", "libx264", "-preset", "medium", "-crf", "16" if HQ else "22",
                            "-maxrate", "12M" if HQ else "6M", "-bufsize", "24M" if HQ else "12M",
-                           "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart",
+                           "-pix_fmt", "yuv420p", *seamloop.ffmpeg_audio_args(spec), "-movflags", "+faststart",
                            f"{out_dir}/{vid}.mp4"], stdin=subprocess.PIPE)
     off0 = (C0 - P) / u0
     # feathered mask so the sharper next keyframe covers the center of each frame
@@ -547,7 +556,7 @@ def render(spec, g=None, nus=None, preview=False):
 
     # spend less time on stretches where the frame is mostly the black interior
     black = np.array([float((nu < 0).mean()) for nu in nus])
-    seg = np.maximum(0.12, 1 - (black[:-1] + black[1:]) / 2) ** 1.5
+    seg = seamloop.periodic_seg(np.maximum(0.12, 1 - (black[:-1] + black[1:]) / 2) ** 1.5, spec)
     cum = np.concatenate([[0], np.cumsum(seg)])
     meta["black_frac_mean"] = round(float(black.mean()), 3)
     # optional beat sync: the zoom surges on every beat of a track at `beat_bpm`, and the duration is
@@ -556,7 +565,7 @@ def render(spec, g=None, nus=None, preview=False):
     amp = spec.get("beat_strength", 0.8)
     meta["frame_zoom_log10"] = []      # zoom factor of every frame, for on-screen counters
     for f in range(nf):
-        u = f / nf
+        u = seamloop.warp_phase(f / nf, spec, nf)
         if beats:
             u = u + amp * math.sin(2 * math.pi * beats * u) / (2 * math.pi * beats)
         tgt = u * cum[-1]
@@ -567,7 +576,7 @@ def render(spec, g=None, nus=None, preview=False):
         r2 = cmath.exp(L * (x - k - 1) / (nk - 1))
         fr = warp(kimgs[k], r, Image.BICUBIC)
         fr.paste(warp(kimgs[k + 1], r2, Image.BILINEAR), (0, 0), warp(mask_src, r2, Image.BILINEAR))
-        fr = fr.resize((OW, OH), Image.LANCZOS)
+        fr = seamloop.post_frame(fr.resize((OW, OH), Image.LANCZOS), f, nf, spec)
         ff.stdin.write(fr.tobytes())
         if f in (0, nf // 2, nf - 1):
             fr.save(f"{out_dir}/{vid}_f{f:03d}.jpg", quality=85)
