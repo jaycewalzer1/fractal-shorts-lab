@@ -1,0 +1,50 @@
+{
+ "id": "sp01",
+ "twin_of": "z102",
+ "twin_kind": "2am",
+ "ask_location": "title",
+ "raw": "z102",
+ "spin": "2am",
+ "title": "one more zoom then bed (it's 2am)",
+ "caption": "one more zoom then bed",
+ "caption_kind": "relatable",
+ "hud": "clock",
+ "payoff_end": "yes",
+ "view_mode": "zoom_2d",
+ "payoff": "clock flips to 6:00 AM and the frame warms to a sunrise; alarm cue",
+ "overlays": [
+  {
+   "mode": "lift",
+   "seconds": 1.0,
+   "fade": 0.6,
+   "tint": [
+    30,
+    34,
+    80
+   ]
+  },
+  {
+   "mode": "tail",
+   "hold": 2.0,
+   "push": 0.03
+  },
+  {
+   "mode": "warm",
+   "start": 6.6,
+   "ramp": 1.4
+  },
+  {
+   "mode": "clock",
+   "start": "2:07",
+   "end": "5:58",
+   "until": 7.0,
+   "flip": "6:00",
+   "flip_at": 7.4
+  },
+  {
+   "mode": "caption",
+   "text": "one more zoom then bed"
+  }
+ ],
+ "note": "built by render/post.py build specs/sp01.json on the raw zoom of its twin; cue sounds not mixed (see out/hq/sp01.cues.json)"
+}

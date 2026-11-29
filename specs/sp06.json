@@ -1,0 +1,29 @@
+{
+ "id": "sp06",
+ "twin_of": "n501",
+ "twin_kind": "fake",
+ "ask_location": "screen",
+ "raw": "n501",
+ "spin": "fake",
+ "title": "one of these is fake. wrong answers only",
+ "caption": "one of these is fake",
+ "caption_kind": "question",
+ "hud": "none",
+ "payoff_end": "yes",
+ "view_mode": "split",
+ "payoff": "red X lands on the fake (bottom, z^3.03 + c) at 7.8 s",
+ "overlays": [
+  {
+   "mode": "split",
+   "b": "n501f",
+   "layout": "stack",
+   "fake": "b",
+   "x_at": 7.8
+  },
+  {
+   "mode": "caption",
+   "text": "one of these is fake"
+  }
+ ],
+ "note": "built by render/post.py build specs/sp06.json on the raw zoom of its twin; cue sounds not mixed (see out/hq/sp06.cues.json)"
+}

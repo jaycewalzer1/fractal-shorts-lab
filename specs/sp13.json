@@ -1,0 +1,36 @@
+{
+ "id": "sp13",
+ "twin_of": "h04",
+ "twin_kind": "stopwatch",
+ "ask_location": "title",
+ "raw": "h04r",
+ "spin": "stopwatch",
+ "title": "mandelbrot zoom in 9 seconds (count it)",
+ "caption": "count it",
+ "caption_kind": "label",
+ "hud": "stopwatch",
+ "payoff_end": "yes",
+ "view_mode": "zoom_2d",
+ "payoff": "zoom counter lands on the final number and turns gold",
+ "overlays": [
+  {
+   "mode": "lift",
+   "seconds": 1.0,
+   "fade": 0.6,
+   "tint": [
+    30,
+    34,
+    80
+   ]
+  },
+  {
+   "mode": "stopwatch",
+   "to": 9.0
+  },
+  {
+   "mode": "caption",
+   "text": "count it"
+  }
+ ],
+ "note": "built by render/post.py build specs/sp13.json on the raw zoom of its twin; cue sounds not mixed (see out/hq/sp13.cues.json); h04's own file is not on disk and h04 has no spec, so the raw is h04r, a rebuild from h04's logged knobs"
+}

@@ -1,0 +1,40 @@
+{
+ "id": "sp04",
+ "twin_of": "n507",
+ "twin_kind": "battery",
+ "ask_location": "title",
+ "raw": "n507",
+ "spin": "battery",
+ "title": "this zoom costs 14% battery per second",
+ "caption": "zooming in drains your battery",
+ "caption_kind": "relatable",
+ "hud": "battery",
+ "payoff_end": "yes",
+ "view_mode": "zoom_2d",
+ "payoff": "low power mode toast, frame dims, loops back to 100%",
+ "overlays": [
+  {
+   "mode": "lift",
+   "seconds": 1.0,
+   "fade": 0.6,
+   "tint": [
+    40,
+    30,
+    70
+   ]
+  },
+  {
+   "mode": "lowpower",
+   "hold": 2.0
+  },
+  {
+   "mode": "battery",
+   "pos": "bl"
+  },
+  {
+   "mode": "caption",
+   "text": "zooming in drains your battery"
+  }
+ ],
+ "note": "built by render/post.py build specs/sp04.json on the raw zoom of its twin; cue sounds not mixed (see out/hq/sp04.cues.json)"
+}
