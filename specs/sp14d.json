@@ -1,0 +1,32 @@
+{
+ "id": "sp14d",
+ "spin": "day_series",
+ "path_spec": "specs/sp14_path.json",
+ "renderer": "render/deep.py",
+ "day": 4,
+ "x_start": 149.486764,
+ "x_end": "end",
+ "depth_start_log10": 45,
+ "depth_end_log10": "end",
+ "duration_s": 12.5,
+ "caption": "day 4. hit the bottom",
+ "title": "day 4: i finally hit the bottom",
+ "set": "mandelbrot",
+ "palette": "deep_sky",
+ "audio_style": "asmr_glass_bowl",
+ "note": "episode 4 of 4 on one shared deep path; first frame = previous episode's last frame; overlay is the deep.py stand-in until render/post.py has counter/end-card modes; last episode: payoff end card instead of tomorrow (lead, 2026-11-29), card below the mini set; audio swapped to the glass family with tools/glass_swap.py --day 2026-12-04",
+ "end_card": [
+  "the bottom is",
+  "the whole set again"
+ ],
+ "audio_seed": 23060,
+ "description": "the mini set at 10^59. same shape as where day 1 started.",
+ "hashtags": "#mandelbrot #fractal #shorts",
+ "twin_of": "",
+ "view_mode": "zoom_2d",
+ "caption_kind": "relatable",
+ "hud": "depth",
+ "payoff_end": "yes",
+ "ask_location": "none",
+ "final_file": "rendered/final/sp14d.mp4"
+}
