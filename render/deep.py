@@ -206,7 +206,7 @@ def build_bla(Zr, Zi, dcmax, eps):
 
 
 @nb.njit(cache=True, fastmath=True)
-def esc_bla(Zr, Zi, A, B, R2, offs, cnt, cx, cy, maxiter):
+def esc_bla(Zr, Zi, A, B, R2, offs, cnt, cx, cy, maxiter, ptol2=0.0):
     """esc1 plus skips: before each step, take the longest table entry that starts at this reference index
     and is valid for the current |dz|. Also carries the derivative D = dz/dc (D -> 2 z D + 1 per step,
     D -> A D + B per skip) for a distance estimate. Returns (smooth count, distance to the set); (-1, 0)
@@ -220,6 +220,10 @@ def esc_bla(Zr, Zi, A, B, R2, offs, cnt, cx, cy, maxiter):
     m = 0
     n = 0
     dc = complex(cx, cy)
+    # periodicity check (Brent): an orbit that comes back to within sqrt(ptol2) of a saved point is
+    # inside an attracting cycle. Only used on wide frames (ptol2 > 0), where z = Z + dz in float64 is
+    # precise enough; it stops real bulbs from each costing the whole iteration budget.
+    sx, sy, chk, lam = 1e9, 1e9, 8, 0
     while n < maxiter:
         skipped = False
         if m >= 1:
@@ -273,15 +277,23 @@ def esc_bla(Zr, Zi, A, B, R2, offs, cnt, cx, cy, maxiter):
             r = math.sqrt(r2)
             de = r * math.log(r) / max(math.sqrt(Dx * Dx + Dy * Dy), 1e-300)
             return nu, de
+        if ptol2 > 0.0:
+            if (zx - sx) ** 2 + (zy - sy) ** 2 < ptol2:
+                return -1.0, 0.0
+            lam += 1
+            if lam >= chk:
+                sx, sy, lam, chk = zx, zy, 0, chk * 2
         if r2 < dx * dx + dy * dy or m == nref - 1:
             dx = zx
             dy = zy
             m = 0
-    return -1.0, 0.0
+    # out of budget: on wide frames real interiors were caught above, so this is a slow edge pixel (-2,
+    # drawn in the edge colour); on deep frames it is treated as interior (-1, black)
+    return (-2.0 if ptol2 > 0.0 else -1.0), 0.0
 
 
 @nb.njit(parallel=True, cache=True, fastmath=True)
-def pert_bla(Zr, Zi, A, B, R2, offs, cnt, dcx, dcy, ux, uy, W, H, maxiter, nre, nim, shallow):
+def pert_bla(Zr, Zi, A, B, R2, offs, cnt, dcx, dcy, ux, uy, W, H, maxiter, nre, nim, shallow, ptol2):
     """Escape counts and distance estimates in pixels (distance / |u|) for a W x H frame."""
     out = np.empty((H, W), np.float32)
     dist = np.zeros((H, W), np.float32)
@@ -299,7 +311,7 @@ def pert_bla(Zr, Zi, A, B, R2, offs, cnt, dcx, dcy, ux, uy, W, H, maxiter, nre, 
                 if q * (q + (x - 0.25)) < 0.25 * y * y or (x + 1.0) ** 2 + y * y < 0.0625:
                     out[j, i] = -1.0
                     continue
-            nu, de = esc_bla(Zr, Zi, A, B, R2, offs, cnt, dcx + a * ux - b * uy, dcy + a * uy + b * ux, maxiter)
+            nu, de = esc_bla(Zr, Zi, A, B, R2, offs, cnt, dcx + a * ux - b * uy, dcy + a * uy + b * ux, maxiter, ptol2)
             out[j, i] = nu
             dist[j, i] = min(de / upx, 1e6)
     return out, dist
@@ -311,7 +323,7 @@ def render_nu(Zr, Zi, dcen, u, W, H, maxiter, nuc=0j, eps=2.0 ** -53):
     dcmax = abs(dcen) + abs(u) * math.hypot(W, H) / 2
     A, B, R2, offs, cnt = build_bla(Zr, Zi, dcmax, eps)
     return pert_bla(Zr, Zi, A, B, R2, offs, cnt, dcen.real, dcen.imag, u.real, u.imag, W, H, maxiter,
-                    nuc.real, nuc.imag, abs(u) * W > 1e-9)
+                    nuc.real, nuc.imag, abs(u) * W > 1e-9, (1e-4 * abs(u)) ** 2 if abs(u) > 1e-11 else 0.0)
 
 
 # ---------- the path ----------
@@ -395,7 +407,9 @@ class Path:
             big = int(5000 + 1500 * d) if d < 5 else int(50 * self.p + 20000)
             nu, _ = render_nu(self.Zr, self.Zi, dcen, u * (KW / 72), 72, 128, big, self.nuc64)
             e = nu[nu >= 0]
-            self._mi[key] = int(min(big, 1.5 * float(e.max()) + 2000)) if e.size else big
+            wide = abs(u) > 1e-11                               # periodicity check active at keyframe resolution
+            top = float(np.percentile(e, 99.5)) if wide and e.size else (float(e.max()) if e.size else 0.0)
+            self._mi[key] = int(min(big, 1.5 * top + 2000)) if e.size else big
         return self._mi[key]
 
     def keyframe(self, k, cache=True):
@@ -505,7 +519,7 @@ def steer(ps_path, dmax=10.0, step=0.125, lam=2.5, mu=0.1, n=60):
         u = (W0 / n) * S                       # n probe pixels per frame width
         w, h = 2 * n, int(round(2 * n * res))
         nu, _ = render_nu(path.Zr, path.Zi, 0j, u, w, h, path.maxiter(x), path.nuc64)
-        blk = (nu < 0).astype(np.float64)
+        blk = (nu == -1).astype(np.float64)
         ii = np.pad(blk.cumsum(0).cumsum(1), ((1, 0), (1, 0)))
         row = []
         for o in grid:
@@ -610,7 +624,8 @@ def colorize(nu, L, dens, phase, power=0.75, de=None, glow=1.5):
         # as clean bright lines and dense regions as soft light, instead of per-pixel colour noise
         t = np.sqrt(np.clip(de / glow, 0, 1))[..., None]
         img = (img * t + EDGE * (1 - t)).astype(np.uint8)
-    img[nu < 0] = 0
+    img[nu == -2] = EDGE.astype(np.uint8)
+    img[nu == -1] = 0
     return img
 
 
