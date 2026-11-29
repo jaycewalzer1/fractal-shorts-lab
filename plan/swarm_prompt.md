@@ -37,7 +37,7 @@ Every one of these is a hypothesis from one channel. The slate below is how we t
 ## 2. Hard rules
 
 1. **Nothing new goes public without Jayce.** For every new concept, render one finished video, then stop and show him (section 7). Schedule a new concept only after he says yes to it. Videos already scheduled and marked `keep` stay as they are.
-2. **Never delete a video on YouTube.** Cut videos that are already uploaded are set to Private and unscheduled, and their row gets `status = pulled_private`. Cut videos never uploaded get `status = cut`. Keep every spec and row.
+2. **Never delete a video on YouTube without Jayce asking.** (2026-11-29: he had all 157 unscheduled Private Shorts deleted forever; ids in plan/studio_deleted_2026-11-29.txt.) Cut videos that are already uploaded are set to Private and unscheduled, and their row gets `status = pulled_private`. Cut videos never uploaded get `status = cut`. Keep every spec and row.
 3. **Only YouTube Studio through the browser tools, as the existing recipe in `tools/` does.** No API keys, no tokens, no scripts against YouTube. If Studio shows a login, 2FA, a CAPTCHA or a permission prompt, stop and tell Jayce.
 4. **Original material only.**
    - No footage, frames, audio, titles or thumbnails taken from other creators. Their ideas are fair game as formats. Their wording and their look are not.

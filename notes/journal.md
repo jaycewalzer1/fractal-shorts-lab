@@ -164,3 +164,7 @@ Jayce on the round 2 review (r2_01-r2_11, flat 2D zoom plus relatable overlays, 
 ## 2026-11-29 round 3 arena v1 rejected: no fractal zoom
 
 Jayce on r3_01-03 (first-person arena in a voxel meadow around a gold Menger sponge): "no none of those are very good, i mean they dont really have the fractal zooming motif that we are looking for at all." Lesson: the theme wraps the zoom, never replaces it. The continuous self-similar zoom is the channel's core motif; a 3D game scene with a fractal prop in it is not enough. Round 3 v2: every concept is an endless self-similar zoom (Menger scale period 3 gives exact loops) themed as arena-inside-the-arena, crate-inside-the-crate, a mined block that holds a whole world, endless cave shaft.
+
+## 2026-11-29 Studio cleanup: 157 private Shorts deleted forever
+
+At Jayce's request ("delete those 150 and those 7") every unscheduled Private Short was deleted forever: 150 fractal copies (replaced by 1080p/glass versions, pulled, cut, loop tests) and 7 non-fractal private uploads. Rows kept in data/videos.csv with status deleted; ids in plan/studio_deleted_2026-11-29.txt. Studio after: 79 Shorts, 22 public, 57 scheduled, 0 unscheduled private. Hard rule 2 now reads "never delete without Jayce asking".
