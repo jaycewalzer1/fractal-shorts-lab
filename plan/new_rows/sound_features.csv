@@ -1,0 +1,2 @@
+id,dur_s,hook_black_frac,hook_saturation,hook_brightness,hook_motion,hook_detail,hold_black_frac_mean,hold_worst_black_second,hold_motion_mean,hold_motion_cv,hold_color_change,loop_seam_diff,loop_end_black_center,loops_in_typical_attention,look_saturation,look_brightness,look_colorfulness,look_detail,audio_rms,audio_onsets_per_s,audio_dynamics,audio_centroid_hz
+sp09a,12.0,0.0,0.47,0.655,0.0001,0.0594,0.0,0.0,0.0014,1.936,0.0003,0.005,0.0,1.17,0.468,0.656,0.325,0.0617,0.075,0.33,2.19,473.0

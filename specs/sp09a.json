@@ -1,0 +1,17 @@
+{
+ "id": "sp09a",
+ "format": "orbit_sound",
+ "spin": "sound",
+ "set": "mandelbrot",
+ "region": "cardioid_to_period3_bulb_to_outside",
+ "duration_s": 12,
+ "phrase_iterates": 45,
+ "path_note": "[t_s, re, im]. Calm fixed point in the main cardioid, across the cardioid edge into the period-3 bulb (three-note riff), then out past the bulb's top edge at about 10.3 s, where every phrase escapes and breaks up.",
+ "path": [[0.0, -0.18, 0.06], [3.0, -0.12, 0.30], [6.0, -0.10, 0.62], [7.5, -0.122, 0.745], [9.0, -0.124, 0.76], [10.5, -0.125, 0.90], [12.0, -0.10, 1.08]],
+ "view": {"center": [-0.55, 0.15], "width": 3.3, "center_px_y": 1000},
+ "color_density": 0.22,
+ "caption_lines": ["this is what the", "mandelbrot set", "sounds like"],
+ "audio_style": "orbit_sonify",
+ "peak_db": -2.0,
+ "seed": 9
+}
