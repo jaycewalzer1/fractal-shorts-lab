@@ -1,0 +1,434 @@
+{
+ "renderer": "march",
+ "scene": "voxel",
+ "view_mode": "first_person_3d",
+ "render_res": [
+  720,
+  1280
+ ],
+ "supersample": 2,
+ "out_dir": "out/r3",
+ "audio_style": "r3",
+ "payoff_end": "yes",
+ "ask_location": "title",
+ "fov_deg": 80,
+ "vignette": 0.18,
+ "grain": 0.01,
+ "bloom": 0.35,
+ "caption_y": 470,
+ "exposure": 0.8,
+ "saturation": 1.25,
+ "id": "r3_08",
+ "spin": "block_gate",
+ "series": "the gate",
+ "episode": 1,
+ "duration_s": 12,
+ "caption": "should i go in?",
+ "caption_kind": "question",
+ "hud": "day_bars",
+ "title": "would you step through? (it's a mandelbulb on the other side)",
+ "description": "day 4. found this in the middle of the island.",
+ "hashtags": "#fractal #survival #shorts",
+ "world_size": [
+  320,
+  128,
+  320
+ ],
+ "world": [
+  {
+   "op": "mandel_island",
+   "origin": [
+    16,
+    16
+   ],
+   "size": 288,
+   "center": [
+    -0.6,
+    0.0
+   ],
+   "width": 3.0,
+   "maxiter": 200,
+   "base_y": 30,
+   "height": 22,
+   "sea_y": 30,
+   "inside": "plateau",
+   "plateau": 3,
+   "iter_top": 40,
+   "edge_lo": 0.3
+  },
+  {
+   "op": "trees",
+   "region": [
+    20,
+    20,
+    300,
+    300
+   ],
+   "count": 140,
+   "seed": 7,
+   "keep_out": [
+    195,
+    159,
+    14
+   ]
+  },
+  {
+   "op": "menger",
+   "at": [
+    186,
+    34,
+    150
+   ],
+   "level": 2,
+   "scale": 2,
+   "mat": "gold"
+  },
+  {
+   "op": "fill",
+   "from": [
+    192,
+    40,
+    158
+   ],
+   "to": [
+    197,
+    45,
+    159
+   ],
+   "mat": "gate"
+  }
+ ],
+ "edits": [
+  {
+   "op": "carve",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    319,
+    127,
+    319
+   ],
+   "t": 10.25
+  },
+  {
+   "op": "fill",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    319,
+    8,
+    319
+   ],
+   "mat": "deep",
+   "t": 10.25
+  },
+  {
+   "op": "fill",
+   "from": [
+    0,
+    9,
+    0
+   ],
+   "to": [
+    319,
+    12,
+    319
+   ],
+   "mat": "lava",
+   "t": 10.25
+  },
+  {
+   "op": "bulb",
+   "center": [
+    160,
+    66,
+    150
+   ],
+   "radius": 58,
+   "mat": "deep",
+   "rim": 0.25,
+   "rim_mat": "ore",
+   "t": 10.25
+  },
+  {
+   "op": "fill",
+   "from": [
+    150,
+    12,
+    254
+   ],
+   "to": [
+    170,
+    59,
+    274
+   ],
+   "mat": "frame",
+   "t": 10.25
+  },
+  {
+   "op": "fill",
+   "from": [
+    156,
+    60,
+    262
+   ],
+   "to": [
+    164,
+    60,
+    270
+   ],
+   "mat": "gold",
+   "t": 10.25,
+   "relight": true
+  }
+ ],
+ "tmax": 700,
+ "sun_keys": [
+  [
+   0,
+   30,
+   120
+  ],
+  [
+   12,
+   30,
+   120
+  ]
+ ],
+ "fog_density": 0.0022,
+ "sky_tint": {
+  "from": 10.25,
+  "zenith": [
+   0.1,
+   0.03,
+   0.12
+  ],
+  "horizon": [
+   0.55,
+   0.16,
+   0.12
+  ],
+  "sun": [
+   1.2,
+   0.45,
+   0.25
+  ],
+  "ambient": 0.9,
+  "stars": 0.4,
+  "sun_dir": [
+   14,
+   200
+  ]
+ },
+ "white_keys": [
+  [
+   0,
+   0
+  ],
+  [
+   9.8,
+   0.0
+  ],
+  [
+   10.25,
+   0.95
+  ],
+  [
+   10.6,
+   0.0
+  ],
+  [
+   12,
+   0
+  ]
+ ],
+ "block_light": {
+  "strength": 2.0,
+  "color": [
+   1.0,
+   0.62,
+   0.35
+  ]
+ },
+ "particles": [
+  {
+   "kind": "float",
+   "origin": [
+    195,
+    43,
+    160
+   ],
+   "spread": [
+    8,
+    8,
+    4
+   ],
+   "count": 50,
+   "size": 0.06,
+   "color": [
+    0.5,
+    0.95,
+    1.0
+   ],
+   "bright": 3.0
+  },
+  {
+   "kind": "rise",
+   "origin": [
+    160,
+    13,
+    200
+   ],
+   "spread": [
+    140,
+    60,
+    100
+   ],
+   "count": 80,
+   "period": 6,
+   "size": 0.5,
+   "color": [
+    1.0,
+    0.45,
+    0.12
+   ],
+   "bright": 3.0
+  }
+ ],
+ "path": [
+  [
+   0.0,
+   195.0,
+   35.62,
+   184,
+   195.0,
+   43,
+   159
+  ],
+  [
+   5.0,
+   195.0,
+   41.62,
+   174,
+   195.0,
+   43,
+   159
+  ],
+  [
+   8.0,
+   195.0,
+   41.919999999999995,
+   168.5,
+   195.0,
+   43,
+   158
+  ],
+  [
+   10.25,
+   195.0,
+   41.62,
+   159.2,
+   195.0,
+   42.6,
+   150
+  ],
+  [
+   10.27,
+   160.0,
+   61.62,
+   262.0,
+   160.0,
+   66,
+   150.0
+  ],
+  [
+   12.0,
+   160.0,
+   61.62,
+   258.0,
+   160.0,
+   74,
+   150.0
+  ]
+ ],
+ "head_bob": {
+  "amp": 0.05,
+  "step_hz": 1.8,
+  "sway": 0.02,
+  "roll_deg": 0.5
+ },
+ "hud_items": [
+  {
+   "type": "day",
+   "day": 4,
+   "clock_keys": [
+    [
+     0,
+     790
+    ],
+    [
+     12,
+     793
+    ]
+   ]
+  },
+  {
+   "type": "bars",
+   "hp": [
+    [
+     0,
+     0.9
+    ],
+    [
+     12,
+     0.9
+    ]
+   ],
+   "food": [
+    [
+     0,
+     0.6
+    ],
+    [
+     12,
+     0.6
+    ]
+   ]
+  }
+ ],
+ "audio_bed": {
+  "wind": 0.4,
+  "glass": "asmr_glass_bowl",
+  "glass_gain": 0.6,
+  "seed": 28
+ },
+ "audio_cues": [
+  [
+   8.65,
+   "shimmer",
+   0.9
+  ],
+  [
+   10.25,
+   "hush",
+   1.0
+  ],
+  [
+   10.55,
+   "boom",
+   0.5
+  ]
+ ],
+ "cues": {
+  "through": 10.25
+ },
+ "reveal_at": 10.25,
+ "loop": false,
+ "audio_note": "wind bed + glass bowl; glassy shimmer and a hush going through, a far low rumble on the other side"
+}

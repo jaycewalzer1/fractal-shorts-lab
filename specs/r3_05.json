@@ -1,0 +1,283 @@
+{
+ "renderer": "march",
+ "scene": "voxel",
+ "view_mode": "first_person_3d",
+ "render_res": [
+  720,
+  1280
+ ],
+ "supersample": 2,
+ "out_dir": "out/r3",
+ "audio_style": "r3",
+ "payoff_end": "yes",
+ "ask_location": "title",
+ "fov_deg": 80,
+ "vignette": 0.18,
+ "grain": 0.01,
+ "bloom": 0.35,
+ "caption_y": 470,
+ "exposure": 0.95,
+ "saturation": 1.25,
+ "id": "r3_05",
+ "spin": "block_day1",
+ "series": "day n",
+ "episode": 1,
+ "duration_s": 12,
+ "caption": "day 1. sun's going down",
+ "caption_kind": "dread",
+ "hud": "day_bars",
+ "title": "day 1 in a world made of fractals. would you survive the night?",
+ "description": "the island is the mandelbrot set. the hut is mine.",
+ "hashtags": "#fractal #survival #shorts",
+ "world_size": [
+  320,
+  112,
+  320
+ ],
+ "world": [
+  {
+   "op": "mandel_island",
+   "origin": [
+    16,
+    16
+   ],
+   "size": 288,
+   "center": [
+    -0.6,
+    0.0
+   ],
+   "width": 3.0,
+   "maxiter": 200,
+   "base_y": 30,
+   "height": 22,
+   "sea_y": 30,
+   "inside": "plateau",
+   "plateau": 3,
+   "iter_top": 40,
+   "edge_lo": 0.3
+  },
+  {
+   "op": "trees",
+   "region": [
+    20,
+    20,
+    300,
+    300
+   ],
+   "count": 140,
+   "seed": 7,
+   "keep_out": [
+    198,
+    152,
+    9
+   ]
+  },
+  {
+   "op": "hut",
+   "at": [
+    196,
+    34,
+    150
+   ],
+   "w": 5,
+   "d": 5,
+   "h": 4,
+   "torches": [
+    [
+     -1,
+     0,
+     6
+    ],
+    [
+     5,
+     0,
+     6
+    ],
+    [
+     2,
+     0,
+     -1
+    ]
+   ]
+  },
+  {
+   "op": "torches",
+   "list": [
+    [
+     198,
+     34,
+     160
+    ],
+    [
+     205,
+     34,
+     153
+    ]
+   ]
+  }
+ ],
+ "edits": [
+  {
+   "t": 10.4,
+   "op": "outline",
+   "mat": "lamp",
+   "relight": true
+  }
+ ],
+ "sun_keys": [
+  [
+   0,
+   9,
+   268
+  ],
+  [
+   6,
+   2,
+   268
+  ],
+  [
+   9.5,
+   -6,
+   268
+  ],
+  [
+   12,
+   -12,
+   268
+  ]
+ ],
+ "fog_density": 0.0025,
+ "block_light": {
+  "strength": 1.9,
+  "color": [
+   1.0,
+   0.74,
+   0.42
+  ]
+ },
+ "particles": [
+  {
+   "kind": "float",
+   "origin": [
+    198,
+    36,
+    156
+   ],
+   "spread": [
+    20,
+    4,
+    20
+   ],
+   "count": 30,
+   "size": 0.05,
+   "color": [
+    1.0,
+    0.85,
+    0.4
+   ],
+   "bright": 2.5
+  }
+ ],
+ "path": [
+  [
+   0.0,
+   236.0,
+   39.62,
+   171.0,
+   198,
+   36,
+   152
+  ],
+  [
+   6.0,
+   232.0,
+   39.62,
+   170.2,
+   198,
+   36,
+   152
+  ],
+  [
+   9.5,
+   229.0,
+   35.62,
+   169.6,
+   186,
+   38,
+   150
+  ],
+  [
+   12.0,
+   228.0,
+   35.62,
+   169.5,
+   120,
+   44,
+   158
+  ]
+ ],
+ "head_bob": {
+  "amp": 0.05,
+  "step_hz": 1.6,
+  "sway": 0.02,
+  "roll_deg": 0.5
+ },
+ "hud_items": [
+  {
+   "type": "day",
+   "day": 1,
+   "clock_keys": [
+    [
+     0,
+     1120
+    ],
+    [
+     12,
+     1265
+    ]
+   ]
+  },
+  {
+   "type": "bars",
+   "hp": [
+    [
+     0,
+     1.0
+    ],
+    [
+     12,
+     1.0
+    ]
+   ],
+   "food": [
+    [
+     0,
+     0.7
+    ],
+    [
+     12,
+     0.55
+    ]
+   ]
+  }
+ ],
+ "audio_bed": {
+  "wind": 0.45,
+  "glass": "asmr_glass_kalimba",
+  "glass_gain": 0.55,
+  "seed": 25
+ },
+ "audio_cues": [
+  [
+   10.4,
+   "shimmer",
+   0.8
+  ]
+ ],
+ "cues": {
+  "glow": 10.4
+ },
+ "reveal_at": 10.4,
+ "loop": false,
+ "audio_note": "wind bed + glass kalimba; one soft glassy shimmer when the edge of the set lights up"
+}

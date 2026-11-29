@@ -1,0 +1,917 @@
+{
+ "renderer": "march",
+ "scene": "voxel",
+ "view_mode": "first_person_3d",
+ "render_res": [
+  720,
+  1280
+ ],
+ "supersample": 2,
+ "out_dir": "out/r3",
+ "audio_style": "r3",
+ "payoff_end": "yes",
+ "ask_location": "title",
+ "fov_deg": 80,
+ "vignette": 0.18,
+ "grain": 0.01,
+ "bloom": 0.35,
+ "caption_y": 470,
+ "exposure": 1.0,
+ "saturation": 1.25,
+ "id": "r3_04",
+ "spin": "arena_last_one",
+ "series": "the arena",
+ "episode": 4,
+ "duration_s": 12,
+ "caption": "2 left. it's me or them",
+ "caption_kind": "dread",
+ "hud": "arena_final",
+ "title": "final 2 on top of a fractal. who wins, me or them?",
+ "description": "last day in the fractal arena.",
+ "hashtags": "#fractal #survival #shorts",
+ "world_size": [
+  320,
+  128,
+  320
+ ],
+ "world": [
+  {
+   "op": "ground",
+   "y": 40
+  },
+  {
+   "op": "menger",
+   "at": [
+    133,
+    41,
+    133
+   ],
+   "level": 3,
+   "scale": 2,
+   "mat": "gold",
+   "mat2": "lamp",
+   "band": 18
+  },
+  {
+   "op": "ring",
+   "center": [
+    160,
+    160
+   ],
+   "radius": 96,
+   "count": 12,
+   "y": 41,
+   "pad": 1,
+   "mat": "metal",
+   "start_deg": 90
+  },
+  {
+   "op": "trees",
+   "region": [
+    8,
+    8,
+    312,
+    312
+   ],
+   "count": 260,
+   "seed": 4,
+   "keep_out": [
+    160,
+    160,
+    112
+   ]
+  },
+  {
+   "op": "fill",
+   "from": [
+    122,
+    41,
+    168
+   ],
+   "to": [
+    122,
+    41,
+    168
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "fill",
+   "from": [
+    176,
+    41,
+    198
+   ],
+   "to": [
+    176,
+    41,
+    198
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "fill",
+   "from": [
+    115,
+    41,
+    159
+   ],
+   "to": [
+    115,
+    41,
+    159
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "fill",
+   "from": [
+    137,
+    41,
+    198
+   ],
+   "to": [
+    137,
+    42,
+    198
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "fill",
+   "from": [
+    196,
+    41,
+    169
+   ],
+   "to": [
+    196,
+    42,
+    169
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "fill",
+   "from": [
+    202,
+    41,
+    144
+   ],
+   "to": [
+    202,
+    41,
+    144
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "fill",
+   "from": [
+    180,
+    41,
+    190
+   ],
+   "to": [
+    180,
+    41,
+    190
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "fill",
+   "from": [
+    189,
+    41,
+    192
+   ],
+   "to": [
+    189,
+    42,
+    192
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "fill",
+   "from": [
+    198,
+    41,
+    176
+   ],
+   "to": [
+    198,
+    42,
+    176
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "fill",
+   "from": [
+    194,
+    41,
+    130
+   ],
+   "to": [
+    194,
+    41,
+    130
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "fill",
+   "from": [
+    140,
+    41,
+    122
+   ],
+   "to": [
+    140,
+    41,
+    122
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "fill",
+   "from": [
+    193,
+    41,
+    132
+   ],
+   "to": [
+    193,
+    41,
+    132
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "fill",
+   "from": [
+    129,
+    41,
+    182
+   ],
+   "to": [
+    129,
+    41,
+    182
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "fill",
+   "from": [
+    173,
+    41,
+    202
+   ],
+   "to": [
+    173,
+    41,
+    202
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "fill",
+   "from": [
+    195,
+    41,
+    172
+   ],
+   "to": [
+    195,
+    41,
+    172
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "fill",
+   "from": [
+    183,
+    41,
+    187
+   ],
+   "to": [
+    183,
+    42,
+    187
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "fill",
+   "from": [
+    189,
+    41,
+    140
+   ],
+   "to": [
+    189,
+    42,
+    140
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "fill",
+   "from": [
+    202,
+    41,
+    161
+   ],
+   "to": [
+    202,
+    41,
+    161
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "fill",
+   "from": [
+    188,
+    41,
+    137
+   ],
+   "to": [
+    188,
+    41,
+    137
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "fill",
+   "from": [
+    187,
+    41,
+    138
+   ],
+   "to": [
+    187,
+    41,
+    138
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "fill",
+   "from": [
+    119,
+    41,
+    159
+   ],
+   "to": [
+    119,
+    42,
+    159
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "fill",
+   "from": [
+    194,
+    41,
+    141
+   ],
+   "to": [
+    194,
+    41,
+    141
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "fill",
+   "from": [
+    175,
+    41,
+    200
+   ],
+   "to": [
+    175,
+    42,
+    200
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "fill",
+   "from": [
+    128,
+    41,
+    142
+   ],
+   "to": [
+    128,
+    42,
+    142
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "fill",
+   "from": [
+    153,
+    41,
+    126
+   ],
+   "to": [
+    153,
+    41,
+    126
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "fill",
+   "from": [
+    121,
+    41,
+    146
+   ],
+   "to": [
+    121,
+    41,
+    146
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "fill",
+   "from": [
+    158,
+    41,
+    117
+   ],
+   "to": [
+    158,
+    42,
+    117
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "fill",
+   "from": [
+    194,
+    41,
+    159
+   ],
+   "to": [
+    194,
+    42,
+    159
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "fill",
+   "from": [
+    123,
+    41,
+    185
+   ],
+   "to": [
+    123,
+    41,
+    185
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "fill",
+   "from": [
+    133,
+    41,
+    138
+   ],
+   "to": [
+    133,
+    41,
+    138
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "scatter",
+   "from": [
+    133,
+    41,
+    133
+   ],
+   "to": [
+    186,
+    41,
+    186
+   ],
+   "mat": "crate",
+   "prob": 0.06,
+   "on": "air",
+   "seed": 2
+  },
+  {
+   "op": "menger",
+   "at": [
+    30,
+    41,
+    30
+   ],
+   "level": 3,
+   "mat": "stone",
+   "mat2": "moss",
+   "band": 9
+  },
+  {
+   "op": "menger",
+   "at": [
+    263,
+    41,
+    30
+   ],
+   "level": 3,
+   "mat": "stone",
+   "mat2": "moss",
+   "band": 9
+  },
+  {
+   "op": "menger",
+   "at": [
+    30,
+    41,
+    263
+   ],
+   "level": 3,
+   "mat": "stone",
+   "mat2": "moss",
+   "band": 9
+  },
+  {
+   "op": "menger",
+   "at": [
+    263,
+    41,
+    263
+   ],
+   "level": 3,
+   "mat": "stone",
+   "mat2": "moss",
+   "band": 9
+  }
+ ],
+ "zone": {
+  "center": [
+   140.0,
+   226.0
+  ],
+  "keys": [
+   [
+    0,
+    42
+   ],
+   [
+    9.7,
+    21.0
+   ],
+   [
+    12,
+    17
+   ]
+  ],
+  "color": [
+   0.35,
+   0.65,
+   1.0
+  ],
+  "strength": 0.5
+ },
+ "sun_keys": [
+  [
+   0,
+   -5,
+   250
+  ],
+  [
+   12,
+   -7,
+   252
+  ]
+ ],
+ "fog_density": 0.002,
+ "sky_gain": 1.0,
+ "block_light": {
+  "strength": 1.8,
+  "color": [
+   1.0,
+   0.78,
+   0.45
+  ]
+ },
+ "players": [
+  {
+   "at": [
+    152.5,
+    41,
+    216.0
+   ],
+   "color": 1,
+   "head": 7,
+   "out_at": 9.7
+  }
+ ],
+ "beams": [
+  {
+   "at": [
+    152.5,
+    216.0
+   ],
+   "y0": 41,
+   "y1": 441,
+   "color": [
+    1.0,
+    0.55,
+    0.45
+   ],
+   "width": 0.9,
+   "visible": [
+    9.7,
+    99
+   ],
+   "fade": [
+    9.7,
+    10.1
+   ]
+  }
+ ],
+ "particles": [
+  {
+   "kind": "burst",
+   "t0": 9.7,
+   "origin": [
+    152.5,
+    42.0,
+    216.0
+   ],
+   "count": 70,
+   "speed": 4.0,
+   "up": 4.0,
+   "life": 1.4,
+   "size": 0.14,
+   "color": [
+    1.0,
+    0.8,
+    0.7
+   ],
+   "bright": 2.5
+  },
+  {
+   "kind": "burst",
+   "t0": 10.8,
+   "origin": [
+    156,
+    107,
+    196
+   ],
+   "count": 60,
+   "speed": 9.0,
+   "up": 2.0,
+   "life": 1.6,
+   "size": 1.0,
+   "color": [
+    1.0,
+    0.75,
+    0.3
+   ],
+   "bright": 5.0
+  },
+  {
+   "kind": "burst",
+   "t0": 11.1,
+   "origin": [
+    138,
+    115,
+    192
+   ],
+   "count": 60,
+   "speed": 9.0,
+   "up": 2.0,
+   "life": 1.6,
+   "size": 1.0,
+   "color": [
+    0.5,
+    0.9,
+    1.0
+   ],
+   "bright": 5.0
+  },
+  {
+   "kind": "burst",
+   "t0": 11.4,
+   "origin": [
+    168,
+    111,
+    188
+   ],
+   "count": 60,
+   "speed": 9.0,
+   "up": 2.0,
+   "life": 1.6,
+   "size": 1.0,
+   "color": [
+    1.0,
+    0.5,
+    0.6
+   ],
+   "bright": 5.0
+  }
+ ],
+ "path": [
+  [
+   0.0,
+   145.0,
+   42.62,
+   224.0,
+   154.5,
+   50,
+   206.0
+  ],
+  [
+   4.0,
+   145.6,
+   42.62,
+   223.2,
+   153.5,
+   47,
+   210.0
+  ],
+  [
+   8.5,
+   146.2,
+   42.62,
+   222.5,
+   152.5,
+   43.5,
+   215.0
+  ],
+  [
+   10.1,
+   146.3,
+   42.62,
+   222.4,
+   152.5,
+   45,
+   213.0
+  ],
+  [
+   10.9,
+   146.4,
+   42.62,
+   222.3,
+   152,
+   71,
+   196
+  ],
+  [
+   12.0,
+   146.5,
+   42.62,
+   222.2,
+   152,
+   91,
+   192
+  ]
+ ],
+ "head_bob": {
+  "amp": 0.02,
+  "step_hz": 0.8,
+  "sway": 0.02,
+  "roll_deg": 0.4
+ },
+ "hud_items": [
+  {
+   "type": "left",
+   "keys": [
+    [
+     0,
+     2
+    ],
+    [
+     9.7,
+     1
+    ]
+   ]
+  },
+  {
+   "type": "feed",
+   "events": [
+    [
+     9.7,
+     "#4 is out"
+    ]
+   ],
+   "hold": 1.3
+  },
+  {
+   "type": "zone",
+   "keys": [
+    [
+     0,
+     9.6
+    ],
+    [
+     9.7,
+     0
+    ],
+    [
+     12,
+     0
+    ]
+   ],
+   "center": [
+    140.0,
+    226.0
+   ],
+   "world_r": 48,
+   "label": "zone"
+  },
+  {
+   "type": "text",
+   "text": "last one standing",
+   "at": [
+    490,
+    860
+   ],
+   "size": 84,
+   "weight": 700,
+   "anchor": "mm",
+   "visible": [
+    10.5,
+    99
+   ]
+  }
+ ],
+ "audio_bed": {
+  "wind": 0.45,
+  "glass": "asmr_glass_celesta",
+  "glass_gain": 0.6,
+  "seed": 24
+ },
+ "audio_cues": [
+  [
+   9.7,
+   "boom",
+   1.0,
+   0.2
+  ],
+  [
+   10.5,
+   "chime",
+   0.9
+  ]
+ ],
+ "cues": {
+  "out": 9.7,
+  "win": 10.5
+ },
+ "reveal_at": 10.5,
+ "loop": false,
+ "audio_note": "wind bed + glass celesta; one boom when #4 is out, one chime on the win; the sparks in the sky are silent"
+}

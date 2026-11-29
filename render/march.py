@@ -302,9 +302,432 @@ def build_kernels():
         return render
 
     K["render"] = {0: make_render(0), 1: make_render(1), 2: make_render(2)}
+    build_voxel_kernels()
 
 
-SCENES = {"menger": 0, "mandelbulb": 1, "mandel_voxels": 2}
+# ---------------------------------------------------------------- voxel scene (round 3 block worlds)
+VMAX = (384, 192, 384)
+NBOX, NBEAM = 32, 16
+
+
+def build_voxel_kernels():
+    """DDA through a block grid (render/voxworld.py builds it). Each block face gets a procedural 16x16 texel
+    pattern of our own, per-corner smooth light and AO, hard sun shadows, sky and block light, emissive blocks,
+    analytic boxes (moving things: players, a crate), vertical light beams and a cylindrical zone wall."""
+    tm = ti.math
+    VOX = ti.field(ti.u8, shape=VMAX)
+    LSK = ti.field(ti.u8, shape=VMAX)
+    LBL = ti.field(ti.u8, shape=VMAX)
+    VP = ti.field(ti.f32, shape=64)
+    BOX = ti.field(ti.f32, shape=(NBOX, 8))
+    BEAM = ti.field(ti.f32, shape=(NBEAM, 8))
+    MCOL = ti.Vector.field(3, ti.f32, shape=32)
+    K.update(VOX=VOX, LSK=LSK, LBL=LBL, VP=VP, BOX=BOX, BEAM=BEAM, MCOL=MCOL)
+
+    @ti.func
+    def h3(a, b, c):
+        q = tm.fract(vec3(a, b, c) * vec3(0.1031, 0.1030, 0.0973))
+        q += q.dot(vec3(q.y, q.z, q.x) + 33.33)
+        return tm.fract((q.x + q.y) * q.z)
+
+    @ti.func
+    def vget(i, j, k):
+        r = 0
+        if 0 <= i < ti.cast(VP[0], ti.i32) and 0 <= j < ti.cast(VP[1], ti.i32) and 0 <= k < ti.cast(VP[2], ti.i32):
+            r = ti.cast(VOX[i, j, k], ti.i32)
+        return r
+
+    @ti.func
+    def opaque(m):
+        return m != 0 and m != 12 and m != 13 and m != 6
+
+    @ti.func
+    def lget(i, j, k):
+        s, b = 1.0, 0.0
+        if 0 <= i < ti.cast(VP[0], ti.i32) and 0 <= j < ti.cast(VP[1], ti.i32) and 0 <= k < ti.cast(VP[2], ti.i32):
+            s = ti.cast(LSK[i, j, k], ti.f32) / 15.0
+            b = ti.cast(LBL[i, j, k], ti.f32) / 15.0
+        elif j < 0:
+            s = 0.0
+        return s, b
+
+    @ti.func
+    def dda(ro, rd, tmax, maxit: ti.template(), shadow: ti.template()):
+        """First block hit. Returns (t, mat, axis, cell). mat 0 = none. Torches are small sticks inside the cell."""
+        N = vec3(VP[0], VP[1], VP[2])
+        inv = 1.0 / ti.select(ti.abs(rd) < 1e-7, ti.select(rd < 0, -1e-7, 1e-7), rd)
+        t0v = (vec3(0.0) - ro) * inv
+        t1v = (N - ro) * inv
+        tmin3 = ti.min(t0v, t1v)
+        tmax3 = ti.max(t0v, t1v)
+        tn = ti.max(ti.max(tmin3.x, tmin3.y), ti.max(tmin3.z, 0.0))
+        tf = ti.min(ti.min(tmax3.x, tmax3.y), ti.min(tmax3.z, tmax))
+        th, mh, ax = 1e9, 0, 1
+        cell = ti.Vector([0, 0, 0])
+        if tn < tf:
+            p = ro + rd * (tn + 1e-4)
+            c = ti.cast(tm.floor(p), ti.i32)
+            c = ti.max(ti.min(c, ti.cast(N, ti.i32) - 1), 0)
+            st = ti.Vector([ti.select(rd.x > 0, 1, -1), ti.select(rd.y > 0, 1, -1), ti.select(rd.z > 0, 1, -1)])
+            nxt = vec3(ti.cast(c.x + ti.select(st.x > 0, 1, 0), ti.f32), ti.cast(c.y + ti.select(st.y > 0, 1, 0), ti.f32),
+                       ti.cast(c.z + ti.select(st.z > 0, 1, 0), ti.f32))
+            tmx = (nxt - ro) * inv
+            tdl = ti.abs(inv)
+            tcur = tn
+            # the axis we entered by: the slab that set tn
+            if tmin3.x >= tmin3.y and tmin3.x >= tmin3.z:
+                ax = 0
+            elif tmin3.y >= tmin3.z:
+                ax = 1
+            else:
+                ax = 2
+            done = 0
+            for _ in range(maxit):
+                if done == 0:
+                    m = ti.cast(VOX[c.x, c.y, c.z], ti.i32)
+                    if m != 0:
+                        if m == 12:
+                            # torch: a stick 2/16 wide and 10/16 tall in the middle of the cell
+                            lo = vec3(c.x + 0.4375, c.y + 0.0, c.z + 0.4375)
+                            hi = vec3(c.x + 0.5625, c.y + 0.625, c.z + 0.5625)
+                            a0 = (lo - ro) * inv
+                            a1 = (hi - ro) * inv
+                            an = ti.min(a0, a1)
+                            af = ti.max(a0, a1)
+                            e0 = ti.max(ti.max(an.x, an.y), an.z)
+                            e1 = ti.min(ti.min(af.x, af.y), af.z)
+                            if ti.static(not shadow):
+                                if e0 < e1 and e1 > 0:
+                                    th, mh, done, cell = e0, 12, 1, c
+                                    if an.x >= an.y and an.x >= an.z:
+                                        ax = 0
+                                    elif an.y >= an.z:
+                                        ax = 1
+                                    else:
+                                        ax = 2
+                        else:
+                            see = 1
+                            if ti.static(shadow):
+                                if m == 13 or m == 6:
+                                    see = 0
+                            if see == 1:
+                                th, mh, done, cell = tcur, m, 1, c
+                    if done == 0:
+                        if tmx.x < tmx.y and tmx.x < tmx.z:
+                            c.x += st.x; tcur = tmx.x; tmx.x += tdl.x; ax = 0
+                        elif tmx.y < tmx.z:
+                            c.y += st.y; tcur = tmx.y; tmx.y += tdl.y; ax = 1
+                        else:
+                            c.z += st.z; tcur = tmx.z; tmx.z += tdl.z; ax = 2
+                        if tcur > tf or c.x < 0 or c.y < 0 or c.z < 0 or c.x >= ti.cast(N.x, ti.i32) or \
+                                c.y >= ti.cast(N.y, ti.i32) or c.z >= ti.cast(N.z, ti.i32):
+                            done = 2
+        return th, mh, ax, cell
+
+    @ti.func
+    def axes(ax):
+        eb = vec3(1.0, 0.0, 0.0)
+        ec = vec3(0.0, 0.0, 1.0)
+        if ax == 0:
+            eb = vec3(0.0, 0.0, 1.0); ec = vec3(0.0, 1.0, 0.0)
+        elif ax == 2:
+            eb = vec3(1.0, 0.0, 0.0); ec = vec3(0.0, 1.0, 0.0)
+        return eb, ec
+
+    @ti.func
+    def pattern(m, cell, ax, nrm, u, v, tt):
+        """Base colour and emission of block m at face uv (0..1). 16x16 texels, our own patterns."""
+        tu = tm.floor(u * 16.0)
+        tv = tm.floor(v * 16.0)
+        fid = ti.cast(ax * 2 + ti.select(nrm.dot(vec3(1.0)) > 0, 1, 0), ti.f32)
+        cx, cy, cz = ti.cast(cell.x, ti.f32), ti.cast(cell.y, ti.f32), ti.cast(cell.z, ti.f32)
+        hn = h3(cx * 17.0 + tu * 1.31 + fid * 7.0, cy * 13.0 + tv * 1.77, cz * 11.0 + tu * 0.37 + tv * 2.9)
+        hb = h3(cx, cy, cz)                                   # whole-block variation
+        base = MCOL[m] * (0.86 + 0.08 * hb)
+        emit = vec3(0.0)
+        top = nrm.y > 0.5
+        side = ti.abs(nrm.y) < 0.5
+        if m == 1:      # grass: green top; sides are dirt with a ragged green fringe
+            if top:
+                base = MCOL[1] * (0.86 + 0.24 * hn)
+            elif side:
+                fr = 12.0 + tm.floor(h3(cx * 3.0 + tu, cz * 5.0 + tu, 1.0) * 3.0)
+                base = ti.select(tv >= fr, MCOL[1] * (0.70 + 0.35 * hn), MCOL[2] * (0.72 + 0.45 * hn))
+            else:
+                base = MCOL[2] * (0.72 + 0.45 * hn)
+        elif m == 7:    # log: bark streaks on the sides, rings on the ends
+            if side:
+                st = h3(cx * 5.0 + tu, cz * 3.0 + tu * 0.7, 2.0)
+                base = MCOL[7] * (0.62 + 0.45 * st + 0.10 * hn)
+            else:
+                r = tm.floor(ti.max(ti.abs(tu - 7.5), ti.abs(tv - 7.5)))
+                base = vec3(0.70, 0.55, 0.34) * ti.select(r % 3.0 == 0.0, 0.78, 1.0) * (0.92 + 0.12 * hn)
+        elif m == 8:    # leaves: two greens and dark gaps
+            k = ti.select(hn > 0.82, 0.45, ti.select(hn > 0.5, 1.15, 0.9))
+            base = MCOL[8] * k
+        elif m == 9 or m == 17:   # plank / crate: boards 4 texels tall
+            row = tm.floor(tv / 4.0)
+            seam = ti.select(tv % 4.0 == 0.0, 0.62, 1.0)
+            base = MCOL[m] * (0.80 + 0.25 * h3(cx + row, cy * 3.0 + row, cz)) * seam * (0.94 + 0.10 * hn)
+            if m == 17:
+                edge = ti.min(ti.min(tu, 15.0 - tu), ti.min(tv, 15.0 - tv))
+                if edge < 2.0:
+                    base = vec3(0.30, 0.22, 0.14) * (0.9 + 0.2 * hn)
+        elif m == 10:   # crystal ore: stone with cyan specks that glow a little
+            base = MCOL[3] * (0.75 + 0.35 * hn)
+            sp = h3(cx * 7.0 + tu * 3.1, cy * 5.0 + tv * 2.3, cz + fid)
+            if sp > 0.86:
+                base = vec3(0.45, 0.95, 1.0)
+                emit = vec3(0.2, 0.7, 0.9) * 0.5
+        elif m == 11:   # lava: moving bright patches
+            w = 0.5 + 0.5 * ti.sin(tu * 0.9 + tt * 1.7 + hb * 6.0) * ti.sin(tv * 0.8 - tt * 1.3 + cx)
+            base = vec3(1.0, 0.35 + 0.35 * w, 0.06)
+            emit = base * (1.4 + 0.8 * w)
+        elif m == 12:   # torch: stick with a bright head
+            base = vec3(0.42, 0.30, 0.18)
+            if v > 0.72 or nrm.y > 0.5:
+                base = vec3(1.0, 0.85, 0.5)
+                emit = vec3(1.0, 0.72, 0.35) * 3.0
+        elif m == 13:   # gate: slow swirl, teal to violet
+            sw = 0.5 + 0.5 * ti.sin(tu * 0.7 + tv * 0.5 + tt * 2.0 + ti.sin(tv * 0.4 - tt * 1.5 + cx) * 2.0)
+            base = vec3(0.25, 0.85, 1.0) * (1.0 - sw) + vec3(0.62, 0.38, 1.0) * sw
+            emit = base * (1.6 + 0.6 * hn)
+        elif m == 15:   # metal: plate with a darker rim and rivets
+            edge = ti.min(ti.min(tu, 15.0 - tu), ti.min(tv, 15.0 - tv))
+            base = MCOL[15] * (0.92 + 0.10 * hn) * ti.select(edge < 1.0, 0.7, 1.0)
+            if edge == 2.0 and (tu == 2.0 or tu == 13.0) and (tv == 2.0 or tv == 13.0):
+                base *= 0.6
+        elif m == 16:   # gold: bright with sparkles
+            base = MCOL[16] * (0.86 + 0.16 * hn) * (0.9 + 0.2 * hb)
+            if hn > 0.96:
+                base = vec3(1.0, 0.95, 0.75)
+        elif m == 20:   # lamp: glowing block in a dark frame
+            edge = ti.min(ti.min(tu, 15.0 - tu), ti.min(tv, 15.0 - tv))
+            base = MCOL[20] * (0.85 + 0.2 * hn)
+            emit = base * 2.0
+            if edge < 2.0:
+                base = vec3(0.2, 0.18, 0.16)
+                emit = vec3(0.0)
+        elif m >= 24:   # flat colours (players' clothes, markers): almost no pattern
+            base = MCOL[m] * (0.94 + 0.08 * hn)
+        else:
+            base = MCOL[m] * (0.82 + 0.28 * hn)
+        return base, emit
+
+    @ti.func
+    def sky(rd):
+        sun = vec3(VP[3], VP[4], VP[5])
+        zen = vec3(VP[9], VP[10], VP[11])
+        hor = vec3(VP[12], VP[13], VP[14])
+        y = rd.y
+        col = hor * 0.82 + zen * 0.0
+        if y > 0:
+            col = hor + (zen - hor) * ti.pow(y, 0.55)
+        else:
+            col = hor * (0.85 + 0.15 * ti.exp(y * 4.0))
+        sd = rd.dot(sun)
+        scol = vec3(VP[6], VP[7], VP[8])
+        col += scol * 0.18 * ti.pow(ti.max(sd, 0.0), 8.0) + scol * 0.12 * ti.pow(ti.max(sd, 0.0), 64.0)
+        col += scol * 2.5 * tm.smoothstep(VP[37] - 0.0015, VP[37], sd) * ti.select(sun.y > -0.05, 1.0, 0.0)
+        # moon opposite the sun, stars when it is dark
+        md = rd.dot(-sun)
+        col += vec3(0.85, 0.88, 1.0) * 0.9 * tm.smoothstep(0.9993, 0.9995, md) * VP[15]
+        if VP[15] > 0.0 and y > 0.0:
+            g = tm.floor(rd * 420.0)
+            hs = h3(g.x, g.y, g.z)
+            if hs > 0.9975:
+                col += vec3(1.0, 0.97, 0.9) * VP[15] * (hs - 0.9975) * 400.0 * tm.smoothstep(0.0, 0.25, y)
+        return col
+
+    @ti.kernel
+    def render_vox(img: ti.types.ndarray(dtype=ti.f32, ndim=3), dep: ti.types.ndarray(dtype=ti.f32, ndim=2),
+                   W: ti.i32, H: ti.i32, ro: vec3, fw: vec3, rt: vec3, up: vec3, tanf: ti.f32, tmax: ti.f32):
+        sun = vec3(VP[3], VP[4], VP[5])
+        scol = vec3(VP[6], VP[7], VP[8])
+        zen = vec3(VP[9], VP[10], VP[11])
+        hor = vec3(VP[12], VP[13], VP[14])
+        tt = VP[16]
+        fogd = VP[17]
+        bcol = vec3(VP[26], VP[27], VP[28]) * VP[25]
+        amb = VP[29]
+        nbox = ti.cast(VP[30], ti.i32)
+        nbeam = ti.cast(VP[31], ti.i32)
+        for j, i in ti.ndrange(H, W):
+            u = (2.0 * (i + 0.5) / W - 1.0) * tanf * W / H
+            v = (1.0 - 2.0 * (j + 0.5) / H) * tanf
+            rd = (fw + rt * u + up * v).normalized()
+            th, m, ax, cell = dda(ro, rd, tmax, 1400, False)
+            nrm = vec3(0.0)
+            isbox = 0
+            bu, bv = 0.0, 0.0
+            if m != 0:
+                st = vec3(ti.select(rd.x > 0, 1.0, -1.0), ti.select(rd.y > 0, 1.0, -1.0), ti.select(rd.z > 0, 1.0, -1.0))
+                if ax == 0:
+                    nrm = vec3(-st.x, 0.0, 0.0)
+                elif ax == 1:
+                    nrm = vec3(0.0, -st.y, 0.0)
+                else:
+                    nrm = vec3(0.0, 0.0, -st.z)
+            # boxes: players, crate, falling things
+            for b in range(nbox):
+                if BOX[b, 7] > 0.5:
+                    c = vec3(BOX[b, 0], BOX[b, 1], BOX[b, 2])
+                    hh = vec3(BOX[b, 3], BOX[b, 4], BOX[b, 5])
+                    inv = 1.0 / ti.select(ti.abs(rd) < 1e-7, 1e-7, rd)
+                    a0 = (c - hh - ro) * inv
+                    a1 = (c + hh - ro) * inv
+                    an = ti.min(a0, a1)
+                    af = ti.max(a0, a1)
+                    e0 = ti.max(ti.max(an.x, an.y), an.z)
+                    e1 = ti.min(ti.min(af.x, af.y), af.z)
+                    if e0 < e1 and e0 > 0 and e0 < th:
+                        th = e0
+                        m = ti.cast(BOX[b, 6], ti.i32)
+                        isbox = 1
+                        if an.x >= an.y and an.x >= an.z:
+                            ax = 0; nrm = vec3(ti.select(rd.x > 0, -1.0, 1.0), 0.0, 0.0)
+                        elif an.y >= an.z:
+                            ax = 1; nrm = vec3(0.0, ti.select(rd.y > 0, -1.0, 1.0), 0.0)
+                        else:
+                            ax = 2; nrm = vec3(0.0, 0.0, ti.select(rd.z > 0, -1.0, 1.0))
+                        pl = (ro + rd * e0 - (c - hh)) / ti.max(2.0 * hh, 1e-3)
+                        eb, ec = axes(ax)
+                        bu, bv = pl.dot(eb), pl.dot(ec)
+            col = sky(rd)
+            d_out = 1e4
+            if m != 0:
+                p = ro + rd * th
+                d_out = th
+                eb, ec = axes(ax)
+                lp = p - vec3(ti.cast(cell.x, ti.f32), ti.cast(cell.y, ti.f32), ti.cast(cell.z, ti.f32))
+                uu = tm.clamp(lp.dot(eb), 0.0, 0.9999)
+                vv = tm.clamp(lp.dot(ec), 0.0, 0.9999)
+                if isbox == 1:
+                    uu, vv = tm.fract(bu * 0.9999), tm.fract(bv * 0.9999)
+                    cell = ti.cast(tm.floor(p - nrm * 0.01), ti.i32)
+                base, emit = pattern(m, cell, ax, nrm, uu, vv, tt)
+                # smooth light and AO from the four cells around each corner of the face
+                q = cell + ti.cast(nrm, ti.i32)
+                if isbox == 1:
+                    q = ti.cast(tm.floor(p + nrm * 0.3), ti.i32)
+                ebi = ti.cast(eb, ti.i32)
+                eci = ti.cast(ec, ti.i32)
+                aos = vec3(0.0)
+                acc_ao = 0.0
+                acc_s = 0.0
+                acc_b = 0.0
+                for cu, cv in ti.static(ti.ndrange(2, 2)):
+                    du = cu * 2 - 1
+                    dv = cv * 2 - 1
+                    a = q + ebi * du
+                    b2 = q + eci * dv
+                    cc = q + ebi * du + eci * dv
+                    s1 = ti.select(opaque(vget(a.x, a.y, a.z)), 1, 0)
+                    s2 = ti.select(opaque(vget(b2.x, b2.y, b2.z)), 1, 0)
+                    s3 = ti.select(opaque(vget(cc.x, cc.y, cc.z)), 1, 0)
+                    o = 0.0
+                    if s1 == 1 and s2 == 1:
+                        o = 0.0
+                    else:
+                        o = (3.0 - ti.cast(s1 + s2 + s3, ti.f32)) / 3.0
+                    ls, lb = lget(q.x, q.y, q.z)
+                    nn = 1.0
+                    if s1 == 0:
+                        x1, y1 = lget(a.x, a.y, a.z); ls += x1; lb += y1; nn += 1.0
+                    if s2 == 0:
+                        x2, y2 = lget(b2.x, b2.y, b2.z); ls += x2; lb += y2; nn += 1.0
+                    if s3 == 0 and not (s1 == 1 and s2 == 1):
+                        x3, y3 = lget(cc.x, cc.y, cc.z); ls += x3; lb += y3; nn += 1.0
+                    wu = ti.select(cu == 1, uu, 1.0 - uu)
+                    wv = ti.select(cv == 1, vv, 1.0 - vv)
+                    acc_ao += wu * wv * o
+                    acc_s += wu * wv * ls / nn
+                    acc_b += wu * wv * lb / nn
+                if isbox == 1:
+                    acc_ao = 1.0
+                aof = 0.45 + 0.55 * acc_ao
+                if m == 12:
+                    aof = 1.0
+                    acc_s = ti.max(acc_s, 0.5)
+                face = 1.0
+                if nrm.y < -0.5:
+                    face = 0.55
+                elif ax == 0:
+                    face = 0.8
+                elif ax == 2:
+                    face = 0.68
+                if nrm.y > 0.5:
+                    face = 1.0
+                dif = ti.max(nrm.dot(sun), 0.0)
+                sh = 0.0
+                if dif > 0.0 and sun.y > 0.0:
+                    ts, ms, axs, cs = dda(p + nrm * 0.002, sun, 220.0, 420, True)
+                    sh = ti.select(ms == 0, 1.0, 0.0)
+                skyl = acc_s * acc_s
+                blk = ti.pow(acc_b, 1.6)
+                lin = scol * dif * sh * 1.05 + (zen * 0.55 + hor * 0.45) * amb * skyl * face * aof \
+                    + bcol * blk * aof * face + vec3(0.02) * aof
+                col = base * lin + emit
+                if m == 6:   # water: dark, sky reflection by fresnel, sun glint
+                    fr = 0.08 + 0.92 * ti.pow(1.0 - ti.abs(rd.dot(nrm)), 5.0)
+                    rf = rd - 2.0 * rd.dot(nrm) * nrm
+                    wav = 0.5 + 0.5 * ti.sin(p.x * 0.9 + tt * 1.3) * ti.sin(p.z * 0.7 - tt * 1.1)
+                    col = col * (1.0 - fr) + sky(rf) * fr * (0.9 + 0.1 * wav) * (0.3 + 0.7 * skyl)
+                    col += scol * 0.8 * ti.pow(ti.max(rf.dot(sun), 0.0), 200.0) * skyl
+                fo = 1.0 - ti.exp(-th * fogd)
+                col = col * (1.0 - fo) + sky(vec3(rd.x, ti.max(rd.y, 0.02) * 0.3, rd.z).normalized()) * fo
+            # light beams (vertical)
+            for b in range(nbeam):
+                if BEAM[b, 7] > 0.0:
+                    cx, cz = BEAM[b, 0], BEAM[b, 1]
+                    ox, oz = ro.x - cx, ro.z - cz
+                    dd = rd.x * rd.x + rd.z * rd.z
+                    if dd > 1e-6:
+                        ts = -(ox * rd.x + oz * rd.z) / dd
+                        if ts > 0.0 and ts < d_out:
+                            yy = ro.y + rd.y * ts
+                            if yy >= BEAM[b, 2] and yy <= BEAM[b, 3]:
+                                dx, dz = ox + rd.x * ts, oz + rd.z * ts
+                                dist = ti.sqrt(dx * dx + dz * dz)
+                                w = BEAM[b, 7]
+                                g = ti.exp(-(dist / w) * (dist / w)) + 0.15 * ti.exp(-dist / (2.0 * w))
+                                fall = tm.smoothstep(BEAM[b, 3], BEAM[b, 3] - 0.5 * (BEAM[b, 3] - BEAM[b, 2]), yy)
+                                col += vec3(BEAM[b, 4], BEAM[b, 5], BEAM[b, 6]) * g * fall
+            # zone wall: a tall glowing cylinder with a moving grid on it
+            if VP[18] > 0.5:
+                cx, cz, R = VP[19], VP[20], VP[21]
+                zc = vec3(VP[22], VP[23], VP[24])
+                ox, oz = ro.x - cx, ro.z - cz
+                a = rd.x * rd.x + rd.z * rd.z
+                bq = 2.0 * (ox * rd.x + oz * rd.z)
+                cq = ox * ox + oz * oz - R * R
+                disc = bq * bq - 4.0 * a * cq
+                if disc > 0.0 and a > 1e-6:
+                    sq = ti.sqrt(disc)
+                    for kk in ti.static(range(2)):
+                        tz = (-bq + (2 * kk - 1) * sq) / (2.0 * a)
+                        if tz > 0.0 and tz < d_out:
+                            pz = ro + rd * tz
+                            ang = ti.atan2(pz.z - cz, pz.x - cx) * R
+                            gu = tm.fract(ang / 3.0)
+                            gv = tm.fract(pz.y / 3.0 - tt * 0.6)
+                            line = ti.max(tm.smoothstep(0.90, 0.98, ti.max(gu, 1.0 - gu) * 1.0),
+                                          tm.smoothstep(0.90, 0.98, ti.max(gv, 1.0 - gv)))
+                            glancing = 1.0 - ti.abs(ti.Vector([pz.x - cx, pz.z - cz]).normalized().dot(ti.Vector([rd.x, rd.z]).normalized()))
+                            wgt = ti.max(0.25, ti.exp(-tz / 70.0))
+                            if kk == 1 and (-bq - sq) / (2.0 * a) > 0.0:
+                                wgt *= 0.35          # the far side of the wall, seen through the near side
+                            k = (0.16 + 0.35 * glancing) * VP[18] * wgt
+                            col = col * (1.0 - k) + zc * k + zc * line * 0.55 * VP[18] * wgt
+            img[j, i, 0] = col.x
+            img[j, i, 1] = col.y
+            img[j, i, 2] = col.z
+            dep[j, i] = d_out
+
+    K["render_vox"] = render_vox
+
+
+SCENES = {"menger": 0, "mandelbulb": 1, "mandel_voxels": 2, "voxel": 3}
 
 
 # ---------------------------------------------------------------- scene setup
@@ -736,6 +1159,308 @@ class Renderer:
         return self.hud.draw(img, t, hud_value(s, self.cam, t), bat if s.get("hud_battery", True) else None, fl > 0)
 
 
+# ---------------------------------------------------------------- voxel renderer (round 3)
+SKY_TABLE = [   # sun elevation (deg): zenith, horizon, sun colour x strength, ambient, stars
+    (-90, (0.012, 0.018, 0.05), (0.035, 0.05, 0.11), (0.0, 0.0, 0.0), 0.55, 1.0),
+    (-12, (0.015, 0.022, 0.065), (0.05, 0.065, 0.14), (0.0, 0.0, 0.0), 0.6, 1.0),
+    (-4, (0.07, 0.09, 0.24), (0.55, 0.30, 0.30), (0.0, 0.0, 0.0), 0.75, 0.35),
+    (3, (0.20, 0.28, 0.62), (1.05, 0.55, 0.30), (1.25, 0.62, 0.30), 0.85, 0.0),
+    (12, (0.22, 0.42, 0.85), (0.80, 0.80, 0.82), (1.40, 1.15, 0.85), 1.0, 0.0),
+    (35, (0.18, 0.40, 0.88), (0.68, 0.80, 0.95), (1.55, 1.42, 1.20), 1.0, 0.0),
+    (90, (0.16, 0.38, 0.88), (0.65, 0.78, 0.95), (1.60, 1.50, 1.30), 1.0, 0.0),
+]
+
+
+def sky_at(elev):
+    es = [r[0] for r in SKY_TABLE]
+    out = []
+    for k in range(1, 6):
+        v = np.array([np.interp(elev, es, [np.atleast_1d(r[k])[c] if np.ndim(r[k]) else r[k] for r in SKY_TABLE])
+                      for c in range(3 if isinstance(SKY_TABLE[0][k], tuple) else 1)])
+        out.append(v if len(v) > 1 else float(v[0]))
+    return out    # zenith, horizon, sun colour, ambient, stars
+
+
+def keyed(keys, t, default=None):
+    """[[t, v...], ...] -> linear interpolation at t (vector or scalar)."""
+    if not keys:
+        return default
+    ts = [k[0] for k in keys]
+    vs = np.array([k[1:] for k in keys], float)
+    r = np.array([np.interp(t, ts, vs[:, c]) for c in range(vs.shape[1])])
+    return r if len(r) > 1 else float(r[0])
+
+
+def stepped(keys, t, default=None):
+    """[[t, v], ...] -> the last value whose time has come (no interpolation)."""
+    v = default
+    for k in keys or []:
+        if t >= k[0]:
+            v = k[1]
+    return v
+
+
+class VoxelRenderer:
+    """spec scene "voxel": a block world from render/voxworld.py, raymarched by DDA on the GPU."""
+
+    def __init__(self, spec, res=None):
+        import voxworld as vw
+        self.vw = vw
+        self.spec = spec
+        s = spec
+        self.size = tuple(s.get("world_size", [320, 128, 320]))
+        assert all(a <= b for a, b in zip(self.size, VMAX)), f"world_size over {VMAX}"
+        t0 = time.time()
+        self.V, self.info = vw.build(s["world"], self.size)
+        self.edits = sorted(s.get("edits", []), key=lambda e: e["t"])
+        self.edit_i = 0
+        self.upload(relight=True)
+        print(f"world built and lit in {time.time() - t0:.1f} s", flush=True)
+        col = np.zeros((32, 3), np.float32)
+        for m, c in vw.COLORS.items():
+            col[m] = c
+        for k, c in enumerate(s.get("player_colors", [[0.85, 0.2, 0.2], [0.2, 0.45, 0.9], [0.95, 0.8, 0.2], [0.25, 0.7, 0.35],
+                                                         [0.8, 0.4, 0.85], [0.95, 0.55, 0.2], [0.9, 0.9, 0.9], [0.15, 0.15, 0.18]])[:8]):
+            col[24 + k] = c
+        K["MCOL"].from_numpy(col)
+        self.cam = Camera(s)
+        self.hud = None
+        rw, rh = res or tuple(s.get("render_res", [OW, OH]))
+        self.ss = s.get("supersample", 1)
+        self.rw, self.rh = rw * self.ss, rh * self.ss
+        self.buf = np.zeros((self.rh, self.rw, 3), np.float32)
+        self.dep = np.zeros((self.rh, self.rw), np.float32)
+        self.parts = self._make_particles()
+
+    def upload(self, relight):
+        V = np.zeros(VMAX, np.uint8)
+        nx, ny, nz = self.size
+        V[:nx, :ny, :nz] = self.V
+        K["VOX"].from_numpy(V)
+        if relight:
+            S, B = self.vw.light(self.V, self.spec.get("sky_steps", 10), self.spec.get("block_steps", 14))
+            L = np.zeros(VMAX, np.uint8); L[:nx, :ny, :nz] = S; K["LSK"].from_numpy(L)
+            L = np.zeros(VMAX, np.uint8); L[:nx, :ny, :nz] = B; K["LBL"].from_numpy(L)
+
+    def apply_edits(self, t):
+        changed, relight = False, False
+        while self.edit_i < len(self.edits) and self.edits[self.edit_i]["t"] <= t + 1e-6:
+            e = self.edits[self.edit_i]
+            self.vw.build([{k: v for k, v in e.items() if k not in ("t", "relight")}], self.size, self.V, self.info)
+            changed, relight = True, relight or e.get("relight", False)
+            self.edit_i += 1
+        if changed:
+            self.upload(relight)
+
+    # ---- things that move
+    def boxes(self, t):
+        out = []
+        for b in self.spec.get("boxes", []):
+            vis = b.get("visible")
+            if vis and not (vis[0] <= t < vis[1]):
+                continue
+            c = keyed(b["keys"], t)
+            m = b.get("mat", "crate")
+            out.append((c, b.get("half", [0.5, 0.5, 0.5]), self.vw.mat(m) if isinstance(m, str) else m))
+        for k, pl in enumerate(self.spec.get("players", [])):
+            if pl.get("out_at") is not None and t >= pl["out_at"]:
+                continue
+            if pl.get("in_at") is not None and t < pl["in_at"]:
+                continue
+            x, y, z = keyed(pl["keys"], t) if "keys" in pl else pl["at"]
+            m = 24 + pl.get("color", k % 8)
+            out.append(((x, y + 0.7, z), (0.3, 0.7, 0.18), m))           # body
+            out.append(((x, y + 1.62, z), (0.24, 0.24, 0.24), 24 + 6 if pl.get("head") is None else 24 + pl["head"]))
+        return out[:NBOX]
+
+    def beams(self, t):
+        out = []
+        for b in self.spec.get("beams", []):
+            vis = b.get("visible")
+            if vis and not (vis[0] <= t < vis[1]):
+                continue
+            k = 1.0
+            if b.get("fade"):
+                a, z = b["fade"]
+                k = float(np.clip((t - a) / max(z - a, 1e-3), 0, 1))
+                if z < a:
+                    k = float(np.clip((a - t) / max(a - z, 1e-3), 0, 1))
+            xz = keyed(b["keys"], t) if "keys" in b else b["at"]
+            out.append((xz[0], xz[1], b.get("y0", 0), b.get("y1", 200), *(np.array(b.get("color", [0.6, 0.9, 1.0])) * k), b.get("width", 0.6)))
+        return out[:NBEAM]
+
+    def _make_particles(self):
+        rng = np.random.default_rng(11)
+        P = []
+        for g in self.spec.get("particles", []):
+            n = g.get("count", 40)
+            for _ in range(n):
+                P.append(dict(g=g, r=rng.random(8)))
+        return P
+
+    def particle_pos(self, p, t):
+        g, r = p["g"], p["r"]
+        kind = g["kind"]
+        o = np.array(g.get("origin", [0, 0, 0]), float)
+        sp = np.array(g.get("spread", [4, 4, 4]), float)
+        if kind == "rise":          # embers / sparks drifting up from a source
+            per = g.get("period", 3.0)
+            ph = (t / per + r[0]) % 1.0
+            pos = o + (r[1:4] - 0.5) * sp * np.array([1, 0, 1]) + np.array([math.sin(t * 1.3 + r[4] * 6) * 0.3, ph * sp[1], math.cos(t + r[5] * 6) * 0.3])
+            return pos, 1.0 - ph
+        if kind == "fall":          # snow / ash in a box
+            per = g.get("period", 6.0)
+            ph = (t / per + r[0]) % 1.0
+            pos = o + (r[1:4] - 0.5) * sp * np.array([1, 0, 1]) + np.array([math.sin(t * 0.7 + r[4] * 6) * 0.6, (1 - ph) * sp[1], 0])
+            return pos, min(1.0, 4 * min(ph, 1 - ph))
+        if kind == "burst":         # sparks thrown out at t0, falling under gravity
+            t0 = g["t0"]
+            if t < t0:
+                return None, 0.0
+            dt = t - t0
+            v = (r[1:4] - 0.5) * 2 * g.get("speed", 6.0) + np.array([0, g.get("up", 4.0), 0])
+            pos = o + v * dt + np.array([0, -4.9 * dt * dt, 0])
+            return pos, max(0.0, 1 - dt / g.get("life", 1.5))
+        if kind == "float":         # fireflies / motes hovering
+            pos = o + (r[1:4] - 0.5) * sp + 0.6 * np.array([math.sin(t * (0.5 + r[4]) + r[5] * 6), math.sin(t * (0.4 + r[6]) + r[7] * 6), math.cos(t * (0.45 + r[5]))])
+            return pos, 0.6 + 0.4 * math.sin(t * 2 + r[0] * 6)
+        return None, 0.0
+
+    def splat(self, x, p, fw, rt, up, tanf, t):
+        H, W = x.shape[:2]
+        for q in self.parts:
+            pos, a = self.particle_pos(q, t)
+            if pos is None or a <= 0:
+                continue
+            rel = pos - p
+            z = float(rel @ fw)
+            if z < 0.3:
+                continue
+            u = float(rel @ rt) / z / (tanf * W / H)
+            v = float(rel @ up) / z / tanf
+            px, py = (u + 1) * W / 2, (1 - v) * H / 2
+            if not (0 <= px < W and 0 <= py < H):
+                continue
+            if self.dep[int(py), int(px)] < np.linalg.norm(rel):
+                continue
+            g = q["g"]
+            rad = max(1.0, g.get("size", 0.08) / z / tanf * H / 2)
+            c = np.array(g.get("color", [1.0, 0.7, 0.3]), np.float32) * a * g.get("bright", 2.0)
+            r0 = int(math.ceil(rad * 2))
+            x0, x1, y0, y1 = max(0, int(px) - r0), min(W, int(px) + r0 + 1), max(0, int(py) - r0), min(H, int(py) + r0 + 1)
+            yy, xx = np.mgrid[y0:y1, x0:x1]
+            w = np.exp(-((xx - px) ** 2 + (yy - py) ** 2) / (rad * rad))[..., None]
+            x[y0:y1, x0:x1] += w * c
+
+    def set_params(self, t):
+        s = self.spec
+        VP = np.zeros(64, np.float32)
+        VP[0:3] = self.size
+        el, az = keyed(s.get("sun_keys"), t, np.array([40.0, 30.0]))
+        zen, hor, scol, amb, stars = sky_at(el)
+        st = s.get("sky_tint")                    # another world's sky from t = from on (the gate)
+        if st and t >= st["from"]:
+            zen, hor = np.array(st["zenith"]), np.array(st["horizon"])
+            scol = np.array(st.get("sun", scol)); amb = st.get("ambient", amb); stars = st.get("stars", stars)
+            el, az = st.get("sun_dir", [el, az])
+        e, a = math.radians(el), math.radians(az)
+        sd = np.array([math.cos(e) * math.sin(a), math.sin(e), math.cos(e) * math.cos(a)])
+        VP[3:6] = sd
+        VP[6:9] = scol
+        VP[9:12] = zen * s.get("sky_gain", 1.0)
+        VP[12:15] = hor * s.get("sky_gain", 1.0)
+        VP[15] = stars
+        VP[16] = t
+        VP[17] = keyed(s.get("fog_keys"), t, s.get("fog_density", 0.004))
+        z = s.get("zone")
+        if z and (not z.get("from") or t >= z["from"]):
+            VP[18] = z.get("strength", 1.0)
+            VP[19:21] = z["center"]
+            VP[21] = keyed(z["keys"], t)
+            VP[22:25] = z.get("color", [0.35, 0.65, 1.0])
+        bl = s.get("block_light", {})
+        VP[25] = bl.get("strength", 1.6) * (1.0 + bl.get("flicker", 0.06) * math.sin(t * 13.0) * math.sin(t * 7.3))
+        VP[26:29] = bl.get("color", [1.0, 0.72, 0.42])
+        VP[29] = amb * s.get("ambient", 1.0)
+        bx = self.boxes(t)
+        bm = self.beams(t)
+        VP[30], VP[31] = len(bx), len(bm)
+        VP[37] = math.cos(math.radians(s.get("sun_size_deg", 1.6)))
+        K["VP"].from_numpy(VP)
+        B = np.zeros((NBOX, 8), np.float32)
+        for i, (c, h, m) in enumerate(bx):
+            B[i] = [*c, *h, m, 1]
+        K["BOX"].from_numpy(B)
+        Bm = np.zeros((NBEAM, 8), np.float32)
+        for i, b in enumerate(bm):
+            Bm[i] = b
+        K["BEAM"].from_numpy(Bm)
+
+    def zone_state(self, t, p):
+        z = self.spec.get("zone")
+        if not z or (z.get("from") and t < z["from"]):
+            return None
+        R = keyed(z["keys"], t)
+        d = math.hypot(p[0] - z["center"][0], p[2] - z["center"][1])
+        return dict(R=R, d=d, outside=d > R)
+
+    def frame(self, f):
+        t = f / FPS
+        s = self.spec
+        self.apply_edits(t)
+        self.set_params(t)
+        p, fw, rt, up = self.cam.at(t)
+        if s.get("shake"):
+            for a, b, amp in s["shake"]:
+                if a <= t < b:
+                    k = amp * (1 - (t - a) / (b - a))
+                    p = p + up * k * math.sin(t * 61) + rt * k * math.sin(t * 47)
+        tanf = math.tan(math.radians(keyed(s.get("fov_keys"), t, s.get("fov_deg", 74))) / 2)
+        K["render_vox"](self.buf, self.dep, self.rw, self.rh, vec3(*p), vec3(*fw), vec3(*rt), vec3(*up), tanf,
+                        float(s.get("tmax", 600.0)))
+        ti.sync()
+        x = self.buf.copy()
+        if self.parts:
+            self.splat(x, np.array(p), np.array(fw), np.array(rt), np.array(up), tanf, t)
+        if self.ss > 1:
+            x = x.reshape(self.rh // self.ss, self.ss, self.rw // self.ss, self.ss, 3).mean((1, 3))
+        x = bloom(x, s.get("bloom", 0.35))
+        if s.get("saturation", 1.0) != 1.0:
+            m_ = x.mean(-1, keepdims=True)
+            x = np.maximum(m_ + (x - m_) * s["saturation"], 0)
+        zs = self.zone_state(t, p)
+        if zs and zs["outside"]:                     # outside the zone: everything goes red and dim
+            x = x * np.array([1.0, 0.55, 0.55], np.float32) * 0.85
+        x = grade(x, s, t, f)
+        if s.get("white_keys"):
+            k = keyed(s["white_keys"], t)
+            x = x * (1 - k) + np.array([1.0, 0.99, 0.94], np.float32) * k
+        if s.get("tint_keys"):                       # [[t, r, g, b, amount]]
+            v = keyed(s["tint_keys"], t)
+            x = x * (1 - v[3]) + np.array(v[:3], np.float32) * v[3] * x.mean(-1, keepdims=True) * 2.0
+        img = Image.fromarray((np.clip(x, 0, 1) * 255 + 0.5).astype(np.uint8))
+        if img.size != (OW, OH):
+            img = img.resize((OW, OH), Image.LANCZOS)
+        import r3hud
+        if self.hud is None:
+            self.hud = r3hud.Hud(s)
+        return self.hud.draw(img, t, dict(cam=p, zone=zs, spec=s))
+
+
+def bloom(x, amount):
+    """Glow around bright things (torches, the gate, lava): blurred over-1 light added back."""
+    if amount <= 0:
+        return x
+    from scipy.ndimage import gaussian_filter, zoom as nzoom
+    h, w = x.shape[:2]
+    k = 8
+    sm = x[:h // k * k, :w // k * k].reshape(h // k, k, w // k, k, 3).mean((1, 3))
+    br = np.maximum(sm - 0.85, 0)
+    g = gaussian_filter(br, (3, 3, 0)) + 0.5 * gaussian_filter(br, (9, 9, 0))
+    up = nzoom(g, (h / g.shape[0], w / g.shape[1], 1), order=1)
+    return x + amount * up[:h, :w]
+
+
 def out_dir(spec):
     d = os.path.join(ROOT, spec.get("out_dir", "out"))
     os.makedirs(d, exist_ok=True)
@@ -781,7 +1506,7 @@ def main():
     vid = spec["id"]
     dur = spec["duration_s"]
     nf = int(round(dur * FPS))
-    r = Renderer(spec)
+    r = VoxelRenderer(spec) if spec["scene"] == "voxel" else Renderer(spec)
     if a.preview or a.frames:
         fl = [int(x) for x in a.frames.split(",")] if a.frames else [0, nf // 2, nf - 1]
         ims = []
@@ -802,7 +1527,12 @@ def main():
     wav = f"{od}/{vid}.wav"
     hyg = bool(spec.get("loop_hygiene"))
     # hygiene: 48 kHz, exactly 1600 samples per frame, no -shortest (both tracks are exact already)
-    cues = make_audio(dict(spec, duration_s=nf / FPS), r.cam, wav, sr=48000 if hyg else 44100)
+    if spec.get("audio_style", "").startswith("r3"):
+        import r3audio                     # round 3: wind bed + glass family + soft cues, mastered to -14 LUFS
+        cues = r3audio.make(dict(spec, duration_s=nf / FPS), wav, nf)
+        hyg = True
+    else:
+        cues = make_audio(dict(spec, duration_s=nf / FPS), r.cam, wav, sr=48000 if hyg else 44100)
     aargs = ["-c:a", "aac", "-b:a", "160k"] + (["-ar", "48000"] if hyg else ["-shortest"])
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{OW}x{OH}",
                            "-r", str(FPS), "-i", "-", "-i", wav, "-c:v", "libx264", "-preset", "slow", "-crf", "17",

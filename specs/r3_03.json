@@ -1,0 +1,821 @@
+{
+ "renderer": "march",
+ "scene": "voxel",
+ "view_mode": "first_person_3d",
+ "render_res": [
+  720,
+  1280
+ ],
+ "supersample": 2,
+ "out_dir": "out/r3",
+ "audio_style": "r3",
+ "payoff_end": "yes",
+ "ask_location": "title",
+ "fov_deg": 84,
+ "vignette": 0.18,
+ "grain": 0.01,
+ "bloom": 0.35,
+ "caption_y": 470,
+ "exposure": 0.8,
+ "saturation": 1.25,
+ "id": "r3_03",
+ "spin": "arena_zone",
+ "series": "the arena",
+ "episode": 3,
+ "duration_s": 12,
+ "caption": "i'm outside the zone. run",
+ "caption_kind": "dread",
+ "hud": "arena_zone",
+ "title": "the zone closes in 12 seconds. do you make it in?",
+ "description": "day 3 in the fractal arena. the wall does not stop.",
+ "hashtags": "#fractal #survival #shorts",
+ "world_size": [
+  320,
+  128,
+  320
+ ],
+ "world": [
+  {
+   "op": "ground",
+   "y": 40
+  },
+  {
+   "op": "menger",
+   "at": [
+    133,
+    41,
+    133
+   ],
+   "level": 3,
+   "scale": 2,
+   "mat": "gold"
+  },
+  {
+   "op": "ring",
+   "center": [
+    160,
+    160
+   ],
+   "radius": 96,
+   "count": 12,
+   "y": 41,
+   "pad": 1,
+   "mat": "metal",
+   "start_deg": 90
+  },
+  {
+   "op": "trees",
+   "region": [
+    8,
+    8,
+    312,
+    312
+   ],
+   "count": 260,
+   "seed": 4,
+   "keep_out": [
+    160,
+    160,
+    112
+   ]
+  },
+  {
+   "op": "fill",
+   "from": [
+    122,
+    41,
+    168
+   ],
+   "to": [
+    122,
+    41,
+    168
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "fill",
+   "from": [
+    176,
+    41,
+    198
+   ],
+   "to": [
+    176,
+    41,
+    198
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "fill",
+   "from": [
+    115,
+    41,
+    159
+   ],
+   "to": [
+    115,
+    41,
+    159
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "fill",
+   "from": [
+    137,
+    41,
+    198
+   ],
+   "to": [
+    137,
+    42,
+    198
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "fill",
+   "from": [
+    196,
+    41,
+    169
+   ],
+   "to": [
+    196,
+    42,
+    169
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "fill",
+   "from": [
+    202,
+    41,
+    144
+   ],
+   "to": [
+    202,
+    41,
+    144
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "fill",
+   "from": [
+    180,
+    41,
+    190
+   ],
+   "to": [
+    180,
+    41,
+    190
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "fill",
+   "from": [
+    189,
+    41,
+    192
+   ],
+   "to": [
+    189,
+    42,
+    192
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "fill",
+   "from": [
+    198,
+    41,
+    176
+   ],
+   "to": [
+    198,
+    42,
+    176
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "fill",
+   "from": [
+    194,
+    41,
+    130
+   ],
+   "to": [
+    194,
+    41,
+    130
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "fill",
+   "from": [
+    140,
+    41,
+    122
+   ],
+   "to": [
+    140,
+    41,
+    122
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "fill",
+   "from": [
+    193,
+    41,
+    132
+   ],
+   "to": [
+    193,
+    41,
+    132
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "fill",
+   "from": [
+    129,
+    41,
+    182
+   ],
+   "to": [
+    129,
+    41,
+    182
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "fill",
+   "from": [
+    173,
+    41,
+    202
+   ],
+   "to": [
+    173,
+    41,
+    202
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "fill",
+   "from": [
+    195,
+    41,
+    172
+   ],
+   "to": [
+    195,
+    41,
+    172
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "fill",
+   "from": [
+    183,
+    41,
+    187
+   ],
+   "to": [
+    183,
+    42,
+    187
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "fill",
+   "from": [
+    189,
+    41,
+    140
+   ],
+   "to": [
+    189,
+    42,
+    140
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "fill",
+   "from": [
+    202,
+    41,
+    161
+   ],
+   "to": [
+    202,
+    41,
+    161
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "fill",
+   "from": [
+    188,
+    41,
+    137
+   ],
+   "to": [
+    188,
+    41,
+    137
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "fill",
+   "from": [
+    187,
+    41,
+    138
+   ],
+   "to": [
+    187,
+    41,
+    138
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "fill",
+   "from": [
+    119,
+    41,
+    159
+   ],
+   "to": [
+    119,
+    42,
+    159
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "fill",
+   "from": [
+    194,
+    41,
+    141
+   ],
+   "to": [
+    194,
+    41,
+    141
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "fill",
+   "from": [
+    175,
+    41,
+    200
+   ],
+   "to": [
+    175,
+    42,
+    200
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "fill",
+   "from": [
+    128,
+    41,
+    142
+   ],
+   "to": [
+    128,
+    42,
+    142
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "fill",
+   "from": [
+    153,
+    41,
+    126
+   ],
+   "to": [
+    153,
+    41,
+    126
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "fill",
+   "from": [
+    121,
+    41,
+    146
+   ],
+   "to": [
+    121,
+    41,
+    146
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "fill",
+   "from": [
+    158,
+    41,
+    117
+   ],
+   "to": [
+    158,
+    42,
+    117
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "fill",
+   "from": [
+    194,
+    41,
+    159
+   ],
+   "to": [
+    194,
+    42,
+    159
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "fill",
+   "from": [
+    123,
+    41,
+    185
+   ],
+   "to": [
+    123,
+    41,
+    185
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "fill",
+   "from": [
+    133,
+    41,
+    138
+   ],
+   "to": [
+    133,
+    41,
+    138
+   ],
+   "mat": "crate",
+   "if_air": true
+  },
+  {
+   "op": "scatter",
+   "from": [
+    133,
+    41,
+    133
+   ],
+   "to": [
+    186,
+    41,
+    186
+   ],
+   "mat": "crate",
+   "prob": 0.06,
+   "on": "air",
+   "seed": 2
+  },
+  {
+   "op": "menger",
+   "at": [
+    30,
+    41,
+    30
+   ],
+   "level": 3,
+   "mat": "stone",
+   "mat2": "moss",
+   "band": 9
+  },
+  {
+   "op": "menger",
+   "at": [
+    263,
+    41,
+    30
+   ],
+   "level": 3,
+   "mat": "stone",
+   "mat2": "moss",
+   "band": 9
+  },
+  {
+   "op": "menger",
+   "at": [
+    30,
+    41,
+    263
+   ],
+   "level": 3,
+   "mat": "stone",
+   "mat2": "moss",
+   "band": 9
+  },
+  {
+   "op": "menger",
+   "at": [
+    263,
+    41,
+    263
+   ],
+   "level": 3,
+   "mat": "stone",
+   "mat2": "moss",
+   "band": 9
+  }
+ ],
+ "zone": {
+  "center": [
+   160,
+   160
+  ],
+  "keys": [
+   [
+    0,
+    108
+   ],
+   [
+    12,
+    72
+   ]
+  ],
+  "color": [
+   0.3,
+   0.62,
+   1.0
+  ],
+  "strength": 1.0
+ },
+ "sun_keys": [
+  [
+   0,
+   22,
+   200
+  ],
+  [
+   12,
+   20,
+   202
+  ]
+ ],
+ "fog_density": 0.0015,
+ "players": [
+  {
+   "keys": [
+    [
+     0,
+     186,
+     41,
+     120
+    ],
+    [
+     12,
+     175,
+     41,
+     135
+    ]
+   ],
+   "color": 3,
+   "head": 6,
+   "out_at": 10.5
+  },
+  {
+   "keys": [
+    [
+     0,
+     120,
+     41,
+     112
+    ],
+    [
+     12,
+     128,
+     41,
+     128
+    ]
+   ],
+   "color": 1,
+   "head": 7
+  }
+ ],
+ "path": [
+  [
+   0.0,
+   65.18819270224955,
+   42.62,
+   236.77708770808016,
+   156,
+   62,
+   166
+  ],
+  [
+   3.9999999999999996,
+   82.28540385430291,
+   42.62,
+   222.93203910498374,
+   160,
+   56,
+   160
+  ],
+  [
+   5.0,
+   91.61115539178655,
+   42.62,
+   215.3801944123857,
+   160,
+   58,
+   160
+  ],
+  [
+   10.0,
+   107.93122058238295,
+   42.62,
+   202.16446620033912,
+   166,
+   64,
+   160
+  ],
+  [
+   10.7,
+   109.87408548602538,
+   42.62,
+   200.5911652227145,
+   200,
+   54,
+   220
+  ],
+  [
+   12.0,
+   110.65123144748235,
+   42.62,
+   199.96184483166468,
+   84.5139442397332,
+   50,
+   239.2252430154821
+  ]
+ ],
+ "head_bob": {
+  "amp": 0.08,
+  "step_hz": 2.7,
+  "sway": 0.03,
+  "roll_deg": 0.9
+ },
+ "hud_items": [
+  {
+   "type": "left",
+   "keys": [
+    [
+     0,
+     4
+    ],
+    [
+     10.5,
+     3
+    ]
+   ]
+  },
+  {
+   "type": "bars",
+   "hp": [
+    [
+     0,
+     1.0
+    ],
+    [
+     4.6,
+     0.42
+    ],
+    [
+     12,
+     0.42
+    ]
+   ]
+  },
+  {
+   "type": "feed",
+   "events": [
+    [
+     10.5,
+     "#9 is out"
+    ]
+   ],
+   "hold": 1.5
+  },
+  {
+   "type": "zone",
+   "keys": [
+    [
+     0,
+     12
+    ],
+    [
+     12,
+     0
+    ]
+   ],
+   "center": [
+    160,
+    160
+   ],
+   "world_r": 130,
+   "label": "zone"
+  }
+ ],
+ "audio_bed": {
+  "wind": 0.6,
+  "glass": "asmr_glass_harmonica",
+  "glass_gain": 0.5,
+  "seed": 23
+ },
+ "audio_cues": [
+  [
+   4.3,
+   "hush",
+   0.9
+  ],
+  [
+   10.5,
+   "boom",
+   1.0,
+   0.35
+  ]
+ ],
+ "cues": {
+  "cross": 4.6,
+  "out": 10.5
+ },
+ "reveal_at": 10.5,
+ "loop": false,
+ "audio_note": "wind bed + glass harmonica; a soft hush through the wall, one distant boom when #9 is out"
+}
