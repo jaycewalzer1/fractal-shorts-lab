@@ -627,8 +627,18 @@ def orbit_frame(bg, geo, nt, spec, ss=2):
     d.ellipse([cxp - r, cyp - r, cxp + r, cyp + r], fill=(255, 255, 255) if esc is None else (255, 90, 90),
               outline=(0, 0, 0), width=5 * ss)
     im = big.resize((W, H), Image.LANCZOS)
-    caption_standin(im, spec["caption_lines"])
+    draw_orbit_caption(im, spec)
     return im
+
+
+def draw_orbit_caption(im, spec):
+    """spec "caption" (one line): render/post.py caption mode, same layout as the other spins.
+    Old specs with only "caption_lines" keep the stand-in."""
+    if spec.get("caption"):
+        import post
+        b = post.draw_caption(im, spec["caption"])
+        return dict(caption_box=list(b), caption_renderer="render/post.py draw_caption")
+    return caption_standin(im, spec["caption_lines"])
 
 
 def orbit_sound(vid, mode="video"):
@@ -650,9 +660,10 @@ def orbit_sound(vid, mode="video"):
     meta = dict(spec, format="orbit_sound", resolution="1080x1920", duration_s=round(nf / FPS, 2),
                 audio_style="orbit_sonify", audio_peak_dbfs_wav=round(20 * math.log10(np.abs(sig).max()), 2),
                 first_escape_s=first_break, phrase_s=spec.get("phrase_iterates", 45) / FPS, loop_type="none",
-                on_screen_text="yes", caption=" ".join(spec["caption_lines"]))
-    cap = caption_standin(bg.copy(), spec["caption_lines"])
-    meta.update(cap, caption_renderer="extras.caption_standin (post.py caption mode not merged yet)")
+                on_screen_text="yes", caption=spec.get("caption") or " ".join(spec["caption_lines"]))
+    cap = draw_orbit_caption(bg.copy(), spec)
+    meta.update(cap)
+    meta.setdefault("caption_renderer", "extras.caption_standin")
 
     def frames():
         for k, nt in enumerate(notes):

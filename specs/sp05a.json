@@ -3,10 +3,10 @@
  "twin_of": "s403",
  "twin_kind": "finals",
  "ask_location": "title",
- "raw": "s403",
+ "raw": "out/finish/sp05r.mp4",
  "spin": "finals",
- "title": "finals week brain, visualized",
- "caption": "my brain at 3am before the final",
+ "title": "finals week brain in 15 seconds. which class is this?",
+ "caption": "my brain during finals",
  "caption_kind": "relatable",
  "hud": "none",
  "payoff_end": "no",
@@ -14,22 +14,25 @@
  "payoff": "none, exact loop",
  "overlays": [
   {
-   "mode": "audio",
-   "style": "riser"
-  },
-  {
    "mode": "repeat",
    "count": 2
   },
   {
-   "mode": "retime",
-   "to": 15.0
-  },
-  {
    "mode": "caption",
-   "text": "my brain at 3am before the final"
+   "text": "my brain during finals"
   }
  ],
- "note": "built by render/post.py build specs/sp05a.json on the raw zoom of its twin; cue sounds not mixed (see out/hq/sp05a.cues.json); music bed is riser (arp banned 2026-11-28); twin is the riser re-render of s403",
- "audio_style": "riser"
+ "note": "finish worker: raw rendered by tools/finish.py raw (twin spec + loop variant, target pinned to the twin's logged one), overlays by render/post.py, audio rebuilt with loop hygiene and the cue sounds mixed in; final file rendered/final/sp05a.mp4",
+ "audio_style": "riser",
+ "description": "it's been spinning since monday.",
+ "hashtags": "#juliaset #fractal #shorts",
+ "words_pick": 2,
+ "set": "julia",
+ "loop_variant": "B",
+ "finish": {
+  "hygiene": true,
+  "raw_spec": "specs/finish/sp05r.json",
+  "mix_cues": true
+ },
+ "raw_spec": "specs/finish/sp05r.json"
 }

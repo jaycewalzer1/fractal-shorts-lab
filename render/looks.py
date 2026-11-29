@@ -30,6 +30,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import zoom
+import loop as seamloop
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 OUT = os.path.join(ROOT, "out")
@@ -75,6 +76,13 @@ def caption(img, s, y=150, size=78, font=None, fill=(255, 255, 255), stroke=(0, 
     return (x, y, x + w, y + size * 1.2)
 
 
+def post_caption(img, s, y=0.10, style="plate"):
+    """The real caption: render/post.py caption mode (vendored Inter, one line, safe-area checked), same
+    layout as the overlay spins. Replaces the stand-in above for every caption a viewer reads."""
+    import post
+    return post.draw_caption(img, s, y=y, style=style)
+
+
 # ---------------------------------------------------------------- the zoom path, frame by frame
 class Path:
     """Replays render/zoom.py's camera: same geometry, same black-weighted pacing, same beat surge.
@@ -103,6 +111,8 @@ class Path:
             black.append(float((nu < 0).mean()))
         black = np.array(black)
         self.seg = np.maximum(0.12, 1 - (black[:-1] + black[1:]) / 2) ** 1.5
+        # loop hygiene, as zoom.render does it: circular smoothing of the pacing weights (loops only)
+        self.seg = seamloop.periodic_seg(self.seg, spec)
         self.cum = np.concatenate([[0], np.cumsum(self.seg)])
         src_dur = spec["duration_s"]
         self.beats = round(src_dur * spec["beat_bpm"] / 60) if spec.get("beat_bpm") else 0
@@ -123,6 +133,8 @@ class Path:
         """Keyframe coordinate of frame f (0 .. nk-1), one pass of the zoom over nf frames."""
         nf = nf or self.nf
         u = f / nf
+        if self.spec.get("seam_ease"):             # seam ease (loop.py warp_phase): the loop stays exact
+            u = seamloop.warp_phase(u, dict(self.spec, duration_s=nf / FPS), nf)
         if self.beats:
             u = u + self.amp * math.sin(2 * math.pi * self.beats * u) / (2 * math.pi * self.beats)
         tgt = u * self.cum[-1]
@@ -325,9 +337,9 @@ def flag_render(vid, spec, country="us", duration_s=None, preview=False, cap=Non
         else:
             img[inside] = dark
         im = down(img.clip(0, 255).astype(np.uint8))
-        caption(im, cap, y=150, size=76)
+        post_caption(im, cap)
         if f >= nf - pay:
-            caption(im, FLAGS[country]["name"], y=255, size=96, fill=(255, 235, 120))
+            post_caption(im, FLAGS[country]["name"], y=0.19, style="outline")
         return im
 
     return dict(P=P, frame=frame, nf=nf, dur=dur, sheet=[0, nf // 2, nf - pay // 2, nf - 1],
@@ -476,8 +488,9 @@ def ascii_render(vid, spec, duration_s=None, preview=False, cols=58, band_iters=
         im.paste(bottom(f), (0, hh))
         d = ImageDraw.Draw(im)
         d.rectangle([0, hh - 3, W, hh + 3], fill=(20, 20, 20))
-        caption(im, "2026", y=hh + 26, size=80, fill=(255, 255, 255), x_center=170)
-        caption(im, cap, y=hh + 140, size=66)
+        caption(im, "2026", y=hh + 26, size=80, fill=(255, 255, 255), x_center=170,
+                font=os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts", "Inter-Variable.ttf"))
+        post_caption(im, cap)
         return im
 
     return dict(P=P, frame=frame, nf=nf, dur=dur, sheet=[0, nf // 2, stop - 8, nf - 1],
@@ -563,7 +576,7 @@ def notebook_render(vid, spec, loops=2, preview=False, cap=None, lines_per_cycle
             base = paper * m[..., None] + desk * (1 - m[..., None]) * (1 - shadow[..., None])
         img = base * (1 - a[..., None]) + graphite * a[..., None]
         im = Image.fromarray(img.clip(0, 255).astype(np.uint8))
-        caption(im, cap, y=118, size=84, font=HAND, fill=(40, 40, 52), stroke=(247, 245, 236), stroke_w=6)
+        post_caption(im, cap)
         return im
 
     return dict(P=P, frame=frame, nf=nf, dur=dur, sheet=[0, one // 2, edge0 + int(0.5 * FPS), nf - 1],
@@ -661,10 +674,7 @@ def darken_render(vid, spec, duration_s=None, preview=False, cap=None, cap2="it 
         else:
             g = darken_grade(rgb, t, dur, floor=floor, eye=track(P, f, eye_pt))
         im = Image.fromarray(g)
-        if t < cap2_at:
-            caption(im, cap, y=150, size=74)
-        else:
-            caption(im, cap2, y=150, size=104, fill=(255, 255, 255))
+        post_caption(im, cap if t < cap2_at else cap2)
         return im
 
     return dict(P=P, frame=frame, nf=nf, dur=dur, sheet=[0, int(cap2_at * FPS) + 3, pulse, nf - 1],
@@ -673,7 +683,7 @@ def darken_render(vid, spec, duration_s=None, preview=False, cap=None, cap2="it 
 
 
 # ---------------------------------------------------------------- output
-BANNED_AUDIO = {"arp"}          # Jayce, 2026-11-28: the arp bed is out; riser replaces it
+BANNED_AUDIO = set(zoom.BANNED_STYLES)   # Jayce, 2026-11-28: arp, then pulse, pad and sfx are out; riser replaces them
 
 
 def audio_for(vid, spec, dur, style=None, depth=None):
@@ -713,14 +723,25 @@ def remux_audio(vid, spec, dur, style=None, depth=None):
     return peak_dbfs(path)
 
 
-def encode(vid, job, spec, style=None):
+def encode(vid, job, spec, style=None, hygiene=False):
+    """hygiene: loop file hygiene (notes/loops.md 1) through loop.make_loop_audio: 48 kHz, exactly 1600
+    samples per frame, no fades, the waveform wraps continuously, no -shortest."""
     os.makedirs(f"{OUT}/hq", exist_ok=True)
     depth = job["P"].g["D"] * job["dur"] / job["P"].dur
-    wav, bpm = audio_for(vid, spec, job["dur"], style, depth)
+    if hygiene:
+        st = style or spec.get("audio_style", "riser")
+        st = "riser" if st in BANNED_AUDIO else st
+        wav = os.path.join(OUT, f"{vid}.wav")
+        bpm, _, _ = seamloop.make_loop_audio(wav, dict(spec, audio_style=st, duration_s=job["nf"] / FPS), job["nf"],
+                                             depth / job["dur"] / 3.5)
+        aargs = seamloop.ffmpeg_audio_args(dict(spec, loop_hygiene=True, loop="exact"))
+    else:
+        wav, bpm = audio_for(vid, spec, job["dur"], style, depth)
+        aargs = ["-c:a", "aac", "-b:a", "128k", "-shortest"]
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
            "-i", wav, "-map", "0:v", "-map", "1:a",
            "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-maxrate", "12M", "-bufsize", "24M",
-           "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", f"{OUT}/hq/{vid}.mp4"]
+           "-pix_fmt", "yuv420p", *aargs, "-movflags", "+faststart", f"{OUT}/hq/{vid}.mp4"]
     ff = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     t0 = time.time()
     for f in range(job["nf"]):
@@ -809,14 +830,17 @@ def parse_kv(args):
     return kv
 
 
-def run(look, vid, twin, preview=False, audio_style=None, **kv):
-    spec = load_spec(twin)
+def run(look, vid, twin, preview=False, audio_style=None, twin_overrides=None, hygiene=False, **kv):
+    """twin_overrides: keys laid over the twin's spec before the path is built (pin_target to keep the twin's
+    logged mini set, seam_ease / loop_hygiene for the loop variant). hygiene: loop-hygiene audio."""
+    spec = dict(load_spec(twin), **(twin_overrides or {}))
     job = LOOKS[look](vid, spec, **kv)
     if preview:
         return sheet(vid, job)
-    bpm, secs = encode(vid, job, spec, audio_style)
+    bpm, secs = encode(vid, job, spec, audio_style, hygiene)
     m = dict(spec)
     m.update(job["meta"])
+    m.update(loop_hygiene=bool(hygiene), twin_overrides=twin_overrides or {})
     st = audio_style or spec.get("audio_style", "riser")
     m.update(id=vid, twin_of=spec["id"], raw=spec["id"], duration_s=round(job["dur"], 3), resolution="1080x1920",
              audio_bpm=bpm, render_s=secs, fps=FPS, audio_style="riser" if st in BANNED_AUDIO else st)
@@ -841,7 +865,8 @@ if __name__ == "__main__":
         raise SystemExit(__doc__)
     if a[0].endswith(".json"):                       # a look spec: {"id", "look", "twin", "params"}
         sp = json.load(open(a[0]))
-        run(sp["look"], sp["id"], sp["twin"], preview=pv, audio_style=sp.get("audio_style"), **sp.get("params", {}))
+        run(sp["look"], sp["id"], sp["twin"], preview=pv, audio_style=sp.get("audio_style"),
+            twin_overrides=sp.get("twin_overrides"), hygiene=sp.get("loop_hygiene", False), **sp.get("params", {}))
         raise SystemExit
     if a[0] in ("flags_sheet", "sunrise_sheet"):
         globals()[a[0]]()

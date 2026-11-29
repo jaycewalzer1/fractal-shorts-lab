@@ -4,7 +4,7 @@
  "spin": "air_12s",
  "scene": "mandelbulb",
  "duration_s": 12,
- "caption": "you have 12 seconds of air",
+ "caption": "12 seconds of air",
  "caption_kind": "dread",
  "hud": "oxygen",
  "hud_battery": false,
@@ -337,5 +337,17 @@
  "view_mode": "first_person_3d",
  "payoff_end": "yes",
  "ask_location": "title",
- "loop_type": "none"
+ "loop_type": "light_burst",
+ "out_dir": "out/finish",
+ "loop_hygiene": true,
+ "end_ease": {
+  "half_s": 0.5,
+  "floor": 0.15
+ },
+ "title": "you have 12 seconds of air. do you make it?",
+ "description": "don't stop swimming.",
+ "hashtags": "#mandelbulb #fractal #shorts",
+ "words_pick": 1,
+ "set": "mandelbulb",
+ "loop_variant": "end ease 0.5 s to 15% + hygiene"
 }

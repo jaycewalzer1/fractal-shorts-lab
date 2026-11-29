@@ -1,0 +1,32 @@
+{
+ "set": "mandelbrot",
+ "saturation": 1.0,
+ "hue_shift": 0.0,
+ "pitch_semitones": 4,
+ "spin_turns": 0,
+ "color_density": 0.09,
+ "audio": "synth_riser",
+ "id": "sp01r",
+ "region": "seahorse",
+ "seed": [
+  -0.7453,
+  0.1127
+ ],
+ "depth_doublings": 34,
+ "duration_s": 7.0,
+ "palette": "rainbow",
+ "audio_style": "riser",
+ "loop_hygiene": true,
+ "out_dir": "out/finish",
+ "finish_source": "specs/z102.json",
+ "loop_variant": "C",
+ "seam_ease": {
+  "half_s": 0.5,
+  "floor": 0.15
+ },
+ "pin_target": [
+  -0.741211628333065,
+  0.11208186084727961,
+  1177
+ ]
+}

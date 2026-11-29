@@ -3,10 +3,10 @@
  "twin_of": "y302",
  "twin_kind": "loading",
  "ask_location": "title",
- "raw": "y302",
+ "raw": "out/finish/sp02r.mp4",
  "spin": "loading",
- "title": "this has been loading since 1980",
- "caption": "loading the bottom of the mandelbrot set",
+ "title": "stuck at 99%. refresh or keep waiting?",
+ "caption": "loading the bottom...",
  "caption_kind": "relatable",
  "hud": "bar",
  "payoff_end": "yes",
@@ -19,8 +19,20 @@
   },
   {
    "mode": "caption",
-   "text": "loading the bottom of the mandelbrot set"
+   "text": "loading the bottom..."
   }
  ],
- "note": "built by render/post.py build specs/sp02.json on the raw zoom of its twin; cue sounds not mixed (see out/hq/sp02.cues.json)"
+ "note": "finish worker: raw rendered by tools/finish.py raw (twin spec + loop variant, target pinned to the twin's logged one), overlays by render/post.py, audio rebuilt with loop hygiene and the cue sounds mixed in; final file rendered/final/sp02.mp4",
+ "description": "it was at 99% when i got here.",
+ "hashtags": "#juliaset #fractal #shorts",
+ "words_pick": 1,
+ "set": "julia",
+ "loop_variant": "E",
+ "finish": {
+  "hygiene": true,
+  "raw_spec": "specs/finish/sp02r.json",
+  "mix_cues": true
+ },
+ "raw_spec": "specs/finish/sp02r.json",
+ "audio_style": "riser"
 }

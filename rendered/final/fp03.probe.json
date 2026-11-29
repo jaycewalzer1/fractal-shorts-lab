@@ -1,0 +1,17 @@
+{
+ "res": "1080x1920",
+ "fps": "30/1",
+ "vcodec": "h264",
+ "acodec": "aac",
+ "sr": 48000,
+ "video_s": 12.0,
+ "audio_s": 12.0,
+ "container_s": 12.0,
+ "frames": 360,
+ "peak_dbfs": -3.38,
+ "decoded_samples": 576000,
+ "dur_s": 12.0,
+ "hook_black_frac": 0.0,
+ "hold_worst_black_second": 0.0,
+ "loop_seam_diff": 0.466
+}

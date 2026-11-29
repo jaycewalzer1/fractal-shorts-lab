@@ -1,0 +1,32 @@
+{
+ "set": "mandelbrot",
+ "saturation": 1.18,
+ "hue_shift": 0.0,
+ "pitch_semitones": 7,
+ "spin_turns": 0,
+ "color_density": 0.09,
+ "audio": "synth_riser",
+ "id": "sp03r",
+ "region": "double_spiral",
+ "seed": [
+  -0.7436,
+  0.1318
+ ],
+ "depth_doublings": 24,
+ "duration_s": 7.0,
+ "palette": "rainbow",
+ "audio_style": "riser",
+ "loop_hygiene": true,
+ "out_dir": "out/finish",
+ "finish_source": "specs/z111.json",
+ "loop_variant": "C",
+ "seam_ease": {
+  "half_s": 0.5,
+  "floor": 0.15
+ },
+ "pin_target": [
+  -0.7372517903724733,
+  0.13067311706401136,
+  714
+ ]
+}

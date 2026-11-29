@@ -226,3 +226,27 @@ Tools: `tools/loopc_spec.py` (spec), `tools/loopc_run.py` (render + format + che
 - **Spins** (sp02/sp04/sp05a): skipped on the lead's call; a finishing worker applies the ease with the captions.
   `tools/loopc_run.py` has a `spin` job kind for it (post.py build's writer fades the audio 30 ms at both ends, so it rebuilds
   the bed as a loop and remuxes).
+
+## Finish worker (2026-11-28 night, branch w/finish): where section 6 was applied
+
+Final files in `rendered/final/<id>.mp4` (+ `<id>_sheet.jpg`, `<id>.probe.json`), built by `tools/finish.py`
+(raw -> build -> final -> reaudio). Raws are the twin's own spec with hygiene, the seam ease (same numbers as
+tools/loopc_spec.py) and the twin's logged target pinned (`specs/finish/<raw>.json`).
+
+- C: sp01 (z102), sp03 (z111), sp06 (n501a, and its z^3.03 fake half), sp13 (h04r), sp08a (y305, in looks.Path),
+  sp11 (s406, in looks.Path). E: sp02 (y302). E + 0.5 s seam morph: sp04 (n507a). B: sp05a (s403a, raw at 7.5 s so
+  two loops are exactly 15.0 s instead of a frame-dropping retime). sp12: hygiene audio only. fp03: march.py
+  `end_ease` (camera slows to 15% over the last 0.5 s) + hygiene audio. sp07, sp10: not loops, unchanged.
+- Audio of every 2D spin is `asmr_glass` (Jayce's pick) over the whole final length, the payoff cues
+  (ding, alarm, low power, X, land, shutter click) mixed on top at -5 dB, mastered to -14 LUFS under a -2 dBFS
+  circular limiter; the E seam hit is a glass tap at t=0. Video streams were copied for the swap.
+
+Changes to shared files:
+- `render/post.py`: `Clip.write(hygiene=, mix_cues=, beds=)` (module SR, exact samples, no fades, `fix_wrap`, no
+  -shortest); `mix_cue_sounds` + `CUE_SOUND` map to extras.py cues; pre-AAC ceiling -4 dBFS when cues or hygiene;
+  `m_lift(at="end")`; the stopwatch "land" cue moved to when the counter turns gold (it was on the last frame).
+- `render/looks.py`: captions through `post.draw_caption` (Inter); `Path` applies `periodic_seg` and `warp_phase`;
+  `encode(hygiene=)` via `loop.make_loop_audio`; `run(twin_overrides=, hygiene=)`; banned styles follow zoom.
+- `render/march.py`: vendored fonts (was Helvetica Neue / SF Mono), caption via `post.draw_caption`, `end_ease`,
+  hygiene audio (48 kHz exact, no fades, no -shortest) when `loop_hygiene`.
+- `render/extras.py`: orbit videos use `post.draw_caption` when the spec has a one-line `caption`.

@@ -3,10 +3,25 @@
  "look": "darken",
  "twin": "n506",
  "params": {
-  "duration_s": 9.5
+  "duration_s": 9.5,
+  "cap": "something's down there",
+  "cap2": "it saw you"
  },
  "spin": "noticed",
- "caption": "something down there is awake / it saw you (0:06)",
+ "caption": "something's down there",
  "renderer": "render/looks.py",
- "note": "caption drawn by the looks.caption stand-in; swap for post.apply_overlay at merge"
+ "note": "caption drawn with render/post.py caption mode (finish worker)",
+ "title": "did you see it at 0:06?",
+ "caption_kind": "dread",
+ "description": "watch the middle.",
+ "hashtags": "#burningship #fractal #shorts",
+ "words_pick": 2,
+ "ask_location": "title",
+ "set": "burning_ship",
+ "loop_variant": "hygiene audio only (not a loop base)",
+ "caption_renderer": "render/post.py draw_caption (vendored Inter), was the looks.caption stand-in",
+ "loop_hygiene": true,
+ "twin_of": "n506",
+ "twin_kind": "noticed",
+ "audio_style": "riser"
 }
