@@ -1,0 +1,19 @@
+{
+ "id": "sp14b",
+ "spin": "day_series",
+ "path_spec": "specs/sp14_path.json",
+ "renderer": "render/deep.py",
+ "day": 2,
+ "x_start": 49.828921,
+ "x_end": 99.657843,
+ "depth_start_log10": 15,
+ "depth_end_log10": 30,
+ "duration_s": 13.0,
+ "caption": "day 2. still no bottom",
+ "tomorrow_log10": 45,
+ "title": "day 2 of zooming until i hit the bottom",
+ "set": "mandelbrot",
+ "palette": "deep_sky",
+ "audio_style": "riser",
+ "note": "episode 2 of 4 on one shared deep path; first frame = previous episode's last frame; overlay is the deep.py stand-in until render/post.py has counter/end-card modes"
+}
