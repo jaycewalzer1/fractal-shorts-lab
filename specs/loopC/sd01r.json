@@ -23,5 +23,6 @@
   "half_s": 0.5,
   "floor": 0.15
  },
- "loop_variant": "C"
+ "loop_variant": "C",
+ "exact_full_iter": true
 }
