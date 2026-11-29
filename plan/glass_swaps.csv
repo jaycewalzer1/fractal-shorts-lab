@@ -3,3 +3,7 @@ y302c,2026-11-30,rendered/glass/y302cg.mp4,origin/w/loopC rendered/loopC/y302.mp
 ib01ra,2026-11-30,rendered/glass/ib01rag.mp4,local out/hq/ib01ra.mp4; md5 aa77f89c matches the row note,asmr_glass_celesta,30671,none,1.0,-14.1,-2.2,300,480000,True,0.324
 n505,2026-11-30,rendered/glass/n505g.mp4,"local out/hq/n505.mp4 (1080p, 6 s); compare_picture worst gap 0.001 vs features n505",asmr_glass_kalimba,72237,none,0.364,-14.0,-2.3,180,288000,True,0.141
 mj01,2026-11-30,rendered/glass/mj01g.mp4,"origin/w/loopC rendered/loopC/mj01.mp4 (morph, not eased); compare_picture worst gap 0.001 vs features mj01",asmr_glass_tuned,77280,none,1.0,-14.0,-2.0,360,576000,True,0.488
+y303dac,2026-12-01,rendered/glass/y303dacg.mp4,origin/w/loopC rendered/loopC/y303da.mp4,asmr_glass_harmonica,20628,C,1.425,-14.0,-3.8,120,192000,True,0.545
+mb01,2026-12-01,rendered/glass/mb01g.mp4,origin/w/loopC rendered/loopC/mb01.mp4,asmr_glass_kalimba,66605,none,1.0,-14.0,-2.0,300,480000,True,0.507
+cr02c,2026-12-01,rendered/glass/cr02cg.mp4,"origin/w/loopC rendered/loopC/cr02.mp4; style set by hand (asmr_glass_bowl), glass_variant pick was asmr_glass",asmr_glass_bowl,53296,C,1.0,-14.0,-2.0,240,384000,True,0.087
+fv03c,2026-12-02,rendered/glass/fv03cg.mp4,origin/w/loopC rendered/loopC/fv03.mp4,asmr_glass_celesta,64538,C,1.0,-13.9,-2.1,270,432000,True,0.303
