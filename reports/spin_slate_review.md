@@ -1,7 +1,7 @@
 # Spin slate review
 
 One finished first video per concept. Say yes or no per concept; yes means the rest of that concept gets made and scheduled into the 9 PM slot.
-QA: all 17 pass section 6 (sp12 seam waived, see notes). Full numbers in reports/spin_slate_qa.md.
+QA: all 17 slate finals pass section 6 (sp12 seam waived, see notes); sp14a added after, not a loop by design. Full numbers in reports/spin_slate_qa.md.
 
 | id | concept | title | caption | s | hook black | worst black s | seam (twin) | audio | notes | file |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -22,5 +22,4 @@ QA: all 17 pass section 6 (sp12 seam waived, see notes). Full numbers in reports
 | fp01 | the_cube | day 1 inside the cube. would you keep walking? | day 1 inside the cube | 12 | 0.00 | 0.00 | 0.347 | march_ambience | 3D, no twin: judged against channel median. ambience audio, footsteps removed | rendered/final/fp01.mp4, fp01_sheet.jpg |
 | fp02 | block_world | 180 m above a mandelbrot island. jump or stay? | i jumped into the set | 12 | 0.00 | 0.00 | 0.048 | march_ambience | 3D, weaker than fp01 by the march worker's own read | rendered/final/fp02.mp4, fp02_sheet.jpg |
 | fp03 | air_12s | you have 12 seconds of air. do you make it? | 12 seconds of air | 12 | 0.00 | 0.00 | 0.466 | march_ambience | 3D, weaker than fp01; ends on a light burst | rendered/final/fp03.mp4, fp03_sheet.jpg |
-
-sp14 (deep, day series) is still rendering and will be added when it lands.
+| sp14a | day_series | day 1 of zooming until i hit the bottom | day 1 of zooming to the bottom | 13 | 0.08 | 0.14 | 0.232 | glass (glass_swap) | day series, episode 1 of 4 on one deep path (10^0 to 10^15). not a loop: it ends where day 2 starts, so the seam (0.232) is expected. glass celesta, swapped in for the planned riser. overlay is the renderer's stand-in counter | rendered/final/sp14a.mp4, sp14a_sheet.jpg |

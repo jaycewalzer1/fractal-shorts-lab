@@ -6,7 +6,7 @@ import json, html, os
 import pandas as pd
 
 IDS = ["sp01", "sp02", "sp03", "sp04", "sp05a", "sp06", "sp07", "sp08a", "sp09a", "sp09b",
-       "sp10", "sp11", "sp12", "sp13", "fp01", "fp02", "fp03"]
+       "sp10", "sp11", "sp12", "sp13", "fp01", "fp02", "fp03", "sp14a"]
 # what Jayce should know before saying yes; from QA (reports/spin_slate_qa.md) and the finish worker
 FLAGS = {
     "sp05a": "plain spiral plus a relatable caption, close to the recolours that were cut",
@@ -20,6 +20,7 @@ FLAGS = {
     "fp01": "3D, no twin: judged against channel median. ambience audio, footsteps removed",
     "fp02": "3D, weaker than fp01 by the march worker's own read",
     "fp03": "3D, weaker than fp01; ends on a light burst",
+    "sp14a": "day series, episode 1 of 4 on one deep path (10^0 to 10^15). not a loop: it ends where day 2 starts, so the seam (0.232) is expected. glass celesta, swapped in for the planned riser. overlay is the renderer's stand-in counter",
 }
 
 feat = pd.read_csv("plan/new_rows/finish_features.csv").set_index("id")
@@ -40,14 +41,13 @@ for i in IDS:
 
 md = ["# Spin slate review", "",
       "One finished first video per concept. Say yes or no per concept; yes means the rest of that concept gets made and scheduled into the 9 PM slot.",
-      "QA: all 17 pass section 6 (sp12 seam waived, see notes). Full numbers in reports/spin_slate_qa.md.", "",
+      "QA: all 17 slate finals pass section 6 (sp12 seam waived, see notes); sp14a added after, not a loop by design. Full numbers in reports/spin_slate_qa.md.", "",
       "| id | concept | title | caption | s | hook black | worst black s | seam (twin) | audio | notes | file |",
       "|---|---|---|---|---|---|---|---|---|---|---|"]
 for r in rows:
     ts = f"{r['seam']:.3f} ({r['twin']} {r['tseam']:.3f})" if r["tseam"] is not None else f"{r['seam']:.3f}"
     md.append(f"| {r['id']} | {r['spin']} | {r['title']} | {r['caption']} | {r['length']:g} | {r['hook']:.2f} | {r['worst']:.2f} | "
               f"{ts} | {r['audio']} | {r['flag']} | rendered/final/{r['id']}.mp4, {r['id']}_sheet.jpg |")
-md += ["", "sp14 (deep, day series) is still rendering and will be added when it lands."]
 open("reports/spin_slate_review.md", "w").write("\n".join(md) + "\n")
 
 cards = []
@@ -81,7 +81,7 @@ h2{{font-size:15px;margin:4px 0}} .cap{{margin:0 0 6px;color:var(--mut)}}
 dl{{display:grid;grid-template-columns:auto 1fr;gap:1px 8px;margin:0;font-size:12px}} dt{{color:var(--mut)}} dd{{margin:0}}
 .flag{{color:var(--flag);font-size:12px;margin:6px 0 0}} img{{width:100%;margin-top:8px;border-radius:4px}}
 </style></head><body><header><h1>Spin slate review</h1>
-<p>17 concepts, one finished video each. Yes or no per concept. QA passed all 17 (sp12 seam waived). sp14 still rendering.</p></header>
+<p>18 concepts, one finished video each. Yes or no per concept. QA passed all 17 slate finals (sp12 seam waived); sp14a added after, not a loop by design.</p></header>
 <main>{''.join(cards)}</main></body></html>"""
 open("reports/spin_slate_review.html", "w").write(page)
 print("wrote reports/spin_slate_review.md and .html")
