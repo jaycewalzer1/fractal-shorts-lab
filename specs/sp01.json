@@ -3,9 +3,9 @@
  "twin_of": "z102",
  "twin_kind": "2am",
  "ask_location": "title",
- "raw": "z102",
+ "raw": "out/finish/sp01r.mp4",
  "spin": "2am",
- "title": "one more zoom then bed (it's 2am)",
+ "title": "one more zoom then bed. what time is it for you?",
  "caption": "one more zoom then bed",
  "caption_kind": "relatable",
  "hud": "clock",
@@ -46,5 +46,15 @@
    "text": "one more zoom then bed"
   }
  ],
- "note": "built by render/post.py build specs/sp01.json on the raw zoom of its twin; cue sounds not mixed (see out/hq/sp01.cues.json)"
+ "note": "finish worker: raw rendered by tools/finish.py raw (twin spec + loop variant, target pinned to the twin's logged one), overlays by render/post.py, audio rebuilt with loop hygiene and the cue sounds mixed in; final file rendered/final/sp01.mp4",
+ "description": "the clock was not supposed to say 6.",
+ "hashtags": "#mandelbrot #fractal #shorts",
+ "words_pick": 1,
+ "loop_variant": "C",
+ "finish": {
+  "hygiene": true,
+  "raw_spec": "specs/finish/sp01r.json",
+  "mix_cues": true
+ },
+ "raw_spec": "specs/finish/sp01r.json"
 }

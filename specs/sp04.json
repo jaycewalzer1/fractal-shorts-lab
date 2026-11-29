@@ -3,20 +3,16 @@
  "twin_of": "n507",
  "twin_kind": "battery",
  "ask_location": "title",
- "raw": "n507",
+ "raw": "out/finish/sp04rm.mp4",
  "spin": "battery",
- "title": "this zoom costs 14% battery per second",
- "caption": "zooming in drains your battery",
+ "title": "100% to 1% in 7 seconds. what are you on rn?",
+ "caption": "this zoom ate my battery",
  "caption_kind": "relatable",
  "hud": "battery",
  "payoff_end": "yes",
  "view_mode": "zoom_2d",
  "payoff": "low power mode toast, frame dims, loops back to 100%",
  "overlays": [
-  {
-   "mode": "audio",
-   "style": "riser"
-  },
   {
    "mode": "lift",
    "seconds": 1.0,
@@ -26,6 +22,17 @@
     30,
     70
    ]
+  },
+  {
+   "mode": "lift",
+   "seconds": 1.0,
+   "fade": 0.6,
+   "tint": [
+    40,
+    30,
+    70
+   ],
+   "at": "end"
   },
   {
    "mode": "lowpower",
@@ -38,9 +45,19 @@
   },
   {
    "mode": "caption",
-   "text": "zooming in drains your battery"
+   "text": "this zoom ate my battery"
   }
  ],
- "note": "built by render/post.py build specs/sp04.json on the raw zoom of its twin; cue sounds not mixed (see out/hq/sp04.cues.json); music bed is riser (arp banned 2026-11-28); twin is the riser re-render of n507",
- "audio_style": "riser"
+ "note": "finish worker: raw rendered by tools/finish.py raw (twin spec + loop variant, target pinned to the twin's logged one), overlays by render/post.py, audio rebuilt with loop hygiene and the cue sounds mixed in; final file rendered/final/sp04.mp4",
+ "audio_style": "riser",
+ "description": "low power mode was not enough.",
+ "hashtags": "#mandelbrot #fractal #shorts",
+ "words_pick": 1,
+ "loop_variant": "E+morph",
+ "finish": {
+  "hygiene": true,
+  "raw_spec": "specs/finish/sp04r.json",
+  "mix_cues": true
+ },
+ "raw_spec": "specs/finish/sp04r.json"
 }

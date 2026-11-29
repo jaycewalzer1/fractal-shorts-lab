@@ -23,6 +23,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))     # post.py (caption, fonts), loop.py (hygiene)
 OW, OH, FPS = 1080, 1920, 30
 SAFE_RIGHT = int(OW * 0.86)        # Shorts UI sits in the right 14% ...
 SAFE_BOTTOM = int(OH * 0.78)       # ... and the bottom 22%
@@ -384,6 +385,24 @@ class Camera:
             ph.append(ph[-1] + self.hz * self.speed(tt) * dt); tt += dt; self.phase_t.append(tt)
         self.phase = np.array(ph)
         self.phase_t = np.array(self.phase_t)
+        # end_ease {"half_s": 0.5, "floor": 0.15}: the camera slows to `floor` x cruise over the last half_s
+        # seconds (raised cosine), so the move eases into the last frame instead of stopping dead at the wrap.
+        # The path still ends where it did at t = duration (cruise runs a hair faster to make up the time).
+        self.warp_t = None
+        e = spec.get("end_ease")
+        if e:
+            dur = spec["duration_s"]
+            tt = np.linspace(0, dur, 4001)
+            d = dur - tt
+            w = np.where(d < e["half_s"], 0.5 * (1 + np.cos(np.pi * np.clip(d / e["half_s"], 0, 1))), 0.0)
+            sp = 1 - (1 - e["floor"]) * w
+            cum = np.concatenate([[0], np.cumsum((sp[1:] + sp[:-1]) / 2 * np.diff(tt))])
+            self.warp_tt, self.warp_t = tt, cum / cum[-1] * dur
+
+    def warp(self, t):
+        if self.warp_t is None:
+            return t
+        return float(np.interp(t, self.warp_tt, self.warp_t))
 
     def speed(self, t):
         return float(np.linalg.norm(hermite(self.pos, t + 0.02) - hermite(self.pos, t - 0.02)) / 0.04 / self.vmax)
@@ -397,6 +416,7 @@ class Camera:
         return out
 
     def at(self, t):
+        t = self.warp(t)
         p = hermite(self.pos, t)
         la = hermite(self.look, t)
         fw = la - p; fw /= np.linalg.norm(fw)
@@ -464,19 +484,11 @@ def hud_value(spec, cam, t):
 
 # ---------------------------------------------------------------- HUD + caption (stand-in until render/post.py exposes one)
 def font(kind, size):
-    paths = {"caption": [("/System/Library/Fonts/HelveticaNeue.ttc", 1), ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 0)],
-             "mono": [("/System/Library/Fonts/SFNSMono.ttf", 0), ("/System/Library/Fonts/Menlo.ttc", 0),
-                      ("/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf", 0)]}
-    for p, idx in paths[kind]:
-        if os.path.exists(p):
-            f = ImageFont.truetype(p, size, index=idx)
-            if kind == "mono":
-                try:
-                    f.set_variation_by_name("Medium")
-                except Exception:
-                    pass
-            return f
-    return ImageFont.load_default()
+    """Vendored OFL fonts only (render/fonts: Inter, JetBrains Mono), the same ones post.py uses. The old
+    stand-in picked system fonts (Helvetica Neue, SF Mono), which are not ours to put in a video."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import post
+    return post.font("sans" if kind == "caption" else "mono", size, 750 if kind == "caption" else 500)
 
 
 class Hud:
@@ -538,10 +550,10 @@ class Hud:
             d.text((bx, by - 44), "light" if flash_on else "light off", font=self.flab, fill=white, stroke_width=2, stroke_fill=(0, 0, 0))
             d.text((bx + 40, by + bh + 8), pct, font=self.fpct, fill=white, stroke_width=2, stroke_fill=(0, 0, 0))
         if self.cap:
-            w = self.fcap.getlength(self.cap)
-            y = self.spec.get("caption_y", 420)
-            d.text(((OW - w) / 2, y), self.cap, font=self.fcap, fill=white,
-                   stroke_width=max(4, self.cap_size // 14), stroke_fill=(0, 0, 0))
+            # post.py caption mode: one line, Inter, white plate, checked against the Shorts safe area.
+            # It sits under the HUD block (caption_y px from the top), not at post.py's default 10%.
+            import post
+            self.cap_box = post.draw_caption(img, self.cap, y=self.spec.get("caption_y", 420) / OH)
         return img
 
 
@@ -550,7 +562,7 @@ def make_audio(spec, cam, path, sr=44100):
     """Synth ambience: low drone and wind, footsteps on the head-bob, a flashlight hum that cuts out with
     the light, and a click when it dies. Returns the cue list (written to out/<id>_cues.json)."""
     dur = spec["duration_s"]
-    n = int(dur * sr)
+    n = int(round(dur * sr))
     t = np.arange(n) / sr
     rng = np.random.default_rng(7)
     L = np.zeros(n); R = np.zeros(n)
@@ -636,8 +648,16 @@ def make_audio(spec, cam, path, sr=44100):
     st = np.stack([L, R], 1)
     st -= st.mean(0)
     st *= 10 ** (-3 / 20) / max(np.abs(st).max(), 1e-9)          # peak at -3 dBFS
-    f = int(0.03 * sr)
-    st[:f] *= np.linspace(0, 1, f)[:, None]; st[-f:] *= np.linspace(1, 0, f)[:, None]
+    if spec.get("loop_hygiene"):
+        # loop hygiene (notes/loops.md 1): no fade to silence at the ends, the waveform made continuous
+        # across the wrap with loop.py's 8 ms correction, exact sample count (set by the caller's sr and n)
+        import loop as seamloop
+        for k in range(2):
+            st[:, k], _ = seamloop.fix_wrap(st[:, k], sr=sr)
+        st *= 10 ** (-3 / 20) / max(np.abs(st).max(), 1e-9)
+    else:
+        f = int(0.03 * sr)
+        st[:f] *= np.linspace(0, 1, f)[:, None]; st[-f:] *= np.linspace(1, 0, f)[:, None]
     with wave.open(path, "w") as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr)
         w.writeframes((st * 32767).astype(np.int16).tobytes())
@@ -780,11 +800,14 @@ def main():
         nf = int(a.seconds * FPS); vid = vid + "_test"
     t0 = time.time()
     wav = f"{od}/{vid}.wav"
-    cues = make_audio(dict(spec, duration_s=nf / FPS), r.cam, wav)
+    hyg = bool(spec.get("loop_hygiene"))
+    # hygiene: 48 kHz, exactly 1600 samples per frame, no -shortest (both tracks are exact already)
+    cues = make_audio(dict(spec, duration_s=nf / FPS), r.cam, wav, sr=48000 if hyg else 44100)
+    aargs = ["-c:a", "aac", "-b:a", "160k"] + (["-ar", "48000"] if hyg else ["-shortest"])
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{OW}x{OH}",
                            "-r", str(FPS), "-i", "-", "-i", wav, "-c:v", "libx264", "-preset", "slow", "-crf", "17",
-                           "-maxrate", "12M", "-bufsize", "24M", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k",
-                           "-shortest", "-movflags", "+faststart", f"{od}/{vid}.mp4"], stdin=subprocess.PIPE)
+                           "-maxrate", "12M", "-bufsize", "24M", "-pix_fmt", "yuv420p", *aargs,
+                           "-movflags", "+faststart", f"{od}/{vid}.mp4"], stdin=subprocess.PIPE)
     times = []
     for f in range(nf):
         t1 = time.time()

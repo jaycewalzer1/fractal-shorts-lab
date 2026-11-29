@@ -168,5 +168,11 @@
  "audio_style": "march_ambience",
  "view_mode": "first_person_3d",
  "payoff_end": "yes",
- "ask_location": "title"
+ "ask_location": "title",
+ "out_dir": "out/finish",
+ "title": "day 1 inside the cube. would you keep walking?",
+ "description": "i walked in. it kept going.",
+ "hashtags": "#liminal #fractal #shorts",
+ "words_pick": 2,
+ "set": "menger"
 }

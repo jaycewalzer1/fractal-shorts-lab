@@ -218,15 +218,20 @@ class Clip:
         return 10 ** self.zl[min(i, len(self.zl) - 1)]
 
     # -------- output
-    def write(self, vid, preview=None, extra_meta=None):
+    def write(self, vid, preview=None, extra_meta=None, hygiene=False, mix_cues=False, beds=None):
+        """hygiene: loop file hygiene (notes/loops.md 1). Audio at the module SR (set post.SR = 48000 first),
+        exactly n * SR / FPS samples, no fades, waveform continuous across the wrap, no -shortest.
+        mix_cues: mix the logged cues (ding, alarm, ...) from render/extras.py into the bed at their times.
+        beds: [(cue name, gain dB)] tiled under the whole clip (e.g. cue_hum)."""
         os.makedirs(f"{OUT}/hq", exist_ok=True)
         os.makedirs(PREV, exist_ok=True)
         wav = f"{OUT}/hq/{vid}.wav"          # kept (gitignored): the bed the cue sounds get mixed onto
-        write_wav(wav, self.audio_out())
+        write_wav(wav, self.audio_out(hygiene, mix_cues, beds))
+        aargs = ["-c:a", "aac", "-b:a", "128k"] + (["-ar", str(SR)] if hygiene else ["-shortest"])
         cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
                "-i", "-", "-i", wav, "-map", "0:v", "-map", "1:a",
                "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-maxrate", "12M", "-bufsize", "24M", "-pix_fmt", "yuv420p",
-               "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", f"{OUT}/hq/{vid}.mp4"]
+               *aargs, "-movflags", "+faststart", f"{OUT}/hq/{vid}.mp4"]
         ff = subprocess.Popen(cmd, stdin=subprocess.PIPE)
         mid = self.preview_mid if self.preview_mid is not None else self.n // 2
         keep, k = {0: None, mid: None, self.n - 1: None}, 0
@@ -254,16 +259,55 @@ class Clip:
         print("done", vid, f"{self.n / FPS:.2f}s", f"{OUT}/hq/{vid}.mp4", ppath, flush=True)
         return f"{OUT}/hq/{vid}.mp4"
 
-    def audio_out(self):
+    def audio_out(self, hygiene=False, mix_cues=False, beds=None):
         n = int(round(self.n / FPS * SR))
         a = self.audio if self.audio is not None and len(self.audio) else np.zeros(SR, np.float32)
         a = np.resize(a, n).astype(np.float32)          # cyclic: added tails continue the (looping) synth
-        f = int(0.030 * SR)              # 30 ms eased fades: a hard start makes AAC overshoot past 0 dBFS
-        a[:f] *= np.linspace(0, 1, f) ** 2; a[-f:] *= np.linspace(1, 0, f) ** 2
+        if mix_cues or beds:
+            a = mix_cue_sounds(a, self.cues if mix_cues else [], beds or [])
+        if hygiene:
+            import loop as seamloop
+            a, _ = seamloop.fix_wrap(a.astype(np.float64), sr=SR)
+            a = a.astype(np.float32)
+        else:
+            f = int(0.030 * SR)              # 30 ms eased fades: a hard start makes AAC overshoot past 0 dBFS
+            a[:f] *= np.linspace(0, 1, f) ** 2; a[-f:] *= np.linspace(1, 0, f) ** 2
         pk = np.abs(a).max()
         if pk > 0.75:                    # -2.5 dBFS before AAC, so encoder overshoot stays under -1 dBFS
             a *= 0.75 / pk
         return a
+
+
+# logged cue name -> the synthesized cue in render/extras.py ("stuck" and "end_card" have no sound)
+CUE_SOUND = {"alarm": "cue_alarm", "ding": "cue_ding", "lowpower": "cue_lowpower", "x": "cue_sting_x",
+             "land": "cue_sting_land", "shutter": "cue_click"}
+CUE_GAIN_DB = -5.0
+
+
+def mix_cue_sounds(a, cues, beds=()):
+    """Drop the extras.py cue sounds into the bed a (mono float at the module SR) at their logged times.
+    beds: [(cue name, gain dB)] tiled from 0 to the end (cue_hum is seamless at 1.0 s)."""
+    import extras
+    from scipy.signal import resample_poly
+    from math import gcd
+    a = a.astype(np.float64).copy()
+    g = gcd(SR, extras.SR)
+
+    def snd(name):
+        s = extras.cue_array(name)
+        return resample_poly(s, SR // g, extras.SR // g) if SR != extras.SR else s
+    for name, gain in beds:
+        s = snd(name)
+        a += np.resize(s, len(a)) * 10 ** (gain / 20)
+    for cu in cues:
+        name = CUE_SOUND.get(cu["cue"])
+        if not name:
+            continue
+        s = snd(name) * 10 ** (CUE_GAIN_DB / 20)
+        i = int(round(cu["t"] * SR))
+        s = s[:max(0, len(a) - i)]
+        a[i:i + len(s)] += s
+    return a.astype(np.float32)
 
 
 def write_wav(path, a):
@@ -656,7 +700,7 @@ def m_stopwatch(c, to=None, zoom="yes", pos="bl"):
     final = float(c.meta.get("zoom_factor") or c.zoom_factor(c.n_raw - 1))
     c.log.append(dict(mode="stopwatch", to=to, zoom=zoom, final_zoom=final))
     c.meta["hud"] = "stopwatch"
-    c.cue("land", (c.n - 1) / FPS, "counter lands on the final number")
+    c.cue("land", (c.n - int(0.5 * FPS)) / FPS, "counter lands on the final number and turns gold")
 
     def g(src):
         for i, f in enumerate(src):
@@ -927,17 +971,25 @@ def m_lowpower(c, hold=2.0, text="low power mode", dim_to=0.5):
     return c.then(g)
 
 
-def m_lift(c, seconds=1.0, fade=0.6, tint=(34, 38, 78)):
+def m_lift(c, seconds=1.0, fade=0.6, tint=(34, 38, 78), at="start"):
     """Frame-one rule fix: lift near-black pixels on the first `seconds`, fading out over `fade`.
-    This is a change against the twin and is logged as such."""
+    at="end": the same lift on the last `seconds` of the clip as it stands (fading in over `fade` before
+    them), so a loop that ends on the set's black interior wraps onto a lifted frame one with the same look.
+    Apply it before a tail mode, so the held frame is the lifted one. Logged as a change against the twin."""
     tint = tuple(int(v) for v in (tint.split(",") if isinstance(tint, str) else tint))
     a, b = int(round(seconds * FPS)), int(round((seconds + fade) * FPS))
-    c.log.append(dict(mode="lift", seconds=seconds, fade=fade, tint=list(tint), frames=[0, b],
+    n = c.n
+    fr = [0, b] if at == "start" else [n - b, n]
+    c.log.append(dict(mode="lift", seconds=seconds, fade=fade, tint=list(tint), at=at, frames=fr,
                       change="near-black pixels (lum < 0.10) lifted toward tint on these frames only"))
 
     def g(src):
         for i, f in enumerate(src):
-            amt = 1.0 if i < a else (1 - ease((i - a) / max(1, b - a)) if i < b else 0.0)
+            k = i if at == "start" else n - 1 - i
+            if k < 0:                      # frames a later tail adds are held copies of the lifted last frame
+                yield f
+                continue
+            amt = 1.0 if k < a else (1 - ease((k - a) / max(1, b - a)) if k < b else 0.0)
             yield lift_blacks(f, amt, tint) if amt > 0 else f
     return c.then(g)
 

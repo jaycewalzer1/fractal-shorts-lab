@@ -2,11 +2,11 @@
  "id": "sp07",
  "twin_of": "n505",
  "twin_kind": "name_it",
- "ask_location": "screen",
- "raw": "n505",
+ "ask_location": "title",
+ "raw": "out/finish/n505.mp4",
  "spin": "name_it",
- "title": "what do we call this thing?",
- "caption": "name this. best one gets pinned",
+ "title": "what do we call this thing? best name gets pinned",
+ "caption": "name this little guy",
  "caption_kind": "question",
  "hud": "none",
  "payoff_end": "yes",
@@ -21,8 +21,16 @@
   },
   {
    "mode": "caption",
-   "text": "name this. best one gets pinned"
+   "text": "name this little guy"
   }
  ],
- "note": "built by render/post.py build specs/sp07.json on the raw zoom of its twin; cue sounds not mixed (see out/hq/sp07.cues.json)"
+ "note": "finish worker: raw rendered by tools/finish.py raw (twin spec + loop variant, target pinned to the twin's logged one), overlays by render/post.py, audio rebuilt with loop hygiene and the cue sounds mixed in; final file rendered/final/sp07.mp4",
+ "description": "best name gets pinned.",
+ "hashtags": "#burningship #fractal #shorts",
+ "words_pick": 1,
+ "set": "burning_ship",
+ "finish": {
+  "hygiene": false,
+  "mix_cues": true
+ }
 }

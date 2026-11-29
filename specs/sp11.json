@@ -3,11 +3,32 @@
  "look": "notebook",
  "twin": "s406",
  "params": {
-  "loops": 2
+  "loops": 2,
+  "cap": "drew this in calc class"
  },
  "spin": "doodle",
- "caption": "drew this in my calc notes",
+ "caption": "drew this in calc class",
  "renderer": "render/looks.py",
- "note": "caption drawn by the looks.caption stand-in; swap for post.apply_overlay at merge",
- "audio_style": "riser"
+ "note": "caption drawn with render/post.py caption mode (finish worker)",
+ "audio_style": "riser",
+ "title": "what do you doodle in class?",
+ "caption_kind": "relatable",
+ "description": "pencil on ruled paper. it kept going.",
+ "hashtags": "#juliaset #fractal #shorts",
+ "words_pick": 1,
+ "ask_location": "title",
+ "set": "julia",
+ "loop_variant": "C",
+ "caption_renderer": "render/post.py draw_caption (vendored Inter), was the looks.caption stand-in",
+ "twin_overrides": {
+  "loop_hygiene": true,
+  "seam_ease": {
+   "half_s": 0.5,
+   "floor": 0.15
+  },
+  "audio_style": "riser"
+ },
+ "loop_hygiene": true,
+ "twin_of": "s406",
+ "twin_kind": "doodle"
 }

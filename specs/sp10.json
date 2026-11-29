@@ -2,9 +2,21 @@
  "id": "sp10",
  "look": "ascii",
  "twin": "z113",
- "params": {},
+ "params": {
+  "cap": "1978 vs 2026, same zoom"
+ },
  "spin": "1978",
- "caption": "same zoom, 48 years apart",
+ "caption": "1978 vs 2026, same zoom",
  "renderer": "render/looks.py",
- "note": "caption drawn by the looks.caption stand-in; swap for post.apply_overlay at merge"
+ "note": "caption drawn with render/post.py caption mode (finish worker)",
+ "title": "this fractal, 1978 style vs 2026. which would you frame?",
+ "caption_kind": "label",
+ "description": "top half is the same escape counts printed one character per cell.",
+ "hashtags": "#juliaset #fractal #shorts",
+ "words_pick": 1,
+ "ask_location": "title",
+ "set": "julia",
+ "caption_renderer": "render/post.py draw_caption (vendored Inter), was the looks.caption stand-in",
+ "twin_of": "z113",
+ "twin_kind": "1978"
 }
