@@ -160,3 +160,7 @@ Jayce reviewed reports/spin_slate_review.html (17 slate concepts plus sp14a) and
 ## 2026-11-29 round 2 (2D relatable overlays) not approved; pivot to themed 3D
 
 Jayce on the round 2 review (r2_01-r2_11, flat 2D zoom plus relatable overlays, shown r2_08): "i think this type of fractal wont perform very well so lets do more 3d fractals that are really heavily themed to minecraft, hunger games, etc." Round 2 is not scheduled (status stays final_awaiting_review on branch round2, files kept). Round 3: first-person 3D fractal worlds themed on block-survival and arena-survival games, built with render/march.py and our own art and HUD. Hard rule 4 still holds for assets: no game textures, HUD art, fonts, logos or quotes; genre is fair game.
+
+## 2026-11-29 round 3 arena v1 rejected: no fractal zoom
+
+Jayce on r3_01-03 (first-person arena in a voxel meadow around a gold Menger sponge): "no none of those are very good, i mean they dont really have the fractal zooming motif that we are looking for at all." Lesson: the theme wraps the zoom, never replaces it. The continuous self-similar zoom is the channel's core motif; a 3D game scene with a fractal prop in it is not enough. Round 3 v2: every concept is an endless self-similar zoom (Menger scale period 3 gives exact loops) themed as arena-inside-the-arena, crate-inside-the-crate, a mined block that holds a whole world, endless cave shaft.
