@@ -144,3 +144,11 @@ Later the same night, Jayce: "i really fucking hate the metronome sound effect t
 Jayce decided: n503 stays public as is; beat_drop (bd02, bd03) pulled, set Private and unscheduled.
 
 Jayce listened to the five ASMR candidates: "glass was by far the best one, find more like that and mix it up". Glass family is the default sound from now (PLAYBOOK rule 9). The asmr worker builds 5-6 glass variants and a per-video pick; tomorrow's four posts get glass swaps tonight. Also found: pipeline riser renders were -8 to -10 LUFS with y305 peaking +0.2 dBFS; the glass swaps normalise to -14 LUFS, -1 dBTP.
+
+## 2026-11-29 early: glass on the whole queue
+
+Every scheduled post Nov 29 to Dec 8 now plays a glass-family sound (36 of 37; gw01 keeps riser because its original picture could not be reproduced and the re-render differs, so it waits for Jayce). Loudness -14 LUFS, true peak -1 dBTP or lower, no two posts on a day share a variant. All loops carry ease C. Pictures that had to be re-rendered (no local file): jm01, mj01, mb01, n506, z112, z113, gw02; each matched the logged features (z112 within 0.015) except as noted in its row. sd01's new picture also fixes a real bug: the old one opened small on black and jumped ~8x at every wrap.
+
+bd01 was still live-scheduled (Dec 7) although its row said rendering; pulled with bd02/bd03 since Jayce pulled beat_drop. Studio and data/videos.csv checked id-by-id: 37 scheduled, identical.
+
+sc01 and sc02 have glass files (w/riser) but their pictures are unpinned re-renders with nothing logged to compare against, so they were not uploaded. sc01 is riser (fine); sc02 is still pad on the live copy.
