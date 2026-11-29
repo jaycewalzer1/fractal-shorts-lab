@@ -80,10 +80,32 @@ def run(vid):
     elif kind == "text":
         raw(j[1], j[1])
         sys.path.insert(0, os.path.join(ROOT, "render"))
-        import extras, post
-        extras.BOLD = post.BOLD          # the DejaVu Bold the original was drawn with (Linux path does not exist here)
-        extras.text_hook(f"loopC/{vid}", src=f"loopC/{j[1]}")
-        out, meta = f"out/hq/loopC/{vid}.mp4", f"out/loopC/{j[1]}.json"
+        import post
+        from PIL import Image, ImageDraw, ImageFont
+        # extras.text_hook uses ffmpeg drawtext, which this ffmpeg build lacks. Same text, font (DejaVu Sans Bold),
+        # size 72, 6 px black border, centred, tops at y=300 and 390, first 2.5 s, drawn with PIL instead.
+        f = ImageFont.truetype(post.BOLD, 72)
+        src = f"out/loopC/{j[1]}.mp4"
+        out = f"out/hq/loopC/{vid}.mp4"
+        dec = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-i", src, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+        enc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1080x1920", "-r", "30",
+                                "-i", "-", "-i", src, "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "slow", "-crf", "17",
+                                "-maxrate", "16M", "-bufsize", "32M", "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", out],
+                               stdin=subprocess.PIPE)
+        k = 0
+        while True:
+            b = dec.stdout.read(1080 * 1920 * 3)
+            if len(b) < 1080 * 1920 * 3:
+                break
+            im = Image.frombytes("RGB", (1080, 1920), b)
+            if k / 30 < 2.5:
+                d = ImageDraw.Draw(im)
+                for line, y in (("wait for the tiny copy", 300), ("at the very end", 390)):
+                    w = d.textlength(line, font=f)
+                    d.text(((1080 - w) / 2, y), line, font=f, fill=(255, 255, 255), stroke_width=6, stroke_fill=(0, 0, 0), anchor="la")
+            enc.stdin.write(im.tobytes()); k += 1
+        enc.stdin.close(); enc.wait(); dec.wait()
+        meta = f"out/loopC/{j[1]}.json"
     elif kind == "spin":
         # spin concept on a raw re-rendered with its seam strategy; post.py build draws the overlays exactly as
         # in specs/<id>.json. Its writer fades the audio 30 ms at both ends, which is a dip at every wrap, so the
