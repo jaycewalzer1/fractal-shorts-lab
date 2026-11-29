@@ -30,23 +30,22 @@ Status is blank when the video is scheduled in Studio. A blank youtube id on a s
 | 2026-12-04 12:30 | X | sc01 |  | How small does a Mandelbrot zoom get? | scale_counter |  |  |  |  |  | 1080x1920 | rNtExodQC3M |  |
 | 2026-12-04 15:30 | Z2 | n504cg |  | Newton fractal zoom in 7 seconds | zoom | newton |  | exact | asmr_glass_celesta | 7s | 720x1280 | hbA9r_hyfpg |  |
 | 2026-12-04 18:30 | Z3 | fv01g |  | Mandelbrot vs Julia set: which one wins? | fractal_versus | mandelbrot+julia |  | exact | asmr_glass_harmonica | 9s | 1080x1920 | C0VafbZZR7A |  |
+| 2026-12-05 09:30 | Z1 | sd02g |  | Something in this loop is wrong. Find it. | spot_difference | multibrot3 |  | exact | asmr_glass_harmonica | 9s | 1080x1920 | _yMhg4-W3dA |  |
+| 2026-12-05 12:30 | X | tx01g |  | Elephant valley zoom: 20 million x in 6 seconds | zoom | mandelbrot |  | mini_match | asmr_glass_chimes | 6.4s | 1080x1920 | OadfleLprd4 | s405 |
+| 2026-12-05 15:30 | Z2 | n507ag |  | Neon Mandelbrot zoom in 7 seconds | zoom | mandelbrot |  | mini_match | asmr_glass_bowl | 7.0s | 1080x1920 | N0RZlG9OL-E |  |
 | 2026-12-05 18:30 | Z3 | gw02 |  | Guess where this zoom lands: A, B or C | guess_where | mandelbrot |  | none | pulse | 11.0s | 1080x1920 | AM2coFykYw4 |  |
+| 2026-12-06 09:30 | Z1 | s406ag |  | Julia set zoom that loops forever | zoom | julia |  | exact | asmr_glass_chimes | 6.4s | 1080x1920 | nzcOd4DHbRg |  |
+| 2026-12-06 12:30 | X | cr01g |  | Rainbow vs black and white: which side wins? | color_race | mandelbrot |  | exact | asmr_glass_tuned | 8s | 1080x1920 | oZh7ZIDqOQA |  |
+| 2026-12-06 15:30 | Z2 | s405g |  | Elephant valley zoom: 20 million x in 6 seconds | zoom | mandelbrot |  | mini_match | asmr_glass_harmonica | 6.4s | 1080x1920 | b8sbcfm9vXk |  |
 | 2026-12-06 18:30 | Z3 | sc02 |  | From a kilometer to a single cell in 10 seconds | scale_counter |  |  |  |  |  | 1080x1920 | pnISGLVn0L4 |  |
-| 2026-12-07 12:30 | X | bd01 | rendering | Wait for the drop (Mandelbrot zoom) | beat_drop |  |  |  |  |  | 1080x1920 | WkMAkKPD7qk |  |
+| 2026-12-07 09:30 | Z1 | s402g |  | Mandelbrot zoom: 80 million x in 7 seconds | zoom | mandelbrot |  | mini_match | asmr_glass_kalimba | 7.619s | 1080x1920 | U9Udg_3g9Wo |  |
+| 2026-12-07 12:30 | X | s403ag |  | Julia set spiral on an endless loop | zoom | julia |  | exact | asmr_glass_harmonica | 7.6s | 1080x1920 | MZiuAshhXT8 |  |
+| 2026-12-07 15:30 | Z2 | fv02ag |  | Mandelbrot vs cubic Mandelbrot: which one wins? | fractal_versus | mandelbrot+multibrot3 |  | exact | asmr_glass_tuned | 9.0s | 1080x1920 | RHpEpG82ky0 |  |
 | 2026-12-07 15:30 | Z2 | n504r | queued_upload | Newton fractal zoom in 7 seconds | zoom | newton |  | exact | sfx | 7s | 1080x1920 |  |  |
-| 2026-12-08 12:30 | X | gw03a |  | A, B or C: where does the Mandelbrot zoom end? | guess_where | mandelbrot |  | none | riser | 11.0s | 1080x1920 | 1Qh3gc-Dcck |  |
-| 2026-12-09 12:30 | X | sd02 |  | Something in this loop is wrong. Find it. | spot_difference | multibrot3 |  | exact | pad | 9s | 1080x1920 | GMitTETmcEI |  |
-| 2026-12-09 15:30 | Z2 | tx01 |  | Elephant valley zoom: 20 million x in 6 seconds | zoom | mandelbrot |  | mini_match | pulse | 6.4s | 1080x1920 | ws8h5dg0fMw | s405 |
-| 2026-12-09 18:30 | Z3 | n507a |  | Neon Mandelbrot zoom in 7 seconds | zoom | mandelbrot |  | mini_match | riser | 7.0s | 1080x1920 | --wPfn7K6OU |  |
-| 2026-12-11 09:30 | Z1 | s406a |  | Julia set zoom that loops forever | zoom | julia |  | exact | riser | 6.4s | 1080x1920 | aEx7N2ASfPs |  |
-| 2026-12-11 12:30 | X | cr01 |  | Rainbow vs black and white: which side wins? | color_race | mandelbrot |  | exact | pulse | 8s | 1080x1920 | KNd6JmyuSYI |  |
-| 2026-12-11 15:30 | Z2 | s405 |  | Elephant valley zoom: 20 million x in 6 seconds | zoom | mandelbrot |  | mini_match | pulse | 6.4s | 1080x1920 | vNRK_8U0i9o |  |
-| 2026-12-13 09:30 | Z1 | s402 |  | Mandelbrot zoom: 80 million x in 7 seconds | zoom | mandelbrot |  | mini_match | pulse | 7.619s | 1080x1920 | I6nGjwRW4PM |  |
-| 2026-12-14 09:30 | Z2 | s403a |  | Julia set spiral on an endless loop | zoom | julia |  | exact | riser | 7.6s | 1080x1920 | Z39oBfYBkJs |  |
-| 2026-12-14 12:30 | Z2 | fv02a |  | Mandelbrot vs cubic Mandelbrot: which one wins? | fractal_versus | mandelbrot+multibrot3 |  | exact | riser | 9.0s | 1080x1920 | Hu4sWkg6kSY |  |
-| 2026-12-16 12:30 | Z2 | sd03 |  | Find the glitch in this Newton fractal loop | spot_difference | newton |  | exact | pad | 9s | 1080x1920 | DGAoiOO_h8M |  |
+| 2026-12-08 09:30 | Z1 | sd03g |  | Find the glitch in this Newton fractal loop | spot_difference | newton |  | exact | asmr_glass_harmonica | 9s | 1080x1920 | K-zpl1Hdltc |  |
+| 2026-12-08 12:30 | X | gw03ag |  | A, B or C: where does the Mandelbrot zoom end? | guess_where | mandelbrot |  | none | asmr_glass_celesta | 11.0s | 1080x1920 | YfbjQC5c4xM |  |
 | 2026-12-17 12:30 | Z2 | sc03 | rendering | Zooming from a kilometer down to a cell | scale_counter |  |  |  |  |  | 1080x1920 |  |  |
 
-40 upcoming (37 scheduled, 2 rendering, 1 queued_upload).
-Scheduled per day: 11-29 4, 11-30 4, 12-01 4, 12-02 4, 12-03 4, 12-04 4, 12-05 1, 12-06 1, 12-08 1, 12-09 3, 12-11 3, 12-13 1, 12-14 2, 12-16 1.
-Not in the table: 54 replaced_private, 42 pulled_private, 15 public, 11 cut.
+39 upcoming (37 scheduled, 1 queued_upload, 1 rendering).
+Scheduled per day: 11-29 4, 11-30 4, 12-01 4, 12-02 4, 12-03 4, 12-04 4, 12-05 4, 12-06 4, 12-07 3, 12-08 2.
+Not in the table: 65 replaced_private, 43 pulled_private, 15 public, 11 cut.
