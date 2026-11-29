@@ -1,0 +1,36 @@
+{
+ "saturation": 1.0,
+ "hue_shift": 0.0,
+ "pitch_semitones": 0,
+ "spin_turns": 0,
+ "duration_s": 9.5,
+ "id": "sp12",
+ "set": "burning_ship",
+ "region": "ship_towers",
+ "loop": "plain",
+ "center": [
+  -1.7705,
+  -0.045
+ ],
+ "end_width": 0.022,
+ "maxiter": 2500,
+ "palette": "ice",
+ "audio_style": "pulse",
+ "bpm": 100,
+ "look": "darken",
+ "darken_floor": 0.45,
+ "eye_point": [
+  -1.773392094051248,
+  -0.04942979200762935
+ ],
+ "caption": "something down there is awake",
+ "caption2": "it saw you",
+ "caption2_at_s": 6.0,
+ "pulse_frame": 283,
+ "twin_of": "n506",
+ "raw": "n506",
+ "resolution": "1080x1920",
+ "audio_bpm": 101.1,
+ "render_s": 690.8,
+ "fps": 30
+}

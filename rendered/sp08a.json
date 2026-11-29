@@ -1,0 +1,26 @@
+{
+ "saturation": 1.0,
+ "hue_shift": 0.0,
+ "pitch_semitones": 5,
+ "spin_turns": 0,
+ "id": "sp08a",
+ "set": "mandelbrot",
+ "region": "north_bulb",
+ "seed": [
+  -0.56,
+  0.642
+ ],
+ "depth_doublings": 20.6,
+ "duration_s": 9.0,
+ "palette": "flag_us",
+ "audio_style": "riser",
+ "look": "flag",
+ "country": "us",
+ "caption": "your country as a mandelbrot zoom",
+ "twin_of": "y305",
+ "raw": "y305",
+ "resolution": "1080x1920",
+ "audio_bpm": 0,
+ "render_s": 2698.0,
+ "fps": 30
+}

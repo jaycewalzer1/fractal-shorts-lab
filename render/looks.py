@@ -673,10 +673,18 @@ def darken_render(vid, spec, duration_s=None, preview=False, cap=None, cap2="it 
 
 
 # ---------------------------------------------------------------- output
-def audio_for(vid, spec, dur):
+BANNED_AUDIO = {"arp"}          # Jayce, 2026-11-28: the arp bed is out; riser replaces it
+
+
+def audio_for(vid, spec, dur, style=None, depth=None):
+    """Synth bed for the clip, from the twin's sound knobs. `style` overrides the twin's audio_style; a banned
+    style falls back to riser. `depth` (doublings over the clip) sets the riser's climb like zoom.render does."""
     wav = os.path.join(OUT, f"{vid}.wav")
-    P_rate = 1.0
-    bpm = zoom.make_audio(wav, dur, spec.get("pitch_semitones", 0.0), P_rate, spec.get("audio_style", "riser"), spec.get("bpm", 120))
+    style = style or spec.get("audio_style", "riser")
+    if style in BANNED_AUDIO:
+        style = "riser"
+    rate = (depth / dur / 3.5) if depth else 1.0
+    bpm = zoom.make_audio(wav, dur, spec.get("pitch_semitones", 0.0), rate, style, spec.get("bpm", 120))
     # zoom.make_audio peaks at -3 dBFS; AAC overshoot on the pulse kick can take that past -1 dBFS, so sit at -6
     import wave as _w
     with _w.open(wav) as r:
@@ -693,10 +701,10 @@ def peak_dbfs(path):
     return 20 * math.log10(max(pk, 1e-9))
 
 
-def remux_audio(vid, spec, dur):
+def remux_audio(vid, spec, dur, style=None, depth=None):
     """Rebuild the audio of out/hq/<vid>.mp4 from the synth (video stream copied untouched)."""
     path = f"{OUT}/hq/{vid}.mp4"
-    wav, _ = audio_for(vid, spec, dur)
+    wav, _ = audio_for(vid, spec, dur, style, depth)
     tmp = path + ".tmp.mp4"
     subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-i", path, "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
                            "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", tmp])
@@ -705,9 +713,10 @@ def remux_audio(vid, spec, dur):
     return peak_dbfs(path)
 
 
-def encode(vid, job, spec):
+def encode(vid, job, spec, style=None):
     os.makedirs(f"{OUT}/hq", exist_ok=True)
-    wav, bpm = audio_for(vid, spec, job["dur"])
+    depth = job["P"].g["D"] * job["dur"] / job["P"].dur
+    wav, bpm = audio_for(vid, spec, job["dur"], style, depth)
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
            "-i", wav, "-map", "0:v", "-map", "1:a",
            "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-maxrate", "12M", "-bufsize", "24M",
@@ -800,16 +809,17 @@ def parse_kv(args):
     return kv
 
 
-def run(look, vid, twin, preview=False, **kv):
+def run(look, vid, twin, preview=False, audio_style=None, **kv):
     spec = load_spec(twin)
     job = LOOKS[look](vid, spec, **kv)
     if preview:
         return sheet(vid, job)
-    bpm, secs = encode(vid, job, spec)
+    bpm, secs = encode(vid, job, spec, audio_style)
     m = dict(spec)
     m.update(job["meta"])
+    st = audio_style or spec.get("audio_style", "riser")
     m.update(id=vid, twin_of=spec["id"], raw=spec["id"], duration_s=round(job["dur"], 3), resolution="1080x1920",
-             audio_bpm=bpm, render_s=secs, fps=FPS)
+             audio_bpm=bpm, render_s=secs, fps=FPS, audio_style="riser" if st in BANNED_AUDIO else st)
     m.pop("frame_zoom_log10", None)
     json.dump(m, open(f"{OUT}/{vid}.json", "w"), indent=1)
     print("done", vid, job["dur"], "s", secs, "s render", flush=True)
@@ -821,7 +831,9 @@ if __name__ == "__main__":
         for v in sys.argv[2:]:
             sp = json.load(open(os.path.join(ROOT, "specs", f"{v}.json")))
             m = json.load(open(f"{OUT}/{v}.json"))
-            print(v, round(remux_audio(v, load_spec(sp["twin"]), m["duration_s"]), 2), "dBFS")
+            tw = load_spec(sp["twin"])
+            depth = Path(tw).g["D"] * sp.get("params", {}).get("loops", 1)
+            print(v, round(remux_audio(v, tw, m["duration_s"], sp.get("audio_style"), depth), 2), "dBFS")
         raise SystemExit
     a = [x for x in sys.argv[1:] if x != "--preview"]
     pv = "--preview" in sys.argv
@@ -829,7 +841,7 @@ if __name__ == "__main__":
         raise SystemExit(__doc__)
     if a[0].endswith(".json"):                       # a look spec: {"id", "look", "twin", "params"}
         sp = json.load(open(a[0]))
-        run(sp["look"], sp["id"], sp["twin"], preview=pv, **sp.get("params", {}))
+        run(sp["look"], sp["id"], sp["twin"], preview=pv, audio_style=sp.get("audio_style"), **sp.get("params", {}))
         raise SystemExit
     if a[0] in ("flags_sheet", "sunrise_sheet"):
         globals()[a[0]]()

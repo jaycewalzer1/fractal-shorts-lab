@@ -8,5 +8,6 @@
  "spin": "doodle",
  "caption": "drew this in my calc notes",
  "renderer": "render/looks.py",
- "note": "caption drawn by the looks.caption stand-in; swap for post.apply_overlay at merge"
+ "note": "caption drawn by the looks.caption stand-in; swap for post.apply_overlay at merge",
+ "audio_style": "riser"
 }
