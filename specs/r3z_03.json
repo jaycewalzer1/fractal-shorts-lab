@@ -1,0 +1,123 @@
+{
+ "renderer": "zoom3d",
+ "view_mode": "first_person_3d",
+ "render_res": [
+  720,
+  1280
+ ],
+ "supersample": 2,
+ "out_dir": "out/r3",
+ "audio_style": "r3",
+ "ask_location": "title",
+ "loop": true,
+ "loop_type": "exact_zoom",
+ "payoff_end": "no",
+ "seam_max": 0.1,
+ "vignette": 0.16,
+ "caption_y": 470,
+ "id": "r3z_03",
+ "spin": "crate_nest",
+ "series": "supply drop",
+ "episode": 1,
+ "scene": "crate_nest",
+ "duration_s": 10.0,
+ "period_s": 5.0,
+ "p0": [
+  0.0,
+  11.580000000000002,
+  7.2
+ ],
+ "look": [
+  0.0,
+  -0.84,
+  -1.0
+ ],
+ "fov_deg": 76,
+ "sway": 0.5,
+ "exposure": 1.1,
+ "saturation": 1.25,
+ "ambient": 0.55,
+ "shadow_reach": 6.0,
+ "fog": 0.002,
+ "sun": [
+  0.5,
+  0.85,
+  0.25
+ ],
+ "sun_color": [
+  1.7,
+  1.5,
+  1.25
+ ],
+ "zenith": [
+  0.22,
+  0.42,
+  0.85
+ ],
+ "horizon": [
+  0.74,
+  0.76,
+  0.8
+ ],
+ "caption": "crate inside the crate",
+ "caption_kind": "relatable",
+ "hud": "drop_depth",
+ "title": "opened the supply crate. there was another inside. how many?",
+ "description": "every crate has a whole world in it. and that world has a crate.",
+ "hashtags": "#fractal #survival #shorts",
+ "hud_items": [
+  {
+   "type": "left",
+   "keys": [
+    [
+     0,
+     9
+    ]
+   ]
+  },
+  {
+   "type": "left",
+   "prefix": "crate",
+   "keys": [
+    [
+     0,
+     1
+    ],
+    [
+     6.568,
+     2
+    ],
+    [
+     11.568,
+     3
+    ]
+   ]
+  }
+ ],
+ "audio_bed": {
+  "wind": 0.45,
+  "glass": "asmr_glass_celesta",
+  "glass_gain": 0.55,
+  "seed": 33
+ },
+ "audio_cues": [
+  [
+   6.568,
+   "hush",
+   0.5
+  ],
+  [
+   11.568,
+   "hush",
+   0.5
+  ]
+ ],
+ "cues": {
+  "next_crate": [
+   6.568,
+   11.568
+  ]
+ },
+ "zoom_per_period": 9,
+ "audio_note": "wind bed + glass celesta, periodic so the loop wraps clean; a soft hush each time we drop into the next crate"
+}

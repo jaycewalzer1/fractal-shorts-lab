@@ -586,6 +586,32 @@ def s_r3z_02():
     )
 
 
+@zspec
+def s_r3z_03():
+    """The supply crate had another crate in it: an open crate in a block world, the next world inside it, forever."""
+    T, P = 5.0, 2
+    F = 0.375
+    eye_w = (0.0, 1.62, 0.8)                         # standing at the crate, level coords
+    p0 = [0.0, F + 9 * (eye_w[1] - F), 9 * eye_w[2]]
+    cx = crossings(T, (1.0 - F) / (p0[1] - F), P)     # past the crate's rim (y = 1 in level coords)
+    return dict(
+        id="r3z_03", spin="crate_nest", series="supply drop", episode=1, scene="crate_nest", duration_s=T * P, period_s=T,
+        p0=p0, look=[0.0, -0.84, -1.0], fov_deg=76, sway=0.5, exposure=1.1, saturation=1.25,
+        ambient=0.55, shadow_reach=6.0, fog=0.002, sun=[0.5, 0.85, 0.25], sun_color=[1.7, 1.5, 1.25],
+        zenith=[0.22, 0.42, 0.85], horizon=[0.74, 0.76, 0.80],
+        caption="crate inside the crate", caption_kind="relatable", hud="drop_depth",
+        title="opened the supply crate. there was another inside. how many?",
+        description="every crate has a whole world in it. and that world has a crate.",
+        hashtags="#fractal #survival #shorts",
+        hud_items=[{"type": "left", "keys": [[0, 9]]},
+                   {"type": "left", "prefix": "crate", "keys": [[0, 1]] + [[t, k + 2] for k, t in enumerate(cx)]}],
+        audio_bed={"wind": 0.45, "glass": "asmr_glass_celesta", "glass_gain": 0.55, "seed": 33},
+        audio_cues=[[t, "hush", 0.5] for t in cx],
+        cues={"next_crate": cx}, zoom_per_period=9,
+        audio_note="wind bed + glass celesta, periodic so the loop wraps clean; a soft hush each time we drop into the next crate",
+    )
+
+
 def main():
     ids = sys.argv[1:] or sorted(SPECS) + sorted(ZSPECS)
     for i in ids:

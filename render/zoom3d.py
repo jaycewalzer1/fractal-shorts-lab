@@ -12,6 +12,7 @@ Scenes (spec "scene"):
               players, trees and crates; the sponge's hollow centre holds the next arena (1/9 scale)
   block_nest  a block world (grass, dirt, stone, trees, a torch) with one block mined out in the middle; the
               hole holds the next world (1/9 scale, exactly one block wide)
+  crate_nest  the same kind of world with an open supply crate in the middle; the next world sits in the crate
 
 Same contract as render/march.py: spec in, out/r3/<id>.mp4 (1080x1920, 30 fps, H.264 + AAC) and <id>.json out.
 Backend: taichi on Metal.
@@ -28,15 +29,16 @@ sys.path.insert(0, HERE)
 OW, OH, FPS = 1080, 1920, 30
 ti = None
 K = {}
-SCENES = {"arena_nest": 0, "block_nest": 1}
+SCENES = {"arena_nest": 0, "block_nest": 1, "crate_nest": 2}
 # fixed points (level-0 world coords)
-FIX = {0: (0.0, 0.0, 0.0), 1: (0.0, -0.75, 0.0)}
+FIX = {0: (0.0, 0.0, 0.0), 1: (0.0, -0.75, 0.0), 2: (0.0, 0.375, 0.0)}
 # materials
 GRASS, DIRT, STONE, GOLD, METAL, LEAF, LOG, CRATE, LAMP, FIG0, ORE, TORCH = range(1, 13)
 
 
-def build():
+def build(kinds=(0, 1, 2)):
     global ti
+    K["kinds"] = kinds
     import taichi
     ti = taichi
     ti.init(arch=ti.metal, offline_cache=True, log_level=ti.WARN)
@@ -113,11 +115,17 @@ def build():
         return d, m
 
     @ti.func
-    def blocks(w):
-        """Level-0 block world: 9x9 blocks, 3 deep, top at y = 0, the middle block mined out."""
+    def blocks(w, crate: ti.template()):
+        """Level-0 block world: 9x9 blocks, 3 deep, top at y = 0. block_nest: the middle block mined out.
+        crate_nest: an open crate (one block) stands in the middle instead."""
         d = box(w, vec3(0.0, -1.5, 0.0), vec3(4.5, 1.5, 4.5))
-        d = ti.max(d, -box(w, vec3(0.0, 0.0, 0.0), vec3(0.5, 1.0, 0.5)))
         m = GRASS
+        if ti.static(not crate):
+            d = ti.max(d, -box(w, vec3(0.0, 0.0, 0.0), vec3(0.5, 1.0, 0.5)))
+        else:
+            dc = ti.max(box(w, vec3(0.0, 0.5, 0.0), vec3(0.5, 0.5, 0.5)), -box(w, vec3(0.0, 0.56, 0.0), vec3(0.44, 0.5, 0.44)))
+            if dc < d:
+                d, m = dc, CRATE
         # a little hill, trees, a torch by the hole
         dh = ti.min(box(w, vec3(-3.0, 0.5, 2.5), vec3(1.5, 0.5, 1.0)), box(w, vec3(-3.5, 1.5, 3.0), vec3(1.0, 0.5, 0.5)))
         if dh < d:
@@ -149,8 +157,10 @@ def build():
             dd, mm = 0.0, 0
             if ti.static(kind == 0):
                 dd, mm = arena(w)
+            elif ti.static(kind == 1):
+                dd, mm = blocks(w, False)
             else:
-                dd, mm = blocks(w)
+                dd, mm = blocks(w, True)
             dd *= s
             if dd < d:
                 d, m, lev = dd, mm, s
@@ -254,7 +264,7 @@ def build():
                         else:
                             dirt = vec3(0.45, 0.31, 0.20) * (0.76 + 0.4 * hn)
                             base = dirt
-                            if ti.static(kind == 1):
+                            if ti.static(kind >= 1):
                                 lv = wl.y / bsz      # height in blocks below this level's top
                                 if lv > -1.0 / 16.0 * (3.0 + tm.floor(h3(cell.x, tu, 1.0) * 3.0)):
                                     base = vec3(0.30, 0.55, 0.20) * (0.8 + 0.3 * hn)
@@ -317,7 +327,7 @@ def build():
                 img[j, i, 2] = col.z
         return render
 
-    K["render"] = {0: make(0), 1: make(1)}
+    K["render"] = {k: make(k) for k in K.get("kinds", (0, 1, 2))}
 
 
 def grade(x, spec, f):
@@ -405,7 +415,7 @@ def main():
     ap.add_argument("--seconds", type=float)
     a = ap.parse_args()
     spec = json.load(open(a.spec))
-    build()
+    build((SCENES[spec["scene"]],))
     od = os.path.join(ROOT, spec.get("out_dir", "out/r3"))
     os.makedirs(od, exist_ok=True)
     vid = spec["id"]
