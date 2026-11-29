@@ -385,7 +385,11 @@ class Path:
             # probe a 72x128 version with a generous budget, then give the real frame 1.5x the slowest
             # escape seen plus headroom (unescaped pixels render black, so too low a budget shows up as black)
             dcen, u = self.frame(x)
-            big = int(min(8 * self.p + 20000, 5000 + 1500 * x * math.log10(2)))
+            # shallow (under 1e5): real bulbs fill part of the frame and cost the full budget per pixel, so keep it
+            # modest; deeper, skips make shadowing pixels cheap and a low cap paints the set's edge (and the
+            # final mini) as a black blob, so allow 50 periods
+            d = x * math.log10(2)
+            big = int(5000 + 1500 * d) if d < 5 else int(50 * self.p + 20000)
             nu, _ = render_nu(self.Zr, self.Zi, dcen, u * (KW / 72), 72, 128, big, self.nuc64)
             e = nu[nu >= 0]
             self._mi[key] = int(min(big, 1.5 * float(e.max()) + 2000)) if e.size else big
