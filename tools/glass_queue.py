@@ -38,6 +38,11 @@ JOBS = {
     "tx01": dict(src=("loopC", "rendered/loopC/tx01.mp4"), ease="C", meta="s405"),
     "n507a": dict(src=("loopC", "rendered/loopC/n507a.mp4"), ease="C", rate=1.073),
     "s406a": dict(src=("loopC", "rendered/loopC/s406a.mp4"), ease="C", rate=0.982),
+    "cr01": dict(src=("loopC", "rendered/loopC/cr01.mp4"), ease="C"),
+    "s403a": dict(src=("loopC", "rendered/loopC/s403a.mp4"), ease="C", rate=0.825),
+    "sd03": dict(src=("loopC", "rendered/loopC/sd03.mp4"), ease="C"),
+    "s402": dict(src=("loopC", "rendered/loopC/s402.mp4"), ease="C"),
+    "fv02a": dict(src=("loopC", "rendered/loopC/fv02a.mp4"), ease="C", rate=0.635),
     "s405": dict(src=("loopC", "rendered/loopC/s405.mp4"), ease="C", meta="s405"),
 }
 
