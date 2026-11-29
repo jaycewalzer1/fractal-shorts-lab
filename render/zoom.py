@@ -366,10 +366,12 @@ BANNED_STYLES = {"arp": "arp is banned 2026-11-28, Jayce: sound sucks",
                  "sfx": "sfx is banned 2026-11-28: riser only (Jayce: enough of these weird audios)"}
 
 
-def make_audio(path, dur, semitones=0.0, rate=1.0, style="riser", bpm=120, sr=44100, n=None, seamless=False, fade=True):
+def make_audio(path, dur, semitones=0.0, rate=1.0, style="riser", bpm=120, sr=44100, n=None, seamless=False, fade=True, spec=None):
     """Original synth audio, written so it loops exactly with the picture.
     styles: riser (endless rising Shepard tone), pad (slow ambient chord), pulse (kick + bass),
-            sfx (whoosh that builds to an impact right at the loop point). arp is banned (BANNED_STYLES).
+            sfx (whoosh that builds to an impact right at the loop point). arp, pulse, pad, sfx are banned (BANNED_STYLES).
+            asmr_sand, asmr_glass, asmr_bubbles, asmr_rain, asmr_velvet: soft ASMR textures from render/asmr.py
+            (periodic over exactly n samples and mastered to -16 LUFS by asmr.synth).
     n: exact sample count (pass frames * sr / FPS so the audio ends exactly with the video).
     seamless: for loop videos. The signal runs on past the end and that overshoot is crossfaded into the
             start, so the last sample flows straight into the first with no click and no fade dip.
@@ -377,6 +379,15 @@ def make_audio(path, dur, semitones=0.0, rate=1.0, style="riser", bpm=120, sr=44
     if style in BANNED_STYLES:
         raise ValueError(BANNED_STYLES[style])
     n = int(dur * sr) if n is None else int(n)
+    if style.startswith("asmr_"):
+        # render/asmr.py: soft ASMR textures, periodic over exactly n samples and already mastered (-16 LUFS,
+        # -2 dBFS sample peak), so no seamless crossfade, no peak normalize and no fade here.
+        import asmr
+        sig = asmr.synth(style, n, sr, rate, semitones, spec)
+        with wave.open(path, "w") as w:
+            w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
+            w.writeframes((np.clip(sig, -1, 1) * 32767).astype(np.int16).tobytes())
+        return 0
     xf = int(0.08 * sr) if seamless else 0
     t = np.arange(n + xf) / sr
     base = 55.0 * 2 ** (semitones / 12)
