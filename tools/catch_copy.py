@@ -1,6 +1,9 @@
 """Catch the tiny copy: a pause game where the payoff is in the fractal (2026-11-29, Jayce picked this direction).
 
-    .venv/bin/python tools/catch_copy.py [--preview]
+    .venv/bin/python tools/catch_copy.py [cc01|cc02|cc03] [--preview]
+
+Variants (same game, a different copy and palette each): cc01 the seahorse-valley copy h04 ends on (rainbow), cc02 the
+elephant-valley copy from s405 (holiday), cc03 the upright cardioid-edge copy from z104 (ice).
 
 The zoom opens on the whole Mandelbrot set, cruises down seahorse valley, and aims at a real mini copy of the set about
 10 billion x deep (the pinned h04 target, period 1177). The copy's outline sits on screen from frame 0 with a size
@@ -20,22 +23,32 @@ import zoom, post, extras
 
 KW, KH, OW, OH, FPS = zoom.KW, zoom.KH, zoom.OW, zoom.OH, zoom.FPS
 OUT = os.path.join(ROOT, "out", "pause")
-VID, N, FB = "cc01", 262, 230                  # 8.7 s; the catch lands on frame FB, then about 1 s of overshoot
+# id: (render whose target copy to use, palette, opening centre + width, catch frame width in copy widths). A plain zoom
+# keeps the copy at a fixed spot on screen, (copy - opening centre) / opening width off centre, so a copy far from the
+# usual opening (-0.75, 3.0) gets an opening nudged toward it, or it ends up under the Shorts buttons on the right.
+VARIANTS = {"cc01": ("w101", "rainbow", (-0.75, 3.0), 1.6), "cc02": ("s405", "holiday", (-0.1, 3.6), 2.0),
+            "cc03": ("z104", "ice", (-0.75, 3.0), 1.3)}     # z106's copy was a lumpy distorted one; z104's stands upright
+VID = next((a for a in sys.argv[1:] if a in VARIANTS), "cc01")
+N, FB = 262, 230                                # 8.7 s; the catch lands on frame FB, then about 1 s of overshoot
 GOLD = np.array([255, 196, 70], np.float32)
 
-NUC, PERIOD = complex(-0.741211628333065, 0.11208186084727965), 1177
+_src, PALETTE, (_c0, _w0), CATCH = VARIANTS[VID]
+zoom.OPEN["mandelbrot"] = (complex(_c0, 0), _w0)
+_m = json.load(open(os.path.join(ROOT, "rendered", f"{_src}.json")))
+PERIOD = int(_m["target_period"])
+NUC = zoom.nucleus(complex(*_m["target"]), PERIOD, 0)
 S = zoom.mandel_size(NUC, PERIOD)
 MC, MW = NUC - 0.75 * S, 2.5 * abs(S)           # mini's middle and width (the set spans c in [-2, 0.5])
 # zoom straight at the copy so it grows evenly into its outline; stop at 2.5x the fit (this copy is a distorted one,
 # so aiming at its "seahorse valley" by the usual c -> nuc + s*c map lands inside it and the tail goes flat gold)
 SPEC = dict(id=VID, set="mandelbrot", loop="plain", center=[MC.real, MC.imag],
-            end_width=1.6 * MW / 2.5, maxiter=12000, palette="rainbow", color_density=0.09, audio_style="riser")
+            end_width=CATCH * MW / 2.5, maxiter=12000, palette=PALETTE, color_density=0.09, audio_style="riser")
 
 
 def schedule(D):
     """Doublings per frame: steady cruise, slowing to about 0.08 around the catch so the copy visibly grows into the
     outline (about 6% bigger per frame: only the catch frame reads 100%), then easing back up into the tail."""
-    xf = math.log2(3.0 / (1.6 * MW))           # frame width 1.6 copy widths: the whole copy in view, about 60% of the width
+    xf = math.log2(zoom.OPEN["mandelbrot"][1] / (CATCH * MW))   # the whole copy in view, 50-60% of the width
     f = np.arange(N)
     bump = -0.07 * np.exp(-((f - FB) / 22.0) ** 2)
     pre = (xf - bump[:FB].sum()) / FB
@@ -143,7 +156,7 @@ def main(preview=False):
     g = zoom.geometry(SPEC)
     D, nk, L, P, C0 = g["D"], g["nk"], g["L"], g["P"], g["C0"]
     x, xf = schedule(D)
-    lut = zoom.build_lut("rainbow")
+    lut = zoom.build_lut(PALETTE)
     if preview:
         print("D", round(D, 2), "nk", nk, "catch at", round(xf, 2), "doublings, keyframe", round(xf / D * (nk - 1), 2))
         return

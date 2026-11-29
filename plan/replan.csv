@@ -13,7 +13,7 @@ sp13,2026-12-02 12:30,riser,spin_2d,riser_reupload
 r3z_01,2026-12-02 15:30,glass,first_person_3d,keep_upload
 sp04,2026-12-02 18:30,riser,spin_2d,riser_reupload
 sp14a,2026-12-02 21:00,riser,spin_2d,riser_reupload
-n505g,2026-12-03 09:30,riser,zoom,riser_reupload
+cc01,2026-12-03 09:30,riser,pause_catch,new_upload
 cr01g,2026-12-03 12:30,song,color_race,song_phone
 n506g,2026-12-03 15:30,riser,zoom,riser_reupload
 cr02cg,2026-12-03 18:30,song,color_race,song_phone
@@ -32,7 +32,7 @@ sp07,2026-12-06 09:30,riser,spin_2d,riser_reupload
 sd01g,2026-12-06 12:30,song,spot_difference,song_phone
 r3z_02,2026-12-06 15:30,riser,first_person_3d,riser_reupload
 sd02g,2026-12-06 18:30,song,spot_difference,song_phone
-z113g,2026-12-06 21:00,riser,zoom,riser_reupload
+cc02,2026-12-06 21:00,riser,pause_catch,new_upload
 z111cg,2026-12-07 09:30,riser,zoom,riser_reupload
 sd03g,2026-12-07 12:30,song,spot_difference,song_phone
 sp08a,2026-12-07 15:30,riser,flag_palette,riser_reupload
@@ -43,7 +43,7 @@ gw03ag,2026-12-08 12:30,song,guess_where,song_phone
 fp03,2026-12-08 15:30,concept,first_person_3d,keep_upload
 mb01g,2026-12-08 18:30,song,multibrot_morph,song_phone
 sp11,2026-12-08 21:00,riser,notebook_doodle,riser_reupload
-n507ag,2026-12-09 09:30,riser,zoom,riser_reupload
+cc03,2026-12-09 09:30,riser,pause_catch,new_upload
 mj01g,2026-12-09 12:30,song,mandel_julia_map,song_phone
 sp05a,2026-12-09 15:30,riser,spin_2d,riser_reupload
 y303dacg,2026-12-09 18:30,song,zoom,song_phone
@@ -53,7 +53,10 @@ n503dg,2026-12-10 12:30,song,zoom,song_phone
 sp08c,2026-12-10 15:30,riser,flag_palette,riser_reupload
 n504cg,2026-12-10 18:30,song,zoom,song_phone
 s406ag,2026-12-10 21:00,riser,zoom,riser_reupload
+n505g,2026-12-11 09:30,riser,zoom,riser_reupload
 y302dcg,2026-12-11 12:30,song,zoom,song_phone
 s405g,2026-12-11 15:30,riser,zoom,riser_reupload
 s402g,2026-12-11 18:30,riser,zoom,riser_reupload
 s403ag,2026-12-11 21:00,riser,zoom,riser_reupload
+z113g,2026-12-12 09:30,riser,zoom,riser_reupload
+n507ag,2026-12-12 12:30,riser,zoom,riser_reupload
