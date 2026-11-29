@@ -115,11 +115,11 @@ def iteration_build(vid):
         for n, hold in plan:
             nu = field(-0.65, 0.0, s, 0.0, W, H, n, False, 0.0, 0.0, 2.0)
             im = Image.fromarray(zoom.colorize(nu, lut, 0.16, 0.55))
-            text(im, "how the Mandelbrot", 120, 84)
-            text(im, "set gets drawn", 225, 84)
-            text(im, "z → z² + c", 380, 96, MONO, (255, 220, 90))
-            text(im, "steps: %d" % n, 1560, 110, MONO)
-            text(im, "black = hasn't escaped yet", 1720, 50)
+            text(im, "how the Mandelbrot", 120, 64)
+            text(im, "set gets drawn", 205, 64)
+            text(im, "z → z² + c", 320, 96, MONO, (255, 220, 90))
+            text(im, "steps: %d" % n, 1280, 110, MONO)
+            text(im, "black = hasn't escaped yet", 1425, 48)
             for _ in range(hold):
                 yield im
     dur = sum(h for _, h in plan) / FPS
@@ -133,12 +133,15 @@ def iteration_build_bright(vid):
     1. a pixel counts as escaped once |z| > 2 (the textbook test) instead of the old 100, so the early
        steps already show colour; colours are the same smooth values as before.
     2. the finished picture (step 150) opens the video for 1 s and the closing hold is cut from 40 to
-       10 frames, so length stays 10 s and the last frame cuts cleanly back to the first."""
+       10 frames, so length stays 10 s and the last frame cuts cleanly back to the first.
+    Layout (2026-11-28): all text sits in the Shorts safe area (above 78% of the height, left of the
+    right 14%). The set is 10% smaller and raised 100 px to make room; title and footnote are smaller."""
     lut = zoom.build_lut("rainbow", 1.0, 0.0)
-    s = 3.0 / W
-    nu = field(-0.65, 0.0, s, 0.0, W, H, 150, False, 0.0, 0.0, 2.0)
+    s = 3.3 / W
+    cy0 = 100 * s                                       # set centre on row 860 instead of 960
+    nu = field(-0.65, cy0, s, 0.0, W, H, 150, False, 0.0, 0.0, 2.0)
     full = zoom.colorize(nu, lut, 0.16, 0.55)
-    c = (-0.65 + (np.arange(W) - W * 0.5) * s)[None, :] + 1j * ((np.arange(H) - H * 0.5) * s)[:, None]
+    c = (-0.65 + (np.arange(W) - W * 0.5) * s)[None, :] + 1j * (cy0 + (np.arange(H) - H * 0.5) * s)[:, None]
     z = np.zeros_like(c)
     esc = np.full(c.shape, 10 ** 6, np.int32)          # step at which |z| first passes 2
     for k in range(1, 151):
@@ -153,11 +156,11 @@ def iteration_build_bright(vid):
             px = full.copy()
             px[esc > n] = 0
             im = Image.fromarray(px)
-            text(im, "how the Mandelbrot", 120, 84)
-            text(im, "set gets drawn", 225, 84)
-            text(im, "z → z² + c", 380, 96, MONO, (255, 220, 90))
-            text(im, "steps: %d" % n, 1560, 110, MONO)
-            text(im, "black = hasn't escaped yet", 1720, 50)
+            text(im, "how the Mandelbrot", 120, 64)
+            text(im, "set gets drawn", 205, 64)
+            text(im, "z → z² + c", 320, 96, MONO, (255, 220, 90))
+            text(im, "steps: %d" % n, 1280, 110, MONO)
+            text(im, "black = hasn't escaped yet", 1425, 48)
             for _ in range(hold):
                 yield im
     dur = sum(h for _, h in plan) / FPS
