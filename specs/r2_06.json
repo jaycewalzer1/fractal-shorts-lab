@@ -1,0 +1,98 @@
+{
+ "id": "r2_06",
+ "twin_of": "z113g",
+ "twin_kind": "meeting",
+ "spin": "meeting",
+ "view_mode": "zoom_2d",
+ "title": "how long was your 5 minute meeting today?",
+ "caption": "it's just a quick sync",
+ "caption_kind": "relatable",
+ "hud": "counter",
+ "payoff_end": "yes",
+ "ask_location": "title",
+ "description": "could have been an email.",
+ "hashtags": "#worklife #fractal #shorts",
+ "hook": "the 'quick sync' that eats the afternoon",
+ "on_screen": "hypnotic julia spiral; a meeting timer runs from 0:05:00 to 1:47:12, 'you're on mute' and 'one last thing' notifications",
+ "payoff": "7.5 s: a new invite lands: 'follow-up to this meeting'",
+ "why_demo": "office workers 25-44, the biggest share of the audience; meetings are the everyday work joke everywhere",
+ "raw": "/Users/jaycewalzer/Desktop/fractal-shorts-lab/rendered/glass/z113g.mp4",
+ "raw_note": "exact picture of the scheduled twin file",
+ "twin_meta": "rendered/z113.json",
+ "twin_loop": "none",
+ "loop_variant": "none+xfade5",
+ "overlays": [
+  {
+   "mode": "notify",
+   "items": [
+    [
+     0,
+     "quick sync",
+     "starts now. 5 min",
+     null,
+     "cal"
+    ],
+    [
+     2.6,
+     "you're on mute",
+     "4 people are waiting for you",
+     null,
+     "mute"
+    ],
+    [
+     4.7,
+     "still in: quick sync",
+     "\"just one last thing\"",
+     null,
+     "clock"
+    ],
+    [
+     -1.5,
+     "new invite",
+     "follow-up to this meeting. 1 h",
+     null,
+     "cal"
+    ]
+   ]
+  },
+  {
+   "mode": "readout",
+   "label": "quick sync",
+   "kind": "hms",
+   "curve": "linear",
+   "size": 104,
+   "min_w": 420,
+   "keys": [
+    [
+     0,
+     300
+    ],
+    [
+     -1.5,
+     6432
+    ]
+   ]
+  },
+  {
+   "mode": "caption",
+   "y": 0.1,
+   "text": "it's just a quick sync"
+  }
+ ],
+ "seam_xfade": 5,
+ "audio_style": "asmr_glass_tuned",
+ "audio_seed": 2106,
+ "pitch_semitones": -2,
+ "audio_lufs": -14.0,
+ "glass_taps": {
+  "msg": 0.32,
+  "notify": 0.42,
+  "check": 0.36,
+  "add": 0.2,
+  "print": 0.22,
+  "status": 0.34,
+  "tick_up": 0.26,
+  "payoff": 0.6
+ },
+ "words_pick": 1
+}

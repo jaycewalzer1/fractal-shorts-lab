@@ -1,0 +1,26 @@
+{
+ "res": "1080x1920",
+ "fps": "30/1",
+ "vcodec": "h264",
+ "acodec": "aac",
+ "sr": 48000,
+ "video_s": 12.8,
+ "audio_s": 12.8,
+ "container_s": 12.8,
+ "frames": 384,
+ "peak_dbfs": -1.99,
+ "decoded_samples": 614400,
+ "dur_s": 12.8,
+ "hook_black_frac": 0.001,
+ "hold_worst_black_second": 0.001,
+ "loop_seam_diff": 0.038,
+ "audio_style": "asmr_glass_harmonica",
+ "audio_seed": 2103,
+ "rate": 0.982,
+ "pitch": -3.0,
+ "taps_at": [
+  11.3
+ ],
+ "lufs": -14.2,
+ "true_peak_dbtp": -2.0
+}

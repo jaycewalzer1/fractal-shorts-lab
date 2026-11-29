@@ -1,0 +1,137 @@
+{
+ "id": "r2_02",
+ "twin_of": "y302cg",
+ "twin_kind": "group_chat",
+ "spin": "group_chat",
+ "view_mode": "zoom_2d",
+ "title": "how long has your group chat been planning one dinner?",
+ "caption": "us planning one dinner",
+ "caption_kind": "relatable",
+ "hud": "chat",
+ "payoff_end": "yes",
+ "ask_location": "title",
+ "description": "we will see each other in 2027.",
+ "hashtags": "#groupchat #fractal #shorts",
+ "hook": "a group chat that keeps trying to pick a date for one dinner",
+ "on_screen": "julia spiral that never ends; our own chat bubbles stack up: this saturday, next week, december, january, every date gets a reason it doesn't work",
+ "payoff": "7.5 s: 'ok what about 2027' and everyone instantly says perfect",
+ "why_demo": "adult friendship logistics (kids, work trips) is a near-universal 25-44 joke, strongest with women's friend groups; group chats are huge in the Philippines and Indonesia",
+ "raw": "/Users/jaycewalzer/Desktop/fractal-shorts-lab/rendered/glass/y302cg.mp4",
+ "raw_note": "exact picture of the scheduled twin file",
+ "twin_meta": "rendered/y302.json",
+ "twin_loop": "exact",
+ "loop_variant": "C+xfade5",
+ "overlays": [
+  {
+   "mode": "chat",
+   "top": 0.235,
+   "bottom": 0.765,
+   "msgs": [
+    [
+     0,
+     "l",
+     "we NEED a girls dinner",
+     "ana"
+    ],
+    [
+     0,
+     "l",
+     "yesss",
+     "mel"
+    ],
+    [
+     0.9,
+     "r",
+     "this saturday?"
+    ],
+    [
+     1.7,
+     "l",
+     "kid has a party sat",
+     "mel"
+    ],
+    [
+     2.4,
+     "l",
+     "next week?",
+     "jo"
+    ],
+    [
+     3.3,
+     "l",
+     "work trip :(",
+     "kat"
+    ],
+    [
+     4.0,
+     "r",
+     "december?"
+    ],
+    [
+     4.9,
+     "l",
+     "december is insane",
+     "ana"
+    ],
+    [
+     5.6,
+     "l",
+     "january then!!",
+     "jo"
+    ],
+    [
+     6.3,
+     "l",
+     "i'm away all of jan",
+     "kat"
+    ],
+    [
+     -1.5,
+     "l",
+     "ok what about 2027",
+     "ana"
+    ],
+    [
+     -0.95,
+     "l",
+     "perfect",
+     "mel"
+    ],
+    [
+     -0.6,
+     "l",
+     "can't wait!!",
+     "kat"
+    ]
+   ],
+   "typing": [
+    [
+     6.6,
+     7.5,
+     "l"
+    ]
+   ]
+  },
+  {
+   "mode": "caption",
+   "y": 0.1,
+   "text": "us planning one dinner"
+  }
+ ],
+ "seam_xfade": 5,
+ "audio_style": "asmr_glass_chimes",
+ "audio_seed": 2102,
+ "pitch_semitones": 2,
+ "audio_lufs": -14.0,
+ "glass_taps": {
+  "msg": 0.32,
+  "notify": 0.42,
+  "check": 0.36,
+  "add": 0.2,
+  "print": 0.22,
+  "status": 0.34,
+  "tick_up": 0.26,
+  "payoff": 0.6
+ },
+ "words_pick": 1
+}

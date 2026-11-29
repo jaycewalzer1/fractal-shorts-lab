@@ -1,0 +1,91 @@
+{
+ "id": "r2_10",
+ "twin_of": "y301",
+ "twin_kind": "sunday_scaries",
+ "spin": "sunday_scaries",
+ "view_mode": "zoom_2d",
+ "title": "what time do your sunday scaries kick in?",
+ "caption": "sunday 4pm and it starts",
+ "caption_kind": "relatable",
+ "hud": "bar",
+ "payoff_end": "yes",
+ "ask_location": "title",
+ "description": "the weekend was 31% left at 4pm.",
+ "hashtags": "#sundayscaries #fractal #shorts",
+ "hook": "sunday afternoon dread as the weekend bar drains",
+ "on_screen": "seahorse spiral zoom (exact loop); a 'weekend left' bar drains 31% to 0% while monday creeps in through notifications (lunches for the week, work emails on a sunday)",
+ "payoff": "7.5 s: 'tomorrow 8:00 am: weekly planning' as the bar hits 0%",
+ "why_demo": "sunday scaries are a 25-44 working-adult staple; the question in the title asks for a time",
+ "raw": "out/r2/r2y301.mp4",
+ "raw_note": "loop-hygiene ease-C re-render of y301 (specs/finish/r2y301.json); no local y301 file exists",
+ "twin_meta": "rendered/y301.json",
+ "twin_loop": "exact",
+ "loop_variant": "C+xfade5",
+ "overlays": [
+  {
+   "mode": "notify",
+   "items": [
+    [
+     3.2,
+     "reminder",
+     "lunches for the week?",
+     null,
+     "bell"
+    ],
+    [
+     5.2,
+     "work",
+     "3 new emails (it's sunday)",
+     null,
+     "bell"
+    ],
+    [
+     -1.5,
+     "tomorrow",
+     "8:00 am. weekly planning",
+     null,
+     "cal"
+    ]
+   ]
+  },
+  {
+   "mode": "readout",
+   "label": "weekend left",
+   "kind": "pct",
+   "bar": "yes",
+   "top": 100,
+   "curve": "linear",
+   "keys": [
+    [
+     0,
+     31
+    ],
+    [
+     -1.5,
+     0
+    ]
+   ]
+  },
+  {
+   "mode": "caption",
+   "y": 0.1,
+   "text": "sunday 4pm and it starts"
+  }
+ ],
+ "seam_xfade": 5,
+ "audio_style": "asmr_glass_harmonica",
+ "audio_seed": 2110,
+ "pitch_semitones": -1,
+ "audio_lufs": -14.0,
+ "glass_taps": {
+  "msg": 0.32,
+  "notify": 0.42,
+  "check": 0.36,
+  "add": 0.2,
+  "print": 0.22,
+  "status": 0.34,
+  "tick_up": 0.26,
+  "payoff": 0.6
+ },
+ "words_pick": 1
+}

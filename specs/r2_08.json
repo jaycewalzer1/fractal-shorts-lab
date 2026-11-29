@@ -1,0 +1,153 @@
+{
+ "id": "r2_08",
+ "twin_of": "s403ag",
+ "twin_kind": "payday",
+ "spin": "payday",
+ "view_mode": "zoom_2d",
+ "title": "how many days does your paycheck last?",
+ "caption": "payday lasted 7 minutes",
+ "caption_kind": "relatable",
+ "hud": "counter",
+ "payoff_end": "yes",
+ "ask_location": "title",
+ "description": "see you in 13 days.",
+ "hashtags": "#payday #fractal #shorts",
+ "hook": "the paycheck lands and drains in minutes",
+ "on_screen": "julia spiral like a drain; a balance readout falls from $2,431.18 to $3.12 as payment notifications land: rent, car, phone, groceries ($153.73, the r2_07 receipt), daycare, forgotten subscriptions",
+ "payoff": "7.5 s: 'next payday in 13 days', balance red at $3.12",
+ "why_demo": "bills and payday are top adult-money jokes; spiral reads as a drain without words",
+ "raw": "/Users/jaycewalzer/Desktop/fractal-shorts-lab/rendered/glass/s403ag.mp4",
+ "raw_note": "exact picture of the scheduled twin file",
+ "twin_meta": "rendered/s403a.json",
+ "twin_loop": "exact",
+ "loop_variant": "C+xfade5",
+ "overlays": [
+  {
+   "mode": "tail",
+   "hold": 1.4,
+   "push": 0.0
+  },
+  {
+   "mode": "notify",
+   "stack": 3,
+   "items": [
+    [
+     0,
+     "payday!",
+     "+$2,431.18 deposited",
+     null,
+     "wallet"
+    ],
+    [
+     1.1,
+     "payment sent",
+     "rent  -$1,400.00",
+     null,
+     "wallet"
+    ],
+    [
+     2.0,
+     "payment sent",
+     "car  -$312.00",
+     null,
+     "wallet"
+    ],
+    [
+     3.15,
+     "payment sent",
+     "phone  -$65.00",
+     null,
+     "wallet"
+    ],
+    [
+     3.7,
+     "payment sent",
+     "groceries  -$153.73",
+     null,
+     "wallet"
+    ],
+    [
+     4.85,
+     "payment sent",
+     "daycare  -$420.00",
+     null,
+     "wallet"
+    ],
+    [
+     5.6,
+     "payment sent",
+     "subscriptions you forgot  -$77.33",
+     null,
+     "wallet"
+    ],
+    [
+     -1.5,
+     "reminder",
+     "next payday in 13 days",
+     null,
+     "cal"
+    ]
+   ]
+  },
+  {
+   "mode": "readout",
+   "label": "balance",
+   "kind": "money",
+   "curve": "step",
+   "size": 96,
+   "min_w": 480,
+   "warn_below": 100,
+   "keys": [
+    [
+     0,
+     2431.18
+    ],
+    [
+     1.1,
+     1031.18
+    ],
+    [
+     2.0,
+     719.18
+    ],
+    [
+     3.15,
+     654.18
+    ],
+    [
+     3.7,
+     500.45
+    ],
+    [
+     4.85,
+     80.45
+    ],
+    [
+     5.6,
+     3.12
+    ]
+   ]
+  },
+  {
+   "mode": "caption",
+   "y": 0.1,
+   "text": "payday lasted 7 minutes"
+  }
+ ],
+ "seam_xfade": 5,
+ "audio_style": "asmr_glass_bowl",
+ "audio_seed": 2108,
+ "pitch_semitones": -5,
+ "audio_lufs": -14.0,
+ "glass_taps": {
+  "msg": 0.32,
+  "notify": 0.42,
+  "check": 0.36,
+  "add": 0.2,
+  "print": 0.22,
+  "status": 0.34,
+  "tick_up": 0.26,
+  "payoff": 0.6
+ },
+ "words_pick": 1
+}

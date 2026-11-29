@@ -1,0 +1,91 @@
+{
+ "id": "r2_09",
+ "twin_of": "z112g",
+ "twin_kind": "phone_time",
+ "spin": "phone_time",
+ "view_mode": "zoom_2d",
+ "title": "what's your phone time today? no lying",
+ "caption": "just checking one thing",
+ "caption_kind": "relatable",
+ "hud": "counter",
+ "payoff_end": "yes",
+ "ask_location": "title",
+ "description": "it was one thing.",
+ "hashtags": "#relatable #fractal #shorts",
+ "hook": "'just checking one thing' and the phone-time counter runs away",
+ "on_screen": "julia spiral zoom; a 'phone today' readout runs 2h 14m to 7h 41m as you watch, reminder notifications",
+ "payoff": "7.5 s: weekly report notification: 'phone use up 41% from last week'",
+ "why_demo": "screen time guilt is universal for 25-44 parents and workers; the ask in the title invites a number in comments",
+ "raw": "/Users/jaycewalzer/Desktop/fractal-shorts-lab/rendered/glass/z112g.mp4",
+ "raw_note": "exact picture of the scheduled twin file",
+ "twin_meta": "rendered/z112.json",
+ "twin_loop": "none",
+ "loop_variant": "none+xfade5",
+ "overlays": [
+  {
+   "mode": "notify",
+   "items": [
+    [
+     0,
+     "reminder",
+     "you said 'one more video' 40 min ago",
+     null,
+     "clock"
+    ],
+    [
+     3.8,
+     "reminder",
+     "bedtime was 2 hours ago",
+     null,
+     "clock"
+    ],
+    [
+     -1.5,
+     "weekly report",
+     "phone use up 41% from last week",
+     null,
+     "phone"
+    ]
+   ]
+  },
+  {
+   "mode": "readout",
+   "label": "phone today",
+   "kind": "hm",
+   "curve": "linear",
+   "size": 110,
+   "min_w": 460,
+   "keys": [
+    [
+     0,
+     8040
+    ],
+    [
+     -1.5,
+     27660
+    ]
+   ]
+  },
+  {
+   "mode": "caption",
+   "y": 0.1,
+   "text": "just checking one thing"
+  }
+ ],
+ "seam_xfade": 5,
+ "audio_style": "asmr_glass_chimes",
+ "audio_seed": 2109,
+ "pitch_semitones": 4,
+ "audio_lufs": -14.0,
+ "glass_taps": {
+  "msg": 0.32,
+  "notify": 0.42,
+  "check": 0.36,
+  "add": 0.2,
+  "print": 0.22,
+  "status": 0.34,
+  "tick_up": 0.26,
+  "payoff": 0.6
+ },
+ "words_pick": 1
+}

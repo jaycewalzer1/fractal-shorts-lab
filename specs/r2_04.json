@@ -1,0 +1,200 @@
+{
+ "id": "r2_04",
+ "twin_of": "n501ag",
+ "twin_kind": "mental_load",
+ "spin": "mental_load",
+ "view_mode": "zoom_2d",
+ "title": "you check 1 thing off and 2 more show up. same?",
+ "caption": "did one thing on my list",
+ "caption_kind": "relatable",
+ "hud": "checklist",
+ "payoff_end": "yes",
+ "ask_location": "title",
+ "description": "the list is a fractal now.",
+ "hashtags": "#mentalload #fractal #shorts",
+ "hook": "every task you check off splits into two smaller tasks, like the fractal behind it",
+ "on_screen": "cubic star fractal branching; a to-do card where each checked item spawns sub-items (form, printer ink, the car, the tape) and the 'left' count only grows",
+ "payoff": "7.5 s: 'lie down for 5 min' gets checked and spawns 'feel guilty about lying down'",
+ "why_demo": "the mental load of running a house and kids is a defining 30s experience for mothers; the fractal IS the joke",
+ "raw": "/Users/jaycewalzer/Desktop/fractal-shorts-lab/rendered/glass/n501ag.mp4",
+ "raw_note": "exact picture of the scheduled twin file",
+ "twin_meta": "rendered/n501a.json",
+ "twin_loop": "exact",
+ "loop_variant": "C+xfade5",
+ "overlays": [
+  {
+   "mode": "checklist",
+   "title": "to do today",
+   "rows": 7,
+   "size": 40,
+   "items": [
+    "sign the field trip form",
+    "book the dentist",
+    "gift for saturday's party"
+   ],
+   "events": [
+    [
+     0.9,
+     "check",
+     0
+    ],
+    [
+     1.2,
+     "add",
+     "find the form",
+     1
+    ],
+    [
+     1.5,
+     "add",
+     "buy printer ink",
+     1
+    ],
+    [
+     2.5,
+     "check",
+     3
+    ],
+    [
+     2.8,
+     "add",
+     "check the car for the form",
+     2
+    ],
+    [
+     3.6,
+     "check",
+     1
+    ],
+    [
+     3.9,
+     "add",
+     "they called, reschedule",
+     1
+    ],
+    [
+     4.2,
+     "add",
+     "find a day nobody's sick",
+     1
+    ],
+    [
+     5.0,
+     "check",
+     2
+    ],
+    [
+     5.3,
+     "add",
+     "wrap it",
+     1
+    ],
+    [
+     5.55,
+     "add",
+     "find tape",
+     2
+    ],
+    [
+     5.8,
+     "add",
+     "where is the tape",
+     2
+    ],
+    [
+     6.4,
+     "add",
+     "lie down for 5 min",
+     0
+    ],
+    [
+     -1.5,
+     "check",
+     11
+    ],
+    [
+     -1.2,
+     "add",
+     "feel guilty about lying down",
+     1
+    ],
+    [
+     0,
+     "left",
+     3
+    ],
+    [
+     1.2,
+     "left",
+     4
+    ],
+    [
+     1.5,
+     "left",
+     5
+    ],
+    [
+     2.8,
+     "left",
+     6
+    ],
+    [
+     3.9,
+     "left",
+     7
+    ],
+    [
+     4.2,
+     "left",
+     8
+    ],
+    [
+     5.3,
+     "left",
+     9
+    ],
+    [
+     5.55,
+     "left",
+     10
+    ],
+    [
+     5.8,
+     "left",
+     11
+    ],
+    [
+     6.4,
+     "left",
+     12
+    ],
+    [
+     -1.2,
+     "left",
+     13
+    ]
+   ]
+  },
+  {
+   "mode": "caption",
+   "y": 0.1,
+   "text": "did one thing on my list"
+  }
+ ],
+ "seam_xfade": 5,
+ "audio_style": "asmr_glass_kalimba",
+ "audio_seed": 2104,
+ "pitch_semitones": 5,
+ "audio_lufs": -14.0,
+ "glass_taps": {
+  "msg": 0.32,
+  "notify": 0.42,
+  "check": 0.36,
+  "add": 0.2,
+  "print": 0.22,
+  "status": 0.34,
+  "tick_up": 0.26,
+  "payoff": 0.6
+ },
+ "words_pick": 1
+}

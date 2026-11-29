@@ -1,0 +1,124 @@
+{
+ "id": "r2_07",
+ "twin_of": "n504cg",
+ "twin_kind": "receipt",
+ "spin": "receipt",
+ "view_mode": "zoom_2d",
+ "title": "went in for milk. what did you spend?",
+ "caption": "went in for milk",
+ "caption_kind": "relatable",
+ "hud": "receipt",
+ "payoff_end": "yes",
+ "ask_location": "title",
+ "description": "the milk was $2.49.",
+ "hashtags": "#relatable #fractal #shorts",
+ "hook": "you went in for milk and the receipt will not stop printing",
+ "on_screen": "neon newton loop; a paper receipt of our own design feeds out line by line: candle, throw pillow, snacks (kids), snacks (me), another candle; total climbs to $153.73",
+ "payoff": "7.5 s: stamped at the bottom: 'you saved $0.40!'",
+ "why_demo": "the shopping-trip spiral is a classic women 25-44 joke; reads the same in Manila, Jakarta or Ohio",
+ "raw": "/Users/jaycewalzer/Desktop/fractal-shorts-lab/rendered/glass/n504cg.mp4",
+ "raw_note": "exact picture of the scheduled twin file",
+ "twin_meta": "rendered/n504.json",
+ "twin_loop": "exact",
+ "loop_variant": "C+xfade8",
+ "overlays": [
+  {
+   "mode": "tail",
+   "hold": 2.0,
+   "push": 0.0
+  },
+  {
+   "mode": "receipt",
+   "top": 0.235,
+   "width": 640,
+   "rows": 9,
+   "lines": [
+    [
+     0,
+     "milk",
+     2.49
+    ],
+    [
+     0.7,
+     "bread",
+     3.29
+    ],
+    [
+     1.25,
+     "a candle",
+     14.99
+    ],
+    [
+     2.1,
+     "throw pillow",
+     24.99
+    ],
+    [
+     2.65,
+     "snacks (kids)",
+     11.4
+    ],
+    [
+     3.4,
+     "snacks (me)",
+     9.8
+    ],
+    [
+     4.15,
+     "a plant",
+     18.0
+    ],
+    [
+     4.6,
+     "cute mugs x2",
+     22.0
+    ],
+    [
+     5.45,
+     "another candle",
+     14.99
+    ],
+    [
+     6.05,
+     "face masks",
+     16.5
+    ],
+    [
+     6.8,
+     "wine",
+     13.99
+    ],
+    [
+     7.15,
+     "bananas",
+     1.29
+    ]
+   ],
+   "footer": [
+    -1.5,
+    "you saved $0.40!"
+   ]
+  },
+  {
+   "mode": "caption",
+   "y": 0.1,
+   "text": "went in for milk"
+  }
+ ],
+ "seam_xfade": 8,
+ "audio_style": "asmr_glass",
+ "audio_seed": 2107,
+ "pitch_semitones": 3,
+ "audio_lufs": -14.0,
+ "glass_taps": {
+  "msg": 0.32,
+  "notify": 0.42,
+  "check": 0.36,
+  "add": 0.2,
+  "print": 0.22,
+  "status": 0.34,
+  "tick_up": 0.26,
+  "payoff": 0.6
+ },
+ "words_pick": 1
+}

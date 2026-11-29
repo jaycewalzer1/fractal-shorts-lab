@@ -1,0 +1,142 @@
+{
+ "id": "r2_03",
+ "twin_of": "s406ag",
+ "twin_kind": "overthinking",
+ "spin": "overthinking",
+ "view_mode": "zoom_2d",
+ "title": "how long did you spiral after 'can we talk later'?",
+ "caption": "me replying to one text",
+ "caption_kind": "relatable",
+ "hud": "chat",
+ "payoff_end": "yes",
+ "ask_location": "title",
+ "description": "it was about the cake.",
+ "hashtags": "#overthinking #fractal #shorts",
+ "hook": "one vague text and you write and delete nine replies",
+ "on_screen": "julia spiral, played twice. 'can we talk later?' sits in the thread while a message field below types and deletes draft after draft (draft 1 to 5)",
+ "payoff": "11.3 s: she finally replies 'omg it's about her bday cake lol'",
+ "why_demo": "text anxiety and overthinking is a top relatable theme for women 25-44; the spiral is the overthinking",
+ "raw": "/Users/jaycewalzer/Desktop/fractal-shorts-lab/rendered/glass/s406ag.mp4",
+ "raw_note": "exact picture of the scheduled twin file",
+ "twin_meta": "rendered/s406a.json",
+ "twin_loop": "exact",
+ "loop_variant": "C+xfade5",
+ "overlays": [
+  {
+   "mode": "repeat",
+   "count": 2
+  },
+  {
+   "mode": "chat",
+   "top": 0.235,
+   "bottom": 0.62,
+   "msgs": [
+    [
+     0,
+     "l",
+     "hey, can we talk later?",
+     "sam"
+    ],
+    [
+     -1.5,
+     "l",
+     "omg it's about her bday cake lol",
+     "sam"
+    ]
+   ],
+   "typing": [
+    [
+     10.2,
+     11.3,
+     "l"
+    ]
+   ]
+  },
+  {
+   "mode": "compose",
+   "y": 0.665,
+   "start": 0.6,
+   "cps": 15,
+   "dps": 45,
+   "label": "draft",
+   "steps": [
+    [
+     "type",
+     "sure!"
+    ],
+    [
+     "wait",
+     0.5
+    ],
+    [
+     "del"
+    ],
+    [
+     "type",
+     "sure, is everything ok?"
+    ],
+    [
+     "wait",
+     0.6
+    ],
+    [
+     "del"
+    ],
+    [
+     "type",
+     "of course! did i do something?"
+    ],
+    [
+     "wait",
+     0.5
+    ],
+    [
+     "del"
+    ],
+    [
+     "type",
+     "ok"
+    ],
+    [
+     "wait",
+     0.7
+    ],
+    [
+     "del"
+    ],
+    [
+     "type",
+     "i'm free now actually"
+    ],
+    [
+     "wait",
+     0.5
+    ],
+    [
+     "del"
+    ]
+   ]
+  },
+  {
+   "mode": "caption",
+   "y": 0.1,
+   "text": "me replying to one text"
+  }
+ ],
+ "seam_xfade": 5,
+ "audio_style": "asmr_glass_harmonica",
+ "audio_seed": 2103,
+ "pitch_semitones": -3,
+ "audio_lufs": -14.0,
+ "glass_taps": {
+  "msg": 0.32,
+  "notify": 0.42,
+  "check": 0.36,
+  "add": 0.2,
+  "print": 0.22,
+  "status": 0.34,
+  "tick_up": 0.26,
+  "payoff": 0.6
+ },
+ "words_pick": 1
+}

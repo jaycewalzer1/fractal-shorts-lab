@@ -1,0 +1,183 @@
+{
+ "id": "r2_05",
+ "twin_of": "y303dacg",
+ "twin_kind": "why_chain",
+ "spin": "why_chain",
+ "view_mode": "zoom_2d",
+ "title": "how many whys before you say because i said so?",
+ "caption": "bedtime with my 4yo",
+ "caption_kind": "relatable",
+ "hud": "chat",
+ "payoff_end": "yes",
+ "ask_location": "title",
+ "description": "we got to the big bang by 9pm.",
+ "hashtags": "#parenting #fractal #shorts",
+ "hook": "a kid's 'why?' chain at bedtime goes deeper every answer, like the zoom",
+ "on_screen": "double spiral zoom looping three times deeper; kid's bubbles ('why?') on the left, the parent's answers getting more cosmic on the right, a 'whys' counter",
+ "payoff": "10.5 s: 'because i said so' ... and the kid answers 'why?' as it loops",
+ "why_demo": "parents of small kids are squarely 25-44; 'why' chains are universal across cultures",
+ "raw": "/Users/jaycewalzer/Desktop/fractal-shorts-lab/rendered/glass/y303dacg.mp4",
+ "raw_note": "exact picture of the scheduled twin file",
+ "twin_meta": "rendered/y303da.json",
+ "twin_loop": "exact",
+ "loop_variant": "C+xfade5",
+ "overlays": [
+  {
+   "mode": "repeat",
+   "count": 3
+  },
+  {
+   "mode": "chat",
+   "top": 0.235,
+   "bottom": 0.655,
+   "names": "no",
+   "msgs": [
+    [
+     0,
+     "l",
+     "why is the sky blue?"
+    ],
+    [
+     0,
+     "r",
+     "sunlight bounces around up there"
+    ],
+    [
+     1.0,
+     "l",
+     "why?"
+    ],
+    [
+     1.7,
+     "r",
+     "because air is made of tiny bits"
+    ],
+    [
+     2.6,
+     "l",
+     "why?"
+    ],
+    [
+     3.3,
+     "r",
+     "because of the big bang"
+    ],
+    [
+     4.2,
+     "l",
+     "why?"
+    ],
+    [
+     4.8,
+     "r",
+     "nobody knows, baby"
+    ],
+    [
+     5.6,
+     "l",
+     "why?"
+    ],
+    [
+     6.3,
+     "r",
+     "because the universe is huge"
+    ],
+    [
+     7.2,
+     "l",
+     "why is it huge?"
+    ],
+    [
+     7.9,
+     "r",
+     "it's 9pm. go to sleep"
+    ],
+    [
+     8.7,
+     "l",
+     "why?"
+    ],
+    [
+     -1.5,
+     "r",
+     "because i said so"
+    ],
+    [
+     -0.75,
+     "l",
+     "why?"
+    ]
+   ],
+   "typing": [
+    [
+     9.4,
+     10.5,
+     "r"
+    ]
+   ]
+  },
+  {
+   "mode": "readout",
+   "label": "whys",
+   "kind": "int",
+   "curve": "step",
+   "size": 96,
+   "min_w": 200,
+   "keys": [
+    [
+     0,
+     1
+    ],
+    [
+     1.0,
+     2
+    ],
+    [
+     2.6,
+     3
+    ],
+    [
+     4.2,
+     4
+    ],
+    [
+     5.6,
+     5
+    ],
+    [
+     7.2,
+     6
+    ],
+    [
+     8.7,
+     7
+    ],
+    [
+     -0.75,
+     8
+    ]
+   ]
+  },
+  {
+   "mode": "caption",
+   "y": 0.1,
+   "text": "bedtime with my 4yo"
+  }
+ ],
+ "seam_xfade": 5,
+ "audio_style": "asmr_glass_celesta",
+ "audio_seed": 2105,
+ "pitch_semitones": 7,
+ "audio_lufs": -14.0,
+ "glass_taps": {
+  "msg": 0.32,
+  "notify": 0.42,
+  "check": 0.36,
+  "add": 0.2,
+  "print": 0.22,
+  "status": 0.34,
+  "tick_up": 0.26,
+  "payoff": 0.6
+ },
+ "words_pick": 1
+}

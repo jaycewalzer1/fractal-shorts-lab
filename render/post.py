@@ -48,6 +48,14 @@ New modes, CLI: python3 render/post.py <mode> <id> <raw> key=value ...
   warm       start=s [ramp=1.2]                                      sunrise gradient-map from start to the end
   repeat     count=2                                                 play the clip N times (exact loops)
   retime     to=s                                                    resample to an exact length (logs the speed change)
+Round 2 modes (everyday life; t < 0 means seconds before the end; items at t <= 0 are fully on screen in frame one):
+  chat       msgs=[[t,l|r,text,name],...] [top= bottom=] [typing=[[t0,t1,side],...]] [names=yes]   our own chat bubbles
+  compose    steps=[["type",s],["wait",s],["del"],["at",t],...] [y=0.665] [label=draft]   a field where drafts get typed and deleted
+  checklist  title= items=[...] events=[[t,"check",i],[t,"add",text,indent],[t,"left",N]]   to-do card that grows
+  receipt    lines=[[t,item,price],...] [footer=[t,text]]                    paper receipt feeding out, running total
+  notify     items=[[t,title,body,until,icon],...] [y=0.235] [stack=3]       notification cards, icons: bell clock mute wallet basket cal phone drop
+  readout    label= keys=[[t,v],...] [kind=int|money|hms|hm|pct] [curve=linear|step|ease] [bar=yes top=]   keyframed HUD number or bar
+  statuslist title= rows=[[t,label,value,red|amber|green|grey|blue],...]     HUD status panel
 Finished videos: python3 render/post.py build specs/<id>.json   (spec holds "raw" and an "overlays" list)
 Mode demo via the CLI writes its preview to rendered/previews/overlay/<mode>.jpg; build writes <id>.jpg.
 
@@ -1072,6 +1080,619 @@ def m_audio(c, style="riser"):
 MODES = dict(audio=m_audio, caption=m_caption, clock=m_clock, bar=m_bar, floor=m_floor, battery=m_battery, stopwatch=m_stopwatch,
              hud=m_hud, split=m_split, freeze_tag=m_freeze_tag, end_card=m_end_card, tail=m_tail, doors=m_doors,
              lowpower=m_lowpower, lift=m_lift, warm=m_warm, repeat=m_repeat, retime=m_retime)
+
+
+# ---------------------------------------------------------------- round 2 modes: everyday-life overlays (2026-11-29)
+# chat, compose, checklist, receipt, notify, readout, statuslist. All our own generic designs: no messenger,
+# bank, phone-OS or store look-alikes (peach and white bubbles, frosted dark cards, line-art icons).
+# Every mode logs cues (msg, notify, check, print, payoff...) that tools/round2.py turns into soft glass taps.
+CARD_DARK = (16, 17, 22, 216)
+CARD_LIGHT = (250, 249, 246, 242)
+PAPER = (252, 250, 243, 255)
+ME_BUBBLE = (255, 212, 186)          # warm peach: ours, not a messenger's blue or green
+THEM_BUBBLE = (247, 247, 249)
+GREY = (128, 128, 136)
+DOT = {"red": (236, 72, 72), "amber": (245, 176, 60), "green": (70, 196, 120), "grey": (150, 150, 158), "blue": (110, 160, 255)}
+
+
+def _norm_t(c, t):
+    """Times may be negative: seconds before the end of the clip."""
+    t = float(t)
+    return c.n / FPS + t if t < 0 else t
+
+
+def _age(t, t0, k):
+    """0..1 entrance progress over k frames; items placed at t <= 0 are fully in from frame one."""
+    return 1.0 if t0 <= 0 else ease((t - t0) * FPS / k)
+
+
+def _kf(keys, t, curve="linear"):
+    keys = sorted((float(a), float(b)) for a, b in keys)
+    if t <= keys[0][0]:
+        return keys[0][1]
+    for (t0, v0), (t1, v1) in zip(keys, keys[1:]):
+        if t < t1:
+            if curve == "step":
+                return v0
+            x = (t - t0) / max(1e-6, t1 - t0)
+            x = ease(x) if curve == "ease" else x
+            return v0 + (v1 - v0) * x
+    return keys[-1][1]
+
+
+def fmt_value(v, kind="int", unit=""):
+    if kind == "money":
+        s = ("-" if v < 0 else "") + f"${abs(v):,.2f}"
+    elif kind == "hms":
+        v = int(v); s = f"{v // 3600}:{v // 60 % 60:02d}:{v % 60:02d}"
+    elif kind == "hm":
+        v = int(v); s = f"{v // 3600}h {v // 60 % 60:02d}m"
+    elif kind == "pct":
+        s = f"{v:.0f}%"
+    else:
+        s = f"{int(round(v)):,}"
+    return s + (f" {unit}" if unit else "")
+
+
+def wrap(text, f, maxw):
+    d = ImageDraw.Draw(Image.new("L", (8, 8)))
+    out, cur = [], ""
+    for w_ in str(text).split():
+        nxt = (cur + " " + w_).strip()
+        if cur and d.textlength(nxt, font=f) > maxw:
+            out.append(cur); cur = w_
+        else:
+            cur = nxt
+    if cur:
+        out.append(cur)
+    return out or [""]
+
+
+def _alpha(img, a):
+    """RGBA image with its alpha multiplied by a (0..1)."""
+    if a >= 0.999:
+        return img
+    im = img.copy()
+    im.putalpha(im.getchannel("A").point(lambda v: int(v * max(0.0, a))))
+    return im
+
+
+def _box_union(bs):
+    bs = [b for b in bs if b]
+    if not bs:
+        return None
+    return (min(b[0] for b in bs), min(b[1] for b in bs), max(b[2] for b in bs), max(b[3] for b in bs))
+
+
+# ---- chat
+def _bubble(text, side, name, size, maxw, show_name):
+    f = font("sans", size, 560)
+    fn = font("mono", 32, 640)
+    padx, pady = 30, 18
+    lines = wrap(text, f, maxw - 2 * padx)
+    d0 = ImageDraw.Draw(Image.new("L", (8, 8)))
+    tw = max(d0.textlength(l, font=f) for l in lines)
+    lh = int(size * 1.22)
+    bw, bh = int(tw + 2 * padx), int(lh * len(lines) + 2 * pady - (lh - size) * 0.6)
+    nh = 40 if (show_name and name) else 0
+    im = Image.new("RGBA", (max(bw, 10), bh + nh), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    if nh:
+        d.text((10, 0), name, font=fn, fill=(255, 255, 255, 240))
+    col = ME_BUBBLE if side == "r" else THEM_BUBBLE
+    r = min(36, bh // 2)
+    d.rounded_rectangle((0, nh, bw - 1, nh + bh - 1), radius=r, fill=col + (244,))
+    k = 16                                            # the tail corner is squarer, on the speaker's side
+    if side == "r":
+        d.rounded_rectangle((bw - 1 - 2 * k, nh + bh - 1 - 2 * k, bw - 1, nh + bh - 1), radius=6, fill=col + (244,))
+    else:
+        d.rounded_rectangle((0, nh + bh - 1 - 2 * k, 2 * k, nh + bh - 1), radius=6, fill=col + (244,))
+    for j, l in enumerate(lines):
+        d.text((padx, nh + pady + j * lh - int(size * 0.08)), l, font=f, fill=INK + (255,))
+    return im
+
+
+def _typing_bubble(phase, side):
+    bw, bh = 150, 84
+    im = Image.new("RGBA", (bw, bh), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    col = ME_BUBBLE if side == "r" else THEM_BUBBLE
+    d.rounded_rectangle((0, 0, bw - 1, bh - 1), radius=40, fill=col + (244,))
+    for k in range(3):
+        a = 0.35 + 0.65 * (0.5 + 0.5 * math.sin(2 * math.pi * (phase - k * 0.18)))
+        cx = 42 + k * 33
+        d.ellipse((cx - 10, bh / 2 - 10, cx + 10, bh / 2 + 10), fill=(90, 90, 98, int(255 * a)))
+    return im
+
+
+def m_chat(c, msgs=None, top=0.235, bottom=0.74, typing=None, size=52, maxw=700, names="yes"):
+    """A chat thread of our own design. msgs: [[t, side l|r, text, name?], ...] (t < 0 counts from the end).
+    New bubbles fade in at the bottom and push the thread up; bubbles above `top` fade out.
+    typing: [[t0, t1, side, name?], ...] three-dot bubble shown between t0 and t1 (visual only)."""
+    msgs = msgs or [[0, "l", "we should hang out soon!!", "ana"], [1.0, "l", "yes omg", "mel"], [2.0, "r", "this weekend?"],
+                    [3.2, "l", "can't, kid thing", "mel"], [4.4, "l", "next month then?", "ana"]]
+    M = [dict(t=_norm_t(c, m[0]), side=m[1], text=m[2], name=(m[3] if len(m) > 3 else None)) for m in msgs]
+    M.sort(key=lambda m: m["t"])
+    prev = None
+    for m in M:
+        m["img"] = _bubble(m["text"], m["side"], m["name"], size, maxw, names == "yes" and m["side"] == "l" and m["name"] != prev)
+        prev = m["name"] if m["side"] == "l" else None
+        c.cue("msg", m["t"], m["side"])
+    TY = [dict(t0=_norm_t(c, a[0]), t1=_norm_t(c, a[1]), side=a[2]) for a in (typing or [])]
+    c.log.append(dict(mode="chat", msgs=[[m["t"], m["side"], m["text"], m["name"]] for m in M], top=top, bottom=bottom,
+                      typing=[[a["t0"], a["t1"], a["side"]] for a in TY]))
+    y_top, y_bot = H * top, H * bottom
+    x0, x1 = SAFE[0] + 10, SAFE[2] - 10
+    gap = 16
+    boxes = []
+
+    def g(src):
+        for i, f in enumerate(src):
+            t = i / FPS
+            items = [(m["t"], m["img"], m["side"]) for m in M if m["t"] <= t + 1e-6]
+            for a in TY:
+                if a["t0"] <= t < a["t1"]:
+                    items.append((a["t0"], _typing_bubble(t * 1.6, a["side"]), a["side"]))
+            items.sort(key=lambda x: x[0])
+            L = _layer()
+            y = y_bot
+            drawn = []
+            for (t0, im, side) in reversed(items):
+                grow = _age(t, t0, 6)
+                h = im.height
+                yb = y
+                y = y - (h + gap) * grow
+                if yb < y_top:
+                    break
+                a = _age(t, t0, 5)
+                yt = yb - h
+                if yt < y_top:
+                    a *= max(0.0, (yb - y_top) / h)
+                x = x1 - im.width if side == "r" else x0
+                if a > 0.01:
+                    L.alpha_composite(_alpha(im, a), (int(x), int(yt + (1 - grow) * 24)))
+                    drawn.append((x, yt, x + im.width, yb))
+            bx = _box_union(drawn)
+            if bx:
+                composite(f, L, bx, halo=0.35, blur=8)
+                if i == 0:
+                    boxes.append(_check(bx, "chat"))
+            yield f
+    c.boxes.append(dict(what="chat panel", box=_check((x0, int(y_top), x1, int(y_bot)), "chat panel")))
+    return c.then(g)
+
+
+# ---- compose
+def m_compose(c, steps=None, start=0.3, cps=15, dps=45, y=0.665, label="draft", placeholder="message", size=48):
+    """A message field of our own design where drafts get typed and deleted. steps: ["type", text], ["wait", s],
+    ["del"] (all) or ["del", n chars], ["at", t] (wait until t s). label="draft" shows "draft N" above the field."""
+    steps = steps or [["type", "sure!"], ["wait", 0.5], ["del"], ["type", "sure, is everything ok?"], ["wait", 0.6], ["del"],
+                      ["type", "did i do something"], ["wait", 0.5], ["del"]]
+    n = c.n
+    text = [""] * n
+    draft = [0] * n
+    cur, k, dn, tcur = "", 0, 0, float(start)
+    events = []
+    for st in steps:
+        op = st[0]
+        if op == "type":
+            dn += 1
+            events.append((tcur, "type"))
+            for ch in st[1]:
+                cur += ch; tcur += 1.0 / cps
+                events.append((tcur, cur, dn))
+        elif op == "wait":
+            tcur += float(st[1])
+        elif op == "at":
+            tcur = max(tcur, _norm_t(c, st[1]))
+        elif op == "del":
+            m_ = len(cur) if len(st) < 2 else int(st[1])
+            events.append((tcur, "del"))
+            for _ in range(m_):
+                cur = cur[:-1]; tcur += 1.0 / dps
+                events.append((tcur, cur, dn))
+    state = ("", 0)
+    ei = 0
+    tl = [e for e in events if len(e) == 3]
+    for i in range(n):
+        t = i / FPS
+        while ei < len(tl) and tl[ei][0] <= t:
+            state = (tl[ei][1], tl[ei][2]); ei += 1
+        text[i], draft[i] = state
+    for e in events:
+        if len(e) == 2 and e[1] == "del":
+            c.cue("delete", e[0])
+    c.log.append(dict(mode="compose", steps=steps, start=start, cps=cps, dps=dps, y=y, end_s=round(tcur, 2)))
+    x0, x1 = SAFE[0] + 10, SAFE[2] - 10
+    bh = 118
+    by = int(H * y)
+    f = font("sans", size, 520)
+    fl = font("mono", 34, 600)
+    box = (x0, by - (48 if label else 0), x1, by + bh)
+    c.boxes.append(dict(what="compose", box=_check(box, "compose")))
+
+    def g(src):
+        for i, fr in enumerate(src):
+            L = _layer(); d = ImageDraw.Draw(L)
+            d.rounded_rectangle((x0, by, x1, by + bh), radius=bh // 2, fill=CARD_LIGHT)
+            bx = x1 - 22 - 76                                 # send button: a circle with an up arrow, ours
+            d.ellipse((bx, by + 21, bx + 76, by + 97), fill=(40, 40, 46, 255) if text[i] else (200, 200, 206, 255))
+            cxm = bx + 38
+            d.line([(cxm, by + 80), (cxm, by + 40)], fill=(255, 255, 255, 255), width=6)
+            d.line([(cxm - 15, by + 55), (cxm, by + 40), (cxm + 15, by + 55)], fill=(255, 255, 255, 255), width=6)
+            avail = bx - 24 - (x0 + 40)
+            s = text[i]
+            shown = s
+            while shown and d.textlength(shown, font=f) > avail:
+                shown = shown[1:]
+            if shown != s:
+                shown = "…" + shown[1:]
+            ty = by + bh / 2 - size * 0.62
+            if s:
+                d.text((x0 + 40, ty), shown, font=f, fill=INK + (255,))
+                cx = x0 + 40 + d.textlength(shown, font=f) + 4
+            else:
+                d.text((x0 + 40, ty), placeholder, font=f, fill=GREY + (255,))
+                cx = x0 + 38
+            if (i // 16) % 2 == 0:
+                d.rectangle((cx, by + 30, cx + 4, by + bh - 30), fill=(40, 40, 46, 255))
+            if label and draft[i]:
+                d.text((x0 + 24, by - 46), f"{label} {draft[i]}", font=fl, fill=(255, 255, 255, 240))
+            composite(fr, L, box, halo=0.4, blur=8)
+            yield fr
+    return c.then(g)
+
+
+# ---- checklist
+def m_checklist(c, title="to do", items=None, events=None, top=0.235, rows=7, size=40, counter="left"):
+    """A to-do card. items: starting rows (text or [text, indent]). events: [t, "check", row], [t, "add", text, indent?],
+    [t, "left", N] (header count; otherwise the unchecked rows are counted), [t, "title", text]."""
+    items = items or ["laundry", "reply to the school email", "call mom back"]
+    events = events or [[1.0, "check", 0], [1.4, "add", "fold the laundry", 1], [1.7, "add", "put it away", 1]]
+    R0 = [dict(text=(it if isinstance(it, str) else it[0]), ind=(0 if isinstance(it, str) else int(it[1])), add=-1.0, chk=None)
+          for it in items]
+    EV = sorted([[_norm_t(c, e[0])] + list(e[1:]) for e in events], key=lambda e: e[0])
+    rows_all = [dict(r) for r in R0]
+    lefts, titles = [], []
+    for e in EV:
+        if e[1] == "add":
+            rows_all.append(dict(text=e[2], ind=int(e[3]) if len(e) > 3 else 0, add=e[0], chk=None))
+            c.cue("add", e[0])
+        elif e[1] == "check":
+            rows_all[int(e[2])]["chk"] = e[0]
+            c.cue("check", e[0])
+        elif e[1] == "left":
+            lefts.append((e[0], float(e[2])))
+        elif e[1] == "title":
+            titles.append((e[0], e[2]))
+    c.log.append(dict(mode="checklist", title=title, items=items, events=events, top=top))
+    x0, x1 = SAFE[0] + 10, SAFE[2] - 10
+    rh = int(size * 1.9)
+    hh = 96
+    cw, chh = x1 - x0, hh + rows * rh + 28
+    cy = int(H * top)
+    f, fs = font("sans", size, 560), font("sans", size, 560)
+    fh, fc = font("sans", 46, 760), font("mono", 38, 700)
+    c.boxes.append(dict(what="checklist", box=_check((x0, cy, x1, cy + chh), "checklist")))
+
+    def g(src):
+        for i, fr in enumerate(src):
+            t = i / FPS
+            vis = [r for r in rows_all if r["add"] <= t + 1e-6]
+            hs = [rh * (_age(t, r["add"], 6) if r["add"] >= 0 else 1.0) for r in vis]
+            total = sum(hs)
+            bh_ = min(rows * rh, max(3 * rh, total))           # the card grows with the list, up to `rows` rows
+            chh_ = int(hh + 14 + bh_ + 18)
+            card = Image.new("RGBA", (cw, chh_), (0, 0, 0, 0))
+            d = ImageDraw.Draw(card)
+            d.rounded_rectangle((0, 0, cw - 1, chh_ - 1), radius=34, fill=CARD_LIGHT)
+            tt = title
+            for (t0, s) in titles:
+                if t >= t0:
+                    tt = s
+            d.text((36, 26), tt, font=fh, fill=INK + (255,))
+            left = int(_kf(lefts, t, "step")) if lefts and t >= lefts[0][0] else sum(1 for r in vis if not (r["chk"] is not None and r["chk"] <= t))
+            ctext = f"{left:,} {counter}"
+            cwid = d.textlength(ctext, font=fc)
+            d.text((cw - 36 - cwid, 32), ctext, font=fc, fill=(206, 50, 50, 255))
+            d.line([(36, hh), (cw - 36, hh)], fill=(214, 212, 206, 255), width=3)
+            # the list scrolls to keep the newest row in view
+            off = max(0.0, total - rows * rh)
+            body = Image.new("RGBA", (cw, int(bh_)), (0, 0, 0, 0))
+            bd = ImageDraw.Draw(body)
+            y = -off
+            for r, h_ in zip(vis, hs):
+                if y + h_ > 0 and y < rows * rh:
+                    a = ease((t - r["add"]) * FPS / 6) if r["add"] >= 0 else 1.0
+                    if y < 0:
+                        a *= max(0.0, (y + rh) / rh)
+                    A = int(255 * a)
+                    xi = 36 + 60 * r["ind"]
+                    yy = y + (rh - 46) / 2
+                    done = r["chk"] is not None and r["chk"] <= t
+                    bd.rounded_rectangle((xi, yy, xi + 46, yy + 46), radius=10, outline=INK + (A,), width=4,
+                                         fill=(INK + (A,)) if done else None)
+                    if done:
+                        p = ease((t - r["chk"]) * FPS / 5)
+                        pts = [(xi + 11, yy + 24), (xi + 20, yy + 34), (xi + 36, yy + 13)]
+                        bd.line(pts[:2] if p < 0.5 else pts, fill=(255, 255, 255, A), width=6)
+                    col = (150, 150, 156) if done else INK
+                    bd.text((xi + 70, yy - 2), r["text"], font=f, fill=col + (A,))
+                    if done:
+                        p = ease((t - r["chk"]) * FPS / 7)
+                        wl = bd.textlength(r["text"], font=f)
+                        bd.line([(xi + 68, yy + 25), (xi + 68 + (wl + 6) * p, yy + 25)], fill=(150, 150, 156, A), width=4)
+                y += h_
+            card.alpha_composite(body, (0, hh + 14))
+            L = _layer(); L.alpha_composite(card, (x0, cy))
+            composite(fr, L, (x0, cy, x1, cy + chh_), halo=0.35, blur=10)
+            yield fr
+    return c.then(g)
+
+
+# ---- receipt
+def m_receipt(c, lines=None, top=0.235, width=620, rows=9, footer=None, header="thank you for shopping", total_label="TOTAL",
+              size=38):
+    """A paper receipt (ours) feeding out of a slot. lines: [[t, item, price], ...]. The running total sits at the
+    bottom of the paper. footer: [t, text] stamped under the total (the payoff)."""
+    lines = lines or [[0, "milk", 2.49], [0.8, "bread", 3.29], [1.6, "a candle", 14.99], [2.4, "another candle", 14.99]]
+    Ls = sorted([[_norm_t(c, l[0]), l[1], float(l[2])] for l in lines], key=lambda l: l[0])
+    for l in Ls:
+        c.cue("print", l[0])
+    ft = [_norm_t(c, footer[0]), footer[1]] if footer else None
+    if ft:
+        c.cue("payoff", ft[0], ft[1])
+    c.log.append(dict(mode="receipt", lines=Ls, footer=ft, top=top))
+    f = font("mono", size, 560)
+    fb = font("mono", int(size * 1.2), 760)
+    lh = int(size * 1.45)
+    cx = (SAFE[0] + SAFE[2]) / 2
+    px0, px1 = int(cx - width / 2), int(cx + width / 2)
+    sy = int(H * top)                       # the slot
+    head_h = lh * 2
+    tot_h = lh * 2 + 20
+    foot_h = lh * 2 + 30 if ft else 0
+    maxbody = rows * lh
+    c.boxes.append(dict(what="receipt", box=_check((px0 - 30, sy, px1 + 30, sy + 30 + head_h + maxbody + tot_h + foot_h + 30), "receipt")))
+
+    def money(v):
+        return f"${v:,.2f}"
+
+    def g(src):
+        for i, fr in enumerate(src):
+            t = i / FPS
+            vis = [l for l in Ls if l[0] <= t + 1e-6]
+            grow = [_age(t, l[0], 5) for l in vis]
+            body = sum(grow) * lh
+            shown_total = sum(l[2] * gg for l, gg in zip(vis, grow))
+            fp = ease((t - ft[0]) * FPS / 6) if ft and t >= ft[0] else 0.0
+            ph = head_h + min(body, maxbody) + tot_h + foot_h * fp
+            P = Image.new("RGBA", (width, int(ph) + 30), (0, 0, 0, 0))
+            d = ImageDraw.Draw(P)
+            d.rectangle((0, 0, width, ph), fill=PAPER)
+            zz = 20                                           # torn zigzag bottom
+            pts = [(0, ph)] + [(x, ph + (14 if (x // zz) % 2 else 0)) for x in range(0, width + zz, zz)] + [(width, ph)]
+            d.polygon(pts, fill=PAPER)
+            off = max(0.0, body - maxbody)
+            y = head_h - off
+            hw = d.textlength(header, font=f)
+            if y - head_h + lh * 0.4 > -lh:
+                d.text(((width - hw) / 2, y - head_h + lh * 0.4), header, font=f, fill=(90, 90, 96, 255))
+            for l, gg in zip(vis, grow):
+                if y + lh > head_h * 0.2:
+                    A = int(255 * gg * (1 if y >= 0 else max(0, (y + lh) / lh)))
+                    d.text((34, y), l[1], font=f, fill=INK + (A,))
+                    pr = money(l[2]); d.text((width - 34 - d.textlength(pr, font=f), y), pr, font=f, fill=INK + (A,))
+                y += lh * gg
+            ty = head_h + min(body, maxbody) + 12
+            for xx in range(34, width - 34, 22):
+                d.line([(xx, ty), (xx + 11, ty)], fill=(150, 150, 150, 255), width=3)
+            d.text((34, ty + 18), total_label, font=fb, fill=INK + (255,))
+            tv = money(shown_total)
+            d.text((width - 34 - d.textlength(tv, font=fb), ty + 18), tv, font=fb, fill=INK + (255,))
+            if fp > 0:
+                fy = ty + tot_h
+                fw = d.textlength(ft[1], font=fb)
+                bx = ((width - fw) / 2 - 22, fy - 6, (width + fw) / 2 + 22, fy + lh + 14)
+                d.rounded_rectangle(bx, radius=10, outline=(206, 50, 50, int(255 * fp)), width=5)
+                d.text(((width - fw) / 2, fy), ft[1], font=fb, fill=(206, 50, 50, int(255 * fp)))
+            L = _layer()
+            L.alpha_composite(P, (px0, sy + 18))
+            dd = ImageDraw.Draw(L)
+            dd.rounded_rectangle((px0 - 30, sy, px1 + 30, sy + 30), radius=15, fill=(30, 30, 36, 255))
+            dd.rectangle((px0 - 4, sy + 12, px1 + 4, sy + 20), fill=(8, 8, 10, 255))
+            composite(fr, L, (px0 - 30, sy, px1 + 30, sy + 18 + int(ph) + 16), halo=0.45, blur=10)
+            yield fr
+    return c.then(g)
+
+
+# ---- notify
+def _icon(d, x, y, s, kind):
+    """Line-art icons of our own, drawn in a white rounded square."""
+    d.rounded_rectangle((x, y, x + s, y + s), radius=int(s * 0.26), fill=(255, 255, 255, 240))
+    k = INK + (255,)
+    w = 5
+    m = s * 0.24
+    a0, b0, a1, b1 = x + m, y + m, x + s - m, y + s - m
+    cx, cy = x + s / 2, y + s / 2
+    if kind == "clock":
+        d.ellipse((a0, b0, a1, b1), outline=k, width=w)
+        d.line([(cx, cy), (cx, b0 + 9)], fill=k, width=w); d.line([(cx, cy), (a1 - 10, cy)], fill=k, width=w)
+    elif kind == "mute":
+        d.rounded_rectangle((cx - 9, b0, cx + 9, cy + 6), radius=9, outline=k, width=w)
+        d.line([(cx, cy + 6), (cx, b1)], fill=k, width=w); d.line([(a0, b0), (a1, b1)], fill=(206, 50, 50, 255), width=w + 1)
+    elif kind == "wallet":
+        d.rounded_rectangle((a0, b0 + 6, a1, b1), radius=6, outline=k, width=w)
+        d.line([(a0 + 6, b0 + 6), (a1 - 8, b0 - 2)], fill=k, width=w); d.ellipse((a1 - 16, cy, a1 - 6, cy + 10), fill=k)
+    elif kind == "basket":
+        d.polygon([(a0, cy - 4), (a1, cy - 4), (a1 - 6, b1), (a0 + 6, b1)], outline=k, width=w)
+        d.arc((a0 + 6, b0 - 4, a1 - 6, cy + 14), 200, 340, fill=k, width=w)
+    elif kind == "cal":
+        d.rounded_rectangle((a0, b0 + 4, a1, b1), radius=6, outline=k, width=w)
+        d.line([(a0, b0 + 18), (a1, b0 + 18)], fill=k, width=w)
+        d.line([(a0 + 10, b0 - 2), (a0 + 10, b0 + 10)], fill=k, width=w); d.line([(a1 - 10, b0 - 2), (a1 - 10, b0 + 10)], fill=k, width=w)
+    elif kind == "phone":
+        d.rounded_rectangle((cx - 15, b0 - 4, cx + 15, b1 + 4), radius=7, outline=k, width=w)
+        d.line([(cx - 5, b1 - 4), (cx + 5, b1 - 4)], fill=k, width=w)
+    elif kind == "drop":
+        d.ellipse((a0 + 4, cy - 4, a1 - 4, b1), outline=k, width=w)
+        d.line([(a0 + 8, cy + 2), (cx, b0), (a1 - 8, cy + 2)], fill=k, width=w)
+    else:                                                  # bell
+        d.arc((a0 + 2, b0, a1 - 2, b1 + 14), 180, 360, fill=k, width=w)
+        d.line([(a0 + 2, cy + 7), (a0 + 2, b1 - 6), (a1 - 2, b1 - 6), (a1 - 2, cy + 7)], fill=k, width=w)
+        d.ellipse((cx - 5, b1 - 2, cx + 5, b1 + 8), fill=k)
+
+
+def _note_card(title, body, icon, cw, when="now"):
+    ft, fb, fw = font("sans", 46, 720), font("sans", 42, 500), font("sans", 32, 500)
+    pad, isz = 28, 88
+    bl = wrap(body, fb, cw - 2 * pad - isz - 22) if body else []
+    bl = bl[:2]
+    h = pad * 2 + 54 + 50 * len(bl)
+    im = Image.new("RGBA", (cw, max(h, isz + 2 * pad)), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((0, 0, cw - 1, im.height - 1), radius=32, fill=CARD_DARK, outline=(255, 255, 255, 70), width=2)
+    _icon(d, pad, pad, isz, icon)
+    tx = pad + isz + 22
+    ww = d.textlength(when, font=fw)
+    tt = title
+    while tt and d.textlength(tt, font=ft) > cw - tx - pad - ww - 16:
+        tt = tt[:-2] + "…"
+    d.text((tx, pad - 4), tt, font=ft, fill=(255, 255, 255, 255))
+    d.text((cw - pad - ww, pad + 2), when, font=fw, fill=(170, 170, 178, 255))
+    for j, l in enumerate(bl):
+        d.text((tx, pad + 54 + 50 * j), l, font=fb, fill=(228, 228, 234, 255))
+    return im
+
+
+def m_notify(c, items=None, y=0.235, icon="bell", stack=3):
+    """Notification cards (ours: frosted dark, line-art icon) that slide in at the top of the panel and push older
+    ones down. items: [[t, title, body, until?, icon?], ...]."""
+    items = items or [[1.0, "reminder", "you have 3 things due today"], [3.0, "reminder", "you have 7 things due today"]]
+    cw = SAFE[2] - SAFE[0] - 20
+    N = []
+    for it in items:
+        it = list(it) + [None] * (5 - len(it))
+        t0 = _norm_t(c, it[0])
+        N.append(dict(t=t0, until=_norm_t(c, it[3]) if it[3] is not None else None,
+                      img=_note_card(it[1], it[2], it[4] or icon, cw), title=it[1]))
+        c.cue("notify", t0, it[1])
+    N.sort(key=lambda a: a["t"])
+    c.log.append(dict(mode="notify", items=[[a["t"], a["title"]] for a in N], y=y, stack=stack))
+    x0 = SAFE[0] + 10
+    y0 = H * y
+    gap = 18
+    maxh = max(a["img"].height for a in N) if N else 0
+    c.boxes.append(dict(what="notify", box=_check((x0, int(y0), x0 + cw, int(y0 + stack * (maxh + gap))), "notify")))
+
+    def g(src):
+        for i, fr in enumerate(src):
+            t = i / FPS
+            act = [a for a in N if a["t"] <= t + 1e-6 and (a["until"] is None or t < a["until"] + 0.3)]
+            act.sort(key=lambda a: -a["t"])
+            L = _layer()
+            drawn = []
+            for k, a in enumerate(act):
+                p = _age(t, a["t"], 8)
+                yy = y0 - (1 - p) * 60
+                for b in act[:k]:                               # pushed down by every newer card
+                    yy += (b["img"].height + gap) * _age(t, b["t"], 8)
+                al = p
+                if a["until"] is not None and t >= a["until"]:
+                    al *= 1 - ease((t - a["until"]) / 0.3)
+                if k >= stack:
+                    al *= 1 - ease((t - act[k - stack]["t"]) * FPS / 8) if k == stack else 0
+                if al > 0.01:
+                    L.alpha_composite(_alpha(a["img"], al), (int(x0), int(yy)))
+                    drawn.append((x0, yy, x0 + cw, yy + a["img"].height))
+            bx = _box_union(drawn)
+            if bx:
+                composite(fr, L, bx, halo=0.3, blur=10)
+            yield fr
+    return c.then(g)
+
+
+# ---- readout
+def m_readout(c, label="count", keys=None, kind="int", unit="", curve="linear", pos="bl", slot=0, size=84, bar="no",
+              top=None, warn_below=None, warn_above=None, min_w=0, flash="yes"):
+    """A HUD readout (our corner-bracket style) driven by keyframes [[t, value], ...] (t < 0 counts from the end).
+    kind: int, money, hms, hm, pct. bar=yes draws a bar of value/top. The value flashes warm when it jumps (step)."""
+    keys = [[_norm_t(c, k[0]), float(k[1])] for k in (keys or [[0, 1], [-1.5, 28]])]
+    top = float(top) if top is not None else max(abs(v) for _, v in keys) or 1.0
+    c.log.append(dict(mode="readout", label=label, keys=keys, kind=kind, unit=unit, curve=curve, pos=pos, slot=slot, bar=bar))
+    c.meta.setdefault("hud", label)
+    if curve == "step":
+        for t0, v in keys[1:]:
+            c.cue("tick_up", t0, f"{label} {fmt_value(v, kind, unit)}")
+    steps = sorted(k[0] for k in keys)
+
+    def g(src):
+        for i, fr in enumerate(src):
+            t = i / FPS
+            v = _kf(keys, t, curve)
+            col = WHITE
+            if (warn_below is not None and v < warn_below) or (warn_above is not None and v > warn_above):
+                col = (255, 120, 110)
+            if flash == "yes" and curve == "step":
+                since = min([t - s for s in steps if s <= t and s > 0] or [9])
+                if since < 0.35:
+                    col = (255, 226, 140)
+            txt = fmt_value(v, kind, unit)
+            if bar == "yes":
+                box = draw_hud_bar(fr, label, v / top, txt, pos=pos, slot=slot, w=780, label_size=40,
+                                   color=RED if v / top < 0.2 else col)
+            else:
+                box = draw_hud_value(fr, label, txt, pos=pos, slot=slot, size=size, min_w=min_w, color=col)
+            if i == 0:
+                c.boxes.append(dict(what=f"readout {label}", box=box))
+            yield fr
+    return c.then(g)
+
+
+# ---- statuslist
+def m_statuslist(c, title="status", rows=None, top=0.235, size=40):
+    """A HUD status panel (corner brackets, mono): rows [[t, label, value, colour], ...] pop in one by one with a dot
+    (red, amber, green, grey, blue)."""
+    rows = rows or [[0, "back", "sore", "amber"], [1.5, "knee", "predicting rain", "red"]]
+    R = sorted([[_norm_t(c, r[0]), r[1], r[2], r[3] if len(r) > 3 else "grey"] for r in rows], key=lambda r: r[0])
+    for r in R:
+        c.cue("status", r[0], r[1])
+    c.log.append(dict(mode="statuslist", title=title, rows=R, top=top))
+    x0, x1 = SAFE[0] + 10, SAFE[2] - 10
+    fl, fv, fh = font("mono", size, 640), font("sans", size, 540), font("mono", 40, 640)
+    rh = int(size * 2.0)
+    hh = 76
+    cy = int(H * top)
+    ch = hh + len(R) * rh + 30
+    c.boxes.append(dict(what="statuslist", box=_check((x0, cy, x1, cy + ch), "statuslist")))
+
+    def g(src):
+        for i, fr in enumerate(src):
+            t = i / FPS
+            vis = [r for r in R if r[0] <= t + 1e-6]
+            hcur = hh + sum(rh * _age(t, r[0], 6) for r in vis) + 30
+            L = _layer(); d = ImageDraw.Draw(L)
+            box = (x0, cy, x1, cy + hcur)
+            brackets(d, box, arm=34)
+            d.rectangle((x0 + 3, cy + 3, x1 - 3, cy + hcur - 3), fill=(6, 8, 12, 178))
+            d.text((x0 + 30, cy + 22), title, font=fh, fill=(255, 255, 255, 235))
+            y = cy + hh
+            for r in vis:
+                a = _age(t, r[0], 6)
+                A = int(255 * a)
+                col = DOT.get(r[3], DOT["grey"])
+                d.ellipse((x0 + 32, y + rh / 2 - 13, x0 + 58, y + rh / 2 + 13), fill=col + (A,))
+                d.text((x0 + 80, y + rh / 2 - size * 0.62), r[1], font=fl, fill=(255, 255, 255, A))
+                vw = d.textlength(r[2], font=fv)
+                d.text((x1 - 30 - vw, y + rh / 2 - size * 0.62), r[2], font=fv, fill=col + (A,) if r[3] == "red" else (236, 236, 240, A))
+                y += rh * a
+            composite(fr, L, box, halo=0.35, blur=8)
+            yield fr
+    return c.then(g)
+
+
+MODES.update(chat=m_chat, compose=m_compose, checklist=m_checklist, receipt=m_receipt, notify=m_notify, readout=m_readout,
+             statuslist=m_statuslist)
 
 
 def apply_overlay(src, mode, **kw):

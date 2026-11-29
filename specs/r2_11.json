@@ -1,0 +1,96 @@
+{
+ "id": "r2_11",
+ "twin_of": "n506g",
+ "twin_kind": "body_30s",
+ "spin": "body_30s",
+ "view_mode": "zoom_2d",
+ "title": "what did you hurt doing absolutely nothing?",
+ "caption": "my body after turning 30",
+ "caption_kind": "relatable",
+ "hud": "status",
+ "payoff_end": "yes",
+ "ask_location": "title",
+ "description": "i sneezed.",
+ "hashtags": "#over30 #fractal #shorts",
+ "hook": "the 30-something body report: injuries from sneezing and sleeping",
+ "on_screen": "icy burning-ship towers; a HUD status panel 'body report, age 34' fills in: back sore (sneezed), neck slept wrong, knee predicting rain, hangover day 3 (2 drinks), ankle stepped off a curb",
+ "payoff": "7.5 s: last row: doctor, \"that's just age\"",
+ "why_demo": "the 'body at 30' joke is core to 25-44 and lands for both genders; no culture-specific references",
+ "raw": "/Users/jaycewalzer/Desktop/fractal-shorts-lab/rendered/glass/n506g.mp4",
+ "raw_note": "exact picture of the scheduled twin file",
+ "twin_meta": "rendered/n506.json",
+ "twin_loop": "none",
+ "loop_variant": "none+xfade5",
+ "overlays": [
+  {
+   "mode": "tail",
+   "hold": 2.0,
+   "push": 0.0
+  },
+  {
+   "mode": "statuslist",
+   "title": "body report. age 34",
+   "top": 0.235,
+   "size": 46,
+   "rows": [
+    [
+     0,
+     "back",
+     "sore (sneezed)",
+     "amber"
+    ],
+    [
+     1.4,
+     "neck",
+     "slept wrong",
+     "amber"
+    ],
+    [
+     2.7,
+     "knee",
+     "predicting rain",
+     "red"
+    ],
+    [
+     4.0,
+     "hangover",
+     "day 3 (2 drinks)",
+     "red"
+    ],
+    [
+     5.3,
+     "ankle",
+     "stepped off a curb",
+     "amber"
+    ],
+    [
+     -1.5,
+     "doctor",
+     "\"that's just age\"",
+     "red"
+    ]
+   ]
+  },
+  {
+   "mode": "caption",
+   "y": 0.1,
+   "text": "my body after turning 30"
+  }
+ ],
+ "seam_xfade": 5,
+ "audio_style": "asmr_glass_kalimba",
+ "audio_seed": 2111,
+ "pitch_semitones": 1,
+ "audio_lufs": -14.0,
+ "glass_taps": {
+  "msg": 0.32,
+  "notify": 0.42,
+  "check": 0.36,
+  "add": 0.2,
+  "print": 0.22,
+  "status": 0.34,
+  "tick_up": 0.26,
+  "payoff": 0.6
+ },
+ "words_pick": 1
+}
