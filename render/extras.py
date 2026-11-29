@@ -21,6 +21,10 @@ W, H, FPS = 1080, 1920, 30
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 MONO = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"
+if not os.path.exists(BOLD):                       # macOS: same DejaVu files, shipped with matplotlib
+    import matplotlib
+    _mf = os.path.join(os.path.dirname(matplotlib.__file__), "mpl-data", "fonts", "ttf")
+    BOLD, MONO = os.path.join(_mf, "DejaVuSans-Bold.ttf"), os.path.join(_mf, "DejaVuSansMono-Bold.ttf")
 
 
 @nb.njit(parallel=True, fastmath=True, cache=True)
@@ -121,6 +125,45 @@ def iteration_build(vid):
     dur = sum(h for _, h in plan) / FPS
     encode(vid, frames(), dur, "arp", 120, {"format": "iteration_build", "set": "mandelbrot", "palette": "rainbow",
                                              "on_screen_text": "yes"})
+
+
+def iteration_build_bright(vid):
+    """ib01 with a bright first frame (house rule: under 15% black in the first second).
+    Same framing, palette, captions, step plan and audio as iteration_build. Two changes:
+    1. a pixel counts as escaped once |z| > 2 (the textbook test) instead of the old 100, so the early
+       steps already show colour; colours are the same smooth values as before.
+    2. the finished picture (step 150) opens the video for 1 s and the closing hold is cut from 40 to
+       10 frames, so length stays 10 s and the last frame cuts cleanly back to the first."""
+    lut = zoom.build_lut("rainbow", 1.0, 0.0)
+    s = 3.0 / W
+    nu = field(-0.65, 0.0, s, 0.0, W, H, 150, False, 0.0, 0.0, 2.0)
+    full = zoom.colorize(nu, lut, 0.16, 0.55)
+    c = (-0.65 + (np.arange(W) - W * 0.5) * s)[None, :] + 1j * ((np.arange(H) - H * 0.5) * s)[:, None]
+    z = np.zeros_like(c)
+    esc = np.full(c.shape, 10 ** 6, np.int32)          # step at which |z| first passes 2
+    for k in range(1, 151):
+        live = esc > k
+        z[live] = z[live] ** 2 + c[live]
+        esc[live & (np.abs(z) > 2.0)] = k
+    plan = [(150, 30)] + [(n, 6) for n in range(1, 11)] + [(n, 3) for n in range(11, 41)] + \
+           [(n, 1) for n in range(41, 151)] + [(150, 10)]
+
+    def frames():
+        for n, hold in plan:
+            px = full.copy()
+            px[esc > n] = 0
+            im = Image.fromarray(px)
+            text(im, "how the Mandelbrot", 120, 84)
+            text(im, "set gets drawn", 225, 84)
+            text(im, "z → z² + c", 380, 96, MONO, (255, 220, 90))
+            text(im, "steps: %d" % n, 1560, 110, MONO)
+            text(im, "black = hasn't escaped yet", 1720, 50)
+            for _ in range(hold):
+                yield im
+    dur = sum(h for _, h in plan) / FPS
+    encode(vid, frames(), dur, "arp", 120, {"format": "iteration_build", "set": "mandelbrot", "palette": "rainbow",
+                                             "on_screen_text": "yes", "loop_type": "exact", "replaces": "ib01",
+                                             "opening": "finished_set_1s", "escape_radius": 2.0})
 
 
 def mandel_julia_map(vid):
