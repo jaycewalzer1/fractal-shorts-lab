@@ -1,0 +1,42 @@
+{
+ "saturation": 1.0,
+ "hue_shift": 0.0,
+ "pitch_semitones": 0,
+ "spin_turns": 0,
+ "duration_s": 7.0,
+ "id": "sp04r",
+ "set": "mandelbrot",
+ "region": "north_bulb",
+ "seed": [
+  -0.1592,
+  1.0338
+ ],
+ "depth_doublings": 27,
+ "palette": "neon",
+ "audio_style": "riser",
+ "bpm": 150,
+ "replaces": "n507",
+ "audio_note": "arp banned 2026-11-28 (Jayce: sound sucks); same picture as n507, riser audio via render/swap_audio.py",
+ "pin_target": [
+  -0.129106861405357,
+  0.8383868623750774,
+  591
+ ],
+ "pin_note": "find_target now picks a different mini-set from this seed (period 2064, 1.14e7) than the one n507 was rendered on; pinned to n507's logged target so the picture matches",
+ "loop_hygiene": true,
+ "out_dir": "out/finish",
+ "finish_source": "specs/n507a.json",
+ "loop_variant": "E",
+ "seam_ease": {
+  "half_s": 0.4,
+  "floor": 0.1
+ },
+ "seam_pulse": [
+  0.14,
+  0.06
+ ],
+ "seam_accent": {
+  "gain": 0.55,
+  "duck": 0.45
+ }
+}
