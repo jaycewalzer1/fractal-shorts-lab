@@ -1,0 +1,39 @@
+{
+ "saturation": 1.0,
+ "hue_shift": 0.0,
+ "pitch_semitones": 0,
+ "spin_turns": 0,
+ "id": "gw02",
+ "set": "mandelbrot",
+ "region": "north_bulb",
+ "seed": [
+  -0.1592,
+  1.0338
+ ],
+ "depth_doublings": 26,
+ "palette": "neon",
+ "duration_s": 8,
+ "audio_style": "riser",
+ "loop_hygiene": false,
+ "pin_target": [
+  -0.129106861405357,
+  0.8383868623750774,
+  591
+ ],
+ "pin_note": "n507 logged mini-set; gw02 data row says depth 26.3 like n507, find_target now picks period 2064 (23.4 doublings)",
+ "depth_doublings_actual": 26.3,
+ "zoom_factor": 82900000.0,
+ "speed_doublings_per_s": 3.29,
+ "rotation_turns": 0.248,
+ "target": [
+  -0.12910686140535696,
+  0.8383868623750774
+ ],
+ "target_period": 591,
+ "n_keyframes": 28,
+ "loop_wrap_diff": 0.3686,
+ "loop_type": "mini_match",
+ "audio_bpm": 0,
+ "black_frac_mean": 0.57,
+ "render_s": 274.4
+}
