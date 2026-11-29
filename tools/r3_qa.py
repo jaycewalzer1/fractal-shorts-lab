@@ -131,3 +131,18 @@ if __name__ == "__main__":
         print(json.dumps({k: r[k] for k in ("id", "res", "fps", "video_s", "hook_black_frac", "hold_worst_black_second",
                                              "loop_seam_diff", "lufs", "true_peak_dbtp", "caption_safe", "franchise_hits", "fails")}))
     json.dump(allr, open(path, "w"), indent=1)
+    md = ["# Round 3 QA (swarm_prompt section 6)", "",
+          "Measured by tools/r3_qa.py on the finals (ffprobe, ffmpeg ebur128 true peak, features/extract.py). Caption box from "
+          "render/post.py's caption layer, checked against the safe area x 48-928, y 134-1497 (bottom 22% and right 14% "
+          "kept clear); the HUD raises at render time if any item leaves that box. Franchise grep covers id, title, "
+          "description, hashtags, caption, spin, series and every on-screen HUD string, case-insensitive, against: "
+          + ", ".join(BANNED) + ".", "",
+          "| id | res | fps | s | hook black | worst black s | loop seam | LUFS | true peak dBTP | caption box (safe) | title len | franchise hits | result |",
+          "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    for k in sorted(allr):
+        r = allr[k]
+        seam = f"{r['loop_seam_diff']}" + (" (loops)" if r.get("loop") else " (not a loop)")
+        md.append(f"| {k} | {r['res']} | {r['fps']} | {r['video_s']:g} | {r['hook_black_frac']} | {r['hold_worst_black_second']} | "
+                  f"{seam} | {r['lufs']} | {r['true_peak_dbtp']} | {r['caption_box']} ({'yes' if r['caption_safe'] else 'NO'}) | "
+                  f"{r['title_len']} | {', '.join(r['franchise_hits']) or 'none'} | {'pass' if r['pass'] else 'FAIL ' + ', '.join(r['fails'])} |")
+    open(os.path.join(ROOT, "reports", "round3_qa.md"), "w").write("\n".join(md) + "\n")

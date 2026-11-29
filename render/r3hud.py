@@ -81,8 +81,12 @@ class Hud:
                 continue
             if ty == "left":
                 n = int(kv(it["keys"], t, step=True))
-                b = self.txt(d, (x0, ytop), f"{n:02d}", 92, 600)
-                self.txt(d, (b[2] + 14, b[3] - 8), "left", 36, 500, anchor="ld")
+                if it.get("prefix"):                       # e.g. "arena 03": label before the number
+                    b0 = self.txt(d, (x0, ytop + 40), it["prefix"], 36, 500)
+                    b = self.txt(d, (b0[2] + 14, ytop), f"{n:02d}", 92, 600)
+                else:
+                    b = self.txt(d, (x0, ytop), f"{n:02d}", 92, 600)
+                    self.txt(d, (b[2] + 14, b[3] - 8), it.get("label", "left"), 36, 500, anchor="ld")
                 ytop = b[3] + 18
             elif ty == "day":
                 b = self.txt(d, (x0, ytop), f"day {int(it['day']):02d}", 64, 600)

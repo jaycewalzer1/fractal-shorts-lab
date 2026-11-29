@@ -1,5 +1,18 @@
 # Round 3 slate: first-person fractal survival worlds
 
+## Second pass (2026-11-29): zoom first, theme around it
+
+Jayce rejected r3_01, r3_02 and r3_03: "none of those are very good, they dont really have the fractal zooming motif that we are looking for at all." The arena episodes were first-person game scenes with a fractal in them, not fractal zooms. Episode 4 was stopped mid-render, and the four block-survival specs (r3_05 to r3_08) are parked, since they had the same problem.
+
+New rule for every concept: the motion is a continuous dive into self-similar structure from the first frame, and the video loops seamlessly at the scale period. The renderer is render/zoom3d.py. Each world contains a copy of itself scaled 1/9 about a fixed point. The camera flies straight at that point on an exponential path, so after one period it is 9x closer and sees the same picture one level deeper. Shading sizes (fog, shadow reach, AO, block texture) are measured in each level's own scale, so the frame repeats exactly.
+
+| id | premise | the zoom | HUD | caption | title | hashtags | why it fits |
+|---|---|---|---|---|---|---|---|
+| r3z_01 | the arena inside the arena | start over a floating meadow arena (gold Menger sponge in the middle, 12 steel pads with players, trees, crates), fly into the sponge's face hole; its hollow centre holds the same arena 9x smaller, forever. 9x per 5 s, 2 periods | "12 left", "arena 01 / 02 / 03" ticking up as we pass each sponge face | arena inside an arena | how many arenas deep would you go? | #fractal #survival #shorts | the arena's pads and countdown world are the setting, the Menger sponge's self-similarity is the motion |
+| r3z_02 | i mined one block and found a whole world | stand at a mined hole in a block world (grass, dirt, stone with crystal ore, trees, a torch); inside the hole is the same world 9x smaller, exactly one block wide, with its own mined block; fall in, forever. 9x per 5 s, 2 periods | "world 01 / 02 / 03" | found a world in 1 block | i mined 1 block and found a whole world inside. how deep? | #fractal #survival #shorts | mining one block is the genre's most basic act; the world in the block is the zoom |
+
+Lined up next, same engine: "the supply crate had another crate in it", "the zone keeps shrinking" (the safe zone is always the next level in), and "how deep is the cave" (an endless Menger shaft with a depth counter).
+
 Written 2026-11-29. Jayce on round 2: "i think this type of fractal wont perform very well so lets do more 3d fractals that are really heavily themed to minecraft, hunger games, etc." Then, mid-build: arena-survival first, because the new arena-survival film just came out.
 
 The evidence behind it: 5 of the external channel's top 16 were first-person with a HUD, and its hits put the fractal inside a format people already know. Our own data: shorter is better, a number or a question in the title goes with more views.

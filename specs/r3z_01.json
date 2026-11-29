@@ -1,0 +1,106 @@
+{
+ "renderer": "zoom3d",
+ "view_mode": "first_person_3d",
+ "render_res": [
+  720,
+  1280
+ ],
+ "supersample": 2,
+ "out_dir": "out/r3",
+ "audio_style": "r3",
+ "ask_location": "title",
+ "loop": true,
+ "loop_type": "exact_zoom",
+ "payoff_end": "no",
+ "seam_max": 0.1,
+ "vignette": 0.16,
+ "caption_y": 470,
+ "id": "r3z_01",
+ "spin": "arena_nest",
+ "series": "the arena",
+ "episode": 1,
+ "scene": "arena_nest",
+ "duration_s": 10.0,
+ "period_s": 5.0,
+ "p0": [
+  0.0,
+  0.6,
+  3.0
+ ],
+ "fov_deg": 76,
+ "sway": 0.6,
+ "exposure": 1.15,
+ "saturation": 1.25,
+ "ambient": 0.75,
+ "sun": [
+  0.5,
+  0.85,
+  0.55
+ ],
+ "sun_color": [
+  1.6,
+  1.45,
+  1.2
+ ],
+ "caption": "arena inside an arena",
+ "caption_kind": "relatable",
+ "hud": "arena_depth",
+ "title": "how many arenas deep would you go?",
+ "description": "12 on the pads, a gold sponge in the middle, and another arena inside it. it doesn't stop.",
+ "hashtags": "#fractal #survival #shorts",
+ "hud_items": [
+  {
+   "type": "left",
+   "keys": [
+    [
+     0,
+     12
+    ]
+   ]
+  },
+  {
+   "type": "left",
+   "prefix": "arena",
+   "keys": [
+    [
+     0,
+     1
+    ],
+    [
+     4.077,
+     2
+    ],
+    [
+     9.077,
+     3
+    ]
+   ]
+  }
+ ],
+ "audio_bed": {
+  "wind": 0.5,
+  "glass": "asmr_glass_chimes",
+  "glass_gain": 0.55,
+  "seed": 31
+ },
+ "audio_cues": [
+  [
+   4.077,
+   "hush",
+   0.55
+  ],
+  [
+   9.077,
+   "hush",
+   0.55
+  ]
+ ],
+ "cues": {
+  "next_arena": [
+   4.077,
+   9.077
+  ]
+ },
+ "zoom_per_period": 9,
+ "audio_note": "wind bed + glass chimes, periodic so the loop wraps clean; a soft hush each time we pass into the next arena"
+}

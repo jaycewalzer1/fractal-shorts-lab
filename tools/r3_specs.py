@@ -19,6 +19,14 @@ def spec(fn):
     return fn
 
 
+ZSPECS = {}
+
+
+def zspec(fn):
+    ZSPECS[fn.__name__.replace("s_", "")] = fn
+    return fn
+
+
 def ring_pts(c, r, n, deg0=90.0):
     return [(c[0] + r * math.cos(math.radians(deg0 + 360 * k / n)), c[1] + r * math.sin(math.radians(deg0 + 360 * k / n))) for k in range(n)]
 
@@ -523,10 +531,65 @@ def s_r3_08():
     )
 
 
+ZOOM = dict(renderer="zoom3d", view_mode="first_person_3d", render_res=[720, 1280], supersample=2, out_dir="out/r3",
+            audio_style="r3", ask_location="title", loop=True, loop_type="exact_zoom", payoff_end="no", seam_max=0.1,
+            vignette=0.16, caption_y=470)
+
+
+def crossings(T, c_cross, periods):
+    """Times the camera passes into the next level: c(t) = 9^(-t/T) = c_cross (mod one period)."""
+    t0 = -T * math.log(c_cross) / math.log(9)
+    return [round(t0 + k * T, 3) for k in range(periods)]
+
+
+@zspec
+def s_r3z_01():
+    """The arena inside the arena: dive into the gold sponge, inside it is the same arena 9x smaller, forever."""
+    T, P = 5.0, 2
+    cx = crossings(T, 0.5 / 3.0, P)                  # through the sponge's face: p.z = 3c = 0.5
+    return dict(
+        id="r3z_01", spin="arena_nest", series="the arena", episode=1, scene="arena_nest", duration_s=T * P, period_s=T,
+        p0=[0.0, 0.6, 3.0], fov_deg=76, sway=0.6, exposure=1.15, saturation=1.25, ambient=0.75,
+        sun=[0.5, 0.85, 0.55], sun_color=[1.6, 1.45, 1.2],
+        caption="arena inside an arena", caption_kind="relatable", hud="arena_depth",
+        title="how many arenas deep would you go?",
+        description="12 on the pads, a gold sponge in the middle, and another arena inside it. it doesn't stop.",
+        hashtags="#fractal #survival #shorts",
+        hud_items=[{"type": "left", "keys": [[0, 12]]},
+                   {"type": "left", "prefix": "arena", "keys": [[0, 1]] + [[t, k + 2] for k, t in enumerate(cx)]}],
+        audio_bed={"wind": 0.5, "glass": "asmr_glass_chimes", "glass_gain": 0.55, "seed": 31},
+        audio_cues=[[t, "hush", 0.55] for t in cx],
+        cues={"next_arena": cx}, zoom_per_period=9,
+        audio_note="wind bed + glass chimes, periodic so the loop wraps clean; a soft hush each time we pass into the next arena",
+    )
+
+
+@zspec
+def s_r3z_02():
+    """Mined one block and found a whole world in it; dive into that world's mined block, forever."""
+    T, P = 5.0, 2
+    cx = crossings(T, 6.75 / 21.35, P)              # past the rim of the hole we stand next to
+    return dict(
+        id="r3z_02", spin="block_nest", series="worlds deep", episode=1, scene="block_nest", duration_s=T * P, period_s=T,
+        p0=[0.0, 20.6, 12.0], look=[0.0, -0.9, -1.0], fov_deg=76, sway=0.5, exposure=1.1, saturation=1.3,
+        ambient=0.55, shadow_reach=6.0, fog=0.002, sun=[0.45, 0.85, 0.3], sun_color=[1.7, 1.55, 1.3],
+        zenith=[0.22, 0.42, 0.85], horizon=[0.72, 0.78, 0.86],
+        caption="found a world in 1 block", caption_kind="relatable", hud="worlds_deep",
+        title="i mined 1 block and found a whole world inside. how deep?",
+        description="every world has one block missing. there's another world in it.",
+        hashtags="#fractal #survival #shorts",
+        hud_items=[{"type": "left", "prefix": "world", "keys": [[0, 1]] + [[t, k + 2] for k, t in enumerate(cx)]}],
+        audio_bed={"wind": 0.45, "glass": "asmr_glass_kalimba", "glass_gain": 0.55, "seed": 32},
+        audio_cues=[[t, "hush", 0.55] for t in cx],
+        cues={"next_world": cx}, zoom_per_period=9,
+        audio_note="wind bed + glass kalimba, periodic so the loop wraps clean; a soft hush each time we drop into the next world",
+    )
+
+
 def main():
-    ids = sys.argv[1:] or sorted(SPECS)
+    ids = sys.argv[1:] or sorted(SPECS) + sorted(ZSPECS)
     for i in ids:
-        s = dict(COMMON, **SPECS[i]())
+        s = dict(ZOOM, **ZSPECS[i]()) if i in ZSPECS else dict(COMMON, **SPECS[i]())
         json.dump(s, open(os.path.join(ROOT, "specs", f"{i}.json"), "w"), indent=1)
         print("wrote", f"specs/{i}.json")
 

@@ -10,10 +10,40 @@ video{width:160px;height:284px;background:#000;object-fit:cover} .meta{padding:1
 .id{font:600 12px ui-monospace,monospace;color:var(--mut)} .id span{font-weight:400}
 h2{font-size:15px;margin:4px 0} .cap,.desc{margin:0 0 6px;color:var(--mut)} .desc span{font-size:12px}
 dl{display:grid;grid-template-columns:auto 1fr;gap:1px 8px;margin:0;font-size:12px} dt{color:var(--mut)} dd{margin:0}
-.flag{color:var(--flag);font-size:12px;margin:6px 0 0} article>img{grid-column:1/-1;width:100%;display:block}
+.flag{color:var(--flag);font-size:12px;margin:6px 0 0} article.rej{opacity:.55}
+.rejtag{grid-column:1/-1;margin:0;padding:6px 12px;background:#b3261e;color:#fff;font:600 12px ui-monospace,monospace} article>img{grid-column:1/-1;width:100%;display:block}
 </style></head><body><header><h1>Round 3 review: first-person fractal survival worlds</h1>
-<p>3 concepts, one finished video each. Arena-survival first, then block-survival. Yes or no per concept. QA: 3 of 3 pass. Nothing uploaded.</p></header>
-<main><article>
+<p>Every concept is a continuous 3D fractal zoom that loops seamlessly, themed as survival games. Yes or no per concept. QA: 2 of 2 pass. Nothing uploaded. The rejected first pass (r3_01-r3_03) is kept at the bottom.</p></header>
+<main><article class="">
+  
+  <video src="../rendered/final/r3z_01.mp4" controls loop playsinline preload="metadata"></video>
+  <div class="meta">
+    <div class="id">r3z_01 <span>arena_nest · the arena ep 1</span></div>
+    <h2>how many arenas deep would you go?</h2>
+    <p class="cap">caption: arena inside an arena</p>
+    <p class="desc">12 on the pads, a gold sponge in the middle, and another arena inside it. it doesn&#x27;t stop. <span>#fractal #survival #shorts</span></p>
+    <dl><dt>length</dt><dd>10 s</dd><dt>hook black</dt><dd>0.000</dd>
+    <dt>worst black s</dt><dd>0.000</dd><dt>loudness</dt><dd>-14.0 LUFS, -2.2 dBTP</dd>
+    <dt>payoff</dt><dd>None s</dd><dt>audio</dt><dd>wind bed + glass chimes, periodic so the loop wraps clean; a soft hush each time we pass into the next arena</dd><dt>QA</dt><dd>pass</dd></dl>
+    <p class="flag">exact loop: the camera flies straight at the centre of the gold sponge on an exponential path; every 5 s it is 9x closer and the picture repeats one arena deeper (2 periods, 10 s). &#x27;arena&#x27; counter goes 01, 02, 03 and resets at the loop. players and trees are small; the sponge is the subject.</p>
+  </div>
+  <img src="../rendered/final/r3z_01_sheet.jpg" alt="r3z_01 contact sheet">
+</article><article class="">
+  
+  <video src="../rendered/final/r3z_02.mp4" controls loop playsinline preload="metadata"></video>
+  <div class="meta">
+    <div class="id">r3z_02 <span>block_nest · worlds deep ep 1</span></div>
+    <h2>i mined 1 block and found a whole world inside. how deep?</h2>
+    <p class="cap">caption: found a world in 1 block</p>
+    <p class="desc">every world has one block missing. there&#x27;s another world in it. <span>#fractal #survival #shorts</span></p>
+    <dl><dt>length</dt><dd>10 s</dd><dt>hook black</dt><dd>0.000</dd>
+    <dt>worst black s</dt><dd>0.000</dd><dt>loudness</dt><dd>-14.0 LUFS, -2.7 dBTP</dd>
+    <dt>payoff</dt><dd>None s</dd><dt>audio</dt><dd>wind bed + glass kalimba, periodic so the loop wraps clean; a soft hush each time we drop into the next world</dd><dt>QA</dt><dd>pass</dd></dl>
+    <p class="flag">exact loop, same trick: each world is a 9x9 block world with its middle block mined out, and the next world sits in that hole, exactly one block wide. &#x27;world&#x27; counter 01, 02, 03 then resets at the loop. the outer world&#x27;s walls frame the top of the picture (we are always inside a mined block).</p>
+  </div>
+  <img src="../rendered/final/r3z_02_sheet.jpg" alt="r3z_02 contact sheet">
+</article><article class="rej">
+  <p class="rejtag">rejected by Jayce 2026-11-29: no fractal zoom motif</p>
   <video src="../rendered/final/r3_01.mp4" controls loop playsinline preload="metadata"></video>
   <div class="meta">
     <div class="id">r3_01 <span>arena_countdown · the arena ep 1</span></div>
@@ -26,7 +56,8 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:1px 8px;margin:0;font-size:12
     <p class="flag">arena ep 1. the other players are small at this distance (they read as figures on the pads, not faces). the light pillars over the pads go out at &#x27;go&#x27;. #5 is out on the far side, left of the sponge.</p>
   </div>
   <img src="../rendered/final/r3_01_sheet.jpg" alt="r3_01 contact sheet">
-</article><article>
+</article><article class="rej">
+  <p class="rejtag">rejected by Jayce 2026-11-29: no fractal zoom motif</p>
   <video src="../rendered/final/r3_02.mp4" controls loop playsinline preload="metadata"></video>
   <div class="meta">
     <div class="id">r3_02 <span>arena_supply_drop · the arena ep 2</span></div>
@@ -39,7 +70,8 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:1px 8px;margin:0;font-size:12
     <p class="flag">arena ep 2. the crate&#x27;s beam lights the whole view a little blue near the end. the loot is a 9-block gold sponge, a tiny copy of the 54-block one in the middle; the big one is behind it in the last frame.</p>
   </div>
   <img src="../rendered/final/r3_02_sheet.jpg" alt="r3_02 contact sheet">
-</article><article>
+</article><article class="rej">
+  <p class="rejtag">rejected by Jayce 2026-11-29: no fractal zoom motif</p>
   <video src="../rendered/final/r3_03.mp4" controls loop playsinline preload="metadata"></video>
   <div class="meta">
     <div class="id">r3_03 <span>arena_zone · the arena ep 3</span></div>
