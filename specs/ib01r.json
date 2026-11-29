@@ -12,5 +12,5 @@
  "loop_type": "exact",
  "opening": "finished_set_1s",
  "escape_radius": 2.0,
- "change_vs_ib01": "opens on the finished set for 1 s (closing hold cut 40 -> 10 frames, length unchanged); escape tested at |z| > 2 instead of 100 so early steps show colour. Framing, captions, palette, step plan and audio unchanged."
+ "change_vs_ib01": "opens on the finished set for 1 s (closing hold cut 40 -> 10 frames, length unchanged); escape tested at |z| > 2 instead of 100 so early steps show colour. Palette, caption wording, step plan and audio unchanged. 2026-11-28 layout fix: all text above 78% height and left of the right 14%; set 10% smaller and raised 100 px; title 84 -> 64 px, footnote 50 -> 48 px."
 }
