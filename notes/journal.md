@@ -156,3 +156,7 @@ sc01 and sc02 have glass files (w/riser) but their pictures are unpinned re-rend
 ## 2026-11-29 approval: all 18 spin concepts yes
 
 Jayce reviewed reports/spin_slate_review.html (17 slate concepts plus sp14a) and approved every one: "these are all really great queue all these, then i say go even harder, more themed towards relatable things my primary demographic likes". No rejections. Schedule in plan/spin_schedule.csv: Z4 (9:00 PM) from Nov 29, open Dec 7-8 slots, then five a day Dec 9-10 from spins only. sp14 episodes on consecutive days at 9 PM (Dec 1-4). fp01/fp02/fp03 at Nov 30, Dec 8, Dec 11. Twins never share a day (checked). Follow-ups sp05b, sp08b-c, sp14b-d being rendered; round 2 (adult relatable themes for the 25-44, 57% female audience) being built for review.
+
+## 2026-11-29 round 2 (2D relatable overlays) not approved; pivot to themed 3D
+
+Jayce on the round 2 review (r2_01-r2_11, flat 2D zoom plus relatable overlays, shown r2_08): "i think this type of fractal wont perform very well so lets do more 3d fractals that are really heavily themed to minecraft, hunger games, etc." Round 2 is not scheduled (status stays final_awaiting_review on branch round2, files kept). Round 3: first-person 3D fractal worlds themed on block-survival and arena-survival games, built with render/march.py and our own art and HUD. Hard rule 4 still holds for assets: no game textures, HUD art, fonts, logos or quotes; genre is fair game.
