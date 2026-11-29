@@ -137,8 +137,10 @@ def probe(mp4):
                                    "-of", "json", mp4], capture_output=True, text=True).stdout)
     v = [s for s in q["streams"] if s["codec_type"] == "video"][0]
     a = [s for s in q["streams"] if s["codec_type"] == "audio"]
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", mp4, "-map", "0:a", "-f", "f32le", "-ac", "1", "-"], capture_output=True).stdout
-    pk = float(np.abs(np.frombuffer(raw, np.float32)).max()) if raw else 0
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", mp4, "-map", "0:a", "-f", "f32le", "-"], capture_output=True).stdout
+    pk = float(np.abs(np.frombuffer(raw, np.float32)).max()) if raw else 0     # loudest sample of any channel
+    ch = int(a[0].get("channels", 1)) if a else 1
+    raw = raw[: len(raw) // ch // 4 * 4]                                        # decoded_samples counts per channel
     return dict(res=f"{v['width']}x{v['height']}", fps=v["r_frame_rate"], vcodec=v["codec_name"],
                 acodec=a[0]["codec_name"] if a else None, sr=int(a[0]["sample_rate"]) if a else None,
                 video_s=float(v["duration"]), audio_s=float(a[0]["duration"]) if a else None,

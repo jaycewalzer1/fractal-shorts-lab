@@ -273,8 +273,11 @@ class Clip:
             f = int(0.030 * SR)              # 30 ms eased fades: a hard start makes AAC overshoot past 0 dBFS
             a[:f] *= np.linspace(0, 1, f) ** 2; a[-f:] *= np.linspace(1, 0, f) ** 2
         pk = np.abs(a).max()
-        if pk > 0.75:                    # -2.5 dBFS before AAC, so encoder overshoot stays under -1 dBFS
-            a *= 0.75 / pk
+        # -2.5 dBFS before AAC, so encoder overshoot stays under -1 dBFS. Mixed cues and the E seam hit are
+        # sharper transients (sp02 measured -0.87 after AAC at 0.75), so those builds sit at -4 dBFS.
+        cap = 0.63 if (mix_cues and self.cues) or hygiene else 0.75
+        if pk > cap:
+            a *= cap / pk
         return a
 
 
