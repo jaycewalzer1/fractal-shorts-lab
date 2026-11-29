@@ -103,3 +103,7 @@ What I think it means: our current output is level with theirs today, so the gap
 What would change my mind: our own round 1 showing no slide in views per video across the 4-a-day stretch, or a caption twin losing to its plain twin.
 
 What the next batch should test: caption twin, end-card twin, ask-in-title twin, and the 1-a-day against 4-a-day blocks as the first arm of round 2. Nothing in the queue was changed today.
+
+## 2026-11-28: queue cut and spin slate planned (not executed)
+
+Jayce asked for the bottom half of the queue out and a slate built from everything we know. `plan/queue_cut_2026-11-28.csv` scores the 82 queued videos and marks 41 to cut. `plan/swarm_prompt.md` is the brief for a Claude Code team to do the cut and build 24 new videos across 17 concepts (2D spins on kept zooms, plus three first-person 3D videos). Nothing on YouTube was changed today. New concepts wait for his approval, one finished video each.
