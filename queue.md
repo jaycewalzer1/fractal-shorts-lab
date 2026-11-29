@@ -13,12 +13,12 @@ Status is blank when the video is scheduled in Studio. A blank youtube id on a s
 | 2026-11-30 09:30 | Z1 | y302c |  | Julia set spiral that never ends | zoom | julia |  | exact | pad | 9s | 1080x1920 | s72Y0syN_i4 |  |
 | 2026-11-30 12:30 | X | ib01ra |  | How the Mandelbrot set actually gets drawn | iteration_build | mandelbrot |  | exact | riser | 10.0s | 1080x1920 | _-9xn702XJM |  |
 | 2026-11-30 15:30 | Z2 | n505 |  | Burning Ship fractal: there's a tiny ship out there | zoom | burning_ship |  | none | riser | 6s | 1080x1920 | QvzjUWZWw3Y |  |
+| 2026-11-30 18:30 | Z3 | mj01 |  | Every point on the Mandelbrot set is its own fractal | mandel_julia_map | mandelbrot+julia |  | exact | pad | 12.0s | 1080x1920 | Cfmm2sJn-7A |  |
 | 2026-12-01 09:30 | Z1 | n506 |  | Burning Ship fractal zoom in 7 seconds | zoom | burning_ship |  | none | pulse | 7s | 1080x1920 | 70k7UwxCCRE |  |
-| 2026-12-01 12:30 | X | mj01 |  | Every point on the Mandelbrot set is its own fractal | mandel_julia_map | mandelbrot+julia |  | exact | pad | 12.0s | 1080x1920 | Cfmm2sJn-7A |  |
 | 2026-12-01 12:30 | X | y303dac |  | Mandelbrot zoom in 4 seconds | zoom | mandelbrot |  | exact | riser | 4.0s | 1080x1920 | TbRk5LRp6jI | y303 |
+| 2026-12-01 15:30 | Z2 | mb01 |  | What if the 2 in the Mandelbrot set isn't a 2? | multibrot_morph | multibrot |  | exact | pulse | 10.0s | 1080x1920 | 3Y5vR9l72-c |  |
 | 2026-12-01 18:30 | Z3 | cr02c |  | Neon vs forest: which side wins? | color_race | julia |  | exact | sfx | 8s | 1080x1920 | Du4sSrUtcME |  |
 | 2026-12-02 09:30 | Z1 | z112 |  | Julia set zoom: the spiral never ends | zoom | julia |  | none | riser | 9s | 1080x1920 | fcJKwwRe46g |  |
-| 2026-12-02 12:30 | X | mb01 |  | What if the 2 in the Mandelbrot set isn't a 2? | multibrot_morph | multibrot |  | exact | pulse | 10.0s | 1080x1920 | 3Y5vR9l72-c |  |
 | 2026-12-02 12:30 | X | n503d |  | Newton fractal zoom (it loops perfectly) | zoom | newton |  | exact | pulse | 9s | 1080x1920 | ghEh9mRTYt8 | n503 |
 | 2026-12-02 15:30 | Z2 | fv03c |  | Mandelbrot vs Newton fractal: which one wins? | fractal_versus | mandelbrot+newton |  | exact | pulse | 9s | 1080x1920 | D8Bc0v3O4kg |  |
 | 2026-12-03 09:30 | Z1 | z113 |  | Julia set zoom in 9 seconds | zoom | julia |  | none | riser | 9s | 1080x1920 | FGkyFNCy1Yk |  |
@@ -50,5 +50,5 @@ Status is blank when the video is scheduled in Studio. A blank youtube id on a s
 | 2026-12-17 12:30 | Z2 | sc03 | rendering | Zooming from a kilometer down to a cell | scale_counter |  |  |  |  |  | 1080x1920 |  |  |
 
 42 upcoming (39 scheduled, 2 rendering, 1 queued_upload).
-Scheduled per day: 11-29 4, 11-30 3, 12-01 4, 12-02 4, 12-03 4, 12-04 3, 12-05 2, 12-06 1, 12-07 2, 12-08 2, 12-09 3, 12-11 3, 12-13 1, 12-14 2, 12-16 1.
+Scheduled per day: 11-29 4, 11-30 4, 12-01 4, 12-02 3, 12-03 4, 12-04 3, 12-05 2, 12-06 1, 12-07 2, 12-08 2, 12-09 3, 12-11 3, 12-13 1, 12-14 2, 12-16 1.
 Not in the table: 40 pulled_private, 31 replaced_private, 15 public, 11 cut.
