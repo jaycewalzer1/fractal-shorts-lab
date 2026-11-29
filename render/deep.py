@@ -286,7 +286,8 @@ def pert_bla(Zr, Zi, A, B, R2, offs, cnt, dcx, dcy, ux, uy, W, H, maxiter, nre, 
     out = np.empty((H, W), np.float32)
     dist = np.zeros((H, W), np.float32)
     upx = math.sqrt(ux * ux + uy * uy)
-    for j in nb.prange(H):
+    for jj in nb.prange(H):
+        j = (jj * 7919) % H                            # scatter rows over threads: costly rows cluster together (H < 7919)
         for i in range(W):
             a = i - W * 0.5
             b = j - H * 0.5
