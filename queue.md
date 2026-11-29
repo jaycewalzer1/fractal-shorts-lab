@@ -33,7 +33,7 @@ Status is blank when the video is scheduled in Studio. A blank youtube id on a s
 | 2026-12-05 09:30 | Z1 | sd02g |  | Something in this loop is wrong. Find it. | spot_difference | multibrot3 |  | exact | asmr_glass_harmonica | 9s | 1080x1920 | _yMhg4-W3dA |  |
 | 2026-12-05 12:30 | X | tx01g |  | Elephant valley zoom: 20 million x in 6 seconds | zoom | mandelbrot |  | mini_match | asmr_glass_chimes | 6.4s | 1080x1920 | OadfleLprd4 | s405 |
 | 2026-12-05 15:30 | Z2 | n507ag |  | Neon Mandelbrot zoom in 7 seconds | zoom | mandelbrot |  | mini_match | asmr_glass_bowl | 7.0s | 1080x1920 | N0RZlG9OL-E |  |
-| 2026-12-05 18:30 | Z3 | gw02 |  | Guess where this zoom lands: A, B or C | guess_where | mandelbrot |  | none | pulse | 11.0s | 1080x1920 | AM2coFykYw4 |  |
+| 2026-12-05 18:30 | Z3 | gw02g |  | Guess where this zoom lands: A, B or C | guess_where | mandelbrot |  | none | asmr_glass_celesta | 11.0s | 1080x1920 | BPHQ_npZUq8 |  |
 | 2026-12-06 09:30 | Z1 | s406ag |  | Julia set zoom that loops forever | zoom | julia |  | exact | asmr_glass_chimes | 6.4s | 1080x1920 | nzcOd4DHbRg |  |
 | 2026-12-06 12:30 | X | cr01g |  | Rainbow vs black and white: which side wins? | color_race | mandelbrot |  | exact | asmr_glass_tuned | 8s | 1080x1920 | oZh7ZIDqOQA |  |
 | 2026-12-06 15:30 | Z2 | s405g |  | Elephant valley zoom: 20 million x in 6 seconds | zoom | mandelbrot |  | mini_match | asmr_glass_harmonica | 6.4s | 1080x1920 | b8sbcfm9vXk |  |
@@ -48,4 +48,4 @@ Status is blank when the video is scheduled in Studio. A blank youtube id on a s
 
 39 upcoming (37 scheduled, 1 queued_upload, 1 rendering).
 Scheduled per day: 11-29 4, 11-30 4, 12-01 4, 12-02 4, 12-03 4, 12-04 4, 12-05 4, 12-06 4, 12-07 3, 12-08 2.
-Not in the table: 65 replaced_private, 43 pulled_private, 15 public, 11 cut.
+Not in the table: 66 replaced_private, 43 pulled_private, 15 public, 11 cut.
