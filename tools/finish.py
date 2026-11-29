@@ -170,7 +170,113 @@ def final(vid, src):
     return pr
 
 
+# ---------------------------------------------------------------- glass audio swap (Jayce's pick, 2026-11-28 night)
+GLASS = "asmr_glass"
+TARGET_LUFS = -14.0
+CEIL_DB = -2.0            # sample ceiling before AAC; asmr.py's measured margin keeps the AAC true peak under -1 dBTP
+
+
+def glass_tap(n, sr, semis, at=0.0, vel=0.8):
+    """One soft crystal tap (asmr.glass partials) at `at` s, wrapped circularly: the E seam accent in glass."""
+    root = 392.0 * 2 ** ((semis % 12) / 12)
+    m = int(4 * sr)
+    x = np.arange(m) / sr
+    w = np.zeros(m)
+    for r, g, tau, beat in zip([1.0, 2.405, 4.53, 7.18], [1.0, 0.32, 0.11, 0.04], [1.8, 0.9, 0.4, 0.2], [1.1, 1.7, 0.8, 2.0]):
+        fp = root * r
+        w += g * vel * np.exp(-x / tau) * (np.sin(2 * np.pi * (fp - beat / 2) * x) + 0.8 * np.sin(2 * np.pi * (fp + beat / 2) * x + 0.4))
+    w *= np.clip(x / 0.005, 0, 1)
+    out = np.zeros(n)
+    idx = (int(at * sr) + np.arange(m)) % n
+    np.add.at(out, idx, w)
+    return out
+
+
+def audio_plan(vid):
+    """(seam/pitch spec, rate, cues, accent) for a final file, from its spec and the logs of how it was made."""
+    sp = json.load(open(f"specs/{vid}.json"))
+    m = json.load(open(f"out/{vid}.json")) if os.path.exists(f"out/{vid}.json") else {}
+    cues = [c for c in m.get("cues", []) if c.get("cue") in post.CUE_SOUND]
+    if "raw" in sp and "overlays" in sp:                       # overlay spins
+        rm = json.load(open(os.path.splitext(sp["raw"])[0] + ".json"))
+        rs = json.load(open(sp["raw_spec"])) if sp.get("raw_spec") else rm
+        nf_raw = len(rm["frame_zoom_log10"])
+        rate = rm["depth_doublings_actual"] / (nf_raw / 30) / 3.5
+        return rs, rate, cues, bool(rs.get("seam_accent"))
+    # looks spins: the twin spec (with its overrides) is merged into out/<id>.json
+    D = float(m.get("depth_doublings") or 20)
+    rate = D * max(1, sp.get("params", {}).get("loops", 1)) / float(m.get("duration_s", 9)) / 3.5
+    return m, rate, cues, False
+
+
+def reaudio(vid):
+    """Swap the final file's audio for asmr_glass (video stream copied): 48 kHz, exact samples, periodic bed, the
+    payoff cues on top, mastered to -14 LUFS under a -2 dBFS circular limiter."""
+    import asmr
+    dst = f"{FINAL}/{vid}.mp4"
+    n_fr = post.probe_frames(dst)
+    sr = 48000
+    n = n_fr * sr // 30
+    spec, rate, cues, acc = audio_plan(vid)
+    semis = float(spec.get("pitch_semitones", 0.0) or 0.0)
+    bed = asmr.synth(GLASS, n, sr, rate, semis, spec={k: spec[k] for k in ("seam_ease", "audio_seed") if k in spec})
+    if acc:
+        bed = bed + 0.3 * glass_tap(n, sr, semis)
+    post.SR = sr
+    x = post.mix_cue_sounds(bed.astype(np.float32), cues).astype(np.float64)
+    for _ in range(10):                                   # gain, limit, re-measure (limiting lowers loudness)
+        x = x * 10 ** ((TARGET_LUFS - asmr.lufs(x, sr)) / 20)
+        x = asmr.limit(x, sr, CEIL_DB)
+        if abs(asmr.lufs(x, sr) - TARGET_LUFS) < 0.1:
+            break
+    wav = f"{FIN}/{vid}_glass.wav"
+    with wave.open(wav, "w") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
+        w.writeframes((np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes())
+    tmp = f"{FIN}/{vid}_glass.mp4"
+    subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-i", dst, "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+                           "-c:a", "aac", "-b:a", "160k", "-ar", str(sr), "-movflags", "+faststart", tmp])
+    os.replace(tmp, dst)
+    lo = loudness(dst)
+    pr = final_measure(vid)
+    pr.update(audio_style=GLASS, glass_accent=acc, cues_mixed=[c["cue"] for c in cues], **lo)
+    json.dump(pr, open(f"{FINAL}/{vid}.probe.json", "w"), indent=1)
+    print("glass", vid, json.dumps(lo), "peak", pr["peak_dbfs"], flush=True)
+
+
+def loudness(mp4):
+    """Integrated LUFS and true peak (dBTP) of the file as encoded, from ffmpeg's ebur128 filter."""
+    err = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", mp4, "-map", "0:a", "-af", "ebur128=peak=true",
+                          "-f", "null", "-"], capture_output=True, text=True).stderr
+    tail = err[err.rfind("Summary:"):]
+    import re
+    i = re.search(r"I:\s+(-?[\d.]+) LUFS", tail)
+    tp = re.search(r"Peak:\s+(-?[\d.]+) dBFS", tail[tail.find("True peak"):])
+    return dict(lufs=float(i.group(1)) if i else None, true_peak_dbtp=float(tp.group(1)) if tp else None)
+
+
+def final_measure(vid):
+    """Re-probe and re-measure features of an already copied final file (sheet unchanged)."""
+    import extract
+    dst = f"{FINAL}/{vid}.mp4"
+    pr = probe(dst)
+    feats = extract.measure(dst)
+    p = "plan/new_rows/finish_features.csv"
+    rows = {r["id"]: r for r in csv.DictReader(open(p))} if os.path.exists(p) else {}
+    rows[vid] = feats
+    with open(p, "w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(feats.keys()))
+        w.writeheader()
+        w.writerows([rows[k] for k in sorted(rows)])
+    pr.update({k: feats[k] for k in ("dur_s", "hook_black_frac", "hold_worst_black_second", "loop_seam_diff")})
+    return pr
+
+
 if __name__ == "__main__":
+    if sys.argv[1] == "reaudio":
+        for v in sys.argv[2:]:
+            reaudio(v)
+        raise SystemExit
     a = sys.argv[1:]
     if a[0] == "raw":
         for r in a[1:]:

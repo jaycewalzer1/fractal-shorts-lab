@@ -8,10 +8,17 @@
  "audio_s": 9.0,
  "container_s": 9.0,
  "frames": 270,
- "peak_dbfs": -4.01,
+ "peak_dbfs": -1.99,
  "decoded_samples": 432000,
  "dur_s": 9.0,
  "hook_black_frac": 0.0,
  "hold_worst_black_second": 0.09,
- "loop_seam_diff": 0.204
+ "loop_seam_diff": 0.204,
+ "audio_style": "asmr_glass",
+ "glass_accent": false,
+ "cues_mixed": [
+  "alarm"
+ ],
+ "lufs": -13.9,
+ "true_peak_dbtp": -1.9
 }
