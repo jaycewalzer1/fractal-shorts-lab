@@ -33,7 +33,10 @@ JOBS = {
     "n504c": dict(src=("loopC", "rendered/loopC/n504.mp4"), ease="C", meta="n504"),
     "sd01": dict(src=("loopC", "rendered/loopC/sd01.mp4"), ease="C"),
     "fv01": dict(src=("loopC", "rendered/loopC/fv01.mp4"), ease="C"),
-    "gw03a": dict(src=("local", "../agent-a1f12f6b0e6fbee5f/out/hq/gw03a.mp4", "98937603aa4dac4ed55200d924bb858b"), ease="none"),
+    # Repack (plan/repack.csv `new`) moved the late posts; data/videos.csv still has the old dates, so these picks
+    # are set by hand against the final days. Dec 8: sd03 is harmonica, so gw03a takes celesta.
+    "gw03a": dict(src=("local", "../agent-a1f12f6b0e6fbee5f/out/hq/gw03a.mp4", "98937603aa4dac4ed55200d924bb858b"), ease="none",
+                  style="asmr_glass_celesta"),
     "sd02": dict(src=("loopC", "rendered/loopC/sd02.mp4"), ease="C"),
     "tx01": dict(src=("loopC", "rendered/loopC/tx01.mp4"), ease="C", meta="s405"),
     "n507a": dict(src=("loopC", "rendered/loopC/n507a.mp4"), ease="C", rate=1.073),
@@ -41,8 +44,9 @@ JOBS = {
     "cr01": dict(src=("loopC", "rendered/loopC/cr01.mp4"), ease="C"),
     "s403a": dict(src=("loopC", "rendered/loopC/s403a.mp4"), ease="C", rate=0.825),
     "sd03": dict(src=("loopC", "rendered/loopC/sd03.mp4"), ease="C"),
-    "s402": dict(src=("loopC", "rendered/loopC/s402.mp4"), ease="C"),
-    "fv02a": dict(src=("loopC", "rendered/loopC/fv02a.mp4"), ease="C", rate=0.635),
+    # Dec 7 after the repack: s403a is harmonica, so s402 takes kalimba and fv02a water glasses.
+    "s402": dict(src=("loopC", "rendered/loopC/s402.mp4"), ease="C", style="asmr_glass_kalimba"),
+    "fv02a": dict(src=("loopC", "rendered/loopC/fv02a.mp4"), ease="C", rate=0.635, style="asmr_glass_tuned"),
     "s405": dict(src=("loopC", "rendered/loopC/s405.mp4"), ease="C", meta="s405"),
 }
 
