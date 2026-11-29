@@ -14,11 +14,12 @@
  "hook_black_frac": 0.0,
  "hold_worst_black_second": 0.09,
  "loop_seam_diff": 0.204,
- "audio_style": "asmr_glass",
+ "audio_style": "asmr_glass_bowl",
+ "audio_seed": 16124,
  "glass_accent": false,
  "cues_mixed": [
   "alarm"
  ],
- "lufs": -13.9,
- "true_peak_dbtp": -1.9
+ "lufs": -14.0,
+ "true_peak_dbtp": -2.0
 }

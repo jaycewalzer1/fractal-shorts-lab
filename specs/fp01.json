@@ -174,5 +174,7 @@
  "description": "i walked in. it kept going.",
  "hashtags": "#liminal #fractal #shorts",
  "words_pick": 2,
- "set": "menger"
+ "set": "menger",
+ "footsteps": false,
+ "footsteps_note": "dropped 2026-11-28 (QA): steps landed ~0.55 s apart and read as a metronome"
 }

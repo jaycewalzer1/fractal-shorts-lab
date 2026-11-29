@@ -8,15 +8,16 @@
  "audio_s": 15.0,
  "container_s": 15.0,
  "frames": 450,
- "peak_dbfs": -1.96,
+ "peak_dbfs": -2.0,
  "decoded_samples": 720000,
  "dur_s": 15.0,
  "hook_black_frac": 0.0,
  "hold_worst_black_second": 0.0,
  "loop_seam_diff": 0.156,
- "audio_style": "asmr_glass",
+ "audio_style": "asmr_glass_kalimba",
+ "audio_seed": 77360,
  "glass_accent": false,
  "cues_mixed": [],
- "lufs": -14.1,
- "true_peak_dbtp": -1.9
+ "lufs": -14.0,
+ "true_peak_dbtp": -2.0
 }

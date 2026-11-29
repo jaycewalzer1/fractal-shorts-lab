@@ -172,6 +172,7 @@ def final(vid, src):
 
 # ---------------------------------------------------------------- glass audio swap (Jayce's pick, 2026-11-28 night)
 GLASS = "asmr_glass"
+GLASS_IDS = ["sp01", "sp02", "sp03", "sp04", "sp05a", "sp06", "sp07", "sp08a", "sp10", "sp11", "sp12", "sp13"]
 TARGET_LUFS = -14.0
 CEIL_DB = -2.0            # sample ceiling before AAC; asmr.py's measured margin keeps the AAC true peak under -1 dBTP
 
@@ -219,7 +220,12 @@ def reaudio(vid):
     n = n_fr * sr // 30
     spec, rate, cues, acc = audio_plan(vid)
     semis = float(spec.get("pitch_semitones", 0.0) or 0.0)
-    bed = asmr.synth(GLASS, n, sr, rate, semis, spec={k: spec[k] for k in ("seam_ease", "audio_seed") if k in spec})
+    # each spin its own glass variant and seed: the 7 variants dealt across the 12 glass spins (asmr.glass_variant)
+    gv = asmr.glass_variant(vid, "spin-review", ids=GLASS_IDS)
+    style, seed = gv["style"], gv["seed"]
+    sspec = {k: spec[k] for k in ("seam_ease",) if k in spec}
+    sspec["audio_seed"] = seed
+    bed = asmr.synth(style, n, sr, rate, semis, spec=sspec)
     if acc:
         bed = bed + 0.3 * glass_tap(n, sr, semis)
     post.SR = sr
@@ -239,7 +245,7 @@ def reaudio(vid):
     os.replace(tmp, dst)
     lo = loudness(dst)
     pr = final_measure(vid)
-    pr.update(audio_style=GLASS, glass_accent=acc, cues_mixed=[c["cue"] for c in cues], **lo)
+    pr.update(audio_style=style, audio_seed=seed, glass_accent=acc, cues_mixed=[c["cue"] for c in cues], **lo)
     json.dump(pr, open(f"{FINAL}/{vid}.probe.json", "w"), indent=1)
     print("glass", vid, json.dumps(lo), "peak", pr["peak_dbfs"], flush=True)
 
@@ -272,10 +278,123 @@ def final_measure(vid):
     return pr
 
 
+# ---------------------------------------------------------------- stereo mastering (orbit and march audio, QA 2026-11-28)
+def lufs_stereo(st, sr):
+    """BS.1770 integrated loudness of a (n, 2) signal: K-weighted channel powers summed, 400 ms blocks, both gates."""
+    import asmr
+    y = sum(asmr.k_weight(st[:, c], sr) ** 2 for c in range(st.shape[1]))
+    blk, hop = int(0.4 * sr), int(0.1 * sr)
+    c = np.concatenate([[0], np.cumsum(y)])
+    starts = np.arange(0, max(1, len(y) - blk), hop)
+    z = (c[starts + blk] - c[starts]) / blk
+    l = -0.691 + 10 * np.log10(np.maximum(z, 1e-12))
+    z = z[l > -70]
+    rel = -0.691 + 10 * np.log10(z.mean()) - 10
+    z2 = z[-0.691 + 10 * np.log10(z) > rel]
+    return float(-0.691 + 10 * np.log10(z2.mean()))
+
+
+def limit_stereo(st, sr, ceil_db=CEIL_DB, look_ms=6.0):
+    """Linked look-ahead limiter (same gain on both channels), as asmr.limit but not circular."""
+    from scipy.ndimage import minimum_filter1d, uniform_filter1d
+    c = 10 ** (ceil_db / 20)
+    need = np.minimum(1.0, c / np.maximum(np.abs(st).max(1), 1e-12))
+    if need.min() >= 1.0:
+        return st
+    L = max(1, int(sr * look_ms / 1000))
+    g = uniform_filter1d(minimum_filter1d(need, 2 * L + 1, mode="nearest"), 2 * L + 1, mode="nearest")
+    g = uniform_filter1d(minimum_filter1d(g, 2 * L + 1, mode="nearest"), 2 * L + 1, mode="nearest")
+    return np.clip(st * g[:, None], -c, c)
+
+
+def master_stereo(st, sr, target=TARGET_LUFS, ceil_db=CEIL_DB):
+    for _ in range(10):
+        st = st * 10 ** ((target - lufs_stereo(st, sr)) / 20)
+        st = limit_stereo(st, sr, ceil_db)
+        if abs(lufs_stereo(st, sr) - target) < 0.1:
+            break
+    return st
+
+
+def swap_stereo(vid, st, sr, bitrate="192k"):
+    """Write st as the audio of rendered/final/<vid>.mp4 (video stream copied), re-measure, update the probe."""
+    dst = f"{FINAL}/{vid}.mp4"
+    wav = f"{FIN}/{vid}_master.wav"
+    with wave.open(wav, "w") as w:
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr)
+        w.writeframes((np.clip(st, -1, 1) * 32767).astype(np.int16).tobytes())
+    tmp = f"{FIN}/{vid}_master.mp4"
+    subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-i", dst, "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+                           "-c:a", "aac", "-b:a", bitrate, "-ar", str(sr), "-movflags", "+faststart", tmp])
+    os.replace(tmp, dst)
+    old = json.load(open(f"{FINAL}/{vid}.probe.json")) if os.path.exists(f"{FINAL}/{vid}.probe.json") else {}
+    pr = final_measure(vid)
+    pr.update({k: old[k] for k in ("audio_style",) if k in old}, **loudness(dst))
+    json.dump(pr, open(f"{FINAL}/{vid}.probe.json", "w"), indent=1)
+    print("master", vid, pr["lufs"], "LUFS, true peak", pr["true_peak_dbtp"], flush=True)
+    return pr
+
+
+def orbit_reaudio(vid):
+    """sp09: the orbit sonification regenerated (soft fold in the breakup, no square wave), mastered to -14 LUFS."""
+    import extras
+    spec = json.load(open(f"specs/{vid}.json"))
+    st = extras.orbit_audio(spec, extras.orbit_notes(spec))
+    master_until_tp(vid, np.asarray(st, np.float64), extras.SR)
+
+
+def march_reaudio(vid):
+    """fp: march.py's ambience regenerated from the spec (fp01 without footsteps), mastered to -14 LUFS."""
+    import march
+    spec = json.load(open(f"specs/{vid}.json"))
+    sr = 48000 if spec.get("loop_hygiene") else 44100
+    wav = f"{FIN}/{vid}_amb.wav"
+    march.make_audio(dict(spec, duration_s=post.probe_frames(f"{FINAL}/{vid}.mp4") / 30), march.Camera(spec), wav, sr=sr)
+    with wave.open(wav) as w:
+        st = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float64).reshape(-1, 2) / 32767
+    master_until_tp(vid, st, sr)
+
+
+def master_until_tp(vid, st, sr, tp_max=-1.2):
+    """Master to -14 LUFS, then lower the sample ceiling until the encoded true peak is at or under tp_max
+    (sharp transients like fp02's splash overshoot after AAC)."""
+    for ceil in (CEIL_DB, -3.5, -5.0, -6.5, -8.0):
+        pr = swap_stereo(vid, master_stereo(st, sr, ceil_db=ceil), sr)
+        if pr["true_peak_dbtp"] is not None and pr["true_peak_dbtp"] <= tp_max:
+            break
+    return pr
+
+
+def xfade_seam(vid, k=5):
+    """Cross-fade the last k frames of the final file toward its frame one (smoothstep), so the loop seam is an
+    ordinary step; audio stream copied. sp11: the desk payoff dissolves back onto the paper."""
+    dst = f"{FINAL}/{vid}.mp4"
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", dst, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
+    fr = np.frombuffer(raw, np.uint8).reshape(-1, post.H, post.W, 3).copy()
+    n = len(fr)
+    f0 = fr[0].astype(np.float32)
+    for j in range(k):
+        t = (j + 1) / (k + 1)
+        a = t * t * (3 - 2 * t)
+        i = n - k + j
+        fr[i] = np.clip(fr[i] * (1 - a) + f0 * a, 0, 255).astype(np.uint8)
+    tmp = f"{FIN}/{vid}_xf.mp4"
+    ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{post.W}x{post.H}",
+                           "-r", "30", "-i", "-", "-i", dst, "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "slow",
+                           "-crf", "17", "-maxrate", "12M", "-bufsize", "24M", "-pix_fmt", "yuv420p", "-c:a", "copy",
+                           "-movflags", "+faststart", tmp], stdin=subprocess.PIPE)
+    ff.stdin.write(fr.tobytes()); ff.stdin.close(); ff.wait()
+    os.replace(tmp, dst)
+    sheet6(dst, f"{FINAL}/{vid}_sheet.jpg", vid)
+    print("xfade", vid, k, "frames", flush=True)
+
+
 if __name__ == "__main__":
-    if sys.argv[1] == "reaudio":
+    cmd = sys.argv[1]
+    fns = dict(reaudio=reaudio, orbit_reaudio=orbit_reaudio, march_reaudio=march_reaudio, xfade=xfade_seam)
+    if cmd in fns:
         for v in sys.argv[2:]:
-            reaudio(v)
+            fns[cmd](v)
         raise SystemExit
     a = sys.argv[1:]
     if a[0] == "raw":

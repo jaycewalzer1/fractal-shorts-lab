@@ -547,7 +547,7 @@ def orbit_audio(spec, notes, sr=SR):
             u = np.arange(L) / sr
             hold = np.repeat(rng.standard_normal(L // 40 + 1), 40)[:L]                       # sample-and-hold grit
             pops = (rng.random(L) < 0.004 * np.exp(-u / 0.2)) * rng.standard_normal(L) * 3   # sparse pops
-            crushed = np.sign(np.sin(ph[b:b + L] * (1 + 3 * u))) * np.exp(-u / 0.05)          # tone folding over
+            crushed = np.tanh(2.5 * np.sin(ph[b:b + L] * (1 + 3 * u))) * np.exp(-u / 0.05)   # tone folding over (soft, no square)
             crack[b:b + L] += (0.5 * hold * np.exp(-u / 0.12) + pops + 0.6 * crushed)
         chans.append(tone * g * 0.6 + 0.5 * crack)
     sig = np.stack(chans, 1)

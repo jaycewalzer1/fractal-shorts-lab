@@ -34,6 +34,10 @@ for path in FILES:
                  duration_s=f"{pr['video_s']:g}", resolution=pr["res"], on_screen_text="yes", loop_type=LOOPT[vid],
                  loop_variant=s.get("loop_variant", "none"), status="final_awaiting_review",
                  final_file=f"rendered/final/{vid}.mp4", title_style="question" if "?" in s["title"] else r.get("title_style", ""))
+        style = pr.get("audio_style") or ("orbit_sonify" if vid.startswith("sp09") else "march_ambience")
+        r["audio_style"] = style
+        r["audio"] = "synth_glass" if style.startswith("asmr_glass") else ("synth_orbit" if style == "orbit_sonify" else "synth_ambience")
+        r["audio_bpm"] = "0"
         if s.get("set"):
             r["set"] = s["set"]
         if s.get("twin_of"):
@@ -41,6 +45,17 @@ for path in FILES:
         note = (f"FINAL rendered/final/{vid}.mp4 (sheet {vid}_sheet.jpg): {pr['video_s']:g} s, hook_black {pr['hook_black_frac']}, "
                 f"worst black second {pr['hold_worst_black_second']}, seam {pr['loop_seam_diff']}, audio {pr['sr']} Hz peak "
                 f"{pr['peak_dbfs']} dBFS; caption via render/post.py; loop variant {s.get('loop_variant', 'none')}")
+        if pr.get("lufs") is not None:
+            note += f"; {pr['lufs']} LUFS, true peak {pr['true_peak_dbtp']} dBTP"
+        if pr.get("audio_seed") is not None:
+            note += f"; {style} seed {pr['audio_seed']}"
+        if vid == "sp12":
+            note += ("; seam check waived by the lead (2026-11-28): the dark-to-bright cut back to frame one is the payoff, "
+                     "so loop_seam_diff 0.584 vs n506 0.390 is intended")
+        if vid == "sp11":
+            note += "; last 5 frames cross-fade from the desk back to frame one (seam 0.075 vs s406 0.149)"
+        if vid == "fp01":
+            note += "; footsteps dropped (read as a metronome at ~0.55 s)"
         old = r.get("notes", "")
         r["notes"] = note + (" | earlier: " + old.split(" | earlier: ")[-1] if old and not old.startswith("FINAL") else
                              (" | earlier: " + old.split(" | earlier: ")[-1] if " | earlier: " in old else ""))

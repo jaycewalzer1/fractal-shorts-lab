@@ -396,7 +396,8 @@ def ascii_render(vid, spec, duration_s=None, preview=False, cols=58, band_iters=
     cw = (W - 2 * margin) / cols
     fnt = ImageFont.truetype(PRINTER, int(cw * 1.62))
     ch = int(cw * 1.75)
-    rows = int((hh - 150) // ch)
+    hdr_y = hh - 118                                # "1978" header sits just above the divider (out of the top 7% band)
+    rows = int((hdr_y - 12 - 150) // ch)
     top0 = 150                                      # first print line
     # sample grid: each character cell is cw x ch output px of the top half's 1080 x 960 view
     gw, gh = cols, rows
@@ -459,12 +460,12 @@ def ascii_render(vid, spec, duration_s=None, preview=False, cols=58, band_iters=
                 k = ink_jit[j, i]
                 col = tuple(int(30 + (1 - k) * 90) for _ in range(3))
                 d.text((margin + i * cw, y), chh, font=fnt, fill=col)
-        d.text((margin, 22), "1978", font=ImageFont.truetype(PRINTER, 96), fill=(25, 25, 25))
+        d.text((margin, hdr_y), "1978", font=ImageFont.truetype(PRINTER, 96), fill=(25, 25, 25))
         hdr = ImageFont.truetype(PRINTER, 28)
         zf = 10 ** P.zoom_log10(min(f, stop))
         left = max(0, len(RAMP) - 1 - used) if f < stop else 0
-        d.text((margin + 300, 44), f"ESCAPE TIME PLOT  CHARS LEFT {left:2d}", font=hdr, fill=(70, 70, 70))
-        d.text((margin + 300, 80), f"MAG {zf:9.2E}  MAXIT {int(P._at(P.x_of(min(f, stop)), W)[2]):4d}", font=hdr, fill=(70, 70, 70))
+        d.text((margin + 300, hdr_y + 22), f"ESCAPE TIME PLOT  CHARS LEFT {left:2d}", font=hdr, fill=(70, 70, 70))
+        d.text((margin + 300, hdr_y + 58), f"MAG {zf:9.2E}  MAXIT {int(P._at(P.x_of(min(f, stop)), W)[2]):4d}", font=hdr, fill=(70, 70, 70))
         if f >= stop:
             k = (f - stop) / max(1, nf - stop)
             box = [margin - 6, hh // 2 - 70, W - margin + 6, hh // 2 + 70]

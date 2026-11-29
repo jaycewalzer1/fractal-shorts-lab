@@ -8,17 +8,18 @@
  "audio_s": 9.0,
  "container_s": 9.0,
  "frames": 270,
- "peak_dbfs": -1.95,
+ "peak_dbfs": -3.08,
  "decoded_samples": 432000,
  "dur_s": 9.0,
  "hook_black_frac": 0.0,
  "hold_worst_black_second": 0.059,
  "loop_seam_diff": 0.179,
- "audio_style": "asmr_glass",
+ "audio_style": "asmr_glass_celesta",
+ "audio_seed": 23279,
  "glass_accent": true,
  "cues_mixed": [
   "lowpower"
  ],
- "lufs": -14.1,
- "true_peak_dbtp": -1.9
+ "lufs": -14.0,
+ "true_peak_dbtp": -3.1
 }
