@@ -198,14 +198,14 @@ def limit(x, sr, ceil_db=CEIL_DB, look_ms=6.0):
     return np.clip(x * g, -c, c)
 
 
-def master(x, sr):
+def master(x, sr, target=TARGET_LUFS):
     """Soft EQ (no sub, no harsh top), then -16 LUFS under a -2 dBFS sample ceiling."""
     f = freqs(len(x), sr)
     x = circ_filter(x, band(f, 70, 9000, order=2))
     for _ in range(8):                                    # gain, limit, re-measure (limiting lowers loudness)
-        x = x * 10 ** ((TARGET_LUFS - lufs(x, sr)) / 20)
+        x = x * 10 ** ((target - lufs(x, sr)) / 20)
         x = limit(x, sr)
-        if abs(lufs(x, sr) - TARGET_LUFS) < 0.1:
+        if abs(lufs(x, sr) - target) < 0.1:
             break
     return x
 
@@ -393,7 +393,203 @@ def velvet(n, sr, rate, semis, rng, sp):
     return out + 0.22 * drone / max(np.abs(drone).max(), 1e-12) * 3
 
 
-_FN = {"asmr_sand": sand, "asmr_glass": glass, "asmr_bubbles": bubbles, "asmr_rain": rain, "asmr_velvet": velvet}
+# ---------------------------------------------------------------- the glass family
+# 2026-11-28 night, Jayce on the five candidates: "glass was by far the best one, find more like that and mix it up".
+# Same spirit as asmr_glass: soft, sparse, random-timed tonal taps with long tails, never a beat. Each style below
+# picks a voice (partials, decays, attack), a scale or chord, a register and a way of spacing the notes.
+MODES = {"penta": [0, 2, 4, 7, 9], "penta_minor": [0, 3, 5, 7, 10], "lydian": [0, 2, 4, 6, 7, 9, 11],
+         "dorian": [0, 2, 3, 5, 7, 9, 10], "maj9": [0, 4, 7, 11, 14], "add9": [0, 2, 4, 7]}
+
+
+def notes(root, mode, octaves):
+    """Frequencies of a mode (or chord) from root upward over `octaves`."""
+    out = [root * 2 ** ((12 * o + s) / 12) for o in range(octaves) for s in MODES[mode]]
+    return sorted(set(round(f, 4) for f in out if f < root * 2 ** octaves))
+
+
+def walk(rng, deg, n_notes, steps=(-2, -1, -1, 0, 1, 1, 2)):
+    return int(np.clip(deg + rng.choice(steps), 0, n_notes - 1))
+
+
+def modal(sr, rng, f0, vel, ratios, gains, taus, attack_ms, beat=(0.6, 2.5), doublet=0.8, max_s=9.0, vel_bright=0.5):
+    """One struck note: each partial is a slowly beating doublet with its own exponential decay; harder notes are
+    a little brighter. Soft raised-cosine attack (the mallet)."""
+    m = int(min(4 * max(taus), max_s) * sr)
+    x = np.arange(m) / sr
+    w = np.zeros(m)
+    for i, (r, g, tau) in enumerate(zip(ratios, gains, taus)):
+        fp = f0 * r
+        if fp > 8500:
+            continue
+        b = rng.uniform(*beat)
+        w += g * vel ** (1 + vel_bright * (i > 0)) * np.exp(-x / tau) * (
+            np.sin(2 * np.pi * (fp - b / 2) * x) + doublet * np.sin(2 * np.pi * (fp + b / 2) * x + rng.random() * 6))
+    return w * soft_attack(m, sr, attack_ms)
+
+
+def render_events(n, sr, events, voice):
+    """events: (time s, f0, velocity). Tails wrap around the loop."""
+    sig = np.zeros(n)
+    for t0, f0, v in events:
+        place(sig, t0 * sr, voice(f0, v))
+    return sig / max(np.abs(sig).max(), 1e-12)
+
+
+def melody(dur, rng, sp, scale, mean_gap, shape=2.2, min_gap=0.3, k=1.0, thin_floor=0.35, double=0.12,
+           chord=0.0, start=None):
+    """Random-walk melody on `scale` with gamma gaps; sometimes a quiet second note just after (double) or a
+    note a step or two above sounded together (chord). Returns events (t, f0, vel)."""
+    times = gaps(dur, mean_gap / k ** 0.4, rng, shape=shape, min_gap=min_gap)
+    if len(times) > 2:
+        times = thin(times, thin_floor + (1 - thin_floor) * sp, dur, rng)
+    deg = rng.integers(len(scale) // 3, 2 * len(scale) // 3 + 1) if start is None else start
+    n = len(sp)
+    ev = []
+    for t0 in times:
+        deg = walk(rng, deg, len(scale))
+        v = rng.lognormal(0, 0.25) * (0.7 + 0.3 * sp[int(t0 / dur * n) % n])
+        ev.append((t0, scale[deg], v))
+        if rng.random() < double:
+            ev.append((t0 + rng.uniform(0.08, 0.16), scale[walk(rng, deg, len(scale), (-1, 1))], 0.45 * v))
+        if rng.random() < chord:
+            ev.append((t0 + rng.uniform(0.0, 0.03), scale[min(len(scale) - 1, deg + rng.choice([2, 3]))], 0.6 * v))
+    return ev
+
+
+def air(n, rng, f, level=0.012):
+    return noise(n, rng, f, tilt=1, lo=300, hi=5000) * level
+
+
+def glass_bowl(n, sr, rate, semis, rng, sp):
+    """Singing bowl: low struck bowl, strongly beating partials (the slow wah-wah), very long tails, very sparse.
+    Minor pentatonic, 196-520 Hz."""
+    dur, f = n / sr, freqs(n, sr)
+    k = float(np.clip(rate, 0.4, 2.5))
+    sc = notes(220.0 * 2 ** (((semis + 6) % 12 - 6) / 12), "penta_minor", 2)[:8]
+    ev = melody(dur, rng, sp, sc, 2.0, shape=3.0, min_gap=0.9, k=k, double=0.0)
+    voice = lambda f0, v: modal(sr, rng, f0, v, [1.0, 2.71, 5.02, 7.88], [1.0, 0.45, 0.16, 0.05], [5.0, 3.0, 1.4, 0.7],
+                                rng.uniform(10, 16), beat=(0.5, 2.0), doublet=1.0, max_s=14.0)
+    return render_events(n, sr, ev, voice) + air(n, rng, f, 0.008)
+
+
+def glass_chimes(n, sr, rate, semis, rng, sp):
+    """Wind chimes in a soft breeze: gusts at irregular times, each a loose cluster of 2-6 tube strikes at random
+    moments; tubes ring with free-bar partials. Lydian, 660-2000 Hz."""
+    dur, f = n / sr, freqs(n, sr)
+    k = float(np.clip(rate, 0.4, 2.5))
+    sc = notes(659.3 * 2 ** ((semis % 12) / 12 - (1 if semis % 12 > 5 else 0)), "lydian", 2)[:10]
+    ev = []
+    for g0 in gaps(dur, 2.4 / k ** 0.3, rng, shape=2.0, min_gap=1.0):
+        if rng.random() > 0.4 + 0.6 * sp[int(g0 / dur * n) % n]:
+            continue
+        L = rng.uniform(0.6, 1.6)
+        for t0 in np.sort(rng.uniform(0, L, rng.integers(2, 7))):
+            ev.append((g0 + t0, sc[rng.integers(len(sc))], rng.lognormal(-0.2, 0.35) * np.sin(np.pi * (t0 / L * 0.8 + 0.1))))
+    voice = lambda f0, v: modal(sr, rng, f0, v, [1.0, 2.756, 5.404], [1.0, 0.3, 0.09], [2.4, 1.0, 0.4],
+                                rng.uniform(2, 4), beat=(0.3, 1.2), doublet=0.6)
+    return render_events(n, sr, ev, voice) + air(n, rng, f, 0.010)
+
+
+def glass_kalimba(n, sr, rate, semis, rng, sp):
+    """Kalimba / music-box plucks: a soft pluck (tiny filtered-noise breath) then a warm fundamental with the
+    tine's high bending mode fading fast. Dorian, 220-1660 Hz, now and then a short loose run of 2-3 notes."""
+    dur, f = n / sr, freqs(n, sr)
+    k = float(np.clip(rate, 0.4, 2.5))
+    sc = notes(293.7 * 2 ** (((semis + 6) % 12 - 6) / 12), "dorian", 2)
+    ev = melody(dur, rng, sp, sc, 0.75, shape=2.0, min_gap=0.18, k=k, double=0.25)   # double: a loose 2-note run
+
+    def voice(f0, v):
+        w = modal(sr, rng, f0, v, [1.0, 6.1], [1.0, 0.22], [1.1, 0.12], 2.5, beat=(0.2, 0.8), doublet=0.3, max_s=6.0)
+        m = int(0.006 * sr)
+        p = rng.standard_normal(m) * np.exp(-np.arange(m) / (0.0015 * sr))
+        p = np.convolve(p, np.ones(6) / 6, "same") * 0.08 * v       # a very soft thumb, low-passed
+        w[:m] += p
+        return w
+    return render_events(n, sr, ev, voice) + air(n, rng, f, 0.008)
+
+
+def glass_harmonica(n, sr, rate, semis, rng, sp):
+    """Wet-finger glass harmonica: no strike, each note swells in over 0.3-0.8 s, holds a breath and fades, with a
+    faint slow vibrato; two notes often overlap into a soft chord. Lydian, 520-1050 Hz, very sparse."""
+    dur, f = n / sr, freqs(n, sr)
+    k = float(np.clip(rate, 0.4, 2.5))
+    sc = notes(523.3 * 2 ** ((semis % 12) / 12 - (1 if semis % 12 > 6 else 0)), "lydian", 1) + \
+        notes(1046.5 * 2 ** ((semis % 12) / 12 - (1 if semis % 12 > 6 else 0)), "lydian", 1)[:3]
+    ev = melody(dur, rng, sp, sc, 1.6, shape=2.5, min_gap=0.6, k=k, double=0.0, chord=0.35)
+
+    def voice(f0, v):
+        a, tau = rng.uniform(0.3, 0.8), rng.uniform(1.4, 2.2)
+        m = int((a + 5 * tau) * sr)
+        x = np.arange(m) / sr
+        env = np.where(x < a, 0.5 * (1 - np.cos(np.pi * x / a)), np.exp(-(x - a) / tau))
+        fr = f0 * (1 + 0.0012 * np.sin(2 * np.pi * rng.uniform(3.5, 5.0) * x) * np.clip(x / a, 0, 1))
+        ph = 2 * np.pi * np.cumsum(fr) / sr
+        return v * env * (np.sin(ph) + 0.1 * np.sin(2 * ph) + 0.03 * np.sin(3 * ph))
+    return render_events(n, sr, ev, voice) + air(n, rng, f, 0.010)
+
+
+def glass_celesta(n, sr, rate, semis, rng, sp):
+    """Celesta: small felt hammer on metal bars over resonators, so almost a pure tone with a soft octave, a quick
+    bright start and a medium tail. High (1050-2100 Hz), major pentatonic, sparse, sometimes two notes together."""
+    dur, f = n / sr, freqs(n, sr)
+    k = float(np.clip(rate, 0.4, 2.5))
+    sc = notes(1046.5 * 2 ** ((semis % 12) / 12 - (1 if semis % 12 > 6 else 0)), "penta", 1) + \
+        notes(2093.0 * 2 ** ((semis % 12) / 12 - (1 if semis % 12 > 6 else 0)), "penta", 1)[:2]
+    ev = melody(dur, rng, sp, sc, 1.0, shape=2.2, min_gap=0.25, k=k, double=0.1, chord=0.2)
+    voice = lambda f0, v: modal(sr, rng, f0, v, [1.0, 2.0, 3.98], [1.0, 0.1, 0.03], [1.5, 0.45, 0.15],
+                                rng.uniform(3, 4), beat=(0.1, 0.5), doublet=0.25, max_s=7.0)
+    return render_events(n, sr, ev, voice) + air(n, rng, f, 0.008)
+
+
+def glass_tuned(n, sr, rate, semis, rng, sp):
+    """Water glasses tuned to one chord (major 9th): rubbed-glass partials, struck softly with a fingertip, the
+    notes drifting up and down the chord at random. 330-1320 Hz."""
+    dur, f = n / sr, freqs(n, sr)
+    k = float(np.clip(rate, 0.4, 2.5))
+    sc = notes(329.6 * 2 ** ((semis % 12) / 12 - (1 if semis % 12 > 6 else 0)), "maj9", 2)[:9]
+    ev = melody(dur, rng, sp, sc, 0.9, shape=2.4, min_gap=0.25, k=k, double=0.15)
+    voice = lambda f0, v: modal(sr, rng, f0, v, [1.0, 2.32, 4.25, 6.63], [1.0, 0.18, 0.06, 0.02], [2.6, 1.0, 0.4, 0.2],
+                                rng.uniform(3, 5), beat=(0.4, 1.5), doublet=0.7)
+    return render_events(n, sr, ev, voice) + air(n, rng, f, 0.010)
+
+
+GLASS_FAMILY = ("asmr_glass", "asmr_glass_bowl", "asmr_glass_chimes", "asmr_glass_kalimba", "asmr_glass_harmonica",
+                "asmr_glass_celesta", "asmr_glass_tuned")
+_ALL = STYLES + GLASS_FAMILY[1:]          # rng stream ids: the first five keep their old index (same sound per seed)
+_FN = {"asmr_sand": sand, "asmr_glass": glass, "asmr_bubbles": bubbles, "asmr_rain": rain, "asmr_velvet": velvet,
+       "asmr_glass_bowl": glass_bowl, "asmr_glass_chimes": glass_chimes, "asmr_glass_kalimba": glass_kalimba,
+       "asmr_glass_harmonica": glass_harmonica, "asmr_glass_celesta": glass_celesta, "asmr_glass_tuned": glass_tuned}
+
+
+def day_slots(day, csv_path=None):
+    """The day's post slots, read (never written) from data/videos.csv: {id: slot index}, where slots are the
+    distinct publish times that day in order. Every row counts (replaced or private copies too), so an id and
+    its re-upload copy (y305 / y305c) share the slot they post in."""
+    import csv, os
+    p = csv_path or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "videos.csv")
+    if not os.path.exists(p):
+        return {}
+    rows = [r for r in csv.DictReader(open(p)) if (r.get("publish_pt") or "").startswith(day)]
+    times = sorted(set(r["publish_pt"] for r in rows))
+    return {r["id"]: times.index(r["publish_pt"]) for r in rows}
+
+
+def glass_variant(video_id, day, ids=None):
+    """Glass-family style and seed for one post on `day` (YYYY-MM-DD).
+    The day's posts are dealt the seven variants in a day-shuffled order, so no two posts on one day share a
+    variant (up to seven posts a day). Post order: `ids` if given (a list in posting order), else the video's
+    publish slot that day from data/videos.csv; a video not found there takes the next free slot. The seed is
+    fixed per (video, day), so a re-run gives the same sound."""
+    import zlib
+    if ids is not None:
+        ids = list(ids)
+        slot = ids.index(video_id) if video_id in ids else len(ids)
+    else:
+        slots = day_slots(day)
+        slot = slots[video_id] if video_id in slots else len(set(slots.values()))
+    order = list(GLASS_FAMILY)
+    np.random.default_rng(zlib.crc32(f"glass-day-{day}".encode())).shuffle(order)
+    return {"style": order[slot % len(order)], "slot": slot, "seed": zlib.crc32(f"{video_id}|{day}".encode()) % 100000}
 
 
 def synth(style, n, sr=48000, rate=1.0, semitones=0.0, spec=None, seed=None):
@@ -402,10 +598,10 @@ def synth(style, n, sr=48000, rate=1.0, semitones=0.0, spec=None, seed=None):
     if style not in _FN:
         raise ValueError(f"unknown asmr style {style}")
     seed = (spec or {}).get("audio_seed", seed if seed is not None else 7)
-    rng = np.random.default_rng([seed, STYLES.index(style)])
+    rng = np.random.default_rng([seed, _ALL.index(style)])
     sp = speed_curve(n, sr, spec)
     x = _FN[style](int(n), sr, rate, semitones, rng, sp)
-    return master(x, sr)
+    return master(x, sr, (spec or {}).get("audio_lufs", TARGET_LUFS))   # spec audio_lufs: -14 for Shorts posts
 
 
 def report(x, sr=48000):
