@@ -14,6 +14,10 @@
  "payoff": "red X lands on the fake (bottom, z^3.03 + c) at 7.8 s",
  "overlays": [
   {
+   "mode": "audio",
+   "style": "riser"
+  },
+  {
    "mode": "split",
    "b": "n501f",
    "layout": "stack",
@@ -25,5 +29,6 @@
    "text": "one of these is fake"
   }
  ],
- "note": "built by render/post.py build specs/sp06.json on the raw zoom of its twin; cue sounds not mixed (see out/hq/sp06.cues.json)"
+ "note": "built by render/post.py build specs/sp06.json on the raw zoom of its twin; cue sounds not mixed (see out/hq/sp06.cues.json); music bed is riser (arp banned 2026-11-28); twin is the riser re-render of n501",
+ "audio_style": "riser"
 }

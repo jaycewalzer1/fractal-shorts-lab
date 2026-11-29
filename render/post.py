@@ -49,6 +49,14 @@ New modes, CLI: python3 render/post.py <mode> <id> <raw> key=value ...
   repeat     count=2                                                 play the clip N times (exact loops)
   retime     to=s                                                    resample to an exact length (logs the speed change)
 Finished videos: python3 render/post.py build specs/<id>.json   (spec holds "raw" and an "overlays" list)
+Mode demo via the CLI writes its preview to rendered/previews/overlay/<mode>.jpg; build writes <id>.jpg.
+
+Raw helpers:
+  python3 render/post.py twin_raw specs/z102.json rendered/z102.json
+      re-render a twin's raw on its logged target. Boundary search is chaotic across machines, so a plain
+      re-render can land on a different mini-set (z102 and n507 did on this Mac); this pins the logged one.
+  python3 render/post.py fake_twin specs/n501.json 3.03 n501f
+      the same zoom settings with z^3.03 + c (the Misiurewicz point is followed to the new set), for sp06.
 
 Cues: modes that would carry a sound (ding, alarm, shutter...) do not mix audio. They log
 {"t": seconds, "cue": name} into out/hq/<id>.cues.json so the cue sounds can be mixed in later.
@@ -156,6 +164,7 @@ class Clip:
         self.raw_ids = list(raw_ids or [])
         self.cues, self.boxes, self.log = [], [], []
         self.n_raw = n              # frames that are the raw zoom itself (before any added tail)
+        self.preview_mid = None     # a mode can point the preview's middle frame at its payoff
 
     @classmethod
     def open(cls, raw):
@@ -213,7 +222,8 @@ class Clip:
                "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-maxrate", "12M", "-bufsize", "24M", "-pix_fmt", "yuv420p",
                "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", f"{OUT}/hq/{vid}.mp4"]
         ff = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-        keep, k = {0: None, self.n // 2: None, self.n - 1: None}, 0
+        mid = self.preview_mid if self.preview_mid is not None else self.n // 2
+        keep, k = {0: None, mid: None, self.n - 1: None}, 0
         for k, fr in enumerate(self.iter()):
             fr = fr.convert("RGB")
             if fr.size != (W, H):
@@ -355,9 +365,9 @@ def _hud_origin(pos, slot, w, h):
     elif pos == "br":
         x, y = x1 - 22 - w, y1 - 22 - h - slot * (h + gap)
     elif pos == "tl":
-        x, y = x0 + 22, int(H * 0.19) + slot * (h + gap)
+        x, y = x0 + 22, int(H * 0.235) + slot * (h + gap)
     elif pos == "tc":
-        x, y = (x0 + x1) / 2 - w / 2, int(H * 0.19) + slot * (h + gap)
+        x, y = (x0 + x1) / 2 - w / 2, int(H * 0.235) + slot * (h + gap)
     elif pos == "bc":
         x, y = (x0 + x1) / 2 - w / 2, y1 - 22 - h - slot * (h + gap)
     elif pos == "c":
@@ -861,6 +871,7 @@ def m_doors(c, hold=2.0):
     kc, ks = 10, 7
     c.extend(k)
     c.cue("ding", (n0 + kc) / FPS, "doors shut, then open on the mini set")
+    c.preview_mid = n0 + kc + ks + 8          # doors half open
     c.log.append(dict(mode="doors", hold=hold, at_s=round(n0 / FPS, 2)))
 
     def g(src):
@@ -980,7 +991,24 @@ def m_retime(c, to=15.0):
     return c
 
 
-MODES = dict(caption=m_caption, clock=m_clock, bar=m_bar, floor=m_floor, battery=m_battery, stopwatch=m_stopwatch,
+def m_audio(c, style="riser"):
+    """Replace the music bed with the renderer's own synth in `style`, made exactly as render/zoom.py makes it for
+    the raw (same duration, pitch and rate), so the spin matches a twin re-rendered with that audio_style.
+    Apply before repeat / retime. (arp is banned as of 2026-11-28: use riser.)"""
+    m = c.meta
+    dur = float(m.get("duration_s") or c.n / FPS)
+    D = float(m.get("depth_doublings_actual") or 0) or 1.0
+    tmp = f"{OUT}/_audio_{os.getpid()}.wav"
+    zoom.make_audio(tmp, dur, float(m.get("pitch_semitones", 0.0)), D / dur / 3.5, style, m.get("bpm", 120))
+    with wave.open(tmp) as w:
+        c.audio = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32767
+    os.replace(tmp, f"{OUT}/_audio_last.wav")                     # overwritten each time, gitignored
+    c.meta["audio_style"] = style
+    c.log.append(dict(mode="audio", style=style, change=f"music bed is zoom.make_audio style {style} (twin re-rendered with the same)"))
+    return c
+
+
+MODES = dict(audio=m_audio, caption=m_caption, clock=m_clock, bar=m_bar, floor=m_floor, battery=m_battery, stopwatch=m_stopwatch,
              hud=m_hud, split=m_split, freeze_tag=m_freeze_tag, end_card=m_end_card, tail=m_tail, doors=m_doors,
              lowpower=m_lowpower, lift=m_lift, warm=m_warm, repeat=m_repeat, retime=m_retime)
 

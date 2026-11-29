@@ -14,6 +14,10 @@
  "payoff": "low power mode toast, frame dims, loops back to 100%",
  "overlays": [
   {
+   "mode": "audio",
+   "style": "riser"
+  },
+  {
    "mode": "lift",
    "seconds": 1.0,
    "fade": 0.6,
@@ -36,5 +40,6 @@
    "text": "zooming in drains your battery"
   }
  ],
- "note": "built by render/post.py build specs/sp04.json on the raw zoom of its twin; cue sounds not mixed (see out/hq/sp04.cues.json)"
+ "note": "built by render/post.py build specs/sp04.json on the raw zoom of its twin; cue sounds not mixed (see out/hq/sp04.cues.json); music bed is riser (arp banned 2026-11-28); twin is the riser re-render of n507",
+ "audio_style": "riser"
 }

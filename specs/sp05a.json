@@ -14,6 +14,10 @@
  "payoff": "none, exact loop",
  "overlays": [
   {
+   "mode": "audio",
+   "style": "riser"
+  },
+  {
    "mode": "repeat",
    "count": 2
   },
@@ -26,5 +30,6 @@
    "text": "my brain at 3am before the final"
   }
  ],
- "note": "built by render/post.py build specs/sp05a.json on the raw zoom of its twin; cue sounds not mixed (see out/hq/sp05a.cues.json)"
+ "note": "built by render/post.py build specs/sp05a.json on the raw zoom of its twin; cue sounds not mixed (see out/hq/sp05a.cues.json); music bed is riser (arp banned 2026-11-28); twin is the riser re-render of s403",
+ "audio_style": "riser"
 }
