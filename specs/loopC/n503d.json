@@ -1,0 +1,21 @@
+{
+ "saturation": 1.0,
+ "hue_shift": 0.0,
+ "pitch_semitones": 0,
+ "spin_turns": 0,
+ "duration_s": 9.0,
+ "id": "n503d",
+ "set": "newton",
+ "region": "newton_origin",
+ "loop": "exact",
+ "depth_doublings": 18,
+ "start_width": 0.002,
+ "palette": "rainbow",
+ "audio_style": "riser",
+ "bpm": 120,
+ "audio_style_was": "pulse",
+ "loop_hygiene": true,
+ "out_dir": "out/loopC",
+ "loopC_source": "specs/n503.json",
+ "loop_variant": "N"
+}

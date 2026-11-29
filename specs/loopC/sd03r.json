@@ -1,0 +1,24 @@
+{
+ "saturation": 1.0,
+ "hue_shift": 0.0,
+ "pitch_semitones": 0,
+ "spin_turns": 0,
+ "id": "sd03r",
+ "set": "newton",
+ "region": "newton_origin",
+ "loop": "exact",
+ "depth_doublings": 18,
+ "start_width": 0.002,
+ "palette": "ember",
+ "duration_s": 9.0,
+ "audio_style": "riser",
+ "audio_style_was": "pad",
+ "loop_hygiene": true,
+ "out_dir": "out/loopC",
+ "loopC_source": "specs/v/sd03.json",
+ "seam_ease": {
+  "half_s": 0.5,
+  "floor": 0.15
+ },
+ "loop_variant": "C"
+}

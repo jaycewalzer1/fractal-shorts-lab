@@ -22,6 +22,17 @@ from PIL import Image, ImageDraw, ImageFont
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import zoom
+import loop as seamloop
+
+# Loop hooks (render/loop.py). LOOP_SPEC = {"seam_ease": {...}, "audio_style": ...} turns on the seam ease for the
+# morph loops (phase k/N goes through seamloop.warp_phase) and loop-hygiene audio in encode(). None = unchanged.
+LOOP_SPEC = None
+
+
+def phase(k, N):
+    if LOOP_SPEC and LOOP_SPEC.get("seam_ease"):
+        return seamloop.warp_phase(k / N, dict(LOOP_SPEC, duration_s=N / FPS), N)
+    return k / N
 
 W, H, FPS = 1080, 1920, 30
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
@@ -81,12 +92,19 @@ def text(img, s, y, size=64, font=BOLD, fill=(255, 255, 255)):
 def encode(vid, frames, dur, audio_style, bpm, meta):
     out = os.path.join(ROOT, "out", "hq")
     os.makedirs(out, exist_ok=True)
-    wav = f"/tmp/{vid}.wav"
-    used = zoom.make_audio(wav, dur, 0.0, 1.0, audio_style, bpm)
+    wav = f"/tmp/{os.path.basename(vid)}.wav"
+    if LOOP_SPEC:
+        audio_style = LOOP_SPEC.get("audio_style", audio_style)     # riser-only roll-out overrides the format's style
+        nfr = int(round(dur * FPS))
+        used, _, _ = seamloop.make_loop_audio(wav, dict(LOOP_SPEC, audio_style=audio_style, bpm=bpm, loop="exact"), nfr, 1.0)
+        aargs = ["-c:a", "aac", "-b:a", "128k", "-ar", str(seamloop.SR)]
+    else:
+        used = zoom.make_audio(wav, dur, 0.0, 1.0, audio_style, bpm)
+        aargs = ["-c:a", "aac", "-b:a", "128k", "-shortest"]
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
                            "-r", str(FPS), "-i", "-", "-i", wav, "-c:v", "libx264", "-preset", "slow", "-crf", "17",
-                           "-maxrate", "16M", "-bufsize", "32M", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k",
-                           "-shortest", "-movflags", "+faststart", f"{out}/{vid}.mp4"], stdin=subprocess.PIPE)
+                           "-maxrate", "16M", "-bufsize", "32M", "-pix_fmt", "yuv420p", *aargs,
+                           "-movflags", "+faststart", f"{out}/{vid}.mp4"], stdin=subprocess.PIPE)
     n = 0
     for fr in frames:
         ff.stdin.write(np.asarray(fr.convert("RGB"), np.uint8).tobytes())
@@ -105,7 +123,7 @@ def julia_morph(vid):
 
     def frames():
         for k in range(N):
-            c = 0.7885 * cmath.exp(2j * math.pi * k / N)
+            c = 0.7885 * cmath.exp(2j * math.pi * phase(k, N))
             nu = field(0.0, 0.0, 0.0, s, W, H, 300, True, c.real, c.imag, 2.0)   # turned 90 degrees to fill 9:16
             im = Image.fromarray(zoom.colorize(nu, lut, 0.11, 0.0))
             text(im, "one number changes", 150, 76)
@@ -188,7 +206,7 @@ def mandel_julia_map(vid):
 
     def frames():
         for k in range(N):
-            th = 2 * math.pi * k / N
+            th = 2 * math.pi * phase(k, N)
             c = 1.04 * (cmath.exp(1j * th) / 2 - cmath.exp(2j * th) / 4)       # just outside the main heart shape
             im = Image.new("RGB", (W, H), (0, 0, 0))
             im.paste(top, (0, 60))
@@ -212,7 +230,7 @@ def multibrot_morph(vid):
 
     def frames():
         for k in range(N):
-            d = 4.0 - 2.0 * math.cos(2 * math.pi * k / N)                       # 2 -> 6 -> 2
+            d = 4.0 - 2.0 * math.cos(2 * math.pi * phase(k, N))                       # 2 -> 6 -> 2
             nu = field(-0.15, 0.0, s, 0.0, W, H, 60, False, 0.0, 0.0, d)
             im = Image.fromarray(zoom.colorize(nu, lut, 0.2, 0.3))
             text(im, "what if the 2 isn't a 2?", 170, 72)

@@ -1,0 +1,28 @@
+{
+ "saturation": 1.0,
+ "hue_shift": 0.0,
+ "pitch_semitones": 0,
+ "spin_turns": 0,
+ "id": "cr01b",
+ "set": "mandelbrot",
+ "region": "seahorse_spiral_center",
+ "seed": [
+  -0.7453,
+  0.1127
+ ],
+ "loop": "exact",
+ "depth_doublings": 20,
+ "start_width": 3e-05,
+ "palette": "mono",
+ "duration_s": 8.0,
+ "audio_style": "riser",
+ "audio_style_was": "pulse",
+ "loop_hygiene": true,
+ "out_dir": "out/loopC",
+ "loopC_source": "specs/v/cr01b.json",
+ "seam_ease": {
+  "half_s": 0.5,
+  "floor": 0.15
+ },
+ "loop_variant": "C"
+}
