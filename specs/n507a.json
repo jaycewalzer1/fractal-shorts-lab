@@ -16,5 +16,11 @@
  "audio_style": "riser",
  "bpm": 150,
  "replaces": "n507",
- "audio_note": "arp banned 2026-11-28 (Jayce: sound sucks); same picture as n507, riser audio via render/swap_audio.py"
+ "audio_note": "arp banned 2026-11-28 (Jayce: sound sucks); same picture as n507, riser audio via render/swap_audio.py",
+ "pin_target": [
+  -0.129106861405357,
+  0.8383868623750774,
+  591
+ ],
+ "pin_note": "find_target now picks a different mini-set from this seed (period 2064, 1.14e7) than the one n507 was rendered on; pinned to n507's logged target so the picture matches"
 }

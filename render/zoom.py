@@ -468,8 +468,14 @@ def geometry(spec):
         period = 1
     else:
         jc = 0j
-        nuc, s, period = find_target(kind, complex(*spec["seed"]), spec["depth_doublings"],
-                                     tuple(spec.get("valley", (-0.7453, 0.1127))))
+        if spec.get("pin_target") and kind == "mandelbrot":
+            # reproduce an earlier render exactly: pin the mini-set it ended on ([re, im, period] from its meta)
+            re_, im_, period = spec["pin_target"]
+            nuc = nucleus(complex(re_, im_), int(period), kind)
+            s, period = mandel_size(nuc, int(period)), int(period)
+        else:
+            nuc, s, period = find_target(kind, complex(*spec["seed"]), spec["depth_doublings"],
+                                         tuple(spec.get("valley", (-0.7453, 0.1127))))
         s *= spec.get("end_frame_scale", 1.5 if kind == "mandelbrot" else 1.0)  # size estimate runs small
         # the end frame is the opening frame mapped onto the mini (c -> nuc + s*c),
         # so the whole video is one log-spiral zoom around the fixed point P and it loops
