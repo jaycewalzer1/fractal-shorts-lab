@@ -168,3 +168,11 @@ Jayce on r3_01-03 (first-person arena in a voxel meadow around a gold Menger spo
 ## 2026-11-29 Studio cleanup: 157 private Shorts deleted forever
 
 At Jayce's request ("delete those 150 and those 7") every unscheduled Private Short was deleted forever: 150 fractal copies (replaced by 1080p/glass versions, pulled, cut, loop tests) and 7 non-fractal private uploads. Rows kept in data/videos.csv with status deleted; ids in plan/studio_deleted_2026-11-29.txt. Studio after: 79 Shorts, 22 public, 57 scheduled, 0 unscheduled private. Hard rule 2 now reads "never delete without Jayce asking".
+
+## 2026-11-29 audio reversal: riser 60%, glass max 3, songs; 3D spread; replan
+
+Jayce: "basically every video on the page now has the glass sound effect, that one should only be on like 3 videos max, we should have 60% be the rising sound that we know performs well, then the rest can be a mix of glass/sounds from other similar fractal videos that we know do well with the algorithm ... also mix in the 3d videos throughout dont have them concentrated at the end." Asked how to fill the non-riser share: trending songs added by Jayce in the phone app. Asked about the schedule: rebuild it.
+
+Plan (tools/replan.py, plan/replan.csv), 63 posts Nov 29 - Dec 11: riser 38, phone songs 17, concept sounds 5 (sp09a/b orbit, fp01-03 ambience), glass 3 (y305g already public, sp03 tonight, r3z_01). Songs only on videos that are no spin's twin, so twin pairs share a sound. 3D on Nov 30, Dec 2, 4, 6, 8. sp14a-d Dec 2-5 9 PM.
+
+Done today: riser re-uploads for 12:30/15:30/18:30 (old glass copies private); 8 kept uploads re-dated; the 48 other glass copies set Private; 53 riser files rendered (tools/riser_swap.py; riser left at its natural level, about -9 LUFS, YouTube normalises playback). Blocked: Studio "Daily upload limit reached" after ~27 uploads today, so sp03 stays glass tonight and the 33 riser re-uploads (plan/upload_queue.csv, earliest Dec 1 12:30) wait for the limit to reset. Nov 30 runs 4 posts. Song files and list: out/phone_songs/ and plan/phone_songs.md. A non-fractal-lab video "what's inside the last pixel?" (Zq2zMOKVfqA) is scheduled Dec 3 9 PM, same slot as sp14b; left alone.
