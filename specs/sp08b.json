@@ -1,0 +1,37 @@
+{
+ "id": "sp08b",
+ "look": "flag",
+ "twin": "s402",
+ "params": {
+  "country": "indonesia",
+  "duration_s": 9,
+  "cap": "which country is next?"
+ },
+ "spin": "flags",
+ "caption": "which country is next?",
+ "renderer": "render/looks.py",
+ "note": "caption drawn with render/post.py caption mode (finish worker); built exactly as sp08a, twin s402, target pinned from rendered/s402.json, loop variant C; audio swapped to the glass family with tools/glass_swap.py",
+ "title": "indonesia as a mandelbrot zoom. which country next?",
+ "caption_kind": "question",
+ "description": "comment your country and it might be next.",
+ "hashtags": "#mandelbrot #fractal #shorts",
+ "ask_location": "title",
+ "loop_variant": "C",
+ "caption_renderer": "render/post.py draw_caption (vendored Inter), was the looks.caption stand-in",
+ "twin_overrides": {
+  "pin_target": [
+   -0.129106861405357,
+   0.8383868623750774,
+   591
+  ],
+  "loop_hygiene": true,
+  "seam_ease": {
+   "half_s": 0.5,
+   "floor": 0.15
+  }
+ },
+ "loop_hygiene": true,
+ "twin_of": "s402",
+ "twin_kind": "flags",
+ "audio_style": "riser"
+}

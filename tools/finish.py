@@ -41,6 +41,7 @@ RAWS = {
     "sp05r": dict(src="s403a", ease="B", duration_s=7.5),
     "sp06r": dict(src="n501a", ease="C"),
     "sp13r": dict(src="h04r", ease="C"),
+    "sp05br": dict(src="z112", ease=None),          # z112 is not a loop (loops.md 6): no ease, no hygiene, like sp07/sp10
 }
 
 
@@ -50,8 +51,11 @@ def raw_spec(rid):
     s = json.load(open(f"specs/{src}.json"))
     s["audio_style"] = "riser"                     # riser only (2026-11-28: arp, pulse, pad, sfx banned)
     nf = int(round(r["duration_s"] * 30)) if "duration_s" in r else int(s["duration_s"] * 30)
-    s.update(id=rid, loop_hygiene=True, out_dir=FIN, finish_source=f"specs/{src}.json", duration_s=round(nf / 30, 6),
-             loop_variant=r["ease"], **EASES[r["ease"]])
+    if r["ease"] is None:                          # not a loop: the twin's own spec, only id/out_dir/audio change
+        s.update(id=rid, out_dir=FIN, finish_source=f"specs/{src}.json", duration_s=round(nf / 30, 6))
+    else:
+        s.update(id=rid, loop_hygiene=True, out_dir=FIN, finish_source=f"specs/{src}.json", duration_s=round(nf / 30, 6),
+                 loop_variant=r["ease"], **EASES[r["ease"]])
     m = f"rendered/{src}.json"
     if s.get("set") == "mandelbrot" and s.get("loop") != "exact" and os.path.exists(m) and not s.get("pin_target"):
         mm = json.load(open(m))

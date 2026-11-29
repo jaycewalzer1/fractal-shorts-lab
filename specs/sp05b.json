@@ -1,0 +1,31 @@
+{
+ "id": "sp05b",
+ "twin_of": "z112",
+ "twin_kind": "finals",
+ "ask_location": "title",
+ "raw": "out/finish/sp05br.mp4",
+ "spin": "finals",
+ "title": "technically this is math homework, right?",
+ "caption": "me explaining why this counts as studying",
+ "caption_kind": "relatable",
+ "hud": "none",
+ "payoff_end": "no",
+ "view_mode": "zoom_2d",
+ "payoff": "none",
+ "overlays": [
+  {
+   "mode": "caption",
+   "text": "me explaining why this counts as studying"
+  }
+ ],
+ "note": "finish worker (followups): raw rendered by tools/finish.py raw sp05br (z112's own spec; z112 is not a loop, so no seam ease and no hygiene, as sp07/sp10), caption by render/post.py, audio swapped to the glass family with tools/glass_swap.py; final file rendered/final/sp05b.mp4",
+ "audio_style": "asmr_glass_chimes",
+ "description": "it's a julia set. that's basically a textbook.",
+ "hashtags": "#juliaset #fractal #shorts",
+ "set": "julia",
+ "finish": {
+  "hygiene": false,
+  "mix_cues": true
+ },
+ "raw_spec": "specs/finish/sp05br.json"
+}
