@@ -7,7 +7,7 @@ Status is blank when the video is scheduled in Studio. A blank youtube id on a s
 | when | slot | id | status | title | format | fractal | spin | loop | sound | length | res | youtube | twin |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 2026-11-29 09:30 | Z1 | y305c |  | The whole Mandelbrot set in 4 seconds | zoom | mandelbrot |  | mini_match | riser | 4s | 1080x1920 | D7UXe-7-fyw |  |
-| 2026-11-29 12:30 | X | jm01 |  | Every frame is a different Julia set | julia_morph | julia |  | exact | pad | 10.0s | 1080x1920 | o52KWq1e_oE |  |
+| 2026-11-29 12:30 | X | jm01r |  | Every frame is a different Julia set | julia_morph | julia |  | exact | riser | 10.0s | 1080x1920 | tmSaRUd8HS0 |  |
 | 2026-11-29 15:30 | Z2 | n501c |  | This is the cubic Mandelbrot set | zoom | multibrot3 |  | exact | riser | 9.0s | 1080x1920 | BC2J8tCg-BQ |  |
 | 2026-11-29 18:30 | Z3 | z102c |  | Mandelbrot zoom in 7 seconds | zoom | mandelbrot |  | mini_match | riser | 7s | 1080x1920 | LeCtuPsoHBk |  |
 | 2026-11-30 09:30 | Z1 | y302c |  | Julia set spiral that never ends | zoom | julia |  | exact | pad | 9s | 1080x1920 | s72Y0syN_i4 |  |
@@ -33,10 +33,8 @@ Status is blank when the video is scheduled in Studio. A blank youtube id on a s
 | 2026-12-06 18:30 | Z3 | sc02 |  | From a kilometer to a single cell in 10 seconds | scale_counter |  |  |  |  |  | 1080x1920 | pnISGLVn0L4 |  |
 | 2026-12-07 12:30 | X | bd01 | rendering | Wait for the drop (Mandelbrot zoom) | beat_drop |  |  |  |  |  | 1080x1920 | WkMAkKPD7qk |  |
 | 2026-12-07 15:30 | Z2 | n504r | queued_upload | Newton fractal zoom in 7 seconds | zoom | newton |  | exact | sfx | 7s | 1080x1920 |  |  |
-| 2026-12-07 18:30 | Z3 | bd02 |  | The Mandelbrot set, but with a drop | beat_drop |  |  |  |  |  | 1080x1920 | 6nCj7gqFC50 |  |
 | 2026-12-07 18:30 | Z3 | fv01 |  | Mandelbrot vs Julia set: which one wins? | fractal_versus | mandelbrot+julia |  | exact | pad | 9s | 1080x1920 | 89YMfwbMtiU |  |
 | 2026-12-08 12:30 | X | gw03a |  | A, B or C: where does the Mandelbrot zoom end? | guess_where | mandelbrot |  | none | riser | 11.0s | 1080x1920 | 1Qh3gc-Dcck |  |
-| 2026-12-08 15:30 | Z2 | bd03 |  | Slow build, then it lands | beat_drop |  |  |  |  |  | 1080x1920 | 2qNEdiSKYPo |  |
 | 2026-12-09 12:30 | X | sd02 |  | Something in this loop is wrong. Find it. | spot_difference | multibrot3 |  | exact | pad | 9s | 1080x1920 | GMitTETmcEI |  |
 | 2026-12-09 15:30 | Z2 | tx01 |  | Elephant valley zoom: 20 million x in 6 seconds | zoom | mandelbrot |  | mini_match | pulse | 6.4s | 1080x1920 | ws8h5dg0fMw | s405 |
 | 2026-12-09 18:30 | Z3 | n507a |  | Neon Mandelbrot zoom in 7 seconds | zoom | mandelbrot |  | mini_match | riser | 7.0s | 1080x1920 | --wPfn7K6OU |  |
@@ -49,6 +47,6 @@ Status is blank when the video is scheduled in Studio. A blank youtube id on a s
 | 2026-12-16 12:30 | Z2 | sd03 |  | Find the glitch in this Newton fractal loop | spot_difference | newton |  | exact | pad | 9s | 1080x1920 | DGAoiOO_h8M |  |
 | 2026-12-17 12:30 | Z2 | sc03 | rendering | Zooming from a kilometer down to a cell | scale_counter |  |  |  |  |  | 1080x1920 |  |  |
 
-42 upcoming (39 scheduled, 2 rendering, 1 queued_upload).
-Scheduled per day: 11-29 4, 11-30 4, 12-01 4, 12-02 3, 12-03 4, 12-04 3, 12-05 2, 12-06 1, 12-07 2, 12-08 2, 12-09 3, 12-11 3, 12-13 1, 12-14 2, 12-16 1.
-Not in the table: 40 pulled_private, 31 replaced_private, 15 public, 11 cut.
+40 upcoming (37 scheduled, 2 rendering, 1 queued_upload).
+Scheduled per day: 11-29 4, 11-30 4, 12-01 4, 12-02 3, 12-03 4, 12-04 3, 12-05 2, 12-06 1, 12-07 1, 12-08 1, 12-09 3, 12-11 3, 12-13 1, 12-14 2, 12-16 1.
+Not in the table: 42 pulled_private, 32 replaced_private, 15 public, 11 cut.
