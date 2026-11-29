@@ -142,3 +142,5 @@ n503 went public at 6:30 PM with the `pulse` sound. Jayce: "the current video yo
 
 Later the same night, Jayce: "i really fucking hate the metronome sound effect the pulse audios all suck, the sounds should be 'satisfying' like asmr". So riser is the floor, not the goal. An `asmr` worker is building five original synthesized satisfying styles (sand, glass, bubbles, rain, velvet; no samples, no beat grid) as demos on real videos for Jayce to pick by ear. Loop C renders continue with riser; the chosen sound goes on afterwards as an audio-only swap (picture stream copied).
 Jayce decided: n503 stays public as is; beat_drop (bd02, bd03) pulled, set Private and unscheduled.
+
+Jayce listened to the five ASMR candidates: "glass was by far the best one, find more like that and mix it up". Glass family is the default sound from now (PLAYBOOK rule 9). The asmr worker builds 5-6 glass variants and a per-video pick; tomorrow's four posts get glass swaps tonight. Also found: pipeline riser renders were -8 to -10 LUFS with y305 peaking +0.2 dBFS; the glass swaps normalise to -14 LUFS, -1 dBTP.
