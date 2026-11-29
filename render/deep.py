@@ -325,6 +325,8 @@ class Path:
     steered (see `steer`) so the frame looks away from big black interiors."""
 
     def __init__(self, ps):
+        global W0
+        W0 = ps.get("w0", 3.0)          # opening frame width (wider = smaller set in frame one, less black early)
         self.ps = ps
         self.nuc = mpcx(ps["nucleus"])
         self.p = ps["period"]
@@ -398,7 +400,7 @@ class Path:
 
     def keyframe(self, k, cache=True):
         """(escape counts, distance in keyframe pixels) for keyframe k, cached on disk as one float32 array."""
-        fn = os.path.join(OUTD, "kf", f"{self.ps['id']}_{KW}", f"k{k:04d}.npy")
+        fn = os.path.join(OUTD, "kf", f"{self.ps['id']}_{KW}_w{W0:g}", f"k{k:04d}.npy")
         if cache and os.path.exists(fn):
             a = np.load(fn)
             return a[0], a[1]
@@ -484,7 +486,7 @@ def find(ps_path):
     print("target period", best["period"], "size 1e%.2f" % best["log10_size"], f"{time.time() - t0:.0f}s")
 
 
-def steer(ps_path, dmax=10.0, step=0.25, lam=6.0, mu=0.2, n=60):
+def steer(ps_path, dmax=10.0, step=0.125, lam=2.5, mu=0.1, n=60):
     """Choose the centre offsets o(x) for the shallow part of the path so frames avoid big black interiors.
     At each depth (every `step` decades up to `dmax`), one probe twice the frame size around the target gives
     the black share of every candidate frame position; a shortest-path pass picks the sequence that trades
