@@ -20,3 +20,5 @@ s406a,2026-12-11,rendered/glass/s406ag.mp4,origin/w/loopC rendered/loopC/s406a.m
 s405,2026-12-11,rendered/glass/s405g.mp4,origin/w/loopC rendered/loopC/s405.mp4,asmr_glass_harmonica,40002,C,1.084,-14.0,-2.5,192,307200,True,0.238
 y302dc,2026-12-03,rendered/glass/y302dcg.mp4,byte copy of rendered/glass/y302cg.mp4: y302dc is the exact-duplicate noise-floor twin of y302c (bowl is also its own Dec 3 slot pick),asmr_glass_bowl,90540,C,0.698,-14.1,-2.0,270,432000,True,0.061
 n503d,2026-12-02,rendered/glass/n503dg.mp4,origin/w/loopC rendered/loopC/n503d.mp4 (n503 picture; no ease; compare_picture vs n503 worst gap 0.0001),asmr_glass_chimes,88638,none,0.576,-14.1,-2.0,270,432000,True,0.209
+z112,2026-12-02,rendered/glass/z112g.mp4,"pinned re-render of specs/z112.json (HQ); compare_picture vs z112 worst gap hook_saturation 0.015, look_brightness 0.439 vs 0.432",asmr_glass,13297,none,0.952,-14.1,-2.0,270,432000,True,0.184
+z113,2026-12-03,rendered/glass/z113g.mp4,"pinned re-render of specs/z113.json (HQ); compare_picture vs z113 worst gap 0.001",asmr_glass_kalimba,23752,none,0.889,-14.0,-2.0,270,432000,True,0.255
