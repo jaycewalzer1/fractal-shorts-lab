@@ -683,7 +683,7 @@ def darken_render(vid, spec, duration_s=None, preview=False, cap=None, cap2="it 
 
 
 # ---------------------------------------------------------------- output
-BANNED_AUDIO = {"arp"}          # Jayce, 2026-11-28: the arp bed is out; riser replaces it
+BANNED_AUDIO = set(zoom.BANNED_STYLES)   # Jayce, 2026-11-28: arp, then pulse, pad and sfx are out; riser replaces them
 
 
 def audio_for(vid, spec, dur, style=None, depth=None):

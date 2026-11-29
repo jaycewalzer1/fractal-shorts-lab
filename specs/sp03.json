@@ -52,5 +52,6 @@
    ]
   ]
  },
- "raw_spec": "specs/finish/sp03r.json"
+ "raw_spec": "specs/finish/sp03r.json",
+ "audio_style": "riser"
 }

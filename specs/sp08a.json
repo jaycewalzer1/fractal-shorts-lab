@@ -33,5 +33,6 @@
  },
  "loop_hygiene": true,
  "twin_of": "y305",
- "twin_kind": "flags"
+ "twin_kind": "flags",
+ "audio_style": "riser"
 }

@@ -15,7 +15,7 @@
  "start_width": 0.0001,
  "duration_s": 9.0,
  "palette": "neon",
- "audio_style": "pad",
+ "audio_style": "riser",
  "loop_hygiene": true,
  "out_dir": "out/finish",
  "finish_source": "specs/y302.json",

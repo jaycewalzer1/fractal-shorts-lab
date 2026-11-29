@@ -18,5 +18,6 @@
  "set": "julia",
  "caption_renderer": "render/post.py draw_caption (vendored Inter), was the looks.caption stand-in",
  "twin_of": "z113",
- "twin_kind": "1978"
+ "twin_kind": "1978",
+ "audio_style": "riser"
 }

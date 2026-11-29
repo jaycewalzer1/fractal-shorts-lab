@@ -22,5 +22,6 @@
  "caption_renderer": "render/post.py draw_caption (vendored Inter), was the looks.caption stand-in",
  "loop_hygiene": true,
  "twin_of": "n506",
- "twin_kind": "noticed"
+ "twin_kind": "noticed",
+ "audio_style": "riser"
 }

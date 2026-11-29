@@ -48,8 +48,7 @@ def raw_spec(rid):
     r = RAWS[rid]
     src = r["src"]
     s = json.load(open(f"specs/{src}.json"))
-    if s.get("audio_style") in (None, "arp"):
-        s["audio_style"] = "riser"
+    s["audio_style"] = "riser"                     # riser only (2026-11-28: arp, pulse, pad, sfx banned)
     nf = int(round(r["duration_s"] * 30)) if "duration_s" in r else int(s["duration_s"] * 30)
     s.update(id=rid, loop_hygiene=True, out_dir=FIN, finish_source=f"specs/{src}.json", duration_s=round(nf / 30, 6),
              loop_variant=r["ease"], **EASES[r["ease"]])
@@ -83,7 +82,7 @@ def loop_audio(rawspec, rawmeta, n):
     nf_raw = len(rawmeta["frame_zoom_log10"])
     rate = rawmeta["depth_doublings_actual"] / (nf_raw / 30) / 3.5
     tmp = f"{FIN}/_bed_{os.getpid()}.wav"
-    seamloop.make_loop_audio(tmp, dict(rawspec), n, rate)
+    seamloop.make_loop_audio(tmp, dict(rawspec, audio_style="riser"), n, rate)     # riser only
     with wave.open(tmp) as w:
         a = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32767
     os.remove(tmp)

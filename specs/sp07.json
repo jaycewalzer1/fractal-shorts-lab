@@ -32,5 +32,6 @@
  "finish": {
   "hygiene": false,
   "mix_cues": true
- }
+ },
+ "audio_style": "riser"
 }

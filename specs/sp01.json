@@ -56,5 +56,6 @@
   "raw_spec": "specs/finish/sp01r.json",
   "mix_cues": true
  },
- "raw_spec": "specs/finish/sp01r.json"
+ "raw_spec": "specs/finish/sp01r.json",
+ "audio_style": "riser"
 }
