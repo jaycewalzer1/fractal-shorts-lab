@@ -10,10 +10,10 @@ Status is blank when the video is scheduled in Studio. A blank youtube id on a s
 | 2026-11-29 12:30 | X | jm01g |  | Every frame is a different Julia set | julia_morph | julia |  | exact | asmr_glass | 10.0s | 1080x1920 | nwxWnEEulpA |  |
 | 2026-11-29 15:30 | Z2 | n501g |  | This is the cubic Mandelbrot set | zoom | multibrot3 |  | exact | asmr_glass | 9.0s | 1080x1920 | M0tp1Zi_jJY |  |
 | 2026-11-29 18:30 | Z3 | z102g |  | Mandelbrot zoom in 7 seconds | zoom | mandelbrot |  | mini_match | asmr_glass | 7s | 1080x1920 | ofNHB3wCGMM |  |
-| 2026-11-30 09:30 | Z1 | y302c |  | Julia set spiral that never ends | zoom | julia |  | exact | pad | 9s | 1080x1920 | s72Y0syN_i4 |  |
-| 2026-11-30 12:30 | X | ib01ra |  | How the Mandelbrot set actually gets drawn | iteration_build | mandelbrot |  | exact | riser | 10.0s | 1080x1920 | _-9xn702XJM |  |
-| 2026-11-30 15:30 | Z2 | n505 |  | Burning Ship fractal: there's a tiny ship out there | zoom | burning_ship |  | none | riser | 6s | 1080x1920 | QvzjUWZWw3Y |  |
-| 2026-11-30 18:30 | Z3 | mj01 |  | Every point on the Mandelbrot set is its own fractal | mandel_julia_map | mandelbrot+julia |  | exact | pad | 12.0s | 1080x1920 | Cfmm2sJn-7A |  |
+| 2026-11-30 09:30 | Z1 | y302cg |  | Julia set spiral that never ends | zoom | julia |  | exact | asmr_glass_bowl | 9s | 1080x1920 | xIyD481uExc |  |
+| 2026-11-30 12:30 | X | ib01rag |  | How the Mandelbrot set actually gets drawn | iteration_build | mandelbrot |  | exact | asmr_glass_celesta | 10.0s | 1080x1920 | UaVSriscB8k |  |
+| 2026-11-30 15:30 | Z2 | n505g |  | Burning Ship fractal: there's a tiny ship out there | zoom | burning_ship |  | none | asmr_glass_kalimba | 6s | 1080x1920 | 5a-SP7SbZ4k |  |
+| 2026-11-30 18:30 | Z3 | mj01g |  | Every point on the Mandelbrot set is its own fractal | mandel_julia_map | mandelbrot+julia |  | exact | asmr_glass_tuned | 12.0s | 1080x1920 | tl5rkVv_pWI |  |
 | 2026-12-01 09:30 | Z1 | n506 |  | Burning Ship fractal zoom in 7 seconds | zoom | burning_ship |  | none | pulse | 7s | 1080x1920 | 70k7UwxCCRE |  |
 | 2026-12-01 12:30 | X | y303dac |  | Mandelbrot zoom in 4 seconds | zoom | mandelbrot |  | exact | riser | 4.0s | 1080x1920 | TbRk5LRp6jI | y303 |
 | 2026-12-01 15:30 | Z2 | mb01 |  | What if the 2 in the Mandelbrot set isn't a 2? | multibrot_morph | multibrot |  | exact | pulse | 10.0s | 1080x1920 | 3Y5vR9l72-c |  |
@@ -22,7 +22,7 @@ Status is blank when the video is scheduled in Studio. A blank youtube id on a s
 | 2026-12-02 12:30 | X | n503d |  | Newton fractal zoom (it loops perfectly) | zoom | newton |  | exact | pulse | 9s | 1080x1920 | ghEh9mRTYt8 | n503 |
 | 2026-12-02 15:30 | Z2 | fv03c |  | Mandelbrot vs Newton fractal: which one wins? | fractal_versus | mandelbrot+newton |  | exact | pulse | 9s | 1080x1920 | D8Bc0v3O4kg |  |
 | 2026-12-03 09:30 | Z1 | z113 |  | Julia set zoom in 9 seconds | zoom | julia |  | none | riser | 9s | 1080x1920 | FGkyFNCy1Yk |  |
-| 2026-12-03 12:30 | X | y302dc |  | Julia set spiral that never ends | zoom | julia |  | exact | pad | 9s | 1080x1920 | 5qHLuZ6HeLE | y302c |
+| 2026-12-03 12:30 | X | y302dc |  | Julia set spiral that never ends | zoom | julia |  | exact | pad | 9s | 1080x1920 | 5qHLuZ6HeLE | y302cg |
 | 2026-12-03 15:30 | Z2 | gw01 |  | Where does this Mandelbrot zoom end? A, B or C | guess_where | mandelbrot |  | none | riser | 11.0s | 1080x1920 | ecS9m9m6ZZk |  |
 | 2026-12-03 18:30 | Z3 | cr03c |  | Ice vs fire: which side wins? | color_race | mandelbrot |  | exact | riser | 8.0s | 1080x1920 | 2_-SbN3weJ8 |  |
 | 2026-12-04 09:30 | Z1 | z111c |  | Double spiral Mandelbrot zoom in 7 seconds | zoom | mandelbrot |  | mini_match | riser | 7s | 1080x1920 | DMSKdYrOXYo |  |
@@ -49,4 +49,4 @@ Status is blank when the video is scheduled in Studio. A blank youtube id on a s
 
 40 upcoming (37 scheduled, 2 rendering, 1 queued_upload).
 Scheduled per day: 11-29 4, 11-30 4, 12-01 4, 12-02 3, 12-03 4, 12-04 3, 12-05 2, 12-06 1, 12-07 1, 12-08 1, 12-09 3, 12-11 3, 12-13 1, 12-14 2, 12-16 1.
-Not in the table: 42 pulled_private, 36 replaced_private, 15 public, 11 cut.
+Not in the table: 42 pulled_private, 40 replaced_private, 15 public, 11 cut.
