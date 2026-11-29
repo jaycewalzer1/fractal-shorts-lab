@@ -1,0 +1,35 @@
+{
+ "saturation": 1.0,
+ "hue_shift": 0.0,
+ "pitch_semitones": 0,
+ "spin_turns": 0,
+ "audio_style": "pulse",
+ "id": "s405",
+ "set": "mandelbrot",
+ "region": "elephant",
+ "seed": [
+  0.275,
+  0.007
+ ],
+ "depth_doublings": 25,
+ "palette": "rasta",
+ "beat_bpm": 75,
+ "duration_s": 6.4,
+ "track": "Musical Youth - Pass The Dutchie",
+ "audio_bpm": 75.0,
+ "bpm": 75,
+ "note": "originally a silent file for Musical Youth - Pass The Dutchie; reposted with synth audio at the track tempo",
+ "loop_hygiene": true,
+ "out_dir": "out/loopC",
+ "loopC_source": "specs/s405.json",
+ "seam_ease": {
+  "half_s": 0.5,
+  "floor": 0.15
+ },
+ "loop_variant": "C",
+ "pin_target": [
+  0.2723929336112868,
+  0.006933535156124079,
+  984
+ ]
+}
