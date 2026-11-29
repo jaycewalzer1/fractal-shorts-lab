@@ -152,3 +152,7 @@ Every scheduled post Nov 29 to Dec 8 now plays a glass-family sound (36 of 37; g
 bd01 was still live-scheduled (Dec 7) although its row said rendering; pulled with bd02/bd03 since Jayce pulled beat_drop. Studio and data/videos.csv checked id-by-id: 37 scheduled, identical.
 
 sc01 and sc02 have glass files (w/riser) but their pictures are unpinned re-renders with nothing logged to compare against, so they were not uploaded. sc01 is riser (fine); sc02 is still pad on the live copy.
+
+## 2026-11-29 approval: all 18 spin concepts yes
+
+Jayce reviewed reports/spin_slate_review.html (17 slate concepts plus sp14a) and approved every one: "these are all really great queue all these, then i say go even harder, more themed towards relatable things my primary demographic likes". No rejections. Schedule in plan/spin_schedule.csv: Z4 (9:00 PM) from Nov 29, open Dec 7-8 slots, then five a day Dec 9-10 from spins only. sp14 episodes on consecutive days at 9 PM (Dec 1-4). fp01/fp02/fp03 at Nov 30, Dec 8, Dec 11. Twins never share a day (checked). Follow-ups sp05b, sp08b-c, sp14b-d being rendered; round 2 (adult relatable themes for the 25-44, 57% female audience) being built for review.
