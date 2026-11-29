@@ -135,3 +135,7 @@ So the result cannot be argued with later:
 - fp01 is judged against the channel median at 48 hours, since it has no twin. It earns fp02 and fp03 their slots only if it clears the median. One video proves nothing either way.
 - Cadence: baseline is the median 48-hour views of the two-a-day videos posted Nov 24 to 27. Once the first 15 videos posted at four or five a day have a 48-hour number, compare medians. If the new median is under half the baseline, drop to three a day and tell Jayce. If total views per day are higher at the new rate even with a lower per-video median, keep it. Both numbers go here.
 - Comments per 1,000 views is tracked next to views for every video with `ask_location` of `title` or `screen`.
+
+## 2026-11-28 night: riser only
+
+n503 went public at 6:30 PM with the `pulse` sound. Jayce: "the current video you are posting has a really weird audio enough of these". Second sound complaint in a day (arp first). Riser is the only style with a track record, so `pulse`, `pad` and `sfx` are banned in `render/zoom.py` and every scheduled video moves to riser with the same picture, same slot, old copy private. n503d (exact duplicate of n503) moves to riser too: Jayce's ear beats the noise-floor pair. beat_drop (bd02, bd03) is music by design and is held for Jayce to decide. n503 itself is public and stays as it is.
