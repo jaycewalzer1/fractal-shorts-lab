@@ -194,3 +194,35 @@ speed (doublings/s), so the fastest loops gain most. A re-render is needed in ev
 - `render/chunk.sh`: `stat -c %s` does not exist on macOS, so it failed and broke run_hq's `&&` chain (no DONE, no rendered/ copy).
   It now uses `wc -c`.
 - `render/post.py`: untouched. Its formats copy the raw's audio track, so they inherit hygiene from a re-rendered raw.
+
+## 7. Roll-out of variant C (2026-11-28 night, branch w/loopC)
+
+Jayce picked C. Every scheduled loop was re-rendered with hygiene + C (0.5 s to 15%), keeping the scheduled picture:
+same spec, same length (frame count of the scheduled file), mandelbrot mini_match zooms pinned to the logged target
+(`pin_target`), post.py formats rebuilt with the same arguments. Files in `rendered/loopC/<id>.mp4`, one row each in
+`plan/loopC.csv` (audio_style, durations, wrap diff, seam step ratio, simulated jerk before/after, same_picture, notes).
+Tools: `tools/loopc_spec.py` (spec), `tools/loopc_run.py` (render + format + check), `tools/loopc_finish.py` (check + row),
+`tools/loopc_reaudio.py` (audio-only swap, picture stream copied bit for bit).
+
+- **Sound**: arp, then pulse/pad/sfx were banned during the run. Everything rendered after the ban is riser (make_loop_audio:
+  two cycles, crossfade, no fades). Files rendered before it with pad/sfx/pulse were either swapped (r/s suffix) or are
+  waiting for the glass swap. The final sound goes on as an audio-only swap anyway.
+- **same_picture** gate: whole-video look features within 0.03-0.04, end-of-zoom black within 0.08, same length. The
+  first-second hook features and loop_seam_diff are reported but not gated: the ease re-times the first and last 0.5 s
+  on purpose.
+- **Simulated jerk before** = the same render with the ease undone (so black-weighted speed changes count in both).
+  Exact loops: pause jerk about 4.0 -> 0.2, catch-up skip 6.8 -> 2.1 frames. Mini_match (y305, z102, z111, n507a, s405,
+  s402, tx01) keep their seam pop (step ratio 3-10): the ease slows into it but cannot remove it. s405/tx01 "before"
+  numbers are inflated by the beat surges (beat_bpm 75), which the ease also scales down at the seam.
+- **sd01 bug found and fixed**: the scheduled sd01 opened on a small picture on black (keyframe iteration cap of 500 is
+  too low for the Julia dendrite at width 1e-4), so its wrap jumped 8.4x a normal step. New spec flag
+  `exact_full_iter` (`loop.keyframe_maxiter`) starts the keyframes at the full cap; sd01 now wraps at 0.97x. Its opening
+  frame differs from the scheduled one for that reason (full frame instead of the black-bordered one).
+- **Morphs** (jm01, mj01, mb01): re-rendered via extras.py (live files were not on this machine) with loop audio and no ease
+  (picture unchanged); extras.py got a small `LOOP_SPEC` / `phase()` hook. mb01's d = 4 - 2cos(2 pi u) is already at
+  zero speed at the seam.
+- **n503d**: n503 picture with no ease (it is the noise-floor duplicate of n503), loop audio.
+- **tx01**: ffmpeg here has no drawtext, so the two-line hook is drawn with PIL in the same font, size, border and place.
+- **Spins** (sp02/sp04/sp05a): skipped on the lead's call; a finishing worker applies the ease with the captions.
+  `tools/loopc_run.py` has a `spin` job kind for it (post.py build's writer fades the audio 30 ms at both ends, so it rebuilds
+  the bed as a loop and remuxes).
