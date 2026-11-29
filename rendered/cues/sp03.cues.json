@@ -1,0 +1,12 @@
+{
+ "id": "sp03",
+ "cues": [
+  {
+   "t": 7.333,
+   "cue": "ding",
+   "note": "doors shut, then open on the mini set"
+  }
+ ],
+ "duration_s": 9.0,
+ "note": "cue sounds are not mixed in; mix each at t seconds"
+}

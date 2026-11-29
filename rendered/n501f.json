@@ -1,0 +1,49 @@
+{
+ "saturation": 1.0,
+ "hue_shift": 0.0,
+ "pitch_semitones": 0,
+ "spin_turns": 0,
+ "duration_s": 9,
+ "id": "n501f",
+ "set": "multibrot3",
+ "region": "cubic_spiral_a",
+ "seed": [
+  0.4067660071479746,
+  0.7110440937448996
+ ],
+ "search_radius": 0.002,
+ "palette": "rainbow",
+ "audio_style": "arp",
+ "bpm": 140,
+ "loop": "exact",
+ "depth_doublings": 20,
+ "start_width": 3e-05,
+ "power": 3.03,
+ "note": "fake twin of n501: same settings and colours, z^3.03+c; Misiurewicz point (k=12, p=1) followed from 0.405887+0.710833j with multiplier -0.9118+0.6955j (real: -0.8999+0.7194j)",
+ "depth_doublings_actual": 19.96,
+ "zoom_factor": 1020000.0,
+ "speed_doublings_per_s": 2.22,
+ "rotation_turns": -0.026,
+ "target": [
+  0.4058873694488614,
+  0.7108325330973272
+ ],
+ "target_period": 1,
+ "n_keyframes": 21,
+ "exact_loop": {
+  "m": 101,
+  "p": 1,
+  "k": 12,
+  "lam": [
+   -0.9118254994152737,
+   0.6954578452912991
+  ],
+  "density": 0.039603960396039604,
+  "maxiter": 1557
+ },
+ "loop_wrap_diff": 0.0802,
+ "audio_bpm": 140.0,
+ "loop_type": "exact",
+ "black_frac_mean": 0.0,
+ "render_s": 496.9
+}

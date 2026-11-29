@@ -1,0 +1,35 @@
+{
+ "set": "mandelbrot",
+ "saturation": 1.0,
+ "hue_shift": 0.0,
+ "pitch_semitones": 0,
+ "spin_turns": 0,
+ "color_density": 0.09,
+ "audio": "synth_riser",
+ "id": "h04r",
+ "region": "seahorse",
+ "seed": [
+  -0.7453,
+  0.1127
+ ],
+ "depth_doublings": 34,
+ "duration_s": 9,
+ "palette": "rainbow",
+ "audio_style": "riser",
+ "note": "stand-in for h04 (the 49.8K hit). h04 was made with the older renderer, has no spec and its file is not on disk, so this rebuilds it from its logged knobs (seahorse, rainbow, 9 s, riser, full set to mini). Swap in the real h04 file downloaded from Studio if the lead wants the exact file: render/post.py works on any raw.",
+ "depth_doublings_actual": 33.16,
+ "zoom_factor": 9580000000.0,
+ "speed_doublings_per_s": 3.68,
+ "rotation_turns": -0.036,
+ "target": [
+  -0.741211628333065,
+  0.11208186084727961
+ ],
+ "target_period": 1177,
+ "n_keyframes": 35,
+ "loop_wrap_diff": 0.2734,
+ "audio_bpm": 0,
+ "loop_type": "mini_match",
+ "black_frac_mean": 0.217,
+ "render_s": 156.0
+}

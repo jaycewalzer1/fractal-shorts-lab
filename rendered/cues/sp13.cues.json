@@ -1,0 +1,12 @@
+{
+ "id": "sp13",
+ "cues": [
+  {
+   "t": 8.967,
+   "cue": "land",
+   "note": "counter lands on the final number"
+  }
+ ],
+ "duration_s": 9.0,
+ "note": "cue sounds are not mixed in; mix each at t seconds"
+}

@@ -1,0 +1,12 @@
+{
+ "id": "sp04",
+ "cues": [
+  {
+   "t": 7.2,
+   "cue": "lowpower",
+   "note": "toast appears, frame dims"
+  }
+ ],
+ "duration_s": 9.0,
+ "note": "cue sounds are not mixed in; mix each at t seconds"
+}

@@ -1,0 +1,109 @@
+{
+ "set": "mandelbrot",
+ "saturation": 1.18,
+ "hue_shift": 0.0,
+ "pitch_semitones": 7,
+ "spin_turns": 0,
+ "color_density": 0.09,
+ "audio": "synth_riser",
+ "id": "sp03",
+ "region": "double_spiral",
+ "seed": [
+  -0.7436,
+  0.1318
+ ],
+ "depth_doublings": 24,
+ "duration_s": 9.0,
+ "palette": "rainbow",
+ "depth_doublings_actual": 23.32,
+ "zoom_factor": 10500000.0,
+ "speed_doublings_per_s": 3.33,
+ "rotation_turns": 0.182,
+ "target": [
+  -0.7372517903724733,
+  0.13067311706401133
+ ],
+ "target_period": 714,
+ "n_keyframes": 25,
+ "loop_wrap_diff": 0.3387,
+ "audio_bpm": 0,
+ "audio_style": "riser",
+ "loop_type": "mini_match",
+ "black_frac_mean": 0.427,
+ "render_s": 211.9,
+ "hud": "floor",
+ "caption": "this elevator only goes down",
+ "raw": [
+  "z111"
+ ],
+ "resolution": "1080x1920",
+ "overlay_log": [
+  {
+   "mode": "lift",
+   "seconds": 1.0,
+   "fade": 0.6,
+   "tint": [
+    44,
+    46,
+    58
+   ],
+   "frames": [
+    0,
+    48
+   ],
+   "change": "near-black pixels (lum < 0.10) lifted toward tint on these frames only"
+  },
+  {
+   "mode": "doors",
+   "hold": 2.0,
+   "at_s": 7.0
+  },
+  {
+   "mode": "floor",
+   "end": 4000000000.0,
+   "prefix": "B"
+  },
+  {
+   "mode": "caption",
+   "text": "this elevator only goes down",
+   "y": 0.1,
+   "style": "plate"
+  }
+ ],
+ "text_boxes": [
+  {
+   "what": "caption",
+   "box": [
+    172,
+    192,
+    907,
+    437
+   ],
+   "text": "this elevator only goes down"
+  },
+  {
+   "what": "floor",
+   "box": [
+    136,
+    451,
+    840,
+    615
+   ]
+  }
+ ],
+ "cues": [
+  {
+   "t": 7.333,
+   "cue": "ding",
+   "note": "doors shut, then open on the mini set"
+  }
+ ],
+ "twin_of": "z111",
+ "twin_kind": "elevator",
+ "spin": "elevator",
+ "view_mode": "zoom_2d",
+ "caption_kind": "relatable",
+ "payoff_end": "yes",
+ "ask_location": "title",
+ "title": "this elevator only goes down \ud83d\udc80"
+}

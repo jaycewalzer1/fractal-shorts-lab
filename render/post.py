@@ -252,11 +252,11 @@ class Clip:
         n = int(round(self.n / FPS * SR))
         a = self.audio if self.audio is not None and len(self.audio) else np.zeros(SR, np.float32)
         a = np.resize(a, n).astype(np.float32)          # cyclic: added tails continue the (looping) synth
-        f = int(0.015 * SR)
-        a[:f] *= np.linspace(0, 1, f); a[-f:] *= np.linspace(1, 0, f)
+        f = int(0.030 * SR)              # 30 ms eased fades: a hard start makes AAC overshoot past 0 dBFS
+        a[:f] *= np.linspace(0, 1, f) ** 2; a[-f:] *= np.linspace(1, 0, f) ** 2
         pk = np.abs(a).max()
-        if pk > 0.89:                                    # keep the peak under -1 dBFS
-            a *= 0.89 / pk
+        if pk > 0.75:                    # -2.5 dBFS before AAC, so encoder overshoot stays under -1 dBFS
+            a *= 0.75 / pk
         return a
 
 

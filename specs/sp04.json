@@ -29,7 +29,8 @@
   },
   {
    "mode": "lowpower",
-   "hold": 2.0
+   "hold": 2.0,
+   "dim_to": 0.68
   },
   {
    "mode": "battery",

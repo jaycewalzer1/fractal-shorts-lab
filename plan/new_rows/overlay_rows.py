@@ -36,6 +36,10 @@ for vid in sys.argv[1:]:
              notes=(f"spec specs/{vid}.json; raw {'+'.join(m['raw'])}; cues out/hq/{vid}.cues.json (not mixed); "
                     f"hook_black_frac={f['hook_black_frac']}; changes vs twin: "
                     + ("; ".join(s.get("change") or s["mode"] for s in changes) or "overlays only")))
+    if m.get("audio_style") and m["audio_style"] != r["audio_style"]:
+        r["audio_style"], r["audio"], r["audio_bpm"] = m["audio_style"], "synth", "0"
+        r["notes"] += (f"; music bed switched to {m['audio_style']} (arp banned 2026-11-28): the twin is the {m['audio_style']} "
+                       f"re-render of {sp['twin_of']} (new id from the lead), not the arp original")
     if sp["view_mode"] == "split":
         r["set"] = "multibrot3+multibrot3.03"
     out.append(r)
