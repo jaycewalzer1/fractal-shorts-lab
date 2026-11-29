@@ -1,0 +1,2 @@
+id,file,bytes,video_s,audio_s,container_s,wrap_diff,seam_step_ratio,sim_pause_jerk_before,sim_pause_jerk_after,sim_catchup_skip_before,sim_catchup_skip_after,same_picture,notes
+y305,rendered/loopC/y305.mp4,6784210,4.0,4.0,4.0,0.2792,6.918,4.0,0.182,6.83,1.68,yes,worst loop_end_black_center gap 0.036; hook_black 0.28 vs 0.326; dur 4.0 vs 4.0; seam 0.283 vs 0.287; before from constant-speed model; source y305; pinned to the logged mini set (period 340)
