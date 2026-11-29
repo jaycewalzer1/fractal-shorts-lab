@@ -117,3 +117,7 @@ Swapped: n501, ib01r, y303d, cr03, n507, s406, fv02, s403, gw03. Rows in `plan/n
 y303 is public with arp and stays as it is. Moving y303d to riser ends the y303/y303d exact-duplicate noise-floor pair: the two now differ in sound, so their gap measures sound plus noise, not noise. `model/pairs.py` should drop that pair from the noise floor (the other duplicate pairs still count).
 
 Also fixed while here: the audio now ends exactly with the video (it could run a few ms past it before), and on loop videos the riser wraps from the last sample into the first with no fade dip or click.
+
+## 2026-11-28: words for the spin slate
+
+`plan/words.csv`: three titles, one caption, description and 3 hashtags for the 17 first videos (sp14 not rendered yet, left out). Every new caption is 24 chars or fewer and fits one line in the SAFE box with post.py caption mode (Inter 750, auto size 66 to 92 px). Facts fixed on the way: sp02, sp05a, sp10, sp11 are julia sets, sp07 and sp12 are burning ship, sp06 is z^3 vs z^3.03 (not z^2), so their hashtags and claims say that.
