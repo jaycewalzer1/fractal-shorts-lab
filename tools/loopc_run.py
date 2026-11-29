@@ -29,7 +29,8 @@ JOBS = {
     "sd01": ("spot", "sd01", ["760", "560", "gray"]), "sd02": ("spot", "sd02", ["820", "1250"]),
     "sd03": ("spot", "sd03", ["360", "1095"]),
     "tx01": ("text", "s405"),
-    "jm01": ("extras", "julia_morph", "C"), "mj01": ("extras", "mandel_julia_map", "C"),
+    # morphs: riser audio swap only (lead 2026-11-28 night), picture unchanged, so no ease
+    "jm01": ("extras", "julia_morph", None), "mj01": ("extras", "mandel_julia_map", None),
     "mb01": ("extras", "multibrot_morph", None),   # d = 4 - 2cos(2 pi u): its speed is already 0 at the seam
     # spin concepts: (source spec of the raw, seam strategy, raw id)
     "sp02": ("spin", "y302", "E", "y302E"), "sp04": ("spin", "n507a", "E", "n507aE"), "sp05a": ("spin", "s403a", "B", "s403aB"),
@@ -113,14 +114,14 @@ def run(vid):
         sys.path.insert(0, os.path.join(ROOT, "render"))
         import extras, post, loop, math
         extras.BOLD, extras.MONO = post.BOLD, post.MONO   # DejaVu, as the originals were drawn
-        extras.LOOP_SPEC = dict(loop_hygiene=True, **({"seam_ease": loopc_spec.EASES[j[2]]["seam_ease"]} if j[2] else {}))
+        extras.LOOP_SPEC = dict(loop_hygiene=True, audio_style="riser", **({"seam_ease": loopc_spec.EASES[j[2]]["seam_ease"]} if j[2] else {}))
         getattr(extras, j[1])(f"loopC/{vid}")
         out = f"out/hq/loopC/{vid}.mp4"
         n = int(round(json.load(open(f"out/loopC/{vid}.json"))["duration_s"] * 30))
         spec = dict(extras.LOOP_SPEC, duration_s=n / 30)
         x = [loop.warp_phase(f / n, spec, n) for f in range(n)]        # the morph parameter's progress per frame
         meta = f"out/loopC/{vid}_phase.json"
-        json.dump({"depth_doublings_actual": 1.0, "frame_zoom_log10": [v * math.log10(2) for v in x]}, open(meta, "w"))
+        json.dump({"audio_style": "riser", "depth_doublings_actual": 1.0, "frame_zoom_log10": [v * math.log10(2) for v in x]}, open(meta, "w"))
     sh(PY, "tools/loopc_finish.py", vid, out, meta, old, f"source {j[1]}")
     print("FINISHED", vid, flush=True)
 

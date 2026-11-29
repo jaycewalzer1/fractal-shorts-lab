@@ -94,6 +94,7 @@ def encode(vid, frames, dur, audio_style, bpm, meta):
     os.makedirs(out, exist_ok=True)
     wav = f"/tmp/{os.path.basename(vid)}.wav"
     if LOOP_SPEC:
+        audio_style = LOOP_SPEC.get("audio_style", audio_style)     # riser-only roll-out overrides the format's style
         nfr = int(round(dur * FPS))
         used, _, _ = seamloop.make_loop_audio(wav, dict(LOOP_SPEC, audio_style=audio_style, bpm=bpm, loop="exact"), nfr, 1.0)
         aargs = ["-c:a", "aac", "-b:a", "128k", "-ar", str(seamloop.SR)]

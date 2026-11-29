@@ -66,7 +66,7 @@ if old:
 else:
     same, cmp = "unchecked", f"no features row for {old_id}"
 
-row = dict(id=vid, file=dst, bytes=pr["bytes"], video_s=pr["video_s"], audio_s=pr["audio_s"], container_s=pr["container_s"],
+row = dict(id=vid, file=dst, audio_style=os.environ.get("AUDIO_STYLE") or m.get("audio_style", ""), bytes=pr["bytes"], video_s=pr["video_s"], audio_s=pr["audio_s"], container_s=pr["container_s"],
            wrap_diff=sm["wrap_diff"], seam_step_ratio=sm["seam_step_ratio_neighbors"],
            sim_pause_jerk_before=round(pause_jerk(x_before), 3), sim_pause_jerk_after=round(pause_jerk(x_after), 3),
            sim_catchup_skip_before=round(catch_skip(x_before), 2), sim_catchup_skip_after=round(catch_skip(x_after), 2),

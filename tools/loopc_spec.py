@@ -20,10 +20,10 @@ def build(vid, ease="C", src_id=None, audio_style=None):
     src_id = src_id or vid
     p = f"specs/{src_id}.json" if os.path.exists(f"specs/{src_id}.json") else f"specs/v/{src_id}.json"
     s = json.load(open(p))
-    if audio_style:
-        s["audio_style"] = audio_style
-    if s.get("audio_style") == "arp":
-        raise SystemExit(f"{vid}: arp is banned, use the riser copy")
+    # riser only (2026-11-28 night: arp, pulse, pad and sfx are banned in zoom.make_audio)
+    if s.get("audio_style", "riser") != "riser":
+        s["audio_style_was"] = s["audio_style"]
+    s["audio_style"] = audio_style or "riser"
     nf = int(s["duration_s"] * 30)
     s.update(id=vid, loop_hygiene=True, out_dir="out/loopC", loopC_source=p, duration_s=round(nf / 30, 6), **EASES[ease])
     s["loop_variant"] = ease
