@@ -1,0 +1,173 @@
+{
+ "id": "fp02",
+ "renderer": "march",
+ "spin": "block_world",
+ "scene": "mandel_voxels",
+ "duration_s": 12,
+ "caption": "i jumped into the set",
+ "caption_kind": "dread",
+ "hud": "altitude",
+ "metres_per_unit": 1.5,
+ "fov_deg": 72,
+ "path": [
+  [
+   0.0,
+   2.0,
+   120.0,
+   0.0,
+   4.0,
+   0.0,
+   0.0
+  ],
+  [
+   3.0,
+   4.0,
+   106.0,
+   0.0,
+   6.0,
+   0.0,
+   0.0
+  ],
+  [
+   6.0,
+   9.0,
+   72.0,
+   0.0,
+   11.0,
+   0.0,
+   0.0
+  ],
+  [
+   8.0,
+   13.0,
+   45.0,
+   0.0,
+   15.0,
+   0.0,
+   0.0
+  ],
+  [
+   9.3,
+   15.6,
+   6.0,
+   0.0,
+   17.0,
+   -20.0,
+   0.0
+  ],
+  [
+   9.6,
+   16.0,
+   0.2,
+   0.0,
+   17.0,
+   -20.0,
+   0.0
+  ],
+  [
+   10.2,
+   16.0,
+   -1.6,
+   0.0,
+   16.4,
+   -20.0,
+   0.0
+  ],
+  [
+   12.0,
+   16.0,
+   -2.6,
+   0.0,
+   16.2,
+   -20.0,
+   0.0
+  ]
+ ],
+ "head_bob": {
+  "amp": 0.0,
+  "step_hz": 0.0,
+  "sway": 0.25,
+  "roll_deg": 3.0
+ },
+ "footsteps": false,
+ "fall_wind": 0.25,
+ "fog": {
+  "color": [
+   0.7,
+   0.8,
+   0.9
+  ],
+  "density": 0.002,
+  "max": 0.9
+ },
+ "light": {
+  "dir": [
+   -0.35,
+   0.85,
+   0.4
+  ],
+  "color": [
+   1.0,
+   0.95,
+   0.85
+  ]
+ },
+ "ambient": 0.55,
+ "shadow_k": 12.0,
+ "underwater_after": 9.62,
+ "underwater": {
+  "fog_color": [
+   0.1,
+   0.32,
+   0.38
+  ],
+  "fog_density": 0.1,
+  "light_color": [
+   0.5,
+   0.85,
+   0.9
+  ]
+ },
+ "splash_flash_s": 0.3,
+ "reveal_at": 9.62,
+ "scene_params": {
+  "grid": 768,
+  "cell": 0.25,
+  "center": [
+   -0.6,
+   0.0
+  ],
+  "width": 4.8,
+  "maxiter": 220,
+  "height": 7.0,
+  "sea_level": 0.58,
+  "iter_top": 60,
+  "lake_floor": -8.0,
+  "mini_center": [
+   16.0,
+   -7.958,
+   0.0
+  ],
+  "mini_scale": 0.028
+ },
+ "tmax": 400.0,
+ "supersample": 2,
+ "render_res": "1080x1920",
+ "audio_style": "march_ambience",
+ "view_mode": "first_person_3d",
+ "payoff_end": "yes",
+ "ask_location": "title",
+ "backend": "taichi-metal",
+ "resolution": "1080x1920",
+ "frames": 360,
+ "s_per_frame": 2.571,
+ "s_per_frame_max": 232.068,
+ "render_s": 963.1,
+ "cues": {
+  "flashlight_click": [],
+  "flashlight_off": null,
+  "reveal": 9.62,
+  "steps": [],
+  "splash": 9.62
+ }
+}

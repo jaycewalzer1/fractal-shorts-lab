@@ -95,6 +95,35 @@ def build_kernels():
     K["P"], K["HF"] = P, HF
 
     @ti.func
+    def columns(p):
+        """Distance to the block island in HF: one column per cell, never steps more than a cell at a time."""
+        cs = P[0]
+        n = ti.cast(P[1], ti.i32)
+        half = 0.5 * n * cs
+        hmax, base = P[3], P[4]
+        d, mat = 1e9, 0
+        dtop = p.y - hmax - 0.01
+        if dtop > cs * 1.5 or abs(p.x) > half + cs or abs(p.z) > half + cs:
+            d = sd_box(p - vec3(0.0, 0.5 * (hmax + base), 0.0), vec3(half, 0.5 * (hmax - base) + 0.01, half))
+            mat = 3
+        else:
+            ix = ti.cast(tm.floor((p.x + half) / cs), ti.i32)
+            iz = ti.cast(tm.floor((p.z + half) / cs), ti.i32)
+            d = cs * 1.0
+            for ox, oz in ti.static(ti.ndrange((-1, 2), (-1, 2))):
+                jx = ix + ox
+                jz = iz + oz
+                if 0 <= jx < n and 0 <= jz < n:
+                    h = HF[jx, jz]
+                    cx = (jx + 0.5) * cs - half
+                    cz = (jz + 0.5) * cs - half
+                    dc = sd_box(p - vec3(cx, 0.5 * (h + base), cz), vec3(cs * 0.5, 0.5 * (h - base), cs * 0.5))
+                    if dc < d:
+                        d = dc
+                        mat = 3
+        return d, mat
+
+    @ti.func
     def scene(p, sid: ti.template()):
         """Returns (distance, material). material 0 stone, 1 plank/wood, 2 water, 3 grass/top."""
         d, mat = 1e9, 0
@@ -116,30 +145,16 @@ def build_kernels():
             d = db * sc
             mat = ti.select(trap > 0.35, 0, 3)
         else:
-            # voxel columns: cell size P0, grid N P1 (square, centred at origin), water level P2
-            cs = P[0]
-            n = ti.cast(P[1], ti.i32)
-            half = 0.5 * n * cs
-            hmax = P[3]
-            dtop = p.y - hmax - 0.01
-            if dtop > cs * 1.5 or abs(p.x) > half + cs or abs(p.z) > half + cs:
-                d = ti.max(dtop, sd_box(p - vec3(0.0, hmax * 0.5, 0.0), vec3(half, hmax * 0.5 + 0.01, half)))
-                mat = 3
-            else:
-                ix = ti.cast(tm.floor((p.x + half) / cs), ti.i32)
-                iz = ti.cast(tm.floor((p.z + half) / cs), ti.i32)
-                d = cs * 1.0                         # never step further than one cell
-                for ox, oz in ti.static(ti.ndrange((-1, 2), (-1, 2))):
-                    jx = ix + ox
-                    jz = iz + oz
-                    if 0 <= jx < n and 0 <= jz < n:
-                        h = HF[jx, jz]
-                        cx = (jx + 0.5) * cs - half
-                        cz = (jz + 0.5) * cs - half
-                        dc = sd_box(p - vec3(cx, h * 0.5 - 0.5, cz), vec3(cs * 0.5, h * 0.5 + 0.5, cs * 0.5))
-                        if dc < d:
-                            d = dc
-                            mat = ti.select(h > P[2] + 2.5 * cs, 3, 0)
+            # voxel columns: cell size P0, grid N P1, water level P2, top P3, bottom P4; P5 = 1 drops the water
+            # surface (camera underwater); mini copy of the island at (P6,P7,P8), scale P9
+            d, mat = columns(p)
+            mc = vec3(P[6], P[7], P[8])
+            if P[9] > 0.0:
+                dm, mm = columns((p - mc) / P[9])
+                dm *= P[9]
+                if dm < d:
+                    d, mat = dm, mm
+            if P[5] < 0.5:
                 dw = p.y - P[2]
                 if dw < d:
                     d, mat = dw, 2
@@ -165,7 +180,16 @@ def build_kernels():
                 h = scene(ro + rd * t, sid)[0]
                 y = h * h / (2.0 * ph)
                 dd = ti.sqrt(ti.max(h * h - y * y, 0.0))
-                res = ti.min(res, k * dd / ti.max(0.0, t - y))
+                real = 1
+                if ti.static(sid == 2):
+                    # the block island caps its distance at one cell; a capped value is not a real near miss
+                    cap = P[0]
+                    if P[9] > 0.0:
+                        cap = P[0] * P[9]            # the mini copy caps at its own (smaller) cell size
+                    if h >= cap * 0.999:
+                        real = 0
+                if real == 1:
+                    res = ti.min(res, k * dd / ti.max(0.0, t - y))
                 ph = h
                 t += tm.clamp(h, 0.01, 0.6)
         return tm.clamp(res, 0.0, 1.0)
@@ -220,10 +244,26 @@ def build_kernels():
                     if mat == 1:
                         base = vec3(0.36, 0.31, 0.26)
                     elif mat == 2:
-                        base = vec3(0.10, 0.22, 0.30)
+                        base = vec3(0.04, 0.20, 0.34)
                     elif mat == 3:
                         if ti.static(sid == 2):
-                            base = vec3(0.30, 0.48, 0.22)
+                            sc_ = 1.0
+                            if P[9] > 0.0 and (p - vec3(P[6], P[7], P[8])).norm() < P[0] * P[1] * P[9]:
+                                sc_ = P[9]
+                            hrel = (p.y - (P[7] if sc_ < 1.0 else 0.0)) / sc_
+                            if n.y > 0.6:
+                                base = vec3(0.34, 0.56, 0.24) * (0.85 + 0.25 * tm.clamp(hrel / P[3], 0.0, 1.0))
+                                if hrel < P[2] + 0.6:
+                                    base = vec3(0.80, 0.74, 0.55)
+                                if hrel < P[2] - 0.3:
+                                    base = vec3(0.55, 0.52, 0.42)
+                            else:
+                                base = vec3(0.46, 0.36, 0.26)
+                            # block seams
+                            cell = P[0] * sc_
+                            f = tm.fract(p / cell)
+                            e = ti.min(ti.min(ti.min(f.x, 1.0 - f.x), ti.min(f.z, 1.0 - f.z)), ti.min(f.y, 1.0 - f.y) + 1.0 - ti.abs(n.y))
+                            base *= 0.72 + 0.28 * tm.smoothstep(0.02, 0.08, e)
                         else:
                             base = vec3(0.62, 0.50, 0.38)
                     # a faint per-block variation so stone does not look like plastic
@@ -252,7 +292,7 @@ def build_kernels():
                         lin += flash_col * flash * (0.35 + 0.65 * cone) * fd * (1.0 / (1.0 + 0.35 * t * t)) * (0.4 + 0.6 * occ)
                     col = base * lin
                     if mat == 2:
-                        col += sky * 0.25 * (0.3 + 0.7 * ti.pow(1.0 - ti.abs(rd.dot(n)), 3.0))
+                        col += sky * 0.25 * (0.3 + 0.7 * ti.pow(1.0 - ti.abs(rd.dot(n)), 3.0)) + lcol * 0.8 * ti.pow(ti.max((rd - 2.0 * rd.dot(n) * n).dot(ldir), 0.0), 60.0)
                     fo = (1.0 - ti.exp(-t * fogd)) * fogmax
                     col = col * (1.0 - fo) + sky * fo
                 img[j, i, 0] = col.x
@@ -291,12 +331,19 @@ def setup_scene(spec):
             z[m] = z[m] ** 2 + c[m]
             esc = m & (np.abs(z) > 2)
             it[esc] = k
-        hmax = sc.get("height", 6.0); water = sc.get("water", 0.25)
-        h = np.where(it < 0, water - 1.2, np.minimum(np.log1p(np.maximum(it, 0)) / math.log(1 + 60), 1) * hmax)
+        # height from escape count: the far outside is sea, the band along the edge of the set climbs into
+        # hills, and the set itself (never escapes) is a deep lake with its floor at lake_floor
+        hmax, water, sea = sc.get("height", 6.0), 0.0, sc.get("sea_level", 0.3)
+        f = np.minimum(np.log1p(np.maximum(it, 0)) / math.log(1 + sc.get("iter_top", 60)), 1)
+        h = np.maximum((f - sea) / (1 - sea) * hmax, -1.5)
+        lake = sc.get("lake_floor", -8.0)
+        h = np.where(it < 0, lake, h)
         h = np.round(h / cs) * cs                    # whole blocks
         hf = np.zeros((1024, 1024), np.float32); hf[:n, :n] = h
         K["HF"].from_numpy(hf)
-        P[0], P[1], P[2], P[3] = cs, n, water, hmax
+        P[0], P[1], P[2], P[3], P[4] = cs, n, water, hmax, lake - 2.0
+        P[6:9] = sc.get("mini_center", [0, 0, 0]); P[9] = sc.get("mini_scale", 0.0)
+        K["voxel_map"] = lambda cr, ci: ((cr - c0[0]) / width * n * cs, (ci - c0[1]) / width * n * cs)
     K["P"].from_numpy(P)
 
 
@@ -388,6 +435,9 @@ def flashlight(spec, t):
 
 
 def exposure(spec, t):
+    if spec.get("exposure_keys"):                 # [[t, gain], ...], e.g. a burst of light at the end
+        ks = spec["exposure_keys"]
+        return float(np.interp(t, [k[0] for k in ks], [k[1] for k in ks]))
     fd = spec.get("fade_after_die")
     fl = spec.get("flashlight") or {}
     if not fd or "die_at" not in fl or t < fl["die_at"]:
@@ -515,7 +565,8 @@ def make_audio(spec, cam, path, sr=44100):
     fl = spec.get("flashlight") or {}
     die = fl.get("die_at")
     inside = spec.get("inside_s", [])
-    cues = {"flashlight_click": [], "flashlight_off": None, "steps": cam.steps(dur), "reveal": spec.get("reveal_at")}
+    cues = {"flashlight_click": [], "flashlight_off": None, "reveal": spec.get("reveal_at"),
+            "steps": cam.steps(dur) if spec.get("footsteps", True) else []}
     # footsteps: dull thud + a scuff, with a short echo while inside the cube
     for ts in cues["steps"]:
         i0 = int(ts * sr); m = min(n - i0, int(0.35 * sr))
@@ -558,6 +609,30 @@ def make_audio(spec, cam, path, sr=44100):
         x = np.clip((t - spec["reveal_at"]) / 1.5, 0, 1)
         sw = 0.12 * x * (np.sin(2 * np.pi * 110 * t) + 0.5 * np.sin(2 * np.pi * 164.8 * t))
         L += sw; R += sw
+    if spec.get("fall_wind"):
+        sp = np.interp(t, np.arange(0, dur, 0.05), [cam.speed(x) for x in np.arange(0, dur, 0.05)])
+        for ch, seed in ((L, 3), (R, 4)):
+            w = np.random.default_rng(seed).standard_normal(n)
+            w = np.convolve(w, np.ones(6) / 6, "same")                 # rushing air, brighter than the ambience wind
+            ch += spec["fall_wind"] * w * sp ** 2
+    sa = spec.get("underwater_after")
+    if sa is not None:
+        sa = max(sa, 0.0); i0 = int(sa * sr)
+        cues["splash"] = sa if spec.get("splash_flash_s", 0.3) > 0 else None
+        # muffle everything after the splash (cheap low-pass), then add the splash itself and some bubbles
+        for ch in (L, R):
+            ch[i0:] = np.convolve(ch[i0:], np.ones(60) / 60, "same") * 0.8
+        m = min(n - i0, int(0.9 * sr)); tt = np.arange(m) / sr
+        sp_ = rng.standard_normal(m) * np.exp(-tt * 7) * 0.9 + np.sin(2 * np.pi * 60 * tt) * np.exp(-tt * 10) * 0.8
+        if cues["splash"] is not None:
+            L[i0:i0 + m] += sp_; R[i0:i0 + m] += sp_
+        for k in range(14):
+            b0 = i0 + int((0.2 + rng.random() * (dur - sa - 0.4)) * sr); bm = min(n - b0, int(0.05 * sr))
+            if bm > 0:
+                tb = np.arange(bm) / sr
+                f0 = 500 + rng.random() * 700
+                bub = np.sin(2 * np.pi * f0 * tb * (1 + 3 * tb)) * np.exp(-tb * 70) * 0.25
+                L[b0:b0 + bm] += bub; R[b0:b0 + bm] += bub * 0.8
     st = np.stack([L, R], 1)
     st -= st.mean(0)
     st *= 10 ** (-3 / 20) / max(np.abs(st).max(), 1e-9)          # peak at -3 dBFS
@@ -607,21 +682,38 @@ class Renderer:
         s = self.spec
         p, fw, rt, up = self.cam.at(t)
         fl, bat = flashlight(s, t)
+        # underwater after a splash: drop the water surface, swap in the water's own fog
+        uw = s.get("underwater_after")
+        under = uw is not None and t >= uw
+        fogc, fogd, fogmax, lcol = self.fog, self.fogd, s.get("fog", {}).get("max", 1.0), self.lcol
+        if under:
+            u = s.get("underwater", {})
+            fogc, fogd, fogmax = u.get("fog_color", [0.12, 0.34, 0.40]), u.get("fog_density", 0.12), 1.0
+            lcol = u.get("light_color", [0.55, 0.85, 0.9])
+        if self.sid == 2:
+            K["P"][5] = 1.0 if under else 0.0
         K["render"][self.sid](self.buf, self.rw, self.rh, vec3(*p), vec3(*fw), vec3(*rt), vec3(*up),
-                              math.tan(math.radians(s.get("fov_deg", 72)) / 2), vec3(*self.ldir), vec3(*self.lcol),
-                              vec3(*self.fog), self.fogd, fl * s.get("flashlight", {}).get("power", 2.2),
+                              math.tan(math.radians(s.get("fov_deg", 72)) / 2), vec3(*self.ldir), vec3(*lcol),
+                              vec3(*fogc), fogd, fl * s.get("flashlight", {}).get("power", 2.2),
                               vec3(*s.get("flashlight", {}).get("color", [1.0, 0.9, 0.72])),
                               s.get("ambient", 0.55), s.get("tmax", 120.0), s.get("shadow_k", 10.0),
-                              s.get("fog", {}).get("max", 1.0), int(s.get("sky_visibility", 1)))
+                              fogmax, int(s.get("sky_visibility", 1)))
         ti.sync()
         x = self.buf
         if self.ss > 1:
             x = x.reshape(self.rh // self.ss, self.ss, self.rw // self.ss, self.ss, 3).mean((1, 3))
         x = grade(x, s, t, f)
+        if s.get("white_keys"):                   # [[t, amount], ...]: blend toward daylight white, e.g. breaking the surface
+            ks = s["white_keys"]
+            k = float(np.interp(t, [a[0] for a in ks], [a[1] for a in ks]))
+            x = x * (1 - k) + np.array([1.0, 0.99, 0.94], np.float32) * k
+        if under and t - uw < s.get("splash_flash_s", 0.3):
+            k = 1 - (t - uw) / s.get("splash_flash_s", 0.3)
+            x = x * (1 - k) + np.array([0.92, 0.97, 1.0], np.float32) * k
         img = Image.fromarray((x * 255 + 0.5).astype(np.uint8))
         if img.size != (OW, OH):
             img = img.resize((OW, OH), Image.LANCZOS)
-        return self.hud.draw(img, t, hud_value(s, self.cam, t), bat, fl > 0)
+        return self.hud.draw(img, t, hud_value(s, self.cam, t), bat if s.get("hud_battery", True) else None, fl > 0)
 
 
 def out_dir(spec):
