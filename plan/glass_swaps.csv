@@ -1,0 +1,5 @@
+id,day,out,source,style,seed,ease,rate,lufs,true_peak_dbtp,frames,samples,samples_ok,wrap_step_vs_p99
+y302c,2026-11-30,rendered/glass/y302cg.mp4,origin/w/loopC rendered/loopC/y302.mp4 (eased picture),asmr_glass_bowl,90540,C,0.698,-14.1,-2.0,270,432000,True,0.061
+ib01ra,2026-11-30,rendered/glass/ib01rag.mp4,local out/hq/ib01ra.mp4; md5 aa77f89c matches the row note,asmr_glass_celesta,30671,none,1.0,-14.1,-2.2,300,480000,True,0.324
+n505,2026-11-30,rendered/glass/n505g.mp4,"local out/hq/n505.mp4 (1080p, 6 s); compare_picture worst gap 0.001 vs features n505",asmr_glass_kalimba,72237,none,0.364,-14.0,-2.3,180,288000,True,0.141
+mj01,2026-11-30,rendered/glass/mj01g.mp4,"origin/w/loopC rendered/loopC/mj01.mp4 (morph, not eased); compare_picture worst gap 0.001 vs features mj01",asmr_glass_tuned,77280,none,1.0,-14.0,-2.0,360,576000,True,0.488
