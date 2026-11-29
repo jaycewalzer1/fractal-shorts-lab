@@ -154,8 +154,9 @@ def make_loop_audio(path, spec, nf, rate):
     if style == "riser":
         octs = max(1, round(dur * rate / 3))
         rate = 3 * octs / dur
+    asmr = style.startswith("asmr_")     # render/asmr.py: periodic over exactly n samples, mastered to -16 LUFS
     bpm = zoom.make_audio(tmp, 2 * dur if two else dur, spec.get("pitch_semitones", 0.0), rate, style,
-                          spec.get("bpm", 120), sr=SR, fade=False)
+                          spec.get("bpm", 120), sr=SR, fade=False, n=n if asmr else None, spec=spec if asmr else None)
     with wave.open(tmp) as w:
         sig = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float64) / 32767
     os.remove(tmp)
@@ -172,7 +173,10 @@ def make_loop_audio(path, spec, nf, rate):
         if a:
             hit, env = accent(n, SR, 55.0 * 2 ** (spec.get("pitch_semitones", 0.0) / 12), a.get("gain", 0.55), a.get("duck", 0.5))
             sig = sig * env + hit
-        sig = sig / max(np.abs(sig).max(), 1e-9) * 0.7
+        if not asmr:                     # asmr styles keep their loudness (a peak normalize would undo it)
+            sig = sig / max(np.abs(sig).max(), 1e-9) * 0.7
+        elif a:
+            sig = sig * min(1.0, 10 ** (-2 / 20) / max(np.abs(sig).max(), 1e-9))
     else:
         jump = 0.0
     pcm = (sig * 32767).astype(np.int16)
