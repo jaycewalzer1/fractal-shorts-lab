@@ -1,0 +1,10 @@
+{
+ "id": "sp10",
+ "look": "ascii",
+ "twin": "z113",
+ "params": {},
+ "spin": "1978",
+ "caption": "same zoom, 48 years apart",
+ "renderer": "render/looks.py",
+ "note": "caption drawn by the looks.caption stand-in; swap for post.apply_overlay at merge"
+}

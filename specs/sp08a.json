@@ -1,0 +1,13 @@
+{
+ "id": "sp08a",
+ "look": "flag",
+ "twin": "y305",
+ "params": {
+  "country": "us",
+  "duration_s": 9
+ },
+ "spin": "flags",
+ "caption": "your country as a mandelbrot zoom",
+ "renderer": "render/looks.py",
+ "note": "caption drawn by the looks.caption stand-in; swap for post.apply_overlay at merge"
+}
