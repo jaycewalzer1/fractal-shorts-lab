@@ -198,14 +198,14 @@ def limit(x, sr, ceil_db=CEIL_DB, look_ms=6.0):
     return np.clip(x * g, -c, c)
 
 
-def master(x, sr):
+def master(x, sr, target=TARGET_LUFS):
     """Soft EQ (no sub, no harsh top), then -16 LUFS under a -2 dBFS sample ceiling."""
     f = freqs(len(x), sr)
     x = circ_filter(x, band(f, 70, 9000, order=2))
     for _ in range(8):                                    # gain, limit, re-measure (limiting lowers loudness)
-        x = x * 10 ** ((TARGET_LUFS - lufs(x, sr)) / 20)
+        x = x * 10 ** ((target - lufs(x, sr)) / 20)
         x = limit(x, sr)
-        if abs(lufs(x, sr) - TARGET_LUFS) < 0.1:
+        if abs(lufs(x, sr) - target) < 0.1:
             break
     return x
 
@@ -405,7 +405,7 @@ def synth(style, n, sr=48000, rate=1.0, semitones=0.0, spec=None, seed=None):
     rng = np.random.default_rng([seed, STYLES.index(style)])
     sp = speed_curve(n, sr, spec)
     x = _FN[style](int(n), sr, rate, semitones, rng, sp)
-    return master(x, sr)
+    return master(x, sr, (spec or {}).get("audio_lufs", TARGET_LUFS))   # spec audio_lufs: -14 for Shorts posts
 
 
 def report(x, sr=48000):
