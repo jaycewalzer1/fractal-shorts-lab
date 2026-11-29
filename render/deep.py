@@ -581,7 +581,8 @@ def validate(ps_path, x, npix=24, seed=0):
 # ---------- colour ----------
 PAL = {
     # bright, no stop near black, so only the interior reads as black (features/extract.py: lum < 0.04)
-    "deep_sky": [(255, 247, 214), (255, 176, 59), (214, 58, 92), (96, 52, 160), (40, 120, 210), (120, 220, 235)],
+    # no cream stop: the set's edge is drawn cream (EDGE), so the bands stay saturated against it
+    "deep_sky": [(255, 190, 70), (232, 84, 96), (120, 60, 170), (40, 110, 210), (60, 190, 225), (255, 140, 90)],
 }
 
 
