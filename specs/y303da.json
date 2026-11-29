@@ -1,0 +1,22 @@
+{
+ "saturation": 1.0,
+ "hue_shift": 0.4,
+ "pitch_semitones": 0,
+ "spin_turns": 0,
+ "id": "y303da",
+ "set": "mandelbrot",
+ "loop": "exact",
+ "region": "double_spiral_center",
+ "seed": [
+  -0.7436,
+  0.1318
+ ],
+ "depth_doublings": 20,
+ "start_width": 3e-05,
+ "duration_s": 4,
+ "palette": "rainbow",
+ "audio_style": "riser",
+ "bpm": 150,
+ "replaces": "y303d",
+ "audio_note": "arp banned 2026-11-28 (Jayce: sound sucks); same picture as y303d, riser audio via render/swap_audio.py"
+}

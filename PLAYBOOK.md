@@ -42,6 +42,7 @@ Journal entry format: date, what the data says, what I think it means, what woul
 5. **Cadence.** Dropped from round 1 on 2026-11-28 to finish sooner: everything now runs four a day through Dec 16, plus one on Dec 17. Outside evidence (YouTube staff, a 16.8K-Short same-channel study) shows no per-video penalty at 2 to 4 a day. Twins and hit variants never share a day. Round 2 should test cadence by alternating 1-a-day and 4-a-day blocks.
 6. **One slot a day is not a zoom.** The 12:30 PM slot carries other formats (`format` column): julia_morph, iteration_build, mandel_julia_map, multibrot_morph. One of each first, more of whichever holds viewers.
 7. **Every upload is 1080x1920.** 720p uploads are replaced: the new file takes the slot, the old video is set to private (not deleted).
+8. **The `arp` sound is banned (2026-11-28, Jayce: "sucks so much").** `render/zoom.py` raises if anything asks for it. Scheduled arp videos are swapped for `<id>a` copies with the same picture and the `riser` sound, the only style with a track record (all 9 measured videos, including the 49.8K hit). The audio must end exactly with the video and, on loops, wrap with no click (`render/swap_audio.py` checks both).
 
 ## Round 2 (after Dec 12)
 

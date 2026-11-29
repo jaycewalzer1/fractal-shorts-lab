@@ -107,3 +107,13 @@ What the next batch should test: caption twin, end-card twin, ask-in-title twin,
 ## 2026-11-28: queue cut and spin slate planned (not executed)
 
 Jayce asked for the bottom half of the queue out and a slate built from everything we know. `plan/queue_cut_2026-11-28.csv` scores the 82 queued videos and marks 41 to cut. `plan/swarm_prompt.md` is the brief for a Claude Code team to do the cut and build 24 new videos across 17 concepts (2D spins on kept zooms, plus three first-person 3D videos). Nothing on YouTube was changed today. New concepts wait for his approval, one finished video each.
+
+## 2026-11-28: arp sound banned
+
+Jayce listened to fv02 (7lM3Vj64zus) and said the sound "sucks so much". That sound is the `arp` synth style. It is banned on his ear: `render/zoom.py` now raises on `arp`, and every scheduled arp video gets an `a` copy with the identical picture and the `riser` sound (`render/swap_audio.py`), PLAYBOOK rule 7 style: the new file takes the slot, the old one goes private. Riser is the only style with a track record (all 9 measured published videos, including h04 at 46K and h05/h06 at 11K). No new style was invented.
+
+Swapped: n501, ib01r, y303d, cr03, n507, s406, fv02, s403, gw03. Rows in `plan/new_rows/sound_arp_swap.csv`.
+
+y303 is public with arp and stays as it is. Moving y303d to riser ends the y303/y303d exact-duplicate noise-floor pair: the two now differ in sound, so their gap measures sound plus noise, not noise. `model/pairs.py` should drop that pair from the noise floor (the other duplicate pairs still count).
+
+Also fixed while here: the audio now ends exactly with the video (it could run a few ms past it before), and on loop videos the riser wraps from the last sample into the first with no fade dip or click.

@@ -24,6 +24,10 @@ OUT = os.path.join(ROOT, "out")
 W, H, FPS = 1080, 1920, 30
 BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 MONO = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"
+if not os.path.exists(BOLD):                       # macOS: same DejaVu files, shipped with matplotlib
+    import matplotlib
+    _mf = os.path.join(os.path.dirname(matplotlib.__file__), "mpl-data", "fonts", "ttf")
+    BOLD, MONO = os.path.join(_mf, "DejaVuSans-Bold.ttf"), os.path.join(_mf, "DejaVuSansMono-Bold.ttf")
 
 
 def frames(path):
@@ -108,7 +112,8 @@ def guess(vid, raw, answer):
     text(last, f"it was {answer}", 820, 110, fill=(255, 225, 90))
     seq = [first] * (2 * FPS) + fr + [last] * FPS
     dur = len(seq) / FPS
-    wav = wav_of(f"/tmp/{vid}.wav", dur, m.get("audio_style", "riser"))
+    style = m.get("audio_style", "riser")
+    wav = wav_of(f"/tmp/{vid}.wav", dur, "riser" if style == "arp" else style)   # arp banned 2026-11-28: riser instead
     encode(vid, iter(seq), wav=wav)
     save_meta(vid, "guess_where", [raw], dict(answer=answer, duration_s=round(dur, 2), on_screen_text="yes", loop_type="none"))
 

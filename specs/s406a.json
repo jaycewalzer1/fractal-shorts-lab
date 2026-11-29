@@ -1,0 +1,25 @@
+{
+ "saturation": 1.0,
+ "hue_shift": 0.0,
+ "pitch_semitones": 0,
+ "spin_turns": 0,
+ "audio_style": "riser",
+ "id": "s406a",
+ "set": "julia",
+ "region": "julia_spiral_a",
+ "julia_c": [
+  -0.8,
+  0.156
+ ],
+ "palette": "rasta",
+ "loop": "exact",
+ "depth_doublings": 22,
+ "start_width": 0.0001,
+ "beat_bpm": 75,
+ "duration_s": 6.4,
+ "track": "Musical Youth - Pass The Dutchie",
+ "bpm": 75,
+ "note": "originally a silent file for Musical Youth - Pass The Dutchie; reposted with synth audio at the track tempo",
+ "replaces": "s406",
+ "audio_note": "arp banned 2026-11-28 (Jayce: sound sucks); same picture as s406, riser audio via render/swap_audio.py"
+}

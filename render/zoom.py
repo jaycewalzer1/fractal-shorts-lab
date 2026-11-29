@@ -354,18 +354,28 @@ def colorize(nu, lut, density, phase, linear=False, newton=False):
 
 
 # ---------- audio ----------
-def make_audio(path, dur, semitones=0.0, rate=1.0, style="riser", bpm=120, sr=44100):
+# Styles that may not be rendered any more. make_audio raises on them so nothing can slip one into a video.
+BANNED_STYLES = {"arp": "arp is banned 2026-11-28, Jayce: sound sucks"}
+
+
+def make_audio(path, dur, semitones=0.0, rate=1.0, style="riser", bpm=120, sr=44100, n=None, seamless=False):
     """Original synth audio, written so it loops exactly with the picture.
     styles: riser (endless rising Shepard tone), pad (slow ambient chord), pulse (kick + bass),
-            arp (fast arpeggio), sfx (whoosh that builds to an impact right at the loop point).
+            sfx (whoosh that builds to an impact right at the loop point). arp is banned (BANNED_STYLES).
+    n: exact sample count (pass frames * sr / FPS so the audio ends exactly with the video).
+    seamless: for loop videos. The signal runs on past the end and that overshoot is crossfaded into the
+            start, so the last sample flows straight into the first with no click and no fade dip.
     Returns the bpm actually used (snapped so a whole number of beats fits the duration)."""
-    n = int(dur * sr)
-    t = np.arange(n) / sr
+    if style in BANNED_STYLES:
+        raise ValueError(BANNED_STYLES[style])
+    n = int(dur * sr) if n is None else int(n)
+    xf = int(0.08 * sr) if seamless else 0
+    t = np.arange(n + xf) / sr
     base = 55.0 * 2 ** (semitones / 12)
     beats = max(2, round(dur * bpm / 60))
     bpm = beats * 60 / dur
     bt = t * bpm / 60                                   # time in beats
-    sig = np.zeros(n)
+    sig = np.zeros(n + xf)
     if style == "silent":
         pass
     elif style == "riser":
@@ -382,37 +392,36 @@ def make_audio(path, dur, semitones=0.0, rate=1.0, style="riser", bpm=120, sr=44
             f = round(f * dur) / dur                     # whole cycles per loop
             trem = 0.75 + 0.25 * np.sin(2 * np.pi * (i + 1) * t / dur)
             sig += trem * (np.sin(2 * np.pi * f * t) + 0.3 * np.sin(4 * np.pi * f * t)) / (1 + i * 0.3)
-    elif style in ("pulse", "arp"):
+    elif style == "pulse":
         ph = bt % 1
         kick = np.sin(2 * np.pi * 50 * ph / (bpm / 60) * np.exp(-6 * ph) * 4) * np.exp(-9 * ph)
         off = (bt + 0.5) % 1
         bassf = base * 2
         bass = np.sin(2 * np.pi * bassf * t) * np.exp(-5 * off) * 0.7
-        hat = np.random.default_rng(1).standard_normal(n) * np.exp(-40 * ((bt * 2) % 1)) * 0.12
+        hat = np.random.default_rng(1).standard_normal(len(t)) * np.exp(-40 * ((bt * 2) % 1)) * 0.12
         sig = 1.2 * kick + bass + hat
-        if style == "arp":
-            notes = [0, 3, 7, 12, 15, 12, 7, 3]
-            step = (bt * 4).astype(int)
-            f = base * 4 * 2 ** (np.array(notes)[step % 8] / 12)
-            ph2 = 2 * np.pi * np.cumsum(f) / sr
-            sig = 0.6 * sig + 0.8 * np.sign(np.sin(ph2)) * np.exp(-6 * ((bt * 4) % 1)) * 0.5
     elif style == "sfx":
         x = t / dur
-        noise = np.random.default_rng(2).standard_normal(n)
-        k = np.cumsum(noise) ; k = k - np.linspace(k[0], k[-1], n)       # brown-ish noise
+        noise = np.random.default_rng(2).standard_normal(len(t))
+        k = np.cumsum(noise) ; k = k - np.linspace(k[0], k[-1], len(t))       # brown-ish noise
         k /= np.abs(k).max()
         f = base * 2 * 2 ** (3 * x ** 2)
         whoosh = (0.4 * k * x ** 1.5 + 0.6 * np.sin(2 * np.pi * np.cumsum(f) / sr) * x ** 2)
         hit = np.sin(2 * np.pi * 45 * t * np.exp(-3 * t)) * np.exp(-5 * t) * 1.5  # impact at the loop point (t=0)
         sig = whoosh + hit
+    if seamless:
+        r = np.sin(0.5 * np.pi * np.arange(xf) / xf)    # equal-power: the overshoot fades out as the start fades in
+        sig[:xf] = sig[:xf] * r + sig[n:n + xf] * np.sqrt(1 - r * r)
+        sig = sig[:n]
     sig /= max(np.abs(sig).max(), 1e-9)
-    fade = int(0.01 * sr)
-    sig[:fade] *= np.linspace(0, 1, fade); sig[-fade:] *= np.linspace(1, 0, fade)
+    if not seamless:
+        fade = int(0.01 * sr)
+        sig[:fade] *= np.linspace(0, 1, fade); sig[-fade:] *= np.linspace(1, 0, fade)
     pcm = (sig * 0.7 * 32767).astype(np.int16)
     with wave.open(path, "w") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
         w.writeframes(pcm.tobytes())
-    return round(bpm, 1) if style in ("pulse", "arp") else 0
+    return round(bpm, 1) if style == "pulse" else 0
 
 
 # ---------- main ----------
@@ -523,9 +532,11 @@ def render(spec, g=None, nus=None, preview=False):
         return meta
     nf = int(dur * FPS)
     wav = f"{out_dir}/{vid}.wav"
-    meta["audio_bpm"] = make_audio(wav, dur, spec.get("pitch_semitones", 0.0), D / dur / 3.5, spec.get("audio_style", "riser"), spec.get("bpm", 120))
-    meta["audio_style"] = spec.get("audio_style", "riser")
     meta["loop_type"] = "exact" if ex else ("mini_match" if kind != "julia" and spec.get("loop") != "plain" else "none")
+    # audio is exactly nf frames long (never longer than the picture) and, for loops, wraps with no click
+    meta["audio_bpm"] = make_audio(wav, dur, spec.get("pitch_semitones", 0.0), D / dur / 3.5, spec.get("audio_style", "riser"),
+                                   spec.get("bpm", 120), n=nf * 44100 // FPS, seamless=meta["loop_type"] != "none")
+    meta["audio_style"] = spec.get("audio_style", "riser")
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{OW}x{OH}",
                            "-r", str(FPS), "-i", "-", "-i", wav, "-c:v", "libx264", "-preset", "medium", "-crf", "16" if HQ else "22",
                            "-maxrate", "12M" if HQ else "6M", "-bufsize", "24M" if HQ else "12M",

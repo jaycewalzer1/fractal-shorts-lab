@@ -132,7 +132,7 @@ def iteration_build(vid):
             for _ in range(hold):
                 yield im
     dur = sum(h for _, h in plan) / FPS
-    encode(vid, frames(), dur, "arp", 120, {"format": "iteration_build", "set": "mandelbrot", "palette": "rainbow",
+    encode(vid, frames(), dur, "riser", 120, {"format": "iteration_build", "set": "mandelbrot", "palette": "rainbow",
                                              "on_screen_text": "yes"})
 
 
@@ -173,7 +173,7 @@ def iteration_build_bright(vid):
             for _ in range(hold):
                 yield im
     dur = sum(h for _, h in plan) / FPS
-    encode(vid, frames(), dur, "arp", 120, {"format": "iteration_build", "set": "mandelbrot", "palette": "rainbow",
+    encode(vid, frames(), dur, "riser", 120, {"format": "iteration_build", "set": "mandelbrot", "palette": "rainbow",
                                              "on_screen_text": "yes", "loop_type": "exact", "replaces": "ib01",
                                              "opening": "finished_set_1s", "escape_radius": 2.0})
 
