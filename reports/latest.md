@@ -150,11 +150,33 @@ Zoom videos with data: **16**. Treat everything below as a hint, not a result, u
 | title_billion_x | 16 | +0.37 | weak |
 | audio_riser | 16 | +0.13 | weak |
 | family_prior_posts | 8 | -0.03 | weak, small n |
-| hours_since_prev_post | 15 | -0.13 | weak |
+| hours_since_prev_post | 15 | -0.10 | weak |
+| hook_black_frac | 7 | +0.54 | moderate, small n |
+| hook_saturation | 7 | -0.38 | weak, small n |
+| hook_brightness | 7 | -0.38 | weak, small n |
+| hook_motion | 7 | +0.38 | weak, small n |
+| hook_detail | 7 | -0.02 | weak, small n |
+| hold_black_frac_mean | 7 | -0.02 | weak, small n |
+| hold_worst_black_second | 7 | +0.32 | weak, small n |
+| hold_motion_mean | 7 | -0.77 | strong, small n |
+| hold_motion_cv | 7 | +0.16 | weak, small n |
+| hold_color_change | 7 | -0.85 | strong, small n |
+| loop_seam_diff | 7 | +0.45 | moderate, small n |
+| loop_end_black_center | 7 | +0.21 | weak, small n |
+| look_saturation | 7 | -0.38 | weak, small n |
+| look_brightness | 7 | +0.15 | weak, small n |
+| look_colorfulness | 7 | -0.49 | moderate, small n |
+| look_detail | 7 | -0.23 | weak, small n |
+| look_vivid | 7 | +0.16 | weak, small n |
+| hook_vivid | 7 | -0.38 | weak, small n |
+| audio_rms | 7 | +0.74 | strong, small n |
+| audio_centroid_hz | 7 | -0.77 | strong, small n |
+| audio_onsets_per_s | 7 | -0.59 | moderate, small n |
+| audio_dynamics | 7 | -0.77 | strong, small n |
 | pct_viewed | 16 | +0.13 | weak |
 | stayed_pct | 16 | +0.07 | weak |
 
-No data yet for: saturation, hook_black_frac, hook_saturation, hook_brightness, hook_motion, hook_detail, hold_black_frac_mean, hold_worst_black_second, hold_motion_mean, hold_motion_cv, hold_color_change, loop_seam_diff, loop_end_black_center, look_saturation, look_brightness, look_colorfulness, look_detail, look_vivid, hook_vivid, audio_rms, audio_centroid_hz, audio_onsets_per_s, audio_dynamics.
+No data yet for: saturation.
 
 ## Feature vs signal (rank correlation; only shown at n >= 6)
 
@@ -179,7 +201,29 @@ No data yet for: saturation, hook_black_frac, hook_saturation, hook_brightness, 
 | title_billion_x | +0.41 | -0.12 | 16 |
 | audio_riser | -0.07 | -0.75 | 16 |
 | family_prior_posts | +0.76 | -0.79 | 8 |
-| hours_since_prev_post | +0.01 | -0.28 | 15 |
+| hours_since_prev_post | +0.01 | -0.43 | 15 |
+| hook_black_frac | +0.15 | -0.75 | 7 |
+| hook_saturation | -0.04 | +0.61 | 7 |
+| hook_brightness | -0.04 | +0.61 | 7 |
+| hook_motion | -0.04 | -0.50 | 7 |
+| hook_detail | -0.14 | +0.32 | 7 |
+| hold_black_frac_mean | +0.11 | -0.30 | 7 |
+| hold_worst_black_second | -0.04 | -0.30 | 7 |
+| hold_motion_mean | -0.36 | +0.94 | 7 |
+| hold_motion_cv | +0.25 | -0.68 | 7 |
+| hold_color_change | -0.32 | +0.61 | 7 |
+| loop_seam_diff | -0.04 | -0.50 | 7 |
+| loop_end_black_center | +0.30 | -0.75 | 7 |
+| look_saturation | -0.04 | +0.61 | 7 |
+| look_brightness | -0.02 | +0.20 | 7 |
+| look_colorfulness | -0.11 | +0.68 | 7 |
+| look_detail | -0.40 | +0.58 | 7 |
+| look_vivid | +0.00 | +0.18 | 7 |
+| hook_vivid | -0.04 | +0.61 | 7 |
+| audio_rms | +0.18 | -0.72 | 7 |
+| audio_centroid_hz | -0.29 | +0.58 | 7 |
+| audio_onsets_per_s | +0.07 | +0.43 | 7 |
+| audio_dynamics | -0.07 | +0.58 | 7 |
 
 ## Sanity check
 
