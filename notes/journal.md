@@ -202,3 +202,4 @@ Done today: riser re-uploads for 12:30/15:30/18:30 (old glass copies private); 8
 ## 2026-11-30 non-fractal Shorts set Private
 
 Jayce: "remove all of the non-fractal shorts". Set Private (not deleted, so they can still be restored or deleted for good): 8_R7f_jODYw "we could stay here...", MS8oJo9FcYI primes, Z5RoF7G8_vg and S_DyS61eB7k Riemann hypothesis, cQQMY_gUiF4 AI galaxy, ER2a-rNcoO8 "Top 6 Movie Themes Part 2". Every public Short is now a fractal. Left alone: j50oTf9VYyU (a 3:51 regular video, not a Short) and Zq2zMOKVfqA "what's inside the last pixel?" (fractal-adjacent, scheduled Dec 3 9 PM PT, not made here).
+Later the same day Jayce: "just delete them for good". All six deleted forever (ids in plan/studio_deleted_2026-11-30.txt). Studio after: 120 Shorts, 21 public, all fractal.
