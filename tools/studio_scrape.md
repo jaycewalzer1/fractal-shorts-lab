@@ -2,6 +2,16 @@
 
 Done in a logged-in browser. No API key needed.
 
+## The scripted pull (2026-11-30)
+`tools/studio_pull.js` does everything below in three page visits (analytics URL A, stayed URL B, Content > Shorts)
+and keeps results in localStorage between them; `tools/ingest_studio.py` turns the dump into `data/snapshots.csv`
+rows, `data/studio_content.csv`, and an id reconciliation. Steps are in the header of the .js file. Video ids come
+from each table row's `row.dimensionCell.id` (the row DOM has no links until hovered).
+
+## Scheduling gotcha
+The upload dialog reads typed schedule times as **Eastern**, while every plan file is Pacific: type PT + 3 h.
+The content list and `scheduledTimeSeconds` are unambiguous (epoch seconds); check against those.
+
 ## Per-video table (Advanced mode)
 Open Analytics > Content > Advanced mode once by clicking through (direct links sometimes error until the session has opened Advanced mode normally). Then load, with CH = channel id:
 

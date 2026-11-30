@@ -36,7 +36,9 @@ NICE = {"duration_s": "Length (seconds)", "loops_in_14s": "Loops that fit in 14 
         "loop_seam_diff": "Loop seam mismatch", "loop_end_black_center": "Mini-set in end frame", "look_saturation": "Saturation (measured)",
         "look_brightness": "Brightness (measured)", "look_colorfulness": "Colorfulness", "look_detail": "Detail",
         "audio_rms": "Loudness", "audio_centroid_hz": "Audio brightness (Hz)", "audio_onsets_per_s": "Beats per second",
-        "audio_dynamics": "Audio punch", "age_d": "Days live"}
+        "audio_dynamics": "Audio punch", "age_d": "Days live",
+        "title_secs_claim": "Seconds promised in title", "title_billion_x": "Size claim in title (0/1)", "audio_riser": "Riser sound (0/1)",
+        "family_prior_posts": "Earlier posts of the same picture", "hours_since_prev_post": "Hours since previous post"}
 fmt_views = FuncFormatter(lambda v, _: f"{10 ** v:,.0f}" if v < 3 else (f"{10 ** v / 1e3:.0f}K" if v < 6 else f"{10 ** v / 1e6:.1f}M"))
 
 
@@ -45,14 +47,15 @@ def data():
     z = d[(d["format"] == "zoom") & d["views"].notna() & (d["age_d"] > 0.5)].copy()
     # once enough videos have a same-age number, model that instead of "views whenever we last looked"
     global TARGET
-    TARGET = "views at 48 hours" if z["views_48h"].notna().sum() >= 12 else "views at last check"
-    z["y"] = np.log10((z["views_48h"] if TARGET == "views at 48 hours" else z["views"]).clip(lower=1))
+    TARGET = "views at 48 hours" if z["views_48h"].notna().sum() >= 12 else "age-adjusted views"
+    # until 12 videos have a 48 h number, use analyze's score: log views, scaled up for videos younger than 2 days
+    z["y"] = np.log10(z["views_48h"].clip(lower=1)) if TARGET == "views at 48 hours" else z["score"]
     if TARGET == "views at 48 hours":
         z = z[z["views_48h"].notna()].copy()
     return d, z
 
 
-TARGET = "views at last check"
+TARGET = "age-adjusted views"
 RETENTION = [("look_brightness", "Brightness, whole video"), ("look_saturation", "Saturation, whole video"),
              ("look_vivid", "Bright x saturated, whole video"), ("hook_brightness", "Brightness, first second"),
              ("hook_saturation", "Saturation, first second"), ("hook_vivid", "Bright x saturated, first second")]
@@ -255,7 +258,7 @@ def readme(d, z, regs, res, best, stable, ret=()):
           "## Multi-feature linear model", "", "A ridge regression on all features at once, refit on 300 resamples of the videos. A bar that crosses zero means the direction is not settled.", "", "![Ridge weights](charts/ridge_weights.png)", "",
           "## Do more complicated models help?", "", "Each model predicts every video after training on all the others. Random forest and gradient boosting are included so that the day they start beating the straight line is visible.", "", "![Model comparison](charts/model_compare.png)", "", "![Predicted vs actual](charts/pred_vs_actual.png)", "",
           "## Categories", "", "Average views by level for the categorical knobs (palette, title style, comment ask, loop type, sound, time slot).", "", "![Categories](charts/categories.png)", "",
-          "## How this page updates", "", "1. New performance numbers get appended to `data/snapshots.csv` (recipe in `tools/studio_scrape.md`).", "2. `python3 model/charts.py` rebuilds every chart and this README.", "3. A GitHub Action runs step 2 on any push that touches `data/`, when the workflow is installed (`.github/workflows/update.yml`).", "",
+          "## How this page updates", "", "1. `tools/studio_pull.js`, run in a logged-in Studio tab, reads per-video analytics, stayed-to-watch and the full Shorts list (steps in its header). The dump is saved to `data/pulls/`.", "2. `python3 tools/ingest_studio.py data/pulls/<stamp>.txt` appends one timestamped row per public video to `data/snapshots.csv`, rewrites `data/studio_content.csv` and lists ids that `data/videos.csv` has wrong or is missing.", "3. `python3 model/charts.py` rebuilds every chart and this README. A GitHub Action does the same on any push that touches `data/` or `model/`.", "", "Pull at least once a day: views at a fixed age (24 h, 48 h) need two snapshots on either side of that age, and the model switches to views at 48 hours once 12 videos have one.", "",
           "## More", "", "- [What the repo is and how the loop works](docs/ABOUT.md)", "- [Playbook for a review session](PLAYBOOK.md)", "- [Journal](notes/journal.md)", "- [What is known about the Shorts algorithm](notes/algorithm.md)", "- [Current queue](queue.md)", "- [Text report](reports/latest.md)", ""]
     open("README.md", "w").write("\n".join(L))
 

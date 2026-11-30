@@ -15,7 +15,8 @@ CAT = ["format", "set", "region", "palette", "title_style", "cta", "hashtags", "
        "spin", "view_mode", "caption", "caption_kind", "hud", "payoff_end", "ask_location"]
 NUM = ["duration_s", "speed_dbl_per_s", "depth_doublings", "pitch_semitones", "saturation", "hue_shift"]
 DERIVED = ["loops_in_14s", "title_len", "title_has_number", "title_has_time", "n_hashtags", "asks_comment", "asks_share",
-           "post_hour", "weekend", "posts_same_day"]
+           "post_hour", "weekend", "posts_same_day", "title_secs_claim", "title_billion_x", "audio_riser",
+           "family_prior_posts", "hours_since_prev_post"]
 MEASURED = ["hook_black_frac", "hook_saturation", "hook_brightness", "hook_motion", "hook_detail",
             "hold_black_frac_mean", "hold_worst_black_second", "hold_motion_mean", "hold_motion_cv", "hold_color_change",
             "loop_seam_diff", "loop_end_black_center", "look_saturation", "look_brightness", "look_colorfulness",
@@ -26,11 +27,12 @@ PRIOR_N = 3      # shrinkage: a level needs ~3 videos before it is trusted over 
 def load():
     v = pd.read_csv("data/videos.csv", dtype=str).fillna("")
     s = pd.read_csv("data/snapshots.csv")
-    s = s.sort_values("snapshot_date").groupby("youtube_id").tail(1)
+    s["snap_t"] = snap_time(s)
+    s = s.sort_values("snap_t").groupby("youtube_id").tail(1)
     d = v.merge(s, on="youtube_id", how="left")
     d["views"] = d[["views_analytics_28d", "views_content_list"]].max(axis=1)
     d["pub"] = pd.to_datetime(d["publish_pt"], errors="coerce", format="mixed")
-    d["age_d"] = (pd.to_datetime(d["snapshot_date"]) + pd.Timedelta(hours=10) - d["pub"]).dt.total_seconds() / 86400
+    d["age_d"] = (d["snap_t"] - d["pub"]).dt.total_seconds() / 86400
     # score: log views, with a mild age correction (most Shorts views land in the first 2 days)
     d["score"] = np.log10(d["views"].clip(lower=1)) - np.log10(d["age_d"].clip(lower=0.25, upper=2) / 2)
     for c in NUM:
@@ -46,6 +48,21 @@ def load():
     d["weekend"] = (d["pub"].dt.dayofweek >= 5).astype(float)
     d["posts_same_day"] = d.groupby(d["pub"].dt.date)["id"].transform("count")
     d["loops_in_14s"] = 14 / d["duration_s"]
+    # the N the title promises ("in 9 seconds"), and the "9.6 billion x" kind of size claim
+    d["title_secs_claim"] = pd.to_numeric(d["title"].str.extract(r"(\d+(?:\.\d+)?) seconds", expand=False), errors="coerce")
+    d["title_billion_x"] = d["title"].str.contains(r"(?:billion|trillion|million) x", case=False).astype(float)
+    d["audio_riser"] = d["audio_style"].eq("riser").astype(float)
+    # same picture again: how many earlier posts already showed this set/region/palette (fatigue or a proven picture?)
+    fam = d["set"] + "/" + d["region"] + "/" + d["palette"]
+    live = d["pub"].notna() & d["status"].isin(["public", "scheduled"]) & ~fam.str.contains("unknown")
+    d["family_prior_posts"] = np.nan
+    for f, g in d[live].sort_values("pub").groupby(fam[live]):
+        d.loc[g.index, "family_prior_posts"] = range(len(g))
+    # spacing: hours since the channel's previous post
+    order = d[d["pub"].notna() & d["status"].isin(["public", "scheduled"])].sort_values("pub")
+    d.loc[order.index, "hours_since_prev_post"] = order["pub"].diff().dt.total_seconds() / 3600
+    # outcome-side: how many times the average viewer saw the loop (not a predictor, read with the report)
+    d["loops_watched"] = pd.to_numeric(d["avg_view_s"], errors="coerce") / d["duration_s"]
     # measured-from-file features (features/extract.py), where the file was available
     import os
     if os.path.exists("data/features.csv"):
@@ -57,13 +74,18 @@ def load():
     return d
 
 
+def snap_time(s):
+    """When each snapshot was taken (Pacific). Old rows only have a date; those were read about 10:00."""
+    when = (s["snapshot_pt"] if "snapshot_pt" in s.columns else pd.Series([""] * len(s), index=s.index)).fillna("").astype(str)
+    return pd.to_datetime(when.where(when.str.len() > 10, s["snapshot_date"].astype(str) + " 10:00"), format="mixed")
+
+
 def fixed_age(v):
-    """Views at exactly 48 h and 7 d after publish, read off the daily snapshots by interpolating
+    """Views at exactly 24 h, 48 h and 7 d after publish, read off the daily snapshots by interpolating
     (on a log scale) between the two snapshots either side of that age. Comparing videos at the same
     age removes the head start older videos have. Empty until a video has snapshots on both sides."""
     s = pd.read_csv("data/snapshots.csv")
-    when = s["snapshot_pt"] if "snapshot_pt" in s.columns else pd.Series([""] * len(s))
-    s["t"] = pd.to_datetime(when.where(when.notna() & (when != ""), s["snapshot_date"].astype(str) + " 10:00"), format="mixed")
+    s["t"] = snap_time(s)
     s["v"] = s[["views_analytics_28d", "views_content_list"]].max(axis=1)
     pub = dict(zip(v["youtube_id"], pd.to_datetime(v["publish_pt"], errors="coerce", format="mixed")))
     rows = []
@@ -75,10 +97,10 @@ def fixed_age(v):
         lv = np.log10(g["v"].clip(lower=1).values)
         o = np.argsort(age); age, lv = age[o], lv[o]
         r = {"youtube_id": yid}
-        for name, h in (("views_48h", 48), ("views_7d", 168)):
+        for name, h in (("views_24h", 24), ("views_48h", 48), ("views_7d", 168)):
             r[name] = round(10 ** float(np.interp(h, age, lv))) if len(age) >= 2 and age[0] <= h <= age[-1] else np.nan
         rows.append(r)
-    return pd.DataFrame(rows, columns=["youtube_id", "views_48h", "views_7d"])
+    return pd.DataFrame(rows, columns=["youtube_id", "views_24h", "views_48h", "views_7d"])
 
 
 def cat_table(z, col):

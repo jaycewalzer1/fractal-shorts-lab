@@ -1,0 +1,20 @@
+{
+ "set": "mandelbrot",
+ "saturation": 1.0,
+ "hue_shift": 0.0,
+ "pitch_semitones": 0,
+ "spin_turns": 0,
+ "color_density": 0.09,
+ "audio": "synth_riser",
+ "id": "t06",
+ "region": "seahorse",
+ "seed": [
+  -0.7453,
+  0.1127
+ ],
+ "depth_doublings": 34,
+ "duration_s": 6,
+ "palette": "rainbow",
+ "audio_style": "riser",
+ "note": "under-10s time-promise variant of z101/h04 (Jayce 2026-11-30: same in-N-seconds zoom, experiment with <10 s). Rendered with render/post.py twin_raw specs/t06.json rendered/w101.json (pins the 9.58e9 x seahorse target)."
+}
