@@ -235,6 +235,9 @@ def readme(d, z, regs, res, best, stable, ret=()):
                f"No model clearly beats guessing the average yet (best: {best}, off by {b:.1f}x vs {base:.1f}x). The fits below are hints, not findings.")
     top = sorted(regs, key=lambda r: -r["r2"])[:5]
     L = ["# fractal-shorts-lab", "",
+         "**A YouTube Shorts channel run as a data experiment: every fractal zoom is rendered from a JSON spec, every title and posting time is logged, and a small model reads the analytics to pick the next batch.**", "",
+         '<img src="docs/media/zoom.gif" width="240" alt="A Mandelbrot zoom rendered by render/zoom.py">', "",
+         "Fork it for your own channel: swap `render/zoom.py` for any renderer that reads a spec, and the logging, snapshot and model loop stay the same.", "",
          "Fractal zoom Shorts run as an experiment. **The metric being optimized is views** (" + TARGET + "). Every chart on this page is regenerated from `data/` by `python3 model/charts.py`.",
          "", f"*Last updated {today}. {n} videos with view data, {sched} more scheduled. Views are modeled on a log scale because one hit would otherwise decide every fit.*", "",
          "## Where things stand", "", verdict, "",
@@ -255,7 +258,7 @@ def readme(d, z, regs, res, best, stable, ret=()):
           "## Multi-feature linear model", "", "A ridge regression on all features at once, refit on 300 resamples of the videos. A bar that crosses zero means the direction is not settled.", "", "![Ridge weights](charts/ridge_weights.png)", "",
           "## Do more complicated models help?", "", "Each model predicts every video after training on all the others. Random forest and gradient boosting are included so that the day they start beating the straight line is visible.", "", "![Model comparison](charts/model_compare.png)", "", "![Predicted vs actual](charts/pred_vs_actual.png)", "",
           "## Categories", "", "Average views by level for the categorical knobs (palette, title style, comment ask, loop type, sound, time slot).", "", "![Categories](charts/categories.png)", "",
-          "## How this page updates", "", "1. New performance numbers get appended to `data/snapshots.csv` (recipe in `tools/studio_scrape.md`).", "2. `python3 model/charts.py` rebuilds every chart and this README.", "3. A GitHub Action runs step 2 on any push that touches `data/`, when the workflow is installed (`.github/workflows/update.yml`).", "",
+          "## How this page updates", "", "1. New performance numbers get appended to `data/snapshots.csv` (recipe in `tools/studio_scrape.md`).", "2. `python3 model/charts.py` rebuilds every chart and this README.", "3. A GitHub Action runs step 2 on any push that touches `data/`, when the workflow is installed (`.github/workflows/update.yml`).", "", "## License", "", "MIT, see [LICENSE](LICENSE).", "",
           "## More", "", "- [What the repo is and how the loop works](docs/ABOUT.md)", "- [Playbook for a review session](PLAYBOOK.md)", "- [Journal](notes/journal.md)", "- [What is known about the Shorts algorithm](notes/algorithm.md)", "- [Current queue](queue.md)", "- [Text report](reports/latest.md)", ""]
     open("README.md", "w").write("\n".join(L))
 

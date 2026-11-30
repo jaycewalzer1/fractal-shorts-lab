@@ -1,5 +1,11 @@
 # fractal-shorts-lab
 
+**A YouTube Shorts channel run as a data experiment: every fractal zoom is rendered from a JSON spec, every title and posting time is logged, and a small model reads the analytics to pick the next batch.**
+
+<img src="docs/media/zoom.gif" width="240" alt="A Mandelbrot zoom rendered by render/zoom.py">
+
+Fork it for your own channel: swap `render/zoom.py` for any renderer that reads a spec, and the logging, snapshot and model loop stay the same.
+
 Fractal zoom Shorts run as an experiment. **The metric being optimized is views** (views at last check). Every chart on this page is regenerated from `data/` by `python3 model/charts.py`.
 
 *Last updated 2026-11-29. 9 videos with view data, 73 more scheduled. Views are modeled on a log scale because one hit would otherwise decide every fit.*
@@ -65,6 +71,10 @@ Average views by level for the categorical knobs (palette, title style, comment 
 1. New performance numbers get appended to `data/snapshots.csv` (recipe in `tools/studio_scrape.md`).
 2. `python3 model/charts.py` rebuilds every chart and this README.
 3. A GitHub Action runs step 2 on any push that touches `data/`, when the workflow is installed (`.github/workflows/update.yml`).
+
+## License
+
+MIT, see [LICENSE](LICENSE).
 
 ## More
 
