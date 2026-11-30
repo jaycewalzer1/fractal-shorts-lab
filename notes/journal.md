@@ -191,3 +191,10 @@ Done today: riser re-uploads for 12:30/15:30/18:30 (old glass copies private); 8
 - **Under-10 s test (Jayce: "same mandelbrot zoom in 9 seconds variations but experiment with <10 sec"):** t08/t07/t06/t05 = z101's pinned picture (seahorse, rainbow, 9.58e9 x, riser) at 8/7/6/5 s, titles keep the time promise. t08 fills the empty Nov 30 6:30 PM slot (today now has 5).
 - **Queue:** all 36 blocked uploads from plan/upload_queue.csv are scheduled (no daily-limit hit today); new ids in plan/upload_queue.csv and data/videos.csv.
 - **Unexplained:** y301 (XF-yCoeaTDk, public Nov 27) is no longer in Studio and is not in the Nov 29 deletion list. y55Vfx4K5UY ("Every level is a different fractal", public Nov 29 09:21) and cQQMY_gUiF4 (galaxy video) are public but not in data/videos.csv.
+
+## 2026-11-30 fixes and a partial move toward the findings
+
+- y301 (XF-yCoeaTDk) is gone from YouTube: Studio's edit page errors and the public oEmbed returns 404. It isn't in the Nov 29 deletion list, so either it was deleted by hand outside that cleanup or YouTube removed it. Row status: missing.
+- data/videos.csv: the 33 riser re-uploads now say audio_style riser (they still said glass); cc01-03 have rows; the two public videos not made here are ex01 (y55Vfx4K5UY) and ex02 (cQQMY_gUiF4, not a fractal).
+- data/features.csv: measured features for the public y305g, jm01gr, n501gr, z102gr, sp03 and t05-t08 from the files that were uploaded. h04 and z101 are measured from out/h04r.mp4, the pinned re-render of their picture, so treat them as proxies. The other public videos (h00-h08, q01, n503, y303, c00, gw01) have no local file.
+- Moved toward the findings on purpose, leaving the rest for breadth: y302cg, n507ag and z111cg are retitled to time promise + size claim. Untitled controls kept: z112g, s403ag, s406ag (no time promise), z113g (time, no size claim), n505g (curiosity). Spins, 3D, flags, sound, pause games and phone-song posts are unchanged. Together with t05-t08 this gives a clean read on title (claim vs no claim) and length (5-9 s) by Dec 12.

@@ -2,7 +2,7 @@
 
 Fractal zoom Shorts run as an experiment. **The metric being optimized is views** (age-adjusted views). Every chart on this page is regenerated from `data/` by `python3 model/charts.py`.
 
-*Last updated 2026-11-30. 16 videos with view data, 44 more scheduled. Views are modeled on a log scale because one hit would otherwise decide every fit.*
+*Last updated 2026-11-30. 16 videos with view data, 47 more scheduled. Views are modeled on a log scale because one hit would otherwise decide every fit.*
 
 ## Where things stand
 
@@ -13,10 +13,10 @@ Strongest single relationships so far:
 | Feature | r² | Direction | Lowest to highest value changes views by | n |
 |---|---|---|---|---|
 | Seconds promised in title | 0.72 | more is better | 6.0x | 8 |
-| Zoom speed (doublings/s) | 0.36 | less is better | 0.3x | 7 |
-| Hashtags | 0.34 | more is better | 8.2x | 16 |
-| Pitch shift (semitones) | 0.32 | less is better | 0.4x | 6 |
-| Title length (characters) | 0.25 | more is better | 5.9x | 16 |
+| Audio punch | 0.54 | less is better | 0.2x | 7 |
+| Motion, whole video | 0.49 | less is better | 0.2x | 7 |
+| Loudness | 0.49 | more is better | 5.7x | 7 |
+| Audio brightness (Hz) | 0.46 | less is better | 0.1x | 7 |
 
 With 16 videos, an r² under about 0.25 is indistinguishable from noise, and several of these features move together (the short videos also have the time-promise titles), so no single row is a clean cause.
 
@@ -26,7 +26,20 @@ Features whose direction holds across resampled fits: Number in title (0/1) (up)
 
 Hypothesis from Jayce: the brighter and more saturated the screen, the higher the retention. Brightness and saturation are measured from each file (whole video, and the first second on its own), then set against average % viewed and stayed-to-watch %.
 
-No verdict yet: the published videos so far came from an older renderer and were never measured. The first measured videos get retention numbers from Nov 28 on.
+| Feature | Outcome | Direction | r² | n |
+|---|---|---|---|---|
+| Brightness, first second | Average % viewed | higher holds better | 0.21 | 7 |
+| Saturation, first second | Average % viewed | higher holds better | 0.16 | 7 |
+| Bright x saturated, first second | Average % viewed | higher holds better | 0.15 | 7 |
+| Brightness, whole video | Average % viewed | higher holds worse | 0.10 | 7 |
+| Saturation, whole video | Average % viewed | higher holds better | 0.08 | 7 |
+| Brightness, first second | Stayed to watch % | higher holds worse | 0.02 | 7 |
+| Saturation, whole video | Stayed to watch % | higher holds worse | 0.02 | 7 |
+| Bright x saturated, whole video | Average % viewed | higher holds better | 0.02 | 7 |
+| Bright x saturated, first second | Stayed to watch % | higher holds worse | 0.02 | 7 |
+| Saturation, first second | Stayed to watch % | higher holds worse | 0.01 | 7 |
+| Bright x saturated, whole video | Stayed to watch % | higher holds worse | 0.01 | 7 |
+| Brightness, whole video | Stayed to watch % | higher holds better | 0.00 | 7 |
 
 ![Brightness and saturation against retention](charts/retention_look.png)
 
