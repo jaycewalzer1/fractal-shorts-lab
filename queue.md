@@ -47,6 +47,7 @@ Status is blank when the video is scheduled in Studio. A blank youtube id on a s
 | 2026-12-08 09:30 | experiment | sp12 |  | did you see it at 0:06? | darken_reveal | burning_ship | noticed | flash_loop | riser | 9.5s | 1080x1920 | FhlQDjUrpZc | n506 |
 | 2026-12-08 12:30 | formula | opt05 |  | Mandelbrot zoom: 2.7 billion x in 9 seconds | zoom | mandelbrot |  | mini_match | riser | 9s | 1080x1920 | IR_Rub-2rMo |  |
 | 2026-12-08 15:30 | formula | t05 |  | Mandelbrot zoom: 9.6 billion x in 5 seconds | zoom | mandelbrot |  | mini_match | riser | 5s | 1080x1920 | GSqlj1OIKe4 | z101 |
+| 2026-12-08 18:30 | experiment | rc01 |  | one ball vs 12,000 bricks | ball_wall |  |  | none | pops | 15.16s | 1080x1920 | NMmmzrW1Ve4 |  |
 | 2026-12-08 21:00 | formula | opt09 |  | Mandelbrot zoom: 31 billion x in 9 seconds | zoom | mandelbrot |  | mini_match | riser | 9s | 1080x1920 | pKql8GJjXdY |  |
 | 2026-12-09 09:30 | experiment | cc03 |  | pause on exactly 100% (harder than it looks) | pause_catch | mandelbrot |  | none | riser | 8.73s | 1080x1920 | IO-qukcdc0Q |  |
 | 2026-12-09 12:30 | experiment | sp07 |  | what do we call this thing? best name gets pinned | spin_2d | burning_ship | name_it | payoff_tail | riser | 9s | 1080x1920 | MUxxkshRSpo | n505 |
@@ -56,18 +57,23 @@ Status is blank when the video is scheduled in Studio. A blank youtube id on a s
 | 2026-12-10 09:30 | formula | mx04 |  | Mandelbrot zoom: 3.9 billion x in 9 seconds | zoom | mandelbrot |  | mini_match | riser | 9s | 1080x1920 | P61TbBiI_jA |  |
 | 2026-12-10 12:30 | formula | mx05 |  | Julia set zoom: 2.1 billion x in 9 seconds | zoom | julia |  | none | riser | 9s | 1080x1920 | dxV0tN6Wv68 |  |
 | 2026-12-10 15:30 | experiment | sp05a |  | finals week brain in 15 seconds. which class is this? | spin_2d | julia | finals | exact | riser | 15s | 1080x1920 | CKW2h3tbFWs | s403 |
+| 2026-12-10 18:30 | experiment | rc02 |  | two rings of every color, then it pops | ring_stack |  |  | none | notes | 60.0s | 1080x1920 | 6KVGMe2u1yI |  |
 | 2026-12-10 21:00 | formula | mx06 |  | Mandelbrot zoom: 570 million x in 9 seconds | zoom | mandelbrot |  | mini_match | riser | 9s | 1080x1920 | f9BjibJDjSM |  |
 | 2026-12-11 12:30 | experiment | sp05b |  | technically this is math homework, right? | spin_2d | julia | finals | none | riser | 9.0s | 1080x1920 | xo_oy2EKtqU | z112 |
 | 2026-12-11 21:00 | experiment | fp02 |  | 180 m above a mandelbrot island. jump or stay? | first_person_3d | mandel_voxels | block_world | none | march_ambience | 12s | 1080x1920 | lD7tIRygmdI |  |
 | 2026-12-12 15:30 | experiment | sp11 |  | what do you doodle in class? | notebook_doodle | julia | doodle | exact | riser | 12.8s | 1080x1920 | YX-rcHg8ncA | s406 |
+| 2026-12-12 21:00 | experiment | rc03 |  | 8 balls break out of the Mandelbrot set | ball_wall | mandelbrot |  | none | pops | 15.16s | 1080x1920 | _-kWe2dY1-w |  |
 | 2026-12-13 09:30 | experiment | sp08b |  | indonesia as a mandelbrot zoom. which country next? | flag_palette | mandelbrot | flags | mini_match | riser | 9.0s | 1080x1920 | 3IPM9tcJd_g | s402 |
 | 2026-12-13 18:30 | experiment | y302cg |  | Julia set zoom: 4 million x in 9 seconds | zoom | julia |  | exact | riser | 9s | 1080x1920 | efXnNuUxlu0 |  |
 | 2026-12-14 09:30 | experiment | fp03 |  | you have 12 seconds of air. do you make it? | first_person_3d | mandelbulb | air_12s | light_burst | march_ambience | 12s | 1080x1920 | AtkhkRt-NoM |  |
+| 2026-12-14 12:30 | experiment | rc04 |  | every chess piece lands on its own note | chess_piano |  |  | none | piano | 14.2s | 1080x1920 | BQcCRR9IbdQ |  |
 | 2026-12-15 15:30 | experiment | sp08c |  | the philippines as a mandelbrot zoom. which country next? | flag_palette | mandelbrot | flags | mini_match | riser | 9.0s | 1080x1920 | fSAVI7w04oc | s405 |
 | 2026-12-15 18:30 | experiment | sp09b |  | can you hear where it goes wrong? | orbit_sound | mandelbrot | sound | none | orbit_sonify | 12s | 1080x1920 | FoLomAZJtuA |  |
+| 2026-12-16 12:30 | experiment | rc05 |  | powers of 2 played on a piano | midi_tunnel |  |  | none | piano | 15.0s | 1080x1920 | Osyhg6KOHXQ |  |
 | 2026-12-16 21:00 | experiment | tx01g |  | Elephant valley zoom: 20 million x in 6 seconds | zoom | mandelbrot |  | mini_match | riser | 6.4s | 1080x1920 | jcF5RIIz1NI | s405 |
 | 2026-12-17 15:30 | experiment | n506g |  | Burning Ship fractal zoom in 7 seconds | zoom | burning_ship |  | none | riser | 7s | 1080x1920 | KnCElJN13iY |  |
 | 2026-12-17 21:00 | experiment | z113g |  | Julia set zoom in 9 seconds | zoom | julia |  | none | riser | 9s | 1080x1920 | sfOxuZFc98o |  |
+| 2026-12-18 09:30 | experiment | rc06 |  | every brick it breaks becomes another ball | ball_wall |  |  | none | pops | 15.16s | 1080x1920 | wIjz2ejVaeI |  |
 | 2026-12-18 18:30 | experiment | sp14b |  | day 2 of zooming until i hit the bottom | spin_2d | mandelbrot | day_series |  | riser | 13.0s | 1080x1920 | hckMgTzY-hI |  |
 | 2026-12-19 09:30 | experiment | n505g |  | Burning Ship fractal: there's a tiny ship out there | zoom | burning_ship |  | none | riser | 6s | 1080x1920 | uS4jB6GsX6s |  |
 | 2026-12-19 12:30 | experiment | sp14c |  | day 3 of zooming until i hit the bottom | spin_2d | mandelbrot | day_series |  | riser | 13.0s | 1080x1920 | 90LgOtYMcyY |  |
@@ -77,7 +83,7 @@ Status is blank when the video is scheduled in Studio. A blank youtube id on a s
 | 2026-12-23 09:30 | experiment | s406ag |  | Julia set zoom that loops forever | zoom | julia |  | exact | riser | 6.4s | 1080x1920 | x9NIUgWEZms |  |
 | 2026-12-24 09:30 | experiment | sc02 |  | From a kilometer to a single cell in 10 seconds | scale_counter |  |  |  | riser |  | 1080x1920 | uT5C8YOKbn4 |  |
 
-70 upcoming (69 scheduled, 1 rendering).
-Scheduled per day (formula of total): 11-30 1/3, 12-01 3/5, 12-02 3/5, 12-03 3/4, 12-04 3/5, 12-05 3/5, 12-06 3/5, 12-07 3/5, 12-08 3/4, 12-09 3/5, 12-10 3/4, 12-11 0/2, 12-12 0/1, 12-13 0/2, 12-14 0/1, 12-15 0/2, 12-16 0/1, 12-17 0/2, 12-18 0/1, 12-19 0/2, 12-20 0/1, 12-21 0/1, 12-22 0/1, 12-23 0/1, 12-24 0/1.
+76 upcoming (75 scheduled, 1 rendering).
+Scheduled per day (formula of total): 11-30 1/3, 12-01 3/5, 12-02 3/5, 12-03 3/4, 12-04 3/5, 12-05 3/5, 12-06 3/5, 12-07 3/5, 12-08 3/5, 12-09 3/5, 12-10 3/5, 12-11 0/2, 12-12 0/2, 12-13 0/2, 12-14 0/2, 12-15 0/2, 12-16 0/2, 12-17 0/2, 12-18 0/2, 12-19 0/2, 12-20 0/1, 12-21 0/1, 12-22 0/1, 12-23 0/1, 12-24 0/1.
 The split is three formula posts and two experiments a day (PLAYBOOK rule 3). Phone-song posts are Jayce's uploads and only appear here once they are in Studio: their dates are in plan/phone_songs.md.
 Not in the table: 110 deleted, 22 public, 20 replaced_private, 12 cut, 1 missing.

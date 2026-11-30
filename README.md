@@ -2,7 +2,13 @@
 
 Fractal zoom Shorts run as an experiment. **The metric being optimized is views** (age-adjusted views). Every chart on this page is regenerated from `data/` by `python3 model/charts.py`.
 
-*Last updated 2026-11-30. 16 videos with view data, 69 more scheduled. Views are modeled on a log scale because one hit would otherwise decide every fit.*
+*Last updated 2026-11-30. 16 videos with view data, 75 more scheduled. Views are modeled on a log scale because one hit would otherwise decide every fit.*
+
+## Every reel
+
+22 posted with 235,894 views between them (the biggest: 53.2K), 75 scheduled and 17 phone songs to come. **[The board](BOARD.md) has a thumbnail of every one, posted and queued, and the same list as a table.**
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="charts/reels_dark.png"><img alt="Posted reels by views and the queue by slot" src="charts/reels_light.png"></picture>
 
 ## Where things stand
 
@@ -36,17 +42,17 @@ More than half of every day goes to the formula arm: plain Mandelbrot zooms in t
 | Dec 5 | 3 | 2 | 60% |
 | Dec 6 | 3 | 2 | 60% |
 | Dec 7 | 3 | 2 | 60% |
-| Dec 8 | 3 | 1 | 75% |
+| Dec 8 | 3 | 2 | 60% |
 | Dec 9 | 3 | 2 | 60% |
-| Dec 10 | 3 | 1 | 75% |
+| Dec 10 | 3 | 2 | 60% |
 | Dec 11 | 0 | 2 | 0% |
-| Dec 12 | 0 | 1 | 0% |
+| Dec 12 | 0 | 2 | 0% |
 | Dec 13 | 0 | 2 | 0% |
-| Dec 14 | 0 | 1 | 0% |
+| Dec 14 | 0 | 2 | 0% |
 | Dec 15 | 0 | 2 | 0% |
-| Dec 16 | 0 | 1 | 0% |
+| Dec 16 | 0 | 2 | 0% |
 | Dec 17 | 0 | 2 | 0% |
-| Dec 18 | 0 | 1 | 0% |
+| Dec 18 | 0 | 2 | 0% |
 | Dec 19 | 0 | 2 | 0% |
 | Dec 20 | 0 | 1 | 0% |
 | Dec 21 | 0 | 1 | 0% |
@@ -68,12 +74,12 @@ Every post's publish time is logged and the time of day is one of the knobs bein
 
 | Slot | Zooms with data | Median views | Against the average | Scheduled: formula | Scheduled: experiment |
 |---|---|---|---|---|---|
-| 09:30 | 5 | 5,269 | 0.87x | 6 | 9 |
-| 12:30 | 0 |  |  | 6 | 7 |
+| 09:30 | 5 | 5,269 | 0.87x | 6 | 10 |
+| 12:30 | 0 |  |  | 6 | 9 |
 | 13:17 | 1 | 3,177 | 0.74x | 0 | 0 |
 | 15:30 | 7 | 15,977 | 1.39x | 7 | 8 |
-| 18:30 | 2 | 7,880 | 0.97x | 7 | 6 |
-| 21:00 | 0 |  |  | 5 | 8 |
+| 18:30 | 2 | 7,880 | 0.97x | 7 | 8 |
+| 21:00 | 0 |  |  | 5 | 9 |
 
 Until the formula batch reports, a slot's number mostly reflects which videos happened to be posted there (four of the five "in 9 seconds" hits went out at 15:30), so it is not yet evidence about the time itself. A slot needs 5 or more formula posts before its number means anything.
 
@@ -142,5 +148,6 @@ Pull at least once a day: views at a fixed age (24 h, 48 h) need two snapshots o
 - [Playbook for a review session](PLAYBOOK.md)
 - [Journal](notes/journal.md)
 - [What is known about the Shorts algorithm](notes/algorithm.md)
+- [Every reel, with thumbnails](BOARD.md)
 - [Current queue](queue.md)
 - [Text report](reports/latest.md)

@@ -229,6 +229,16 @@ def chart_models(z):
     return res, best, stable
 
 
+def every_reel(d):
+    """The board: one chart of posted and queued reels here, thumbnails and a table in BOARD.md (model/board.py)."""
+    try:
+        import board
+        return board.build(d)
+    except Exception as e:                        # the README still builds if the board cannot
+        print("board not rebuilt:", e)
+        return ["## Every reel", "", "[The board](BOARD.md): every posted and queued reel with its thumbnail and views.", ""]
+
+
 def split_section(d):
     """How the scheduled channel divides between the formula arm and experiments, day by day."""
     q = d[(d["status"] == "scheduled") & d["pub"].notna()].copy()
@@ -306,6 +316,7 @@ def readme(d, z, regs, res, best, stable, ret=()):
     L = ["# fractal-shorts-lab", "",
          "Fractal zoom Shorts run as an experiment. **The metric being optimized is views** (" + TARGET + "). Every chart on this page is regenerated from `data/` by `python3 model/charts.py`.",
          "", f"*Last updated {today}. {n} videos with view data, {sched} more scheduled. Views are modeled on a log scale because one hit would otherwise decide every fit.*", "",
+         *every_reel(d),
          "## Where things stand", "", verdict, "",
          "Strongest single relationships so far:", "", "| Feature | r² | Direction | Lowest to highest value changes views by | n |", "|---|---|---|---|---|"]
     for r in top:
@@ -326,7 +337,7 @@ def readme(d, z, regs, res, best, stable, ret=()):
           "## Do more complicated models help?", "", "Each model predicts every video after training on all the others. Random forest and gradient boosting are included so that the day they start beating the straight line is visible.", "", "![Model comparison](charts/model_compare.png)", "", "![Predicted vs actual](charts/pred_vs_actual.png)", "",
           "## Categories", "", "Average views by level for the categorical knobs (palette, title style, comment ask, loop type, sound, time slot).", "", "![Categories](charts/categories.png)", "",
           "## How this page updates", "", "1. `tools/studio_pull.js`, run in a logged-in Studio tab, reads per-video analytics, stayed-to-watch and the full Shorts list (steps in its header). The dump is saved to `data/pulls/`.", "2. `python3 tools/ingest_studio.py data/pulls/<stamp>.txt` appends one timestamped row per public video to `data/snapshots.csv`, rewrites `data/studio_content.csv` and lists ids that `data/videos.csv` has wrong or is missing.", "3. `python3 model/charts.py` rebuilds every chart and this README. A GitHub Action does the same on any push that touches `data/` or `model/`.", "", "Pull at least once a day: views at a fixed age (24 h, 48 h) need two snapshots on either side of that age, and the model switches to views at 48 hours once 12 videos have one.", "",
-          "## More", "", "- [What the repo is and how the loop works](docs/ABOUT.md)", "- [Playbook for a review session](PLAYBOOK.md)", "- [Journal](notes/journal.md)", "- [What is known about the Shorts algorithm](notes/algorithm.md)", "- [Current queue](queue.md)", "- [Text report](reports/latest.md)", ""]
+          "## More", "", "- [What the repo is and how the loop works](docs/ABOUT.md)", "- [Playbook for a review session](PLAYBOOK.md)", "- [Journal](notes/journal.md)", "- [What is known about the Shorts algorithm](notes/algorithm.md)", "- [Every reel, with thumbnails](BOARD.md)", "- [Current queue](queue.md)", "- [Text report](reports/latest.md)", ""]
     open("README.md", "w").write("\n".join(L))
 
 

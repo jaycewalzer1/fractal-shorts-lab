@@ -22,7 +22,7 @@ None of the five is a fractal. Two are the same ball-eats-wall simulation, one i
 | 4 | KkuJYgVAMNc | Piano Pixels | 148.1K | 15.0 s | Black-MIDI art. Lines of text (wrong "squares": 1 squared = 11 up to 50 squared = 5050 and back) drawn out of MIDI notes on the four walls of a tunnel, flying at the viewer and landing on piano keyboards at the top and bottom, which light where notes land. |
 | 5 | 3IiIqbzwsFc | FunnyFailAll | 96.1K | 14.2 s | Starfield, a checkerboard floor in perspective, six lanes of coloured cartoon chess pieces hopping toward a piano keyboard and landing on keys in rhythm. A heap builds at the front and tumbles away at the end. |
 
-## Recreations (built 2026-11-30, NOT posted)
+## Recreations (built 2026-11-30, scheduled Dec 8-18)
 
 Jayce asked for the five biggest recreated one to one. They are in `out/rec/`, rendered by `render/recreate/`: our own code, colours, sprites, text and sound. Nothing of the originals is in the files: no audio, no titles, no text, no frames. Where the original had content of its own (the wrong-squares text, the tune) ours is different (powers of two; a pentatonic line written for it).
 
@@ -35,7 +35,18 @@ Jayce asked for the five biggest recreated one to one. They are in `out/rec/`, r
 | chess.mp4 | #5 | chess.py | 62 notes on six pitches, heap tumbles at 13.2 s, 14.2 s. Pieces are drawn from the chess glyphs in a system font (Arial Unicode). |
 | eat_mandel.mp4 | none (ours) | eat.py mandel | The #1/#3 mechanic with the wall coloured by the Mandelbrot set's escape bands and the set itself as the starting hole. The one version that carries the channel's subject. |
 
-**Why they are not scheduled.** The channel rule is that the continuous fractal zoom is the core motif, and on 2026-11-30 the non-fractal Shorts were taken down. Five of these six are not fractals and none is a zoom. Posting them is a change of what the channel is, so it waits for Jayce.
+**Scheduled.** Jayce watched them on 2026-11-30 and said to queue all six in the trial slots. The experiment slots were full to Dec 27, so they took the first six phone-song slots (nothing in Studio had to move; the 17 songs each moved back, the last to Dec 30). Ids and slots are in `plan/recreations.csv`:
+
+| id | file | posts (PT) | title |
+|---|---|---|---|
+| rc01 | eat_galaxy | Dec 8, 18:30 | one ball vs 12,000 bricks |
+| rc02 | rings | Dec 10, 18:30 | two rings of every color, then it pops |
+| rc03 | eat_mandel | Dec 12, 21:00 | 8 balls break out of the Mandelbrot set |
+| rc04 | chess | Dec 14, 12:30 | every chess piece lands on its own note |
+| rc05 | tunnel | Dec 16, 12:30 | powers of 2 played on a piano |
+| rc06 | eat_rainbow | Dec 18, 09:30 | every brick it breaks becomes another ball |
+
+This is a standing exception to the rule that the zoom is the channel's motif (PLAYBOOK, formula arm section), not the end of it.
 
 **Where they fall short of one to one.** The originals' chess pieces are shaded cartoon drawings and ours are flat glyph shapes with an outline. The MIDI tunnel's text is smaller on the wall than the original's and our keyboards are flat strips, not angled. The ring video's bounce path and timing are ours, matched to about 4 s a ring, not frame-matched. Sound is synthesized here and has not been compared by ear against the originals.
 
