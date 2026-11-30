@@ -11,6 +11,7 @@ from each table row's `row.dimensionCell.id` (the row DOM has no links until hov
 ## Scheduling gotcha
 The upload dialog reads typed schedule times as **Eastern**, while every plan file is Pacific: type PT + 3 h.
 The content list and `scheduledTimeSeconds` are unambiguous (epoch seconds); check against those.
+The same holds on a video's edit page (the visibility dialog): `tools/studio_resched.js` re-dates a scheduled video there without re-uploading.
 
 ## Per-video table (Advanced mode)
 Open Analytics > Content > Advanced mode once by clicking through (direct links sometimes error until the session has opened Advanced mode normally). Then load, with CH = channel id:
@@ -43,6 +44,8 @@ The browser upload tool carries at most 3.8 MB per call, which is why early uplo
 4. In the page: sort the parts by name, join them into one `File`, check the byte count against the local file, put it on Studio's own upload input with a `DataTransfer`, and fire `change`. Studio then uploads the stitched file as normal (checked once by SHA-256: identical to the local file).
 
 Keep each automation batch to one or two videos. Longer batches outlive the tool's timeout and keep running unseen.
+
+2026-11-30: the tool now takes up to 10 MB per call (the total across the call, or across one batch of calls). 4.8 MB parts, two per call, halve the number of calls: `python3 tools/formula_upload_plan.py --chunk` splits that way. A call that goes over is refused whole and uploads nothing.
 
 ## Upload helpers (saved 2026-11-27)
 `tools/studio_helpers.js` holds the chunked-upload helpers. Exec its contents in the Studio tab after every full navigation.

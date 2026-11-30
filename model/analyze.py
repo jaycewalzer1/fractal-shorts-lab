@@ -11,7 +11,7 @@ import sys, math, random
 import numpy as np
 import pandas as pd
 
-CAT = ["format", "set", "region", "palette", "title_style", "cta", "hashtags", "slot", "on_screen_text", "loop_type", "audio_style", "resolution", "cadence",
+CAT = ["format", "set", "region", "palette", "title_style", "cta", "hashtags", "slot", "weekday", "arm", "loop_variant", "on_screen_text", "loop_type", "audio_style", "resolution", "cadence",
        "spin", "view_mode", "caption", "caption_kind", "hud", "payoff_end", "ask_location"]
 NUM = ["duration_s", "speed_dbl_per_s", "depth_doublings", "pitch_semitones", "saturation", "hue_shift"]
 DERIVED = ["loops_in_14s", "title_len", "title_has_number", "title_has_time", "n_hashtags", "asks_comment", "asks_share",
@@ -45,6 +45,12 @@ def load():
     d["asks_comment"] = d["description"].str.contains("comment", case=False).astype(float)
     d["asks_share"] = d["description"].str.contains("send this", case=False).astype(float)
     d["post_hour"] = d["pub"].dt.hour + d["pub"].dt.minute / 60
+    # post time is a knob being tuned (2026-11-30): the slot is the real publish time, not the old Z1/X/Z2 label
+    d["slot_label"] = d["slot"]
+    d["slot"] = d["pub"].dt.strftime("%H:%M").where(d["pub"].notna() & d["publish_pt"].str.len().gt(10), "")
+    d["weekday"] = d["pub"].dt.day_name().fillna("")
+    if "arm" not in d.columns:
+        d["arm"] = ""
     d["weekend"] = (d["pub"].dt.dayofweek >= 5).astype(float)
     d["posts_same_day"] = d.groupby(d["pub"].dt.date)["id"].transform("count")
     d["loops_in_14s"] = 14 / d["duration_s"]

@@ -12,7 +12,7 @@ from collections import Counter
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 UPCOMING = ["scheduled", "queued_upload", "rendering", "queued_render", "awaiting_phone_upload"]
-COLS = [("when", "publish_pt"), ("slot", "slot"), ("id", "id"), ("status", "status"), ("title", "title"),
+COLS = [("when", "publish_pt"), ("arm", "arm"), ("id", "id"), ("status", "status"), ("title", "title"),
         ("format", "format"), ("fractal", "set"), ("spin", "spin"), ("loop", "loop_type"), ("sound", "audio_style"),
         ("length", "duration_s"), ("res", "resolution"), ("youtube", "youtube_id"), ("twin", "twin_of")]
 
@@ -38,9 +38,12 @@ def build(rows):
     for r in up:
         out.append("| " + " | ".join(cell(r, k) for _, k in COLS) + " |")
     per_day = Counter(r["publish_pt"][:10] for r in up if r["status"] == "scheduled")
+    formula = Counter(r["publish_pt"][:10] for r in up if r["status"] == "scheduled" and r.get("arm") == "formula")
     rest = Counter(r["status"] for r in rows if r["status"] not in UPCOMING)
     out += ["", "%d upcoming (%s)." % (len(up), ", ".join("%d %s" % (n, s) for s, n in Counter(r["status"] for r in up).most_common())),
-            "Scheduled per day: " + ", ".join("%s %d" % (d[5:], n) for d, n in sorted(per_day.items())) + ".",
+            "Scheduled per day (formula of total): " + ", ".join("%s %d/%d" % (d[5:], formula[d], n) for d, n in sorted(per_day.items())) + ".",
+            "The split is three formula posts and two experiments a day (PLAYBOOK rule 3). Phone-song posts are Jayce's uploads and "
+            "only appear here once they are in Studio: their dates are in plan/phone_songs.md.",
             "Not in the table: " + ", ".join("%d %s" % (n, s) for s, n in rest.most_common()) + ".", ""]
     return "\n".join(out)
 

@@ -1,0 +1,23 @@
+{
+ "set": "mandelbrot",
+ "saturation": 1.0,
+ "hue_shift": 0.0,
+ "pitch_semitones": 0,
+ "spin_turns": 0,
+ "color_density": 0.09,
+ "audio": "synth_riser",
+ "id": "opt13",
+ "region": "seahorse",
+ "seed": [
+  -0.746,
+  0.11
+ ],
+ "depth_doublings": 31,
+ "duration_s": 9,
+ "palette": "ember",
+ "audio_style": "riser",
+ "loop_hygiene": true,
+ "arm": "formula",
+ "target_key": "T4",
+ "note": "formula arm batch 1 (tools/formula_batch.py): one cell of the colour x time x loop x description x hashtags design"
+}

@@ -203,3 +203,27 @@ Done today: riser re-uploads for 12:30/15:30/18:30 (old glass copies private); 8
 
 Jayce: "remove all of the non-fractal shorts". Set Private (not deleted, so they can still be restored or deleted for good): 8_R7f_jODYw "we could stay here...", MS8oJo9FcYI primes, Z5RoF7G8_vg and S_DyS61eB7k Riemann hypothesis, cQQMY_gUiF4 AI galaxy, ER2a-rNcoO8 "Top 6 Movie Themes Part 2". Every public Short is now a fractal. Left alone: j50oTf9VYyU (a 3:51 regular video, not a Short) and Zq2zMOKVfqA "what's inside the last pixel?" (fractal-adjacent, scheduled Dec 3 9 PM PT, not made here).
 Later the same day Jayce: "just delete them for good". All six deleted forever (ids in plan/studio_deleted_2026-11-30.txt). Studio after: 120 Shorts, 21 public, all fractal.
+
+## 2026-11-30 the channel becomes mostly formula: 3 formula + 2 experiments a day, post time as a knob
+
+Jayce, after asking what I would change in the queue: "implement all of this", then "the channel should be more than half of trying to find the most winningest formula hyperoptimizing the color time loop description hashtags, then the rest be expirementing so have the channel reflect this" and "we should also be recording and trying to optimize the times for when videos are posted".
+
+**What the data said going in.** The five "in 9 seconds" seahorse/rainbow/riser posts have 16K-53K; nothing else is over 15K. The Nov 29 posts (first five-a-day, all glass, none on the recipe) sit at 0.5K-6K. The queue had none of the winning recipe left in it except the four length tests.
+
+**What changed.**
+- Every day is five slots (9:30, 12:30, 15:30, 18:30, 21:00 PT): three formula posts and two experiments. The two experiment slots rotate on a five-day cycle so both arms see every time of day (tools/rebalance.py, plan/rebalance_2026-11-30.csv). PLAYBOOK rule 3 and experiment rule 2 are rewritten; there is a new "formula arm" section.
+- **Formula batch 1** (tools/formula_batch.py, ids opt00-opt16, Dec 1-8): opt00 is the current best recipe unchanged on a new target. opt01-16 are a 16-run orthogonal array over colour (rainbow, blue_gold, neon, ember), length (8, 9, 10, 11 s), description (comment ask / comment + send / none / colour vote + send), hashtags (four sets) and loop (plain wrap / seam ease C). Nine new targets in the seahorse valley, all ending on a centred mini-set (found by scoring 60 candidates for a centred interior in the end frame; zoom 5e8 to 8e10). Two cells share each target and always differ in colour, length and loop. All 17 rendered at 1080x1920, measured (data/features.csv) and uploaded today; no daily-limit hit.
+- **Post time.** `slot` is now the real HH:MM for anything scheduled from today, analyze.py derives it from publish_pt for every row, and weekday and arm are model categories. The README has a "How the channel is split" table and a "When to post" table. tools/retime_formula.py re-dealt four of the batch so no level of any knob has more than two of its four posts in one slot (the first deal had one hashtag set entirely at 18:30).
+- **Length test cleaned up.** t08/t07/t06/t05 all post at 15:30 now (Nov 30, Dec 3, 6, 8) and t06's title has its size claim back ("9.6 billion x in 6 seconds"), so length is the only difference from z101. t08 swapped with sc01 today to get there.
+- **Experiments** keep two slots a day, in their old order, so the 36 scheduled ones plus the 17 phone songs now run to Dec 27 (was Dec 12). Songs are spread through from Dec 8 (plan/phone_songs.md, files renamed NN_id.mp4). sp14 b-d are parked at Dec 18-20 until day 1 reports. n504r is cut (never uploaded, banned sfx sound). sc03 has no date until it is rendered.
+- 32 videos re-dated on their edit pages without re-uploading (tools/studio_resched.js). Checked against the Content list afterwards: 64 scheduled, every time matches the plan, no two share a time.
+
+**What I think it means / what would change my mind.** Batch 1 is the first time colour, length, loop, description and hashtags are each read over 4+ posts on the same kind of video. Reads at 48 h: opt00 against the old hits says whether the recipe survives a new target and three-a-day; if opt00 and the rainbow 9 s cells land under 5K, the recipe was the target or the moment, not the format, and the formula arm should shrink back. A knob "wins" only above the duplicate-pair noise floor.
+
+**Limits, said plainly.**
+- 16 videos cannot make post time independent of five knobs; read a knob and the clock together (PLAYBOOK experiment rule 2).
+- Targets T1, T2 and T4 pass through a similar two-spiral stretch, and T6 skims the edge of the main body about a third of the way in (roughly 40% black in that frame; whole-video black share is 0.20-0.29 for every target, against 0.22 for z101). Three similar zooms a day is the pattern that sank the outside channel in notes/external_findings.md; colour, length and target differ every time, but this is the main risk of the new split.
+- The formula arm is only filled to Dec 8. Batch 2 should be built from batch 1's 48 h numbers (first usable read Dec 5-6) and scheduled from Dec 9; until then Dec 9 onward is experiments only, two a day.
+- The rainbow renders have the same washed-out gray share as the hit's re-render (0.31-0.32 against 0.32), measured before upload. Loop seam mismatch is 0.16-0.30, the same range as earlier mini-match loops.
+
+**Next.** Pull numbers daily. Dec 2: t08 at 48 h (is 8 s different from 9 s, and did it hold at five a day). Dec 3-4: sp14a (gate for b-d), fp01 (gate for fp02-03). Dec 5-6: build batch 2.

@@ -1,0 +1,18 @@
+id,target,palette,duration_s,cta,hashtags,loop_variant
+opt00,D,rainbow,9,comment_where,#mandelbrot #fractal #math #shorts,
+opt01,T1,rainbow,9,comment_where,#mandelbrot #fractal #math #shorts,
+opt02,T2,rainbow,8,comment_where+send,#fractal #math #shorts,C
+opt03,T3,rainbow,10,none,#mandelbrot #fractal #satisfying #shorts,
+opt04,T4,rainbow,11,palette_vote+send,#mandelbrot #fractal #math #zoom #infinity #shorts,C
+opt05,T6,blue_gold,9,comment_where+send,#mandelbrot #fractal #satisfying #shorts,C
+opt06,T7,blue_gold,8,comment_where,#mandelbrot #fractal #math #zoom #infinity #shorts,
+opt07,T1,blue_gold,10,palette_vote+send,#mandelbrot #fractal #math #shorts,C
+opt08,E,blue_gold,11,none,#fractal #math #shorts,
+opt09,G,neon,9,none,#mandelbrot #fractal #math #zoom #infinity #shorts,C
+opt10,T6,neon,8,palette_vote+send,#mandelbrot #fractal #satisfying #shorts,
+opt11,E,neon,10,comment_where,#fractal #math #shorts,C
+opt12,T2,neon,11,comment_where+send,#mandelbrot #fractal #math #shorts,
+opt13,T4,ember,9,palette_vote+send,#fractal #math #shorts,
+opt14,T3,ember,8,none,#mandelbrot #fractal #math #shorts,C
+opt15,G,ember,10,comment_where+send,#mandelbrot #fractal #math #zoom #infinity #shorts,
+opt16,T7,ember,11,comment_where,#mandelbrot #fractal #satisfying #shorts,C

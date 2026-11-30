@@ -2,7 +2,7 @@
 
 Fractal zoom Shorts run as an experiment. **The metric being optimized is views** (age-adjusted views). Every chart on this page is regenerated from `data/` by `python3 model/charts.py`.
 
-*Last updated 2026-11-30. 16 videos with view data, 47 more scheduled. Views are modeled on a log scale because one hit would otherwise decide every fit.*
+*Last updated 2026-11-30. 16 videos with view data, 63 more scheduled. Views are modeled on a log scale because one hit would otherwise decide every fit.*
 
 ## Where things stand
 
@@ -21,6 +21,55 @@ Strongest single relationships so far:
 With 16 videos, an r² under about 0.25 is indistinguishable from noise, and several of these features move together (the short videos also have the time-promise titles), so no single row is a clean cause.
 
 Features whose direction holds across resampled fits: Number in title (0/1) (up), Seconds named in title (0/1) (up), Hashtags (up), Asks for a comment (0/1) (down), Posts that day (down), Days live (down).
+
+## How the channel is split
+
+More than half of every day goes to the formula arm: plain Mandelbrot zooms in the recipe that has won so far, each one a cell in a designed test of colour, length, loop, description and hashtags. The rest is experiments (spins, 3D, pause games, other fractals, songs). Set by Jayce on 2026-11-30.
+
+| Day | Formula | Experiment | Formula share |
+|---|---|---|---|
+| Nov 30 | 1 | 2 | 33% |
+| Dec 1 | 3 | 2 | 60% |
+| Dec 2 | 3 | 2 | 60% |
+| Dec 3 | 3 | 1 | 75% |
+| Dec 4 | 3 | 2 | 60% |
+| Dec 5 | 3 | 2 | 60% |
+| Dec 6 | 3 | 2 | 60% |
+| Dec 7 | 3 | 2 | 60% |
+| Dec 8 | 3 | 1 | 75% |
+| Dec 9 | 0 | 2 | 0% |
+| Dec 10 | 0 | 1 | 0% |
+| Dec 11 | 0 | 2 | 0% |
+| Dec 12 | 0 | 1 | 0% |
+| Dec 13 | 0 | 2 | 0% |
+| Dec 14 | 0 | 1 | 0% |
+| Dec 15 | 0 | 2 | 0% |
+| Dec 16 | 0 | 1 | 0% |
+| Dec 17 | 0 | 2 | 0% |
+| Dec 18 | 0 | 1 | 0% |
+| Dec 19 | 0 | 2 | 0% |
+| Dec 20 | 0 | 1 | 0% |
+| Dec 21 | 0 | 1 | 0% |
+| Dec 22 | 0 | 1 | 0% |
+| Dec 23 | 0 | 1 | 0% |
+| Dec 24 | 0 | 1 | 0% |
+
+Days with no formula posts are waiting on the next batch, which is built from the results of the one before. Phone-song uploads are not in Studio until Jayce adds them, so they are not counted here.
+
+## When to post
+
+Every post's publish time is logged and the time of day is one of the knobs being tuned. Formula posts are dealt across the five slots so that no colour, length, loop, description or hashtag set has more than two of its four posts at one time of day, and the two experiment slots rotate daily so both arms see every time of day. Times are Pacific.
+
+| Slot | Zooms with data | Median views | Against the average | Scheduled: formula | Scheduled: experiment |
+|---|---|---|---|---|---|
+| 09:30 | 5 | 5,269 | 0.87x | 5 | 9 |
+| 12:30 | 0 |  |  | 5 | 7 |
+| 13:17 | 1 | 3,177 | 0.74x | 0 | 0 |
+| 15:30 | 7 | 15,977 | 1.39x | 6 | 8 |
+| 18:30 | 2 | 7,880 | 0.97x | 6 | 6 |
+| 21:00 | 0 |  |  | 3 | 8 |
+
+Until the formula batch reports, a slot's number mostly reflects which videos happened to be posted there (four of the five "in 9 seconds" hits went out at 15:30), so it is not yet evidence about the time itself. A slot needs 5 or more formula posts before its number means anything.
 
 ## Does a brighter, more saturated screen hold viewers?
 

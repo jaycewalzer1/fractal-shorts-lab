@@ -229,6 +229,39 @@ def chart_models(z):
     return res, best, stable
 
 
+def split_section(d):
+    """How the scheduled channel divides between the formula arm and experiments, day by day."""
+    q = d[(d["status"] == "scheduled") & d["pub"].notna()].copy()
+    if "arm" not in q.columns or not q["arm"].ne("").any():
+        return []
+    q["day"] = q["pub"].dt.strftime("%b %-d")
+    q["k"] = q["pub"].dt.date
+    L = ["## How the channel is split", "",
+         "More than half of every day goes to the formula arm: plain Mandelbrot zooms in the recipe that has won so far, each one a cell in a designed test of colour, length, loop, description and hashtags. The rest is experiments (spins, 3D, pause games, other fractals, songs). Set by Jayce on 2026-11-30.", "",
+         "| Day | Formula | Experiment | Formula share |", "|---|---|---|---|"]
+    for k, g in q.groupby("k"):
+        f, e = int((g["arm"] == "formula").sum()), int((g["arm"] != "formula").sum())
+        L.append(f"| {g['day'].iloc[0]} | {f} | {e} | {100 * f / (f + e):.0f}% |")
+    return L + ["", "Days with no formula posts are waiting on the next batch, which is built from the results of the one before. Phone-song uploads are not in Studio until Jayce adds them, so they are not counted here.", ""]
+
+
+def time_section(d, z):
+    """Post time is a tuned knob: results so far by slot, and how the scheduled posts are spread over the slots."""
+    rows, mu, sd = analyze.cat_table(z, "slot")
+    q = d[(d["status"] == "scheduled") & d["slot"].ne("")]
+    sched = q.groupby(["slot", q["arm"].where(q["arm"].eq("formula"), "experiment")]).size().unstack(fill_value=0) if len(q) else pd.DataFrame()
+    L = ["## When to post", "",
+         "Every post's publish time is logged and the time of day is one of the knobs being tuned. Formula posts are dealt across the five slots so that no colour, length, loop, description or hashtag set has more than two of its four posts at one time of day, and the two experiment slots rotate daily so both arms see every time of day. Times are Pacific.", "",
+         "| Slot | Zooms with data | Median views | Against the average | Scheduled: formula | Scheduled: experiment |", "|---|---|---|---|---|---|"]
+    have = {r["level"]: r for r in rows}
+    for slot in sorted(set(have) | set(sched.index if len(sched) else [])):
+        r = have.get(slot)
+        f = int(sched.loc[slot].get("formula", 0)) if len(sched) and slot in sched.index else 0
+        e = int(sched.loc[slot].get("experiment", 0)) if len(sched) and slot in sched.index else 0
+        L.append(f"| {slot} | {r['n'] if r else 0} | {format(r['median_views'], ',') if r else ''} | {r['vs_avg'] if r else ''} | {f} | {e} |")
+    return L + ["", "Until the formula batch reports, a slot's number mostly reflects which videos happened to be posted there (four of the five \"in 9 seconds\" hits went out at 15:30), so it is not yet evidence about the time itself. A slot needs 5 or more formula posts before its number means anything.", ""]
+
+
 def readme(d, z, regs, res, best, stable, ret=()):
     today = datetime.date.today().isoformat()
     n = len(z); sched = int((d["status"] == "scheduled").sum())
@@ -247,6 +280,7 @@ def readme(d, z, regs, res, best, stable, ret=()):
     L += ["", f"With {n} videos, an r² under about {min(0.99, 4 / n):.2f} is indistinguishable from noise, and several of these features move together (the short videos also have the time-promise titles), so no single row is a clean cause.", ""]
     if stable:
         L += ["Features whose direction holds across resampled fits: " + ", ".join(f"{k} ({'up' if v > 0 else 'down'})" for k, v in stable) + ".", ""]
+    L += split_section(d) + time_section(d, z)
     L += ["## Does a brighter, more saturated screen hold viewers?", "",
           "Hypothesis from Jayce: the brighter and more saturated the screen, the higher the retention. Brightness and saturation are measured from each file (whole video, and the first second on its own), then set against average % viewed and stayed-to-watch %.", ""]
     if ret:
