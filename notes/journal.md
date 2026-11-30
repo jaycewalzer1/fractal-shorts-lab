@@ -227,3 +227,39 @@ Jayce, after asking what I would change in the queue: "implement all of this", t
 - The rainbow renders have the same washed-out gray share as the hit's re-render (0.31-0.32 against 0.32), measured before upload. Loop seam mismatch is 0.16-0.30, the same range as earlier mini-match loops.
 
 **Next.** Pull numbers daily. Dec 2: t08 at 48 h (is 8 s different from 9 s, and did it hold at five a day). Dec 3-4: sp14a (gate for b-d), fp01 (gate for fp02-03). Dec 5-6: build batch 2.
+
+## 2026-11-30 evening: mix on decline, a first mix batch, and what our viewers watch
+
+Jayce: "so maybe we should mix up the type of fractal and colors if we start to see performance declining, and do a bit of that now - also look at the most popular videos our viewers are watching adn recreate the 5 biggest one to one".
+
+**Mix on decline.** New PLAYBOOK rule in the formula arm section. Two triggers on 48-hour views: the last three formula posts all under the channel's 14-day median, or the arm's last-7-days median under 70% of the 7 days before. Either one makes the next batch at least half other fractal types in unused colours, everything else held. The README prints the check under "Is the formula still working?" (`model/charts.py`, `decline_section`). It reads "not enough data" until 6 formula posts have a 48-hour number. The 70% line is a guess, not a measured noise floor; replace it with the duplicate-pair gap once `model/pairs.py` has formula pairs.
+
+**A bit of it now: mix batch 1** (`tools/mix_batch.py`, `tools/apply_mix.py`, ids mx01-mx06, batch `mx1`), uploaded and scheduled into the six open formula slots on Dec 9-10, checked against the Content list afterwards (143 Shorts rows, the six at the planned times, no shared slot):
+
+| id | Dec (PT) | picture | colour | title size |
+|---|---|---|---|---|
+| mx01 | 9, 15:30 | Julia c = (-0.4, 0.6) | tie_dye | 1.1 billion x |
+| mx02 | 9, 18:30 | Mandelbrot, north bulb | ice | 13 billion x |
+| mx03 | 9, 21:00 | Julia c = (0.285, 0.01) | rose | 4.3 billion x |
+| mx04 | 10, 09:30 | Mandelbrot, period-2 bulb | forest | 3.9 billion x |
+| mx05 | 10, 12:30 | Julia c = (-0.835, -0.2321) | frost | 2.1 billion x |
+| mx06 | 10, 21:00 | Mandelbrot, needle | rasta | 570 million x |
+
+All 9 s, riser, the control description ("Where should the next zoom go?") and the control hashtags (#juliaset in place of #mandelbrot on the Julia three). None of the six colours is in batch 1.
+
+**Limits.**
+- Six videos, each a different picture and colour: this says whether "another picture" is in the same range as the seahorse posts, not which picture or colour did it.
+- The Julia zooms do not loop (loop_type none: they zoom into a fixed point, there is no mini-set to match). Batch 1 all loop.
+- mx04 and mx06 are the darkest of the six (look_brightness 0.29 and 0.28; batch 1 runs 0.25-0.45) and mx04's black share is 0.42 against 0.20-0.29 in batch 1.
+- mx03 and mx05 were re-rendered two and one doublings deeper than mx01 so the three Julia titles differ; their zoom speed is 3.56 and 3.44 doublings a second against 3.33.
+- Burning ship and cubic were tried and left out: the burning ship previews were grain and `find_target` gave the cubic set off-centre ends at 6 to 75 million x. Two Mandelbrot seeds were also dropped (19,600 x and 2.9 million x: too shallow for the title).
+
+**What our viewers watch.** Read from Studio's Audience tab; full notes in `notes/audience_watch.md`. The five videos listed are not fractals: two ball-eats-wall sims (1.4M and 582K), a stacking-rings sim (714K), MIDI-text landing on pianos (148K), chess pieces landing on a piano (96K). Viewers are 98.4% new, 72% on mobile, 58% female, two thirds aged 25-44.
+
+**Recreations.** All five rebuilt in our own code and sound under `render/recreate/` (eat.py, rings.py, tunnel.py, chess.py), files in `out/rec/`, plus one that is ours: the ball-eats-wall mechanic on a Mandelbrot-banded wall (eat_mandel). No model was used; all procedural. **None is uploaded.** They are not zooms and five of the six are not fractals, which is the format Jayce took off the channel this morning, so posting them is his call.
+
+**What would change my mind.** If mx posts land inside batch 1's range, the picture is not what carries the recipe and batch 2 can spend half its slots on new pictures. If all six land under every batch 1 post at the same slot, the seahorse valley is part of the recipe and mixing waits for a real decline.
+
+**Next.** Unchanged dates: Dec 2 t08, Dec 3-4 sp14a and fp01, Dec 5-6 batch 2 (now for Dec 11 onward; Dec 9-10 formula slots are the mix). Jayce to say whether any recreation gets posted and under what title.
+
+**Forecast, written down before the fact (Jayce asked: how many views after every queued video has posted).** Queue: 69 scheduled in Studio (31 formula, 38 experiment) plus 17 phone songs, last post Dec 27. Posted so far: 22 videos, 237K views. Method: resample the posted videos. Formula posts are drawn from the five 9 s riser recipe posts (16K-53K, mean 32K) times one shared factor for how much of that level survives three a day on new targets, unknown, taken as anywhere from 8% to 100%. Experiments and songs are drawn from the other 15 posted videos (0.5K-14K, median 3.2K) times a shared factor of 0.4 to 1.3. Result for the queue: median 500K new views, 10th to 90th percentile 280K to 980K (formula 100K-770K, experiments and songs 120K-320K). Channel total by the end of December: about 740K, range 520K to 1.2M. The width is almost all one question, whether the recipe holds; opt00's 48-hour number on Dec 3 answers most of it. Under 5K there and the low end is the forecast; over 20K and the high end is.

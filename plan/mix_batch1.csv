@@ -1,0 +1,7 @@
+id,publish_pt,set,region,palette,duration_s,cta,hashtags,zoom_factor,loop_type,black_frac_mean
+mx01,2026-12-09 15:30,julia,julia_c_-0.4_0.6,tie_dye,9,comment_where,#juliaset #fractal #math #shorts,1070000000.0,none,0.034
+mx02,2026-12-09 18:30,mandelbrot,north_bulb,ice,9,comment_where,#mandelbrot #fractal #math #shorts,12700000000.0,mini_match,0.262
+mx03,2026-12-09 21:00,julia,julia_c_0.285_0.01,rose,9,comment_where,#juliaset #fractal #math #shorts,4290000000.0,none,0.001
+mx04,2026-12-10 09:30,mandelbrot,period2_bulb,forest,9,comment_where,#mandelbrot #fractal #math #shorts,3870000000.0,mini_match,0.423
+mx05,2026-12-10 12:30,julia,julia_c_-0.835_-0.2321,frost,9,comment_where,#juliaset #fractal #math #shorts,2150000000.0,none,0.0
+mx06,2026-12-10 21:00,mandelbrot,period2_needle,rasta,9,comment_where,#mandelbrot #fractal #math #shorts,574000000.0,mini_match,0.278

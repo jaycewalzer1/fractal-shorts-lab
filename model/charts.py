@@ -237,12 +237,45 @@ def split_section(d):
     q["day"] = q["pub"].dt.strftime("%b %-d")
     q["k"] = q["pub"].dt.date
     L = ["## How the channel is split", "",
-         "More than half of every day goes to the formula arm: plain Mandelbrot zooms in the recipe that has won so far, each one a cell in a designed test of colour, length, loop, description and hashtags. The rest is experiments (spins, 3D, pause games, other fractals, songs). Set by Jayce on 2026-11-30.", "",
+         "More than half of every day goes to the formula arm: plain Mandelbrot zooms in the recipe that has won so far, each one a cell in a designed test of colour, length, loop, description and hashtags. A few formula posts a week are the same recipe on another fractal type or region in a new colour, so there is something to switch to if the main picture fades. The rest is experiments (spins, 3D, pause games, other fractals, songs). Set by Jayce on 2026-11-30.", "",
          "| Day | Formula | Experiment | Formula share |", "|---|---|---|---|"]
     for k, g in q.groupby("k"):
         f, e = int((g["arm"] == "formula").sum()), int((g["arm"] != "formula").sum())
         L.append(f"| {g['day'].iloc[0]} | {f} | {e} | {100 * f / (f + e):.0f}% |")
     return L + ["", "Days with no formula posts are waiting on the next batch, which is built from the results of the one before. Phone-song uploads are not in Studio until Jayce adds them, so they are not counted here.", ""]
+
+
+def decline_section(d):
+    """Is the formula arm fading? Two triggers (PLAYBOOK, "Mix on decline"); either one means the next batch
+    changes fractal type and colours."""
+    f = d[(d["arm"] == "formula") & d["pub"].notna() & d["status"].isin(["public", "scheduled"])].copy()
+    f["v"] = f["views_48h"].where(f["views_48h"].notna(), f["views"].where(f["age_d"] >= 2))
+    allv = d[d["pub"].notna()].copy()
+    allv["v"] = allv["views_48h"].where(allv["views_48h"].notna(), allv["views"].where(allv["age_d"] >= 2))
+    f, allv = f[f["v"].notna()].sort_values("pub"), allv[allv["v"].notna()]
+    L = ["## Is the formula still working?", "",
+         "The formula arm changes fractal type and colours when it fades (Jayce, 2026-11-30). Two triggers, checked on views at 48 hours: "
+         "the last three formula posts all under the channel median, or the arm's median for the last 7 days of posts under 70% of the 7 days before.", ""]
+    if len(f) < 6:
+        return L + [f"Not enough data yet: {len(f)} formula posts have a 48-hour number, the check needs 6. Batch 1 posts Dec 1-8. "
+                    "A first mix (three Julia sets, three other Mandelbrot regions, six new colours) is already scheduled for Dec 9-10.", ""]
+    recent = allv[allv["pub"] >= allv["pub"].max() - pd.Timedelta(days=14)]
+    med = recent["v"].median()
+    last3 = f.tail(3)
+    a = bool((last3["v"] < med).all())
+    end = f["pub"].max()
+    w1, w0 = f[f["pub"] > end - pd.Timedelta(days=7)], f[(f["pub"] <= end - pd.Timedelta(days=7)) & (f["pub"] > end - pd.Timedelta(days=14))]
+    b = len(w1) >= 4 and len(w0) >= 4 and w1["v"].median() < 0.7 * w0["v"].median()
+    L += ["| Check | Now | Tripped |", "|---|---|---|",
+          f"| Last three formula posts vs channel median ({int(med):,}) | {', '.join(f'{int(x):,}' for x in last3['v'])} | {'YES' if a else 'no'} |",
+          (f"| Formula median, last 7 days of posts vs the 7 before | {int(w1['v'].median()):,} vs {int(w0['v'].median()):,} | {'YES' if b else 'no'} |"
+           if len(w1) >= 4 and len(w0) >= 4 else "| Formula median, last 7 days of posts vs the 7 before | needs 4 posts in each week | no |"), ""]
+    by = f[f["set"].ne("")].groupby(f["set"].where(f["region"].eq("seahorse") | f["set"].ne("mandelbrot"), "mandelbrot (other regions)"))["v"].agg(["count", "median"])
+    if len(by) > 1:
+        L += ["| Picture | Formula posts | Median views |", "|---|---|---|"] + [f"| {k} | {int(r['count'])} | {int(r['median']):,} |" for k, r in by.iterrows()] + [""]
+    L += [("**A trigger has tripped: the next formula batch is at least half other fractal types and unused colours.**" if a or b else
+           "Neither has tripped. The recipe stays; the mix stays at a few posts a week so there is something to compare against."), ""]
+    return L
 
 
 def time_section(d, z):
@@ -280,7 +313,7 @@ def readme(d, z, regs, res, best, stable, ret=()):
     L += ["", f"With {n} videos, an r² under about {min(0.99, 4 / n):.2f} is indistinguishable from noise, and several of these features move together (the short videos also have the time-promise titles), so no single row is a clean cause.", ""]
     if stable:
         L += ["Features whose direction holds across resampled fits: " + ", ".join(f"{k} ({'up' if v > 0 else 'down'})" for k, v in stable) + ".", ""]
-    L += split_section(d) + time_section(d, z)
+    L += split_section(d) + decline_section(d) + time_section(d, z)
     L += ["## Does a brighter, more saturated screen hold viewers?", "",
           "Hypothesis from Jayce: the brighter and more saturated the screen, the higher the retention. Brightness and saturation are measured from each file (whole video, and the first second on its own), then set against average % viewed and stayed-to-watch %.", ""]
     if ret:

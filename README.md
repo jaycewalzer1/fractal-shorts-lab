@@ -2,7 +2,7 @@
 
 Fractal zoom Shorts run as an experiment. **The metric being optimized is views** (age-adjusted views). Every chart on this page is regenerated from `data/` by `python3 model/charts.py`.
 
-*Last updated 2026-11-30. 16 videos with view data, 63 more scheduled. Views are modeled on a log scale because one hit would otherwise decide every fit.*
+*Last updated 2026-11-30. 16 videos with view data, 69 more scheduled. Views are modeled on a log scale because one hit would otherwise decide every fit.*
 
 ## Where things stand
 
@@ -24,7 +24,7 @@ Features whose direction holds across resampled fits: Number in title (0/1) (up)
 
 ## How the channel is split
 
-More than half of every day goes to the formula arm: plain Mandelbrot zooms in the recipe that has won so far, each one a cell in a designed test of colour, length, loop, description and hashtags. The rest is experiments (spins, 3D, pause games, other fractals, songs). Set by Jayce on 2026-11-30.
+More than half of every day goes to the formula arm: plain Mandelbrot zooms in the recipe that has won so far, each one a cell in a designed test of colour, length, loop, description and hashtags. A few formula posts a week are the same recipe on another fractal type or region in a new colour, so there is something to switch to if the main picture fades. The rest is experiments (spins, 3D, pause games, other fractals, songs). Set by Jayce on 2026-11-30.
 
 | Day | Formula | Experiment | Formula share |
 |---|---|---|---|
@@ -37,8 +37,8 @@ More than half of every day goes to the formula arm: plain Mandelbrot zooms in t
 | Dec 6 | 3 | 2 | 60% |
 | Dec 7 | 3 | 2 | 60% |
 | Dec 8 | 3 | 1 | 75% |
-| Dec 9 | 0 | 2 | 0% |
-| Dec 10 | 0 | 1 | 0% |
+| Dec 9 | 3 | 2 | 60% |
+| Dec 10 | 3 | 1 | 75% |
 | Dec 11 | 0 | 2 | 0% |
 | Dec 12 | 0 | 1 | 0% |
 | Dec 13 | 0 | 2 | 0% |
@@ -56,18 +56,24 @@ More than half of every day goes to the formula arm: plain Mandelbrot zooms in t
 
 Days with no formula posts are waiting on the next batch, which is built from the results of the one before. Phone-song uploads are not in Studio until Jayce adds them, so they are not counted here.
 
+## Is the formula still working?
+
+The formula arm changes fractal type and colours when it fades (Jayce, 2026-11-30). Two triggers, checked on views at 48 hours: the last three formula posts all under the channel median, or the arm's median for the last 7 days of posts under 70% of the 7 days before.
+
+Not enough data yet: 0 formula posts have a 48-hour number, the check needs 6. Batch 1 posts Dec 1-8. A first mix (three Julia sets, three other Mandelbrot regions, six new colours) is already scheduled for Dec 9-10.
+
 ## When to post
 
 Every post's publish time is logged and the time of day is one of the knobs being tuned. Formula posts are dealt across the five slots so that no colour, length, loop, description or hashtag set has more than two of its four posts at one time of day, and the two experiment slots rotate daily so both arms see every time of day. Times are Pacific.
 
 | Slot | Zooms with data | Median views | Against the average | Scheduled: formula | Scheduled: experiment |
 |---|---|---|---|---|---|
-| 09:30 | 5 | 5,269 | 0.87x | 5 | 9 |
-| 12:30 | 0 |  |  | 5 | 7 |
+| 09:30 | 5 | 5,269 | 0.87x | 6 | 9 |
+| 12:30 | 0 |  |  | 6 | 7 |
 | 13:17 | 1 | 3,177 | 0.74x | 0 | 0 |
-| 15:30 | 7 | 15,977 | 1.39x | 6 | 8 |
-| 18:30 | 2 | 7,880 | 0.97x | 6 | 6 |
-| 21:00 | 0 |  |  | 3 | 8 |
+| 15:30 | 7 | 15,977 | 1.39x | 7 | 8 |
+| 18:30 | 2 | 7,880 | 0.97x | 7 | 6 |
+| 21:00 | 0 |  |  | 5 | 8 |
 
 Until the formula batch reports, a slot's number mostly reflects which videos happened to be posted there (four of the five "in 9 seconds" hits went out at 15:30), so it is not yet evidence about the time itself. A slot needs 5 or more formula posts before its number means anything.
 

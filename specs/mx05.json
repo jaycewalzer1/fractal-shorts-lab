@@ -1,0 +1,22 @@
+{
+ "saturation": 1.0,
+ "hue_shift": 0.0,
+ "pitch_semitones": 0,
+ "spin_turns": 0,
+ "color_density": 0.09,
+ "audio": "synth_riser",
+ "audio_style": "riser",
+ "duration_s": 9,
+ "loop_hygiene": true,
+ "arm": "formula",
+ "note": "mix batch 2026-11-30 (Jayce: mix up the type of fractal and colours, a bit now): the 9 s recipe on another fractal type or region and a colour not in formula batch 1",
+ "id": "mx05",
+ "set": "julia",
+ "region": "julia_c_-0.835_-0.2321",
+ "julia_c": [
+  -0.835,
+  -0.2321
+ ],
+ "depth_doublings": 31,
+ "palette": "frost"
+}
