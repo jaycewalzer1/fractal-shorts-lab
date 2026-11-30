@@ -150,7 +150,7 @@ Zoom videos with data: **16**. Treat everything below as a hint, not a result, u
 | title_billion_x | 16 | +0.37 | weak |
 | audio_riser | 16 | +0.13 | weak |
 | family_prior_posts | 8 | -0.03 | weak, small n |
-| hours_since_prev_post | 15 | -0.10 | weak |
+| hours_since_prev_post | 15 | -0.05 | weak |
 | hook_black_frac | 7 | +0.54 | moderate, small n |
 | hook_saturation | 7 | -0.38 | weak, small n |
 | hook_brightness | 7 | -0.38 | weak, small n |
@@ -201,7 +201,7 @@ No data yet for: saturation.
 | title_billion_x | +0.41 | -0.12 | 16 |
 | audio_riser | -0.07 | -0.75 | 16 |
 | family_prior_posts | +0.76 | -0.79 | 8 |
-| hours_since_prev_post | +0.01 | -0.43 | 15 |
+| hours_since_prev_post | +0.05 | -0.39 | 15 |
 | hook_black_frac | +0.15 | -0.75 | 7 |
 | hook_saturation | -0.04 | +0.61 | 7 |
 | hook_brightness | -0.04 | +0.61 | 7 |
