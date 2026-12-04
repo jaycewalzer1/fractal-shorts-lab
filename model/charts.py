@@ -343,6 +343,8 @@ def readme(d, z, regs, res, best, stable, ret=()):
           "## License", "", "MIT, see [LICENSE](LICENSE).", "",
           "## More", "", "- [What the repo is and how the loop works](docs/ABOUT.md)", "- [Playbook for a review session](PLAYBOOK.md)", "- [Journal](notes/journal.md)", "- [What is known about the Shorts algorithm](notes/algorithm.md)", "- [Every reel, with thumbnails](BOARD.md)", "- [Current queue](queue.md)", "- [Text report](reports/latest.md)", ""]
     open("README.md", "w").write("\n".join(L))
+    import total_views
+    total_views.write_readme()
 
 
 if __name__ == "__main__":

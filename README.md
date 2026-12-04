@@ -1,3 +1,8 @@
+<!-- total-views:start -->
+<h1 align="center">Total views: 98,175</h1>
+<p align="center"><sub>10 videos · count changed Nov 28, 2026 10:37 AM PT · latest Studio snapshot</sub></p>
+<!-- total-views:end -->
+
 # fractal-shorts-lab
 
 **A YouTube Shorts channel run as a data experiment: every fractal zoom is rendered from a JSON spec, every title and posting time is logged, and a small model reads the analytics to pick the next batch.**
