@@ -1,5 +1,7 @@
 # Playbook: how to run a review session
 
+**Read `STALL.md` and `VARIATION.md` first.** Where this page and those two disagree, they win; sections below dated before 2026-12-06 (the formula arm's three-a-day batches, twins, recreations in every experiment slot) are history.
+
 Written for whoever picks this up next, human or LLM. The goal of a session is to end with (a) fresh numbers in `data/`, (b) a journal entry that says what we now believe and why, and (c) specs for the next batch.
 
 ## 1. Pull numbers
@@ -19,7 +21,7 @@ Write this into `notes/journal.md`.
 Rules of thumb, in priority order:
 1. **Do not conclude from one video.** A level needs 3+ videos before it moves the plan, 5+ before it becomes a default.
 2. **Change one or two knobs per video** against the current best, so the comparison means something.
-3. **More than half the channel is the formula arm; the rest is experiments** (Jayce, 2026-11-30, replaces "70% exploit, 30% explore"). Every day has five slots: three formula posts and two experiments. The formula arm is the recipe that has won so far (plain Mandelbrot zoom, time and size in the title, riser) on a new target each time, tuned on five knobs: colour, length, loop, description and hashtags. Experiments are everything else (spins, 3D, pause games, other fractals, songs). See "The formula arm" below.
+3. **One formula post a day, at most 3 in any 72 hours (2026-12-06, replaces "three formula posts and two experiments a day").** Every formula post with 4 or fewer in the 72 hours before it cleared 6K (n=11, median 28K); none with 5 or more cleared 13K (n=13, median 1.0K). Other slots go to other families (Julia, Newton, cubic, other regions). Max 3 posts a day in total. See `VARIATION.md` for what to hold and what to change, and for the open cool-down test.
 4. **Views are the metric being optimized** (set 2026-11-27). Stayed to watch, % viewed, shares and subs per 1k are tracked as explanations for why views moved, and as a check that a views gain is not only loop inflation (public views count every replay).
 5. **Keep videos different enough that a viewer who sees three in a row would not call them the same video.** See the repetitive-content section in `notes/algorithm.md`. New zoom targets count as different. A hue shift alone does not.
 6. Metadata (title, description, hashtags, CTA) is varied and logged but expected to matter less than the first second of video, because almost all views come from the Shorts feed.
@@ -28,6 +30,9 @@ Rules of thumb, in priority order:
 Journal entry format: date, what the data says, what I think it means, what would change my mind, what the next batch tests. Then add the new specs and rows.
 
 ## Current beliefs (update these, with dates)
+- 2026-12-06: The stall of Dec 2 is best explained by too many same-template posts (5+ in 72 h). Exact duplicates return about 2% of the original. Not ruled out: the Dec 2 warning. `STALL.md`.
+- 2026-12-06: Viewers give a Short 12 to 16 seconds whatever its length, so 9-10 s is the longest length most see more than once. 9-10 s median 10.6K (n=22); every other band under 6K.
+- 2026-12-06: Sims (ball, brick, ring) are at the floor: 396, 475, 493 views.
 - 2026-11-27: Shorter is better. 9-10s videos get 125-147% viewed, 14-27s get 76-117%. n=9, one channel, confounded with title and target.
 - 2026-11-27: The hit won on rewatch and reach, not on hook. It has the lowest stayed-to-watch (27.5%) of any zoom, which is what broad distribution does to that number.
 - 2026-11-27: Counting format looks weak on day 1 (38 views in the first hour). Not enough data. It lives in the trial slot until it has 3 posts.
@@ -35,7 +40,7 @@ Journal entry format: date, what the data says, what I think it means, what woul
 
 ## Experiment rules (added 2026-11-27)
 
-1. **Noise floor first.** A few videos are posted twice as exact duplicates (same file, title, description, same time slot, a few days apart). `python3 model/pairs.py` reports how far apart identical videos land. No effect smaller than that gap counts as real.
+1. **No duplicates, ever (2026-12-06, replaces "noise floor first").** Exact re-posts of the two biggest hits got 793 and 1,017 views against 53K and 33K, and the third use of one target got 1.1K against 45K. One target, one video. `python3 tools/dupe_check.py --strict` must pass before any upload or schedule change. Full account: `STALL.md`. The noise floor is read from same-recipe posts on different targets, not from twins.
 2. **Post time is a knob, and the other knobs stay off the clock.** Five slots a day: 9:30 AM, 12:30 PM, 3:30 PM, 6:30 PM, 9:00 PM Pacific. Every post's publish time is logged (`publish_pt`, and `slot` as HH:MM for anything scheduled from 2026-11-30; the older Z1/X/Z2 labels are legacy and the model reads the time itself). `tools/rebalance.py` and `tools/retime_formula.py` deal formula posts across the slots so no level of any knob (colour, length, loop, description, hashtags) has more than two of its four posts at one time of day, and rotate the two experiment slots on a five-day cycle so both arms see every time of day. A 16-video batch cannot make time fully independent of five knobs, so read a knob and the clock together: if a level's two best posts share a slot, re-test it at another slot before believing it. The README's "When to post" table is the read. A slot needs 5+ formula posts before its number counts; once two slots are 5+ apart by more than the noise floor, shift formula posts toward the better one but keep at least one formula post a week in every slot.
 3. **Compare at the same age.** The target is views at 48 hours (and 7 days), interpolated from daily snapshots by `analyze.fixed_age`. The charts switch to it automatically once 12 zooms have a 48-hour number. Early reads use stayed-to-watch % and average % viewed, which settle faster than views.
 4. **One twin, one change.** To test a single idea (a text hook, a sound, a colour), post the same video with and without it and record `twin_of` / `twin_kind`.

@@ -275,3 +275,33 @@ Jayce, after watching the six recreations: "these are good queue em all in the t
 **The board.** `model/board.py`, called by `model/charts.py`: a chart at the top of the README (posted reels by views on a log scale, and the queue as a day-by-slot grid, blue for the formula arm and orange for experiments, in light and dark), and BOARD.md with a thumbnail of every posted reel (most viewed first, with a bar), the queue as a weekly calendar with a thumbnail per slot, and the same list as a table. Thumbnails are one frame from the rendered file, cached in charts/thumbs so the GitHub Action can rebuild without the videos.
 
 **Limits.** Ten posted reels have no thumbnail, three of the top five among them: their files came from an older renderer and were never kept, so they show as grey tiles. Views are from the 09:36 pull this morning; no new pull was taken tonight. Posted reels are grouped by rule where they predate the arms (a Mandelbrot zoom with "in N seconds" in the title counts as formula).
+
+## 2026-12-06: the stall, the duplicate rule, and a thinner queue
+
+Jayce, after an audit showed views down 85% in two days: "full creative freedom to go through, figure out why it stalled, and delete videos, make videos, re-arrange the queue ... leave something in the repo about not making duplicates and why our views stalled because of it and the optimal variation within a winning formula". He also pointed at github.com/superfractal/RFF_Super and asked for a weekly audit.
+
+**What the data says.** Pull at 19:13 UTC (47 public, 55 scheduled). Full account in `STALL.md`, tables in `reports/stall_study.md`.
+- A Short here gets one spike the day after it posts, then 1-2K a day. Dec 3 fell (12.8K from 69.2K) because nothing posted from Dec 2 12:30 PM ET on got a spike. Old videos were not pulled back.
+- Formula posts with 0-4 formula posts in the 72 h before them: n=11, all over 6K, median 28K. With 5 or more: n=13, none over 13K, median 1.0K. New targets and the north bulb did not escape it.
+- Exact re-posts of the two biggest hits: 793 and 1,017 views (originals 53K and 33K). Third use of the 9.6 billion target: 1.1K (45K, 31K before).
+- The first dead post was about 33 hours before the first exact duplicate, so the duplicates did not start it. They are the clearest loss, not the trigger.
+- Stayed-to-watch on new uploads: 42% before, 30% after.
+- Retention: average watch time is 12-16 s at every length, so 9-10 s is the sweet spot (median 10.6K, n=22; every other band under 6K).
+
+**What I think it means.** The feed stopped testing new uploads of a look it had been handed five or more times in three days. Not proven: the Dec 2 warning lines up in time just as well, and its text was not found (no restriction on any video, no violation on the dashboard, no email).
+
+**What would change my mind.** The cool-down test in `VARIATION.md`: no seahorse formula post Dec 6 night to Dec 9, then at most one a day through Dec 14. Two or more over 10K at 48 h: it was saturation. All under 2K: it was not, and the warning is the lead.
+
+**Done.**
+- 17 scheduled videos set to private, logged in `data/pulled_from_queue.csv`: 8 same-target repeats, 1 exact-duplicate pair member, 6 brick sims, 2 60 s ring sims. Queue 55 to 38. Nothing deleted, nothing public touched.
+- New: `STALL.md`, `VARIATION.md`, `AUDIT.md`, `CLAUDE.md`, `notes/rff_super.md`, `tools/dupe_check.py` (the gate), `tools/stall_study.py`, `tools/sync_status.py`. PLAYBOOK rule 1 (noise-floor duplicates) and the three-a-day formula rule are replaced. README carries a read-first banner (in `model/charts.py`).
+- `dupe_check.py` leaves 3 flags on purpose: the double-spiral zoom on Dec 7 (a 7 s other-region post inside the dense window; it is the first read of the cool-down), the Mandelbrot-wall sim on Dec 8 (last sim read), and the chess sim on Jan 7 (two days after another sim; move or pull it at the next audit).
+
+**Not done, and why.**
+- No new videos were rendered. The queue does not need volume, it needs fewer look-alikes, and 38 are scheduled through Jan 12. New renders should wait for the cool-down read so batch 2 is built on its result.
+- Nothing was re-dated. After the pulls the next four days already run one picture family at a time.
+- RFF_Super was read, not run: it is a Windows/Vulkan GUI app under GPLv3. `notes/rff_super.md` lists what to reimplement (relief lighting and stripe colouring first).
+- `data/videos.csv` has no row for 15 videos that are in Studio (uploaded Dec 2-5 in sessions whose commits never reached GitHub; `python3 tools/sync_status.py` lists them). Their knobs (palette, target) need filling in from those sessions' specs or by looking at the videos.
+- The 40-odd one-off scripts in `tools/` were left in place; `CLAUDE.md` marks them as history.
+
+**Next.** Dec 9 and Dec 11: read the cool-down posts at 48 h. First weekly audit: Dec 13.

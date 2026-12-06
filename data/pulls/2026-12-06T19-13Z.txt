@@ -1,0 +1,190 @@
+#pulled_at 2026-12-06T19:13:37.144Z
+#perf id|EXTERNAL_VIEWS|AVERAGE_WATCH_TIME|AVERAGE_WATCH_PERCENTAGE|SUBSCRIBERS_NET_CHANGE|SHARINGS|COMMENTS
+_2mnREorMq4|53535|14|141.2|22|3|1
+Zz45xY0J0hw|45022|12|129.8|28|13|1
+AEPLAjlccHU|38673|16|167.8|18|3|2
+TKU9M_b6wPI|35325|13|148.9|4|3|1
+i8R_KNMAAro|32773|13|133.2|17|2|2
+8cLGxJfbB9I|32745|16|161.2|8|2|0
+c9JXzSa2JCc|31526|12|139.9|11|3|0
+rNtExodQC3M|29135|13|120.8|12|2|1
+RDWDbT2ny1k|28564|12|127.5|6|3|4
+3TZfcUSI6kU|26763|12|159.0|10|5|0
+u3XhgAgGfIw|25621|13|134.3|7|2|1
+SLByZiNcKZs|16382|13|137.5|2|2|1
+NJ6lCfNiZTY|13687|12|125.5|8|0|0
+GioivfNjB7E|13412|15|83.4|9|0|0
+ziDcnUBhL_s|11267|14|146.3|7|3|0
+KC9xOTq_m7Y|10853|13|122.7|0|0|0
+qIt2L_VTFCI|8025|12|124.6|4|0|0
+TFmeso2KVnM|6404|13|272.6|0|2|0
+0amni0kJSL0|5525|12|258.1|3|0|0
+bu5ORDEaYng|5450|14|104.9|2|0|2
+ym-EKCSOr84|5346|20|77.1|6|0|0
+2fPasMy15aU|5237|12|124.6|3|0|1
+DZptTULEiI0|3549|12|115.2|2|0|0
+DA2K02rwbtg|3547|18|134.5|3|0|2
+ecS9m9m6ZZk|3515|16|133.7|2|0|0
+o_HQmMjmrvU|3273|12|141.4|1|0|0
+YNN1qPdduuk|3017|15|119.3|1|0|0
+bt3WyIh8G6w|2986|15|109.4|2|1|0
+Dze4-w-sAkE|2658|18|166.3|0|0|1
+y55Vfx4K5UY|2348|15|150.1|1|0|1
+5DoUCaB1BHg|2043|11|110.7|0|0|2
+B96QRnJ66ik|1729|12|153.0|0|0|0
+VS__se-MvSE|1349|15|192.0|2|0|0
+CL92yJrqp3Q|1297|17|220.6|0|0|0
+1kOeTmutfhs|1061|17|178.9|1|0|0
+uoWcULkNO6Y|984|15|172.7|0|0|0
+pfPbHM6VeRA|949|14|114.6|1|0|0
+CT8vCborduo|925|14|149.2|0|0|0
+Mplsxk41II4|872|15|156.5|0|0|0
+KS7d8QX7ef8|862|13|94.5|0|0|0
+Mc9188BgkXQ|800|14|135.6|1|0|0
+D-5jOLFdN0c|785|12|138.2|0|0|0
+#stayed id|EXTERNAL_VIEWS|SHORTS_FEED_IMPRESSIONS_VTR|SHORTS_FEED_IMPRESSIONS|RATINGS_LIKES
+_2mnREorMq4|53535|31.1||133
+Zz45xY0J0hw|45022|56.8||168
+AEPLAjlccHU|38673|50.9||123
+TKU9M_b6wPI|35325|52.1||103
+i8R_KNMAAro|32773|44.1||105
+8cLGxJfbB9I|32745|48.5||101
+c9JXzSa2JCc|31526|36.5||92
+rNtExodQC3M|29135|50.5||131
+RDWDbT2ny1k|28564|52.8||107
+3TZfcUSI6kU|26763|45.7||67
+u3XhgAgGfIw|25621|44.1||77
+SLByZiNcKZs|16382|46.6||53
+NJ6lCfNiZTY|13687|21.2||38
+GioivfNjB7E|13412|41.9||55
+ziDcnUBhL_s|11267|40.1||32
+KC9xOTq_m7Y|10853|35.3||32
+qIt2L_VTFCI|8025|23.6||26
+TFmeso2KVnM|6404|37.2||14
+0amni0kJSL0|5525|39.8||15
+bu5ORDEaYng|5450|43.1||22
+ym-EKCSOr84|5346|47.5||31
+2fPasMy15aU|5237|44.8||13
+DZptTULEiI0|3549|47.1||17
+DA2K02rwbtg|3547|49.0||17
+ecS9m9m6ZZk|3515|35.9||12
+o_HQmMjmrvU|3273|18.8||4
+YNN1qPdduuk|3017|36.4||15
+bt3WyIh8G6w|2986|37.2||13
+Dze4-w-sAkE|2658|35.1||10
+y55Vfx4K5UY|2348|40.0||13
+5DoUCaB1BHg|2043|37.8||9
+B96QRnJ66ik|1729|41.5||5
+VS__se-MvSE|1349|35.1||4
+CL92yJrqp3Q|1297|26.3||3
+1kOeTmutfhs|1061|30.3||2
+uoWcULkNO6Y|984|29.2||5
+pfPbHM6VeRA|949|14.7||3
+CT8vCborduo|925|28.3||0
+Mplsxk41II4|872|32.6||7
+KS7d8QX7ef8|862|31.8||2
+Mc9188BgkXQ|800|34.4||3
+D-5jOLFdN0c|785|30.5||3
+#content id|privacy|published_s|scheduled_s|dur_ms|views|likes|comments|title
+uS4jB6GsX6s|PRIVATE|0|1799775000|6000|0|0|0|Burning Ship fractal: there's a tiny ship out there
+wIjz2ejVaeI|PRIVATE|0|1799688600|15166|0|0|0|every brick it breaks becomes another ball
+sfOxuZFc98o|PRIVATE|0|1799643600|9000|0|0|0|Julia set zoom in 9 seconds
+jcF5RIIz1NI|PRIVATE|0|1799557200|6400|0|0|0|Elephant valley zoom: 20 million x in 6 seconds
+FoLomAZJtuA|PRIVATE|0|1799461800|12000|2|0|0|can you hear where it goes wrong? #mandelbrot #fractal #shor
+BQcCRR9IbdQ|PRIVATE|0|1799353800|14200|0|0|0|every chess piece lands on its own note
+efXnNuUxlu0|PRIVATE|0|1799289000|9000|0|0|0|Julia set zoom: 4 million x in 9 seconds
+IO-qukcdc0Q|PRIVATE|0|1799181000|8733|1|0|0|pause on exactly 100% (harder than it looks)
+_-kWe2dY1-w|PRIVATE|0|1799125200|15166|0|0|0|8 balls break out of the Mandelbrot set
+lD7tIRygmdI|PRIVATE|0|1799038800|12000|0|0|0|180 m above a mandelbrot island. jump or stay? #mandelbrot #
+fAIo-Xn_b3A|PRIVATE|0|1798932600|8733|0|0|0|only 1 frame says 100%. can you pause on it?
+6KVGMe2u1yI|PRIVATE|0|1798857000|60000|0|0|0|two rings of every color, then it pops
+o3AK3TVIWsw|PRIVATE|0|1798749000|15166|0|0|0|one ball vs a 12,000 brick diamond #satisfying #simulation #
+NMmmzrW1Ve4|PRIVATE|0|1798684200|15166|0|0|0|one ball vs 12,000 bricks
+h_ltgbgzxIg|PRIVATE|0|1798587000|15166|0|0|0|one ball starts at the bottom of 12,000 bricks #satisfying #
+K8oHC82oY-4|PRIVATE|0|1798489800|30000|0|0|0|10 shades of blue, then it pops #satisfying #simulation #sho
+ovzk1sWbJPc|PRIVATE|0|1798425000|15166|0|0|0|2 balls, 2 holes, 12,000 bricks #satisfying #simulation #sho
+Jw8uZLK0rxE|PRIVATE|0|1798317000|20000|0|0|0|one ring of every color in 20 seconds #satisfying #simulatio
+Zq2zMOKVfqA|PRIVATE|0|1798261200|9500|2|1|0|what's inside the last pixel? #fractal #pixelart #shorts
+uT5C8YOKbn4|PRIVATE|0|1798133400|10000|0|0|0|From a kilometer to a single cell in 10 seconds
+x9NIUgWEZms|PRIVATE|0|1798047000|6400|0|0|0|Julia set zoom that loops forever
+eRXchOzfIp0|PRIVATE|0|1797982200|9000|0|0|0|Julia set zoom: the spiral never ends
+osIQeIGvjeE|PRIVATE|0|1797885000|7600|1|0|0|Julia set spiral on an endless loop
+ro56nA8J1Rg|PRIVATE|0|1797820200|12500|1|0|0|day 4: i finally hit the bottom #mandelbrot #fractal #shorts
+90LgOtYMcyY|PRIVATE|0|1797712200|13000|1|0|0|day 3 of zooming until i hit the bottom #mandelbrot #fractal
+hckMgTzY-hI|PRIVATE|0|1797647400|13000|0|0|0|day 2 of zooming until i hit the bottom #mandelbrot #fractal
+dxV0tN6Wv68|PRIVATE|0|1797615000|9000|0|0|0|Julia set zoom: 2.1 billion x in 9 seconds
+yd_x0W8dwqY|PRIVATE|0|1797570000|9000|0|0|0|Julia set zoom: 1.1 billion x in 9 seconds
+KnCElJN13iY|PRIVATE|0|1797550200|7000|0|0|0|Burning Ship fractal zoom in 7 seconds
+uvjnE_K9GHk|PRIVATE|0|1797483600|11000|0|0|0|Mandelbrot zoom: 1.1 billion x in 11 seconds
+Osyhg6KOHXQ|PRIVATE|0|1797453000|15000|0|0|0|powers of 2 played on a piano
+mZ-OBxGsBx8|PRIVATE|0|1797388200|11000|0|0|0|Mandelbrot zoom: 2.5 billion x in 11 seconds
+fSAVI7w04oc|PRIVATE|0|1797377400|9000|0|0|0|the philippines as a mandelbrot zoom. which country next? #m
+xSol-832ApQ|PRIVATE|0|1797280200|10000|0|0|0|Mandelbrot zoom: 83 billion x in 10 seconds
+AtkhkRt-NoM|PRIVATE|0|1797269400|12000|1|0|0|you have 12 seconds of air. do you make it? #mandelbulb #fra
+uINB2gA9jWo|PRIVATE|0|1797193800|11000|0|0|0|Mandelbrot zoom: 540 million x in 11 seconds
+3IPM9tcJd_g|PRIVATE|0|1797183000|9000|0|0|0|indonesia as a mandelbrot zoom. which country next? #mandelb
+ocvu0uEeCXE|PRIVATE|0|1797138000|6400|0|0|0|Elephant valley zoom: 20 million x in 6 seconds
+YX-rcHg8ncA|PRIVATE|0|1797118200|12800|0|0|0|what do you doodle in class? #juliaset #fractal #shorts
+l-AhgzNSEbw|PRIVATE|0|1797031800|11000|0|0|0|Mandelbrot zoom: 83 billion x in 11 seconds
+xo_oy2EKtqU|PRIVATE|0|1797021000|9000|0|0|0|technically this is math homework, right? #juliaset #fractal
+f9BjibJDjSM|PRIVATE|0|1796965200|9000|0|0|0|Mandelbrot zoom: 570 million x in 9 seconds
+CKW2h3tbFWs|PRIVATE|0|1796945400|15000|0|0|0|finals week brain in 15 seconds. which class is this? #julia
+P61TbBiI_jA|PRIVATE|0|1796923800|9000|0|0|0|Mandelbrot zoom: 3.9 billion x in 9 seconds
+aVLFKB4hanw|PRIVATE|0|1796878800|9000|0|0|0|Julia set zoom: 4.3 billion x in 9 seconds
+sKg1zM6PaeQ|PRIVATE|0|1796869800|9000|0|0|0|Mandelbrot zoom: 13 billion x in 9 seconds
+ERzpQ_qXF9M|PRIVATE|0|1796837400|60000|0|0|0|three rings of every color, then it pops #satisfying #simula
+GSqlj1OIKe4|PRIVATE|0|1796772600|5000|0|0|0|Mandelbrot zoom: 9.6 billion x in 5 seconds
+IR_Rub-2rMo|PRIVATE|0|1796761800|9000|0|0|0|Mandelbrot zoom: 2.7 billion x in 9 seconds
+FhlQDjUrpZc|PRIVATE|0|1796751000|9500|0|0|0|did you see it at 0:06? #burningship #fractal #shorts
+LhVMthI8hQE|PRIVATE|0|1796706000|15166|0|0|0|one ball breaks out of the Mandelbrot set #mandelbrot #satis
+Td5tj26yL4o|PRIVATE|0|1796675400|7000|0|0|0|Double spiral Mandelbrot zoom: 10 million x in 7 seconds
+pKql8GJjXdY|PRIVATE|0|1796664600|9000|0|0|0|Mandelbrot zoom: 31 billion x in 9 seconds
+ZQfHfhr7Gfg|PRIVATE|0|1796619600|15166|0|0|0|one ball unwinds a 12,000 brick spiral #satisfying #simulati
+QpOGQHPLv0U|PRIVATE|0|1796599800|6000|0|0|0|Mandelbrot zoom: 9.6 billion x in 6 seconds
+rWJSZW6_Ltc|PUBLIC|1796578219||9000|77|0|0|Mandelbrot zoom: 1.8 billion x in 9 seconds
+XMcZhYYzINg|PUBLIC|1796533208||8000|524|2|0|Mandelbrot zoom: 1.1 billion x in 8 seconds
+8G_Oa-Xuwgk|PUBLIC|1796513437||15166|493|5|0|one ball eats a rainbow from the bottom up #satisfying #simu
+o_HQmMjmrvU|PUBLIC|1796502602||8000|2614|4|0|Mandelbrot zoom: 25 billion x in 8 seconds
+NJ6lCfNiZTY|PUBLIC|1796446809||9000|12897|41|0|Mandelbrot zoom: 2.5 billion x in 9 seconds
+qIt2L_VTFCI|PUBLIC|1796437835||9000|7783|28|1|Mandelbrot zoom: 5.6 billion x in 9 seconds
+D-5jOLFdN0c|PUBLIC|1796427018||8000|722|3|0|Mandelbrot zoom: 540 million x in 8 seconds
+1kOeTmutfhs|PUBLIC|1796416211||9000|1017|2|0|Mandelbrot zoom in 9 seconds (watch it twice)
+Qbf0JpmFR1g|PUBLIC|1796405420||15166|396|2|0|one ball vs 24,000 bricks #satisfying #simulation #shorts
+Mplsxk41II4|PUBLIC|1796360422||9000|784|7|0|Mandelbrot zoom: 8.6 billion x in 9 seconds
+CT8vCborduo|PUBLIC|1796351403||9000|793|0|0|Mandelbrot zoom in 9 seconds
+CL92yJrqp3Q|PUBLIC|1796340603||7000|1133|3|0|Mandelbrot zoom: 9.6 billion x in 7 seconds
+VS__se-MvSE|PUBLIC|1796329827||7600|1259|4|0|Mandelbrot zoom: 80 million x in 7 seconds
+uoWcULkNO6Y|PUBLIC|1796319002||8733|902|4|0|pause it at exactly 100% (it's only 1 frame)
+KS7d8QX7ef8|PUBLIC|1796274032||13000|798|2|0|day 1 of zooming until i hit the bottom #mandelbrot #fractal
+B96QRnJ66ik|PUBLIC|1796265036||7000|1659|5|0|Neon Mandelbrot zoom: 83 million x in 7 seconds
+IDDFX1QpvE0|PUBLIC|1796254212||10000|197|1|0|how many arenas deep would you go? #fractal #survival #short
+Mc9188BgkXQ|PUBLIC|1796232629||10000|699|3|0|Mandelbrot zoom: 1.8 billion x in 10 seconds
+KC9xOTq_m7Y|PUBLIC|1796178619||10000|10007|32|1|Mandelbrot zoom: 31 billion x in 10 seconds
+RDWDbT2ny1k|PUBLIC|1796167816||9000|28236|107|5|Mandelbrot zoom: 14 billion x in 9 seconds
+2fPasMy15aU|PUBLIC|1796157026||9000|5042|13|2|one more zoom then bed. what time is it for you? #mandelbrot
+TKU9M_b6wPI|PUBLIC|1796146215||8000|34806|104|2|Mandelbrot zoom: 2.7 billion x in 8 seconds
+pfPbHM6VeRA|PUBLIC|1796101204||12000|902|3|0|day 1 inside the cube. would you keep walking? #liminal #fra
+rNtExodQC3M|PUBLIC|1796092223||10000|28969|132|0|How small does a Mandelbrot zoom get?
+c9JXzSa2JCc|PUBLIC|1796081408||8000|30951|92|0|Mandelbrot zoom: 9.6 billion x in 8 seconds
+YNN1qPdduuk|PUBLIC|1796070626||12000|2948|15|0|what does the mandelbrot set sound like? #mandelbrot #fracta
+ecS9m9m6ZZk|PUBLIC|1796059834||11000|3431|11|0|Where does this Mandelbrot zoom end? A, B or C
+5DoUCaB1BHg|PUBLIC|1796014827||9000|2010|9|2|4 billion floors down. what's on the last one? #mandelbrot #
+3TZfcUSI6kU|PUBLIC|1796005801||7000|26286|67|0|Mandelbrot zoom in 7 seconds
+8cLGxJfbB9I|PUBLIC|1795995029||9000|32652|101|0|This is the cubic Mandelbrot set
+DZptTULEiI0|PUBLIC|1795984236||10000|3524|17|0|Every frame is a different Julia set
+0amni0kJSL0|PUBLIC|1795973409||4000|5452|15|0|The whole Mandelbrot set in 4 seconds
+y55Vfx4K5UY|PUBLIC|1795972887||9500|2345|14|2|Every level is a different fractal. What's at the bottom?
+AEPLAjlccHU|PUBLIC|1795919422||9000|38532|124|2|Newton fractal zoom (it loops perfectly)
+Zz45xY0J0hw|PUBLIC|1795908615||9000|44958|170|2|Mandelbrot zoom: 9.6 billion x in 9 seconds
+TFmeso2KVnM|PUBLIC|1795887001||4000|6382|14|0|Mandelbrot zoom in 4 seconds
+i8R_KNMAAro|PUBLIC|1795822219||9000|32731|105|2|Mandelbrot zoom in 9 seconds (watch it twice)
+Dze4-w-sAkE|PUBLIC|1795800637||10800|2639|10|2|Counting to a billion on the Mandelbrot set
+ziDcnUBhL_s|PUBLIC|1795735829||9000|11249|31|0|Can you spot where this Mandelbrot zoom loops?
+u3XhgAgGfIw|PUBLIC|1795714238||9000|25504|76|0|Mandelbrot zoom, smaller than an atom in 9 seconds
+SLByZiNcKZs|PUBLIC|1795649407||9000|16357|52|2|Mandelbrot zoom: 34 billion x in 9 seconds
+GioivfNjB7E|PUBLIC|1795627840||18000|13371|54|0|Mandelbrot zoom, seahorse valley
+_2mnREorMq4|PUBLIC|1795563001||9000|53414|132|0|Mandelbrot zoom in 9 seconds
+bu5ORDEaYng|PUBLIC|1795541429||13000|5419|22|5|Mandelbrot zoom, wait for the tiny one
+bt3WyIh8G6w|PUBLIC|1795476635||13000|2962|12|0|Mandelbrot zoom that loops forever
+DA2K02rwbtg|PUBLIC|1795468629||13000|3536|17|0|v03 elephant 13s
+ym-EKCSOr84|PUBLIC|1795044606||26000|5339|31|0|Mandelbrot zoom, double spiral

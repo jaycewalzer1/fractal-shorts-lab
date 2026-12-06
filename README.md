@@ -1,5 +1,7 @@
 # fractal-shorts-lab
 
+> **Read first: [STALL.md](STALL.md)** (why views fell 85% on Dec 2 2026, and the rule that came out of it: never post the same picture twice, one formula post a day) and **[VARIATION.md](VARIATION.md)** (what to hold and what to change inside the winning recipe). The gate is `python3 tools/dupe_check.py --strict`. Weekly audit: [AUDIT.md](AUDIT.md). Reuse, density and retention tables: [reports/stall_study.md](reports/stall_study.md).
+
 **A YouTube Shorts channel run as a data experiment: every fractal zoom is rendered from a JSON spec, every title and posting time is logged, and a small model reads the analytics to pick the next batch.**
 
 <img src="docs/media/zoom.gif" width="240" alt="A Mandelbrot zoom rendered by render/zoom.py">
@@ -8,31 +10,31 @@ Fork it for your own channel: swap `render/zoom.py` for any renderer that reads 
 
 Fractal zoom Shorts run as an experiment. **The metric being optimized is views** (age-adjusted views). Every chart on this page is regenerated from `data/` by `python3 model/charts.py`.
 
-*Last updated 2026-11-30. 16 videos with view data, 75 more scheduled. Views are modeled on a log scale because one hit would otherwise decide every fit.*
+*Last updated 2026-12-06. 28 videos with view data, 44 more scheduled. Views are modeled on a log scale because one hit would otherwise decide every fit.*
 
 ## Every reel
 
-22 posted with 235,894 views between them (the biggest: 53.2K), 75 scheduled and 17 phone songs to come. **[The board](BOARD.md) has a thumbnail of every one, posted and queued, and the same list as a table.**
+41 posted with 509,734 views between them (the biggest: 53.5K), 44 scheduled and 17 phone songs to come. **[The board](BOARD.md) has a thumbnail of every one, posted and queued, and the same list as a table.**
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="charts/reels_dark.png"><img alt="Posted reels by views and the queue by slot" src="charts/reels_light.png"></picture>
 
 ## Where things stand
 
-No model clearly beats guessing the average yet (best: Random forest, off by 2.4x vs 2.6x). The fits below are hints, not findings.
+**Random forest** is the best model right now, typically off by 2.8x on a video it has not seen, against 3.8x for just guessing the average.
 
 Strongest single relationships so far:
 
 | Feature | r² | Direction | Lowest to highest value changes views by | n |
 |---|---|---|---|---|
-| Seconds promised in title | 0.72 | more is better | 6.0x | 8 |
-| Audio punch | 0.54 | less is better | 0.2x | 7 |
-| Motion, whole video | 0.49 | less is better | 0.2x | 7 |
-| Loudness | 0.49 | more is better | 5.7x | 7 |
-| Audio brightness (Hz) | 0.46 | less is better | 0.1x | 7 |
+| Motion, whole video | 0.14 | less is better | 0.2x | 17 |
+| Detail | 0.11 | less is better | 0.2x | 17 |
+| Worst black second | 0.09 | less is better | 0.3x | 17 |
+| Earlier posts of the same picture | 0.08 | less is better | 0.2x | 20 |
+| Size claim in title (0/1) | 0.08 | less is better | 0.5x | 28 |
 
-With 16 videos, an r² under about 0.25 is indistinguishable from noise, and several of these features move together (the short videos also have the time-promise titles), so no single row is a clean cause.
+With 28 videos, an r² under about 0.14 is indistinguishable from noise, and several of these features move together (the short videos also have the time-promise titles), so no single row is a clean cause.
 
-Features whose direction holds across resampled fits: Number in title (0/1) (up), Seconds named in title (0/1) (up), Hashtags (up), Asks for a comment (0/1) (down), Posts that day (down), Days live (down).
+Features whose direction holds across resampled fits: Length (seconds) (down), Seconds promised in title (up), Days live (up).
 
 ## How the channel is split
 
@@ -40,31 +42,38 @@ More than half of every day goes to the formula arm: plain Mandelbrot zooms in t
 
 | Day | Formula | Experiment | Formula share |
 |---|---|---|---|
-| Nov 30 | 1 | 2 | 33% |
-| Dec 1 | 3 | 2 | 60% |
-| Dec 2 | 3 | 2 | 60% |
-| Dec 3 | 3 | 1 | 75% |
-| Dec 4 | 3 | 2 | 60% |
-| Dec 5 | 3 | 2 | 60% |
-| Dec 6 | 3 | 2 | 60% |
-| Dec 7 | 3 | 2 | 60% |
-| Dec 8 | 3 | 2 | 60% |
-| Dec 9 | 3 | 2 | 60% |
-| Dec 10 | 3 | 2 | 60% |
-| Dec 11 | 0 | 2 | 0% |
-| Dec 12 | 0 | 2 | 0% |
-| Dec 13 | 0 | 2 | 0% |
-| Dec 14 | 0 | 2 | 0% |
-| Dec 15 | 0 | 2 | 0% |
-| Dec 16 | 0 | 2 | 0% |
-| Dec 17 | 0 | 2 | 0% |
-| Dec 18 | 0 | 2 | 0% |
-| Dec 19 | 0 | 2 | 0% |
+| Dec 1 | 0 | 1 | 0% |
+| Dec 2 | 1 | 0 | 100% |
+| Dec 4 | 0 | 2 | 0% |
+| Dec 5 | 0 | 2 | 0% |
+| Dec 6 | 0 | 1 | 0% |
+| Dec 7 | 1 | 2 | 33% |
+| Dec 8 | 0 | 1 | 0% |
+| Dec 9 | 2 | 1 | 67% |
+| Dec 10 | 2 | 1 | 67% |
+| Dec 11 | 0 | 1 | 0% |
+| Dec 12 | 1 | 1 | 50% |
+| Dec 13 | 0 | 1 | 0% |
+| Dec 14 | 1 | 1 | 50% |
+| Dec 15 | 0 | 1 | 0% |
+| Dec 16 | 0 | 1 | 0% |
+| Dec 17 | 1 | 1 | 50% |
+| Dec 18 | 1 | 1 | 50% |
+| Dec 19 | 0 | 1 | 0% |
 | Dec 20 | 0 | 1 | 0% |
 | Dec 21 | 0 | 1 | 0% |
 | Dec 22 | 0 | 1 | 0% |
 | Dec 23 | 0 | 1 | 0% |
 | Dec 24 | 0 | 1 | 0% |
+| Jan 2 | 0 | 1 | 0% |
+| Jan 3 | 0 | 1 | 0% |
+| Jan 4 | 0 | 1 | 0% |
+| Jan 5 | 0 | 1 | 0% |
+| Jan 6 | 0 | 1 | 0% |
+| Jan 7 | 0 | 1 | 0% |
+| Jan 8 | 0 | 1 | 0% |
+| Jan 10 | 0 | 1 | 0% |
+| Jan 12 | 0 | 1 | 0% |
 
 Days with no formula posts are waiting on the next batch, which is built from the results of the one before. Phone-song uploads are not in Studio until Jayce adds them, so they are not counted here.
 
@@ -72,7 +81,17 @@ Days with no formula posts are waiting on the next batch, which is built from th
 
 The formula arm changes fractal type and colours when it fades (Jayce, 2026-11-30). Two triggers, checked on views at 48 hours: the last three formula posts all under the channel median, or the arm's median for the last 7 days of posts under 70% of the 7 days before.
 
-Not enough data yet: 0 formula posts have a 48-hour number, the check needs 6. Batch 1 posts Dec 1-8. A first mix (three Julia sets, three other Mandelbrot regions, six new colours) is already scheduled for Dec 9-10.
+| Check | Now | Tripped |
+|---|---|---|
+| Last three formula posts vs channel median (3,547) | 1,729, 1,349, 1,297 | YES |
+| Formula median, last 7 days of posts vs the 7 before | needs 4 posts in each week | no |
+
+| Picture | Formula posts | Median views |
+|---|---|---|
+| mandelbrot | 6 | 19,708 |
+| mandelbrot (other regions) | 2 | 1,539 |
+
+**A trigger has tripped: the next formula batch is at least half other fractal types and unused colours.**
 
 ## When to post
 
@@ -80,12 +99,12 @@ Every post's publish time is logged and the time of day is one of the knobs bein
 
 | Slot | Zooms with data | Median views | Against the average | Scheduled: formula | Scheduled: experiment |
 |---|---|---|---|---|---|
-| 09:30 | 5 | 5,269 | 0.87x | 6 | 10 |
-| 12:30 | 0 |  |  | 6 | 9 |
-| 13:17 | 1 | 3,177 | 0.74x | 0 | 0 |
-| 15:30 | 7 | 15,977 | 1.39x | 7 | 8 |
-| 18:30 | 2 | 7,880 | 0.97x | 7 | 8 |
-| 21:00 | 0 |  |  | 5 | 9 |
+| 09:30 | 7 | 6,404 | 0.92x | 2 | 7 |
+| 12:30 | 2 | 2,311 | 0.65x | 3 | 9 |
+| 13:17 | 1 | 3,547 | 0.80x | 0 | 0 |
+| 15:30 | 12 | 22,473 | 1.27x | 0 | 8 |
+| 18:30 | 4 | 18,808 | 1.18x | 1 | 5 |
+| 21:00 | 2 | 7,105 | 0.83x | 4 | 5 |
 
 Until the formula batch reports, a slot's number mostly reflects which videos happened to be posted there (four of the five "in 9 seconds" hits went out at 15:30), so it is not yet evidence about the time itself. A slot needs 5 or more formula posts before its number means anything.
 
@@ -95,18 +114,18 @@ Hypothesis from Jayce: the brighter and more saturated the screen, the higher th
 
 | Feature | Outcome | Direction | r² | n |
 |---|---|---|---|---|
-| Brightness, first second | Average % viewed | higher holds better | 0.21 | 7 |
-| Saturation, first second | Average % viewed | higher holds better | 0.16 | 7 |
-| Bright x saturated, first second | Average % viewed | higher holds better | 0.15 | 7 |
-| Brightness, whole video | Average % viewed | higher holds worse | 0.10 | 7 |
-| Saturation, whole video | Average % viewed | higher holds better | 0.08 | 7 |
-| Brightness, first second | Stayed to watch % | higher holds worse | 0.02 | 7 |
-| Saturation, whole video | Stayed to watch % | higher holds worse | 0.02 | 7 |
-| Bright x saturated, whole video | Average % viewed | higher holds better | 0.02 | 7 |
-| Bright x saturated, first second | Stayed to watch % | higher holds worse | 0.02 | 7 |
-| Saturation, first second | Stayed to watch % | higher holds worse | 0.01 | 7 |
-| Bright x saturated, whole video | Stayed to watch % | higher holds worse | 0.01 | 7 |
-| Brightness, whole video | Stayed to watch % | higher holds better | 0.00 | 7 |
+| Brightness, whole video | Stayed to watch % | higher holds better | 0.31 | 16 |
+| Brightness, first second | Stayed to watch % | higher holds better | 0.27 | 16 |
+| Bright x saturated, first second | Average % viewed | higher holds better | 0.23 | 16 |
+| Brightness, first second | Average % viewed | higher holds better | 0.21 | 16 |
+| Bright x saturated, first second | Stayed to watch % | higher holds better | 0.15 | 16 |
+| Saturation, first second | Average % viewed | higher holds better | 0.13 | 16 |
+| Bright x saturated, whole video | Average % viewed | higher holds better | 0.06 | 16 |
+| Saturation, whole video | Stayed to watch % | higher holds worse | 0.05 | 16 |
+| Bright x saturated, whole video | Stayed to watch % | higher holds better | 0.03 | 16 |
+| Brightness, whole video | Average % viewed | higher holds better | 0.02 | 16 |
+| Saturation, whole video | Average % viewed | higher holds better | 0.01 | 16 |
+| Saturation, first second | Stayed to watch % | higher holds better | 0.00 | 16 |
 
 ![Brightness and saturation against retention](charts/retention_look.png)
 

@@ -314,6 +314,7 @@ def readme(d, z, regs, res, best, stable, ret=()):
                f"No model clearly beats guessing the average yet (best: {best}, off by {b:.1f}x vs {base:.1f}x). The fits below are hints, not findings.")
     top = sorted(regs, key=lambda r: -r["r2"])[:5]
     L = ["# fractal-shorts-lab", "",
+         "> **Read first: [STALL.md](STALL.md)** (why views fell 85% on Dec 2 2026, and the rule that came out of it: never post the same picture twice, one formula post a day) and **[VARIATION.md](VARIATION.md)** (what to hold and what to change inside the winning recipe). The gate is `python3 tools/dupe_check.py --strict`. Weekly audit: [AUDIT.md](AUDIT.md). Reuse, density and retention tables: [reports/stall_study.md](reports/stall_study.md).", "",
          "**A YouTube Shorts channel run as a data experiment: every fractal zoom is rendered from a JSON spec, every title and posting time is logged, and a small model reads the analytics to pick the next batch.**", "",
          '<img src="docs/media/zoom.gif" width="240" alt="A Mandelbrot zoom rendered by render/zoom.py">', "",
          "Fork it for your own channel: swap `render/zoom.py` for any renderer that reads a spec, and the logging, snapshot and model loop stay the same.", "",
