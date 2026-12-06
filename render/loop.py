@@ -555,11 +555,11 @@ if __name__ == "__main__":
         for p in a[1:]:
             print(json.dumps(refine_mini(json.load(open(p)))), flush=True)
     elif a[0] == "reaudio":
-        # reaudio <id> ... : rebuild the loop audio from specs/<id>.json and remux it onto out/<id>.mp4 (video
+        # reaudio <id> ... : rebuild the loop audio from videos/<id>/spec.json and remux it onto out/<id>.mp4 (video
         # stream copied untouched). Used when only the sound changes (arp/pad -> riser on 2026-11-28).
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         for vid in a[1:]:
-            spec = json.load(open(f"specs/{vid}.json")); meta = json.load(open(f"out/{vid}.json"))
+            spec = json.load(open(f"videos/{vid}/spec.json")); meta = json.load(open(f"out/{vid}.json"))
             nf = len(meta["frame_zoom_log10"]); dur = nf / FPS
             wav = f"out/{vid}.loop.wav"
             bpm, jump, ns = make_loop_audio(wav, spec, nf, meta["depth_doublings_actual"] / dur / 3.5)

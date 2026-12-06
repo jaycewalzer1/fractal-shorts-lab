@@ -188,7 +188,7 @@
  },
  "files": {
   "video": "video.mp4",
-  "spec": "specs/t08.json",
+  "spec": "spec.json",
   "decomposition": "decomposition.md"
  },
  "pulled_reason": null

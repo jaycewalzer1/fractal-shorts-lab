@@ -19,7 +19,6 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "features"))
 import extract  # noqa: E402
 
 FPS = extract.FPS
@@ -143,9 +142,9 @@ def main():
         if k.get(name):
             L.append(f"| {name} | {k[name]} |")
     if meta["files"]["spec"]:
-        L.append(f"\nRender spec: `{meta['files']['spec']}`.")
+        L.append("\nRender spec: `spec.json` in this folder.")
     L += ["", "## 4. What is actually on screen and in the sound (measured)", "",
-          f"From `features/extract.py` on the file. Percentile is against the {len(feats)} videos in `data/features.csv`.", "",
+          f"From `tools/extract.py` on the file. Percentile is against the {len(feats)} videos in `data/features.csv`.", "",
           "| feature | value | percentile | what it is for |", "|---|---|---|---|"]
     why = dict(hook_black_frac="black in the first second (swipe risk)", hook_saturation="colour in the first second", hook_brightness="brightness in the first second",
                hook_motion="movement in the first second", hook_detail="busyness in the first second", hold_black_frac_mean="black across the video",

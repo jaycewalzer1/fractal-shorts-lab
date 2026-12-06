@@ -82,7 +82,7 @@
  },
  "files": {
   "video": null,
-  "spec": "specs/opt04.json",
+  "spec": "spec.json",
   "decomposition": null
  },
  "pulled_reason": "same target as the Dec 5 2.5 billion post"

@@ -1,6 +1,6 @@
 # 03. Upload and schedule
 
-Before anything: the video follows `OPTIMAL.md`, its row is in `data/videos.csv`, the file is `videos/<id>/video.mp4` at 1080x1920, and `python3 tools/dupe_check.py --strict` passes with the planned title and time added.
+Before anything: the video follows `OPTIMAL.md`, its row is in `data/videos.csv`, the file is `videos/<id>/video.mp4` at 1080x1920, and the spec is `videos/<id>/spec.json`, and `python3 tools/dupe_check.py --strict` passes with the planned title and time added.
 
 The browser upload tool carries at most 10 MB per call (the total across one batch of calls; a call that goes over uploads nothing). A 9 s Short at about 13 Mbps is 12 to 15 MB, so it goes up in parts and is stitched in the page.
 

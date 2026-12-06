@@ -72,7 +72,7 @@
  },
  "files": {
   "video": null,
-  "spec": "specs/t05.json",
+  "spec": "spec.json",
   "decomposition": null
  },
  "pulled_reason": "5th use of the 9.6 billion target"

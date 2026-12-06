@@ -78,11 +78,11 @@ The curve falls about 14 points a second with no cliff until 88% of the way thro
 | twin_kind | length |
 | notes | under-10 s test of z101's pinned picture (spec specs/t08.json); Jayce 2026-11-30 | rebalance 2026-11-30: swapped with sc01 to get the 15:30 slot |
 
-Render spec: `specs/t08.json`.
+Render spec: `spec.json` in this folder.
 
 ## 4. What is actually on screen and in the sound (measured)
 
-From `features/extract.py` on the file. Percentile is against the 107 videos in `data/features.csv`.
+From `tools/extract.py` on the file. Percentile is against the 107 videos in `data/features.csv`.
 
 | feature | value | percentile | what it is for |
 |---|---|---|---|

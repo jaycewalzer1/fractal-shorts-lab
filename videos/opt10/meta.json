@@ -89,7 +89,7 @@
  },
  "files": {
   "video": null,
-  "spec": "specs/opt10.json",
+  "spec": "spec.json",
   "decomposition": null
  },
  "pulled_reason": null

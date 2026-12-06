@@ -3,11 +3,11 @@
   python3 tools/dupe_check.py            # checks data/studio_content.csv (posted + queue)
   python3 tools/dupe_check.py --strict   # exit 1 on any flag (use this before uploading)
 
-Why this exists: STALL.md. Short version: from Dec 2 2026 every post of the winning template
+Why this exists: insights/STALL.md. Short version: from Dec 2 2026 every post of the winning template
 landed near 1K views once there were 5 or more of them in the previous 72 hours, and exact
 re-posts of the two biggest hits got 793 and 1,017 views against 53K and 33K.
 
-Rules (numbers come from STALL.md; change them there first, with evidence, then here):
+Rules (numbers come from insights/STALL.md; change them there first, with evidence, then here):
   D1  no title posted twice (posted or queued)
   D2  no picture key posted twice. The key is the zoom target: (region, target_key) from
       data/videos.csv when both rows have one, else the magnification in the title.

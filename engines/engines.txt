@@ -1,0 +1,9 @@
+# name            github repo                 commit read on 2026-12-06
+fractalshades     gbillotey/Fractalshades     b31d02e3cc850b5b8cc898d53e2423d3ba6e96a9
+rff_super         superfractal/RFF_Super      4337a062c12fba3bd618bbb11c82169fe0b24b2a
+rff2              Merutilm/RFF-2.0            e52cf0dc94a60b1c2125d0828b3cbdfbc09e3961
+xaos              xaos-project/XaoS           1350f4595eb98f36260c042317ca89cc5cee71fb
+mandelbulber2     buddhi1980/mandelbulber2    8629e99b717a8f0e35b7214a982fa95c31d28426
+fragm             3Dickulus/FragM             af85d351eb115a74072505328fdd486f24524328
+pyspace           HackerPoet/PySpace          7fca0da2ccc09676d719aab976b21a75c432435d
+flam3             scottdraves/flam3           1cdfc77275821182ad3c057e629c75a240dd52d3

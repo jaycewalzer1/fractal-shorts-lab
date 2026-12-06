@@ -7,7 +7,7 @@ Each folder gets meta.json, everything known about that video in one place:
   results   views, likes, comments, shares, subs, stayed %, average seconds, % viewed (latest row in data/snapshots.csv)
   retention the audience-retention curve when one was pulled (data/retention.csv, 100 points across the video)
   knobs     what we set when we made it (data/videos.csv)
-  measured  what is actually on screen and in the sound (data/features.csv, from features/extract.py)
+  measured  what is actually on screen and in the sound (data/features.csv, from tools/extract.py)
   context   posts of the same template in the 72 h before it, and which use of its picture key this is
 video.mp4 sits beside it when the source file is in the repo. Folder name = our id (t08), or the
 YouTube id when the video has no row in data/videos.csv yet.
@@ -94,7 +94,7 @@ def main():
             knobs={k: x for k, x in o.items() if x and k not in ("id", "youtube_id", "title", "description", "hashtags", "status", "publish_pt")},
             measured={k: num(x) for k, x in feats.get(v["key"], {}).items() if k != "id"} or None,
             files=dict(video="video.mp4" if has_file else None,
-                       spec=f"specs/{v['key']}.json" if os.path.exists(f"specs/{v['key']}.json") else None,
+                       spec="spec.json" if os.path.exists(f"{folder}/spec.json") else None,
                        decomposition="decomposition.md" if os.path.exists(f"{folder}/decomposition.md") else None),
             pulled_reason=pulled.get(v["yid"], {}).get("reason"))
         json.dump(meta, open(f"{folder}/meta.json", "w"), indent=1)

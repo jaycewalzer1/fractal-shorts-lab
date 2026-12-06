@@ -2,7 +2,7 @@
 
   python3 tools/stall_study.py data/pulls/<stamp>.txt [--break "2026-12-02 12:00"]
 
-Writes reports/stall_study.md. No model, only counting:
+Writes insights/stall_study.md. No model, only counting:
 - every public Short in publish order with its "picture key" and how many times that key had
   already been posted (use_n). The key is the zoom target as far as a title can show it:
   the magnification ("9.6 billion"), or the whole title when there is no number.
@@ -120,7 +120,7 @@ def main():
         s = f"{r['stayed']:.1f}" if r["stayed"] is not None else ""
         pc = f"{r['pct']:.0f}" if r["pct"] is not None else ""
         L.append(f"| {r['t']:%b %d %H:%M} | {r['title'][:52]}{mark} | {r['fam']} | {r['use_n']} | {r['dur']:.0f} | {r['views']:,} | {s} | {pc} |")
-    open("../reports/stall_study.md", "w").write("\n".join(L) + "\n")
+    open("../insights/stall_study.md", "w").write("\n".join(L) + "\n")
     print("\n".join(L[:40]))
 
 

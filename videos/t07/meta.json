@@ -83,7 +83,7 @@
  },
  "files": {
   "video": "video.mp4",
-  "spec": "specs/t07.json",
+  "spec": "spec.json",
   "decomposition": null
  },
  "pulled_reason": null

@@ -78,7 +78,7 @@
  },
  "files": {
   "video": null,
-  "spec": "specs/mx06.json",
+  "spec": "spec.json",
   "decomposition": null
  },
  "pulled_reason": null

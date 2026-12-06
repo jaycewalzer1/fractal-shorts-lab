@@ -28,6 +28,7 @@ python3 tools/ingest_studio.py data/pulls/<stamp>.txt
 python3 tools/sync_status.py
 (cd tools && python3 stall_study.py ../data/pulls/<stamp>.txt --break "<YYYY-MM-DD HH:MM> ET")
 python3 tools/build_library.py
+python3 tools/build_readme.py
 python3 tools/dupe_check.py
 ```
 

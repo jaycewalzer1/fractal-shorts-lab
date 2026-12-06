@@ -26,7 +26,7 @@ Every routine operation on the channel, written so it takes the fewest tool call
 9. Identify videos by YouTube id, never by title (titles repeat) and never by row position.
 10. After every change, re-read the state from the page and compare with what was intended (each workflow has its check). Report the count before and after.
 11. Studio's dialogs read typed times as **Eastern**. Plan files and `data/` are Pacific. Type PT + 3 h. The content list's `scheduledTimeSeconds` is epoch seconds and is the thing to check against.
-12. After any queue or upload change: `python3 tools/ingest_studio.py`, `python3 tools/sync_status.py`, `python3 tools/dupe_check.py --strict`.
+12. After any queue or upload change: `python3 tools/ingest_studio.py <pull>`, `tools/sync_status.py`, `tools/build_library.py`, `tools/build_readme.py`, `tools/dupe_check.py --strict`.
 
 **Limits (see AUDIT.md section 4)**
 13. Out of the queue means **private**, logged in `data/pulled_from_queue.csv`. Never "Delete forever" without Jayce saying yes in chat for that list.

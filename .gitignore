@@ -2,3 +2,6 @@ out/
 __pycache__/
 *.wav
 .venv/
+
+# engines are cloned by engines/get.sh, never committed
+engines/*/

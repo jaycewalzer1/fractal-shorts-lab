@@ -4,7 +4,7 @@ Every knob that can differ between two videos lives in the spec dict, and the
 full spec plus derived numbers (depth, speed, target) is written next to the
 mp4 as <id>.json so the tracking repo knows exactly what each video was.
 
-Usage: python3 render/zoom.py specs/<id>.json [--preview]
+Usage: python3 render/zoom.py videos/<id>/spec.json [--preview]
 """
 import sys, json, math, cmath, os, subprocess, colorsys, wave, time
 import numpy as np

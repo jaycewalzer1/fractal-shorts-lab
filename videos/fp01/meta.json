@@ -66,7 +66,7 @@
  "measured": null,
  "files": {
   "video": "video.mp4",
-  "spec": "specs/fp01.json",
+  "spec": "spec.json",
   "decomposition": null
  },
  "pulled_reason": null

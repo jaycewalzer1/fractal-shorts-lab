@@ -78,7 +78,7 @@
  },
  "files": {
   "video": null,
-  "spec": "specs/opt08.json",
+  "spec": "spec.json",
   "decomposition": null
  },
  "pulled_reason": "same target as the queued 83 billion in 10 seconds (kept)"
