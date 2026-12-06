@@ -1,0 +1,70 @@
+{
+ "id": "sp12",
+ "status": "scheduled",
+ "youtube": {
+  "id": "FhlQDjUrpZc",
+  "url": "https://www.youtube.com/shorts/FhlQDjUrpZc",
+  "studio": "https://studio.youtube.com/video/FhlQDjUrpZc/edit",
+  "title": "did you see it at 0:06? #burningship #fractal #shorts",
+  "description": "watch the middle. #burningship #fractal #shorts",
+  "hashtags": [
+   "#burningship",
+   "#fractal",
+   "#shorts"
+  ],
+  "when_pt": "2026-12-08 09:30",
+  "when_et": "2026-12-08 12:30",
+  "duration_s": 9.5
+ },
+ "results": null,
+ "retention": null,
+ "context": {
+  "family": "experiment",
+  "picture_key": "did you see it at 0:06?",
+  "use_of_picture": 1,
+  "formula_posts_prior_72h": 4
+ },
+ "knobs": {
+  "format": "darken_reveal",
+  "slot": "09:30",
+  "title_style": "question",
+  "cta": "none",
+  "set": "burning_ship",
+  "region": "ship_towers",
+  "palette": "ice",
+  "saturation": "1.0",
+  "hue_shift": "0.0",
+  "duration_s": "9.5",
+  "depth_doublings": "7.51",
+  "speed_dbl_per_s": "0.79",
+  "pitch_semitones": "0",
+  "audio": "synth_riser",
+  "opening": "full_set",
+  "on_screen_text": "yes",
+  "notes": "FINAL rendered/final/sp12.mp4 (sheet sp12_sheet.jpg): 9.5 s, hook_black 0.096, worst black second 0.62, seam 0.584, audio 48000 Hz peak -4.98 dBFS; caption via render/post.py; loop variant hygiene audio only (not a loop base); -14.0 LUFS, true peak -5.0 dBTP; asmr_glass_celesta seed 34916; seam check waived by the lead (2026-11-28): the dark-to-bright cut back to frame one is the payoff, so loop_seam_diff 0.584 vs n506 0.390 is intended | approved by Jayce 2026-11-29, uploaded full quality 2026-11-29 | glass copy set Private 2026-11-29; replan: riser at 2026-12-08 09:30 (riser_reupload)",
+  "loop_type": "flash_loop",
+  "audio_style": "riser",
+  "audio_bpm": "0",
+  "resolution": "1080x1920",
+  "twin_of": "n506",
+  "twin_kind": "darken_reveal",
+  "format_detail": "darken",
+  "spin": "noticed",
+  "view_mode": "zoom_2d",
+  "caption": "something's down there",
+  "caption_kind": "dread",
+  "hud": "none",
+  "payoff_end": "yes",
+  "ask_location": "title",
+  "loop_variant": "hygiene audio only (not a loop base)",
+  "final_file": "videos/sp12/video.mp4",
+  "arm": "experiment"
+ },
+ "measured": null,
+ "files": {
+  "video": "video.mp4",
+  "spec": "specs/sp12.json",
+  "decomposition": null
+ },
+ "pulled_reason": null
+}

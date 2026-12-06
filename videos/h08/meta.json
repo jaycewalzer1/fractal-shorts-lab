@@ -1,0 +1,66 @@
+{
+ "id": "h08",
+ "status": "public",
+ "youtube": {
+  "id": "ziDcnUBhL_s",
+  "url": "https://www.youtube.com/shorts/ziDcnUBhL_s",
+  "studio": "https://studio.youtube.com/video/ziDcnUBhL_s/edit",
+  "title": "Can you spot where this Mandelbrot zoom loops?",
+  "description": "Mandelbrot zoom in 9 seconds. How many loops before you noticed it restarts? Comment your number. Where should the next zoom go? #mandelbrot #fractal #math #shorts",
+  "hashtags": [
+   "#mandelbrot",
+   "#fractal",
+   "#math",
+   "#shorts"
+  ],
+  "when_pt": "2026-11-26 15:30",
+  "when_et": "2026-11-26 18:30",
+  "duration_s": 9.0
+ },
+ "results": {
+  "views": 11249,
+  "likes": 31,
+  "comments": 0,
+  "shares": 3,
+  "subs_gained": 7,
+  "stayed_to_watch_pct": 40.1,
+  "avg_view_s": 14,
+  "pct_viewed": 146.3,
+  "as_of_pt": "2026-12-06 11:13"
+ },
+ "retention": null,
+ "context": {
+  "family": "other_zoom",
+  "picture_key": "can you spot where this mandelbrot zoom loops?",
+  "use_of_picture": 1,
+  "formula_posts_prior_72h": 3
+ },
+ "knobs": {
+  "format": "zoom",
+  "slot": "Z2",
+  "title_style": "rewatch",
+  "cta": "loops+comment_where",
+  "set": "mandelbrot",
+  "region": "unknown",
+  "palette": "unknown",
+  "saturation": "1",
+  "hue_shift": "0",
+  "duration_s": "9",
+  "depth_doublings": "unknown",
+  "speed_dbl_per_s": "unknown",
+  "pitch_semitones": "unknown",
+  "audio": "synth_riser",
+  "opening": "full_set",
+  "on_screen_text": "no",
+  "loop_type": "unknown",
+  "audio_style": "riser",
+  "audio_bpm": "0"
+ },
+ "measured": null,
+ "files": {
+  "video": null,
+  "spec": null,
+  "decomposition": null
+ },
+ "pulled_reason": null
+}

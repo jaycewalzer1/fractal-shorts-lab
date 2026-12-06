@@ -1,0 +1,64 @@
+{
+ "id": "c00",
+ "status": "public",
+ "youtube": {
+  "id": "Dze4-w-sAkE",
+  "url": "https://www.youtube.com/shorts/Dze4-w-sAkE",
+  "studio": "https://studio.youtube.com/video/Dze4-w-sAkE/edit",
+  "title": "Counting to a billion on the Mandelbrot set",
+  "description": "Every tendril ends in a tip. The tips come in levels, and the total after n levels is 2^n - 1 #fractal #math #shorts",
+  "hashtags": [
+   "#fractal",
+   "#math",
+   "#shorts"
+  ],
+  "when_pt": "2026-11-27 09:30",
+  "when_et": "2026-11-27 12:30",
+  "duration_s": 10.8
+ },
+ "results": {
+  "views": 2639,
+  "likes": 10,
+  "comments": 2,
+  "shares": 0,
+  "subs_gained": 0,
+  "stayed_to_watch_pct": 35.1,
+  "avg_view_s": 18,
+  "pct_viewed": 166.3,
+  "as_of_pt": "2026-12-06 11:13"
+ },
+ "retention": null,
+ "context": {
+  "family": "experiment",
+  "picture_key": "counting to a billion on the mandelbrot set",
+  "use_of_picture": 1,
+  "formula_posts_prior_72h": 3
+ },
+ "knobs": {
+  "format": "counting",
+  "slot": "Z1",
+  "title_style": "curiosity",
+  "cta": "none",
+  "set": "mandelbrot",
+  "region": "tendril_tips",
+  "palette": "unknown",
+  "saturation": "1",
+  "hue_shift": "0",
+  "duration_s": "11",
+  "audio": "synth",
+  "opening": "full_set",
+  "on_screen_text": "yes",
+  "notes": "counting format; 38 views in first ~1h vs thousands for zooms",
+  "loop_type": "none",
+  "audio_style": "unknown",
+  "audio_bpm": "0",
+  "cadence": "4_per_day"
+ },
+ "measured": null,
+ "files": {
+  "video": null,
+  "spec": null,
+  "decomposition": null
+ },
+ "pulled_reason": null
+}

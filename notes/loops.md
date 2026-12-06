@@ -1,3 +1,5 @@
+> History (Nov 2026). The scripts and folders this page names (`run_hq.sh`, `rendered/`, `plan/`, `tools/finish.py`, `tools/loopc_*.py`) were removed on 2026-12-06; `render/loop.py` and the findings still stand. Files now live in `videos/<id>/video.mp4`.
+
 # Seamless loops in the Shorts player (2026-11-28, `loop` worker, branch w/loop)
 
 ## The problem

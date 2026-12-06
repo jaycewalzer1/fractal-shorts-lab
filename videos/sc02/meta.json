@@ -1,0 +1,47 @@
+{
+ "id": "sc02",
+ "status": "scheduled",
+ "youtube": {
+  "id": "uT5C8YOKbn4",
+  "url": "https://www.youtube.com/shorts/uT5C8YOKbn4",
+  "studio": "https://studio.youtube.com/video/uT5C8YOKbn4/edit",
+  "title": "From a kilometer to a single cell in 10 seconds",
+  "description": "A Mandelbrot zoom with a ruler on it. Comment if you want to see an explanation of the equations behind these fractals. #mandelbrot #fractal #math #shorts",
+  "hashtags": [
+   "#mandelbrot",
+   "#fractal",
+   "#math",
+   "#shorts"
+  ],
+  "when_pt": "2026-12-24 09:30",
+  "when_et": "2026-12-24 12:30",
+  "duration_s": 10.0
+ },
+ "results": null,
+ "retention": null,
+ "context": {
+  "family": "experiment",
+  "picture_key": "from a kilometer to a single cell in 10 seconds",
+  "use_of_picture": 1,
+  "formula_posts_prior_72h": 0
+ },
+ "knobs": {
+  "format": "scale_counter",
+  "slot": "09:30",
+  "cta": "request",
+  "audio": "synth_riser",
+  "on_screen_text": "yes",
+  "notes": "new format scale_counter | glass copy set Private 2026-11-29; replan: riser at 2026-12-01 15:30 (riser_reupload) | rebalance 2026-11-30: moved from 2026-12-01 15:30",
+  "audio_style": "riser",
+  "resolution": "1080x1920",
+  "cadence": "4_per_day",
+  "arm": "experiment"
+ },
+ "measured": null,
+ "files": {
+  "video": null,
+  "spec": null,
+  "decomposition": null
+ },
+ "pulled_reason": null
+}

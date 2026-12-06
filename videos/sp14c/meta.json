@@ -1,0 +1,53 @@
+{
+ "id": "sp14c",
+ "status": "scheduled",
+ "youtube": {
+  "id": "90LgOtYMcyY",
+  "url": "https://www.youtube.com/shorts/90LgOtYMcyY",
+  "studio": "https://studio.youtube.com/video/90LgOtYMcyY/edit",
+  "title": "day 3 of zooming until i hit the bottom #mandelbrot #fractal",
+  "description": "picks up exactly where day 2 ended. same zoom, still going. #mandelbrot #fractal #shorts",
+  "hashtags": [
+   "#mandelbrot",
+   "#fractal",
+   "#shorts"
+  ],
+  "when_pt": "2026-12-19 12:30",
+  "when_et": "2026-12-19 15:30",
+  "duration_s": 13.0
+ },
+ "results": null,
+ "retention": null,
+ "context": {
+  "family": "other_zoom",
+  "picture_key": "day 3 of zooming until i hit the bottom",
+  "use_of_picture": 1,
+  "formula_posts_prior_72h": 0
+ },
+ "knobs": {
+  "format": "spin_2d",
+  "slot": "12:30",
+  "set": "mandelbrot",
+  "duration_s": "13.0",
+  "audio": "synth_riser",
+  "notes": "FINAL rendered/final/sp14c.mp4: deep.py episode 3 of 4 (10^30 to 10^45), seam 0.239 not a loop, -14.0 LUFS TP -2.0, first frame equals sp14b last frame (853b629) | uploaded 2026-11-29 | glass copy set Private 2026-11-29; replan: riser at 2026-12-04 21:00 (riser_reupload) | rebalance 2026-11-30: moved from 2026-12-04 21:00 | held back to Dec 18-20 until sp14a (day 1, Dec 2 21:00) reports: pull forward if day 1 clears the channel median, cut if not. sp14b also collided with Jayce's own 'what's inside the last pixel?' (Zq2zMOKVfqA, Dec 3 21:00)",
+  "audio_style": "riser",
+  "resolution": "1080x1920",
+  "spin": "day_series",
+  "view_mode": "zoom_2d",
+  "caption": "day 3",
+  "caption_kind": "label",
+  "hud": "depth",
+  "payoff_end": "yes",
+  "ask_location": "none",
+  "final_file": "videos/sp14c/video.mp4",
+  "arm": "experiment"
+ },
+ "measured": null,
+ "files": {
+  "video": "video.mp4",
+  "spec": "specs/sp14c.json",
+  "decomposition": null
+ },
+ "pulled_reason": null
+}

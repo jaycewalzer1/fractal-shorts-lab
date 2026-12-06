@@ -1,0 +1,32 @@
+[submodule "engines/rff_super"]
+	path = engines/rff_super
+	url = https://github.com/superfractal/RFF_Super
+	shallow = true
+[submodule "engines/rff2"]
+	path = engines/rff2
+	url = https://github.com/Merutilm/RFF-2.0
+	shallow = true
+[submodule "engines/fractalshades"]
+	path = engines/fractalshades
+	url = https://github.com/gbillotey/Fractalshades
+	shallow = true
+[submodule "engines/xaos"]
+	path = engines/xaos
+	url = https://github.com/xaos-project/XaoS
+	shallow = true
+[submodule "engines/mandelbulber2"]
+	path = engines/mandelbulber2
+	url = https://github.com/buddhi1980/mandelbulber2
+	shallow = true
+[submodule "engines/fragm"]
+	path = engines/fragm
+	url = https://github.com/3Dickulus/FragM
+	shallow = true
+[submodule "engines/pyspace"]
+	path = engines/pyspace
+	url = https://github.com/HackerPoet/PySpace
+	shallow = true
+[submodule "engines/flam3"]
+	path = engines/flam3
+	url = https://github.com/scottdraves/flam3
+	shallow = true

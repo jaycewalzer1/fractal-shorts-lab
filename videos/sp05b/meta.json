@@ -1,0 +1,68 @@
+{
+ "id": "sp05b",
+ "status": "scheduled",
+ "youtube": {
+  "id": "xo_oy2EKtqU",
+  "url": "https://www.youtube.com/shorts/xo_oy2EKtqU",
+  "studio": "https://studio.youtube.com/video/xo_oy2EKtqU/edit",
+  "title": "technically this is math homework, right? #juliaset #fractal",
+  "description": "it's a julia set. that's basically a textbook. #juliaset #fractal #shorts",
+  "hashtags": [
+   "#juliaset",
+   "#fractal",
+   "#shorts"
+  ],
+  "when_pt": "2026-12-11 12:30",
+  "when_et": "2026-12-11 15:30",
+  "duration_s": 9.0
+ },
+ "results": null,
+ "retention": null,
+ "context": {
+  "family": "experiment",
+  "picture_key": "technically this is math homework, right?",
+  "use_of_picture": 1,
+  "formula_posts_prior_72h": 3
+ },
+ "knobs": {
+  "format": "spin_2d",
+  "slot": "12:30",
+  "title_style": "question",
+  "set": "julia",
+  "region": "julia_spiral_a",
+  "palette": "rainbow",
+  "saturation": "1.0",
+  "hue_shift": "0.0",
+  "duration_s": "9.0",
+  "depth_doublings": "30.0",
+  "speed_dbl_per_s": "3.33",
+  "pitch_semitones": "0",
+  "audio": "synth_riser",
+  "opening": "full_set",
+  "on_screen_text": "yes",
+  "notes": "FINAL rendered/final/sp05b.mp4 (sheet sp05b_sheet.jpg): 9 s, hook_black 0.0, worst black second 0.0, seam 0.362, audio 48000 Hz peak -1.99 dBFS; -13.9 LUFS, true peak -1.9 dBTP; asmr_glass_chimes seed 37053; caption via render/post.py (two lines at 74 px); not a loop (z112 is not), no seam ease | glass copy set Private 2026-11-29; replan: riser at 2026-12-10 09:30 (riser_reupload) | rebalance 2026-11-30: moved from 2026-12-10 09:30",
+  "loop_type": "none",
+  "audio_style": "riser",
+  "audio_bpm": "0",
+  "resolution": "1080x1920",
+  "twin_of": "z112",
+  "twin_kind": "finals",
+  "format_detail": "none",
+  "spin": "finals",
+  "view_mode": "zoom_2d",
+  "caption": "me explaining why this counts as studying",
+  "caption_kind": "relatable",
+  "hud": "none",
+  "payoff_end": "no",
+  "ask_location": "title",
+  "final_file": "videos/sp05b/video.mp4",
+  "arm": "experiment"
+ },
+ "measured": null,
+ "files": {
+  "video": "video.mp4",
+  "spec": "specs/sp05b.json",
+  "decomposition": null
+ },
+ "pulled_reason": null
+}

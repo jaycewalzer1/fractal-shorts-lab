@@ -1,0 +1,60 @@
+{
+ "id": "n506g",
+ "status": "scheduled",
+ "youtube": {
+  "id": "KnCElJN13iY",
+  "url": "https://www.youtube.com/shorts/KnCElJN13iY",
+  "studio": "https://studio.youtube.com/video/KnCElJN13iY/edit",
+  "title": "Burning Ship fractal zoom in 7 seconds",
+  "description": "(see Studio) #burningship #fractal #shorts",
+  "hashtags": [
+   "#burningship",
+   "#fractal",
+   "#shorts"
+  ],
+  "when_pt": "2026-12-17 15:30",
+  "when_et": "2026-12-17 18:30",
+  "duration_s": 7.0
+ },
+ "results": null,
+ "retention": null,
+ "context": {
+  "family": "other_zoom",
+  "picture_key": "burning ship fractal zoom in 7 seconds",
+  "use_of_picture": 1,
+  "formula_posts_prior_72h": 0
+ },
+ "knobs": {
+  "format": "zoom",
+  "slot": "15:30",
+  "title_style": "time_promise",
+  "cta": "color_request",
+  "set": "burning_ship",
+  "region": "ship_towers",
+  "palette": "ice",
+  "saturation": "1.0",
+  "hue_shift": "0.0",
+  "duration_s": "7",
+  "depth_doublings": "7.51",
+  "speed_dbl_per_s": "1.07",
+  "pitch_semitones": "0",
+  "audio": "synth_riser",
+  "opening": "full_set",
+  "on_screen_text": "no",
+  "notes": "loop_wrap_diff=0.402; youtube id to fill on next Studio pull; re-uploaded at 1080p 2026-11-27, old 720p upload VPOGUyLMzjE set to private; live id read from Studio 2026-11-28 (old upload rJ-jY5K-LKQ is private); glass audio, picture stream copied, -14 LUFS (plan/glass_swaps.csv), glass; picture re-rendered by sound worker; replaces 70k7UwxCCRE | glass copy set Private 2026-11-29; replan: riser at 2026-12-03 15:30 (riser_reupload) | rebalance 2026-11-30: moved from 2026-12-03 15:30",
+  "loop_type": "none",
+  "audio_style": "riser",
+  "audio_bpm": "102.9",
+  "resolution": "1080x1920",
+  "cadence": "4_per_day",
+  "final_file": "videos/n506g/video.mp4",
+  "arm": "experiment"
+ },
+ "measured": null,
+ "files": {
+  "video": "video.mp4",
+  "spec": null,
+  "decomposition": null
+ },
+ "pulled_reason": null
+}

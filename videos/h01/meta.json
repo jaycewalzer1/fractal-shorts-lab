@@ -1,0 +1,62 @@
+{
+ "id": "h01",
+ "status": "public",
+ "youtube": {
+  "id": "DA2K02rwbtg",
+  "url": "https://www.youtube.com/shorts/DA2K02rwbtg",
+  "studio": "https://studio.youtube.com/video/DA2K02rwbtg/edit",
+  "title": "v03 elephant 13s",
+  "description": "",
+  "hashtags": [],
+  "when_pt": "2026-11-23 13:17",
+  "when_et": "2026-11-23 16:17",
+  "duration_s": 13.0
+ },
+ "results": {
+  "views": 3536,
+  "likes": 17,
+  "comments": 0,
+  "shares": 0,
+  "subs_gained": 3,
+  "stayed_to_watch_pct": 49.0,
+  "avg_view_s": 18,
+  "pct_viewed": 134.5,
+  "as_of_pt": "2026-12-06 11:13"
+ },
+ "retention": null,
+ "context": {
+  "family": "experiment",
+  "picture_key": "v03 elephant 13s",
+  "use_of_picture": 1,
+  "formula_posts_prior_72h": 0
+ },
+ "knobs": {
+  "format": "zoom",
+  "slot": "off-slot",
+  "title_style": "none",
+  "cta": "none",
+  "set": "mandelbrot",
+  "region": "elephant",
+  "palette": "unknown",
+  "saturation": "1",
+  "hue_shift": "0",
+  "duration_s": "14",
+  "depth_doublings": "unknown",
+  "speed_dbl_per_s": "unknown",
+  "pitch_semitones": "unknown",
+  "audio": "synth_riser",
+  "opening": "unknown",
+  "on_screen_text": "no",
+  "notes": "early test render that went public by accident; no title/description",
+  "loop_type": "unknown",
+  "audio_style": "riser",
+  "audio_bpm": "0"
+ },
+ "measured": null,
+ "files": {
+  "video": null,
+  "spec": null,
+  "decomposition": null
+ },
+ "pulled_reason": null
+}

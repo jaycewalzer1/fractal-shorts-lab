@@ -1,0 +1,62 @@
+{
+ "id": "z111cg",
+ "status": "scheduled",
+ "youtube": {
+  "id": "Td5tj26yL4o",
+  "url": "https://www.youtube.com/shorts/Td5tj26yL4o",
+  "studio": "https://studio.youtube.com/video/Td5tj26yL4o/edit",
+  "title": "Double spiral Mandelbrot zoom: 10 million x in 7 seconds",
+  "description": "Mandelbrot zoom into the double spiral, 10 million x in 7 seconds. Send this to someone who needs 7 seconds of calm. #mandelbrot #fractal #math #shorts",
+  "hashtags": [
+   "#mandelbrot",
+   "#fractal",
+   "#math",
+   "#shorts"
+  ],
+  "when_pt": "2026-12-07 12:30",
+  "when_et": "2026-12-07 15:30",
+  "duration_s": 7.0
+ },
+ "results": null,
+ "retention": null,
+ "context": {
+  "family": "formula",
+  "picture_key": "spiral 10 million",
+  "use_of_picture": 1,
+  "formula_posts_prior_72h": 7
+ },
+ "knobs": {
+  "format": "zoom",
+  "slot": "09:30",
+  "title_style": "number_time",
+  "cta": "send",
+  "set": "mandelbrot",
+  "region": "double_spiral",
+  "palette": "rainbow",
+  "saturation": "1.18",
+  "hue_shift": "0.0",
+  "duration_s": "7",
+  "depth_doublings": "23.32",
+  "speed_dbl_per_s": "3.33",
+  "pitch_semitones": "7",
+  "audio": "synth_riser",
+  "opening": "full_set",
+  "on_screen_text": "no",
+  "notes": "spec in specs/z111.json; black_frac_mean=0.427; re-uploaded at 1080p 2026-11-27, old 720p upload DcEQTRK89OY set to private; loop fix C re-render (seam ease, loop hygiene), 2026-11-28; replaces KrbvJIAvFns; glass audio, -14 LUFS (plan/glass_swaps.csv), chimes; replaces DMSKdYrOXYo | glass copy set Private 2026-11-29; replan: riser at 2026-12-07 09:30 (riser_reupload) | 2026-11-30 retitled from \"Double spiral Mandelbrot zoom in 7 seconds\" to match the time-promise + size-claim finding | rebalance 2026-11-30: moved from 2026-12-12 18:30 | counted in the formula arm as an already-uploaded variant (not part of the designed batch)",
+  "loop_type": "mini_match",
+  "audio_style": "riser",
+  "audio_bpm": "0",
+  "resolution": "1080x1920",
+  "cadence": "4_per_day",
+  "final_file": "videos/z111cg/video.mp4",
+  "arm": "formula",
+  "batch": "f0"
+ },
+ "measured": null,
+ "files": {
+  "video": "video.mp4",
+  "spec": null,
+  "decomposition": null
+ },
+ "pulled_reason": null
+}

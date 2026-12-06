@@ -1,0 +1,62 @@
+{
+ "id": "sp14a",
+ "status": "public",
+ "youtube": {
+  "id": "KS7d8QX7ef8",
+  "url": "https://www.youtube.com/shorts/KS7d8QX7ef8",
+  "studio": "https://studio.youtube.com/video/KS7d8QX7ef8/edit",
+  "title": "day 1 of zooming until i hit the bottom #mandelbrot #fractal",
+  "description": "day 2 starts exactly where this one ends.",
+  "hashtags": [
+   "#mandelbrot",
+   "#fractal"
+  ],
+  "when_pt": "2026-12-02 21:00",
+  "when_et": "2026-12-03 00:00",
+  "duration_s": 13.0
+ },
+ "results": {
+  "views": 798,
+  "likes": 2,
+  "comments": 0,
+  "shares": 0,
+  "subs_gained": 0,
+  "stayed_to_watch_pct": 31.8,
+  "avg_view_s": 13,
+  "pct_viewed": 94.5,
+  "as_of_pt": "2026-12-06 11:13"
+ },
+ "retention": null,
+ "context": {
+  "family": "other_zoom",
+  "picture_key": "day 1 of zooming until i hit the bottom",
+  "use_of_picture": 1,
+  "formula_posts_prior_72h": 6
+ },
+ "knobs": {
+  "format": "spin_2d",
+  "slot": "21:00",
+  "set": "mandelbrot",
+  "duration_s": "13.0",
+  "audio": "synth_riser",
+  "notes": "FINAL rendered/final/sp14a.mp4: deep.py perturbation render, episode 1 of 4; glass celesta via tools/glass_swap.py; not a loop by design (seam 0.232) | approved by Jayce 2026-11-29, uploaded full quality 2026-11-29 | glass copy set Private 2026-11-29; replan: riser at 2026-12-02 21:00 (riser_reupload)",
+  "audio_style": "riser",
+  "resolution": "1080x1920",
+  "spin": "day_series",
+  "view_mode": "zoom_2d",
+  "caption": "day 1 of zooming to the bottom",
+  "caption_kind": "label",
+  "hud": "depth",
+  "payoff_end": "yes",
+  "ask_location": "none",
+  "final_file": "videos/sp14a/video.mp4",
+  "arm": "experiment"
+ },
+ "measured": null,
+ "files": {
+  "video": "video.mp4",
+  "spec": "specs/sp14a.json",
+  "decomposition": null
+ },
+ "pulled_reason": null
+}

@@ -1,0 +1,92 @@
+{
+ "id": "n501gr",
+ "status": "public",
+ "youtube": {
+  "id": "8cLGxJfbB9I",
+  "url": "https://www.youtube.com/shorts/8cLGxJfbB9I",
+  "studio": "https://studio.youtube.com/video/8cLGxJfbB9I/edit",
+  "title": "This is the cubic Mandelbrot set",
+  "description": "Same idea as the Mandelbrot set, but cubed. A million x and it loops. Comment if you want to see an explanation of the equations behind these fractals. #fractal #mandelbrot #math #shorts",
+  "hashtags": [
+   "#fractal",
+   "#mandelbrot",
+   "#math",
+   "#shorts"
+  ],
+  "when_pt": "2026-11-29 15:30",
+  "when_et": "2026-11-29 18:30",
+  "duration_s": 9.0
+ },
+ "results": {
+  "views": 32652,
+  "likes": 101,
+  "comments": 0,
+  "shares": 2,
+  "subs_gained": 8,
+  "stayed_to_watch_pct": 48.5,
+  "avg_view_s": 16,
+  "pct_viewed": 161.2,
+  "as_of_pt": "2026-12-06 11:13"
+ },
+ "retention": null,
+ "context": {
+  "family": "experiment",
+  "picture_key": "this is the cubic mandelbrot set",
+  "use_of_picture": 1,
+  "formula_posts_prior_72h": 3
+ },
+ "knobs": {
+  "format": "zoom",
+  "slot": "Z2",
+  "title_style": "curiosity",
+  "cta": "equations_explainer",
+  "set": "multibrot3",
+  "region": "cubic_spiral_a",
+  "palette": "rainbow",
+  "saturation": "1.0",
+  "hue_shift": "0.0",
+  "duration_s": "9.0",
+  "depth_doublings": "20.02",
+  "speed_dbl_per_s": "2.22",
+  "pitch_semitones": "0",
+  "audio": "synth",
+  "opening": "deep_spiral",
+  "on_screen_text": "no",
+  "notes": "replaces n501: arp banned. same picture, riser audio (pitch 0, rate 0.636, seamless loop); audio peak -3.16 dBFS after AAC; audio 9.0 s = video 9.0 s; md5 027c4e2fda8e750c30a0476f336689c1, 5 parts; loop fix C re-render (seam ease, loop hygiene), 2026-11-28; replaces vCVAdo0NANI; glass audio (asmr_glass, Jayce's pick 2026-11-28), picture stream copied, -14 LUFS, seed 23; replaces BC2J8tCg-BQ; riser re-upload (Jayce 2026-11-29: 60% riser, glass max 3)",
+  "loop_type": "exact",
+  "audio_style": "asmr_glass",
+  "audio_bpm": "0",
+  "resolution": "1080x1920",
+  "cadence": "4_per_day"
+ },
+ "measured": {
+  "dur_s": 9.0,
+  "hook_black_frac": 0.0,
+  "hook_saturation": 0.745,
+  "hook_brightness": 0.437,
+  "hook_motion": 0.0746,
+  "hook_detail": 0.0758,
+  "hold_black_frac_mean": 0.0,
+  "hold_worst_black_second": 0.0,
+  "hold_motion_mean": 0.0826,
+  "hold_motion_cv": 0.085,
+  "hold_color_change": 0.0231,
+  "loop_seam_diff": 0.07,
+  "loop_end_black_center": 0.0,
+  "loops_in_typical_attention": 1.56,
+  "look_saturation": 0.745,
+  "look_brightness": 0.437,
+  "look_colorfulness": 0.56,
+  "look_detail": 0.076,
+  "audio_rms": 0.205,
+  "audio_onsets_per_s": 0.56,
+  "audio_dynamics": 2.81,
+  "audio_centroid_hz": 1701.0
+ },
+ "files": {
+  "video": null,
+  "spec": null,
+  "decomposition": null
+ },
+ "pulled_reason": null
+}

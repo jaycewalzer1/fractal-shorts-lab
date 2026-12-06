@@ -1,0 +1,66 @@
+{
+ "id": "h05",
+ "status": "public",
+ "youtube": {
+  "id": "GioivfNjB7E",
+  "url": "https://www.youtube.com/shorts/GioivfNjB7E",
+  "studio": "https://studio.youtube.com/video/GioivfNjB7E/edit",
+  "title": "Mandelbrot zoom, seahorse valley",
+  "description": "Mandelbrot zoom, seahorse valley #fractal #math #shorts",
+  "hashtags": [
+   "#fractal",
+   "#math",
+   "#shorts"
+  ],
+  "when_pt": "2026-11-25 09:30",
+  "when_et": "2026-11-25 12:30",
+  "duration_s": 18.0
+ },
+ "results": {
+  "views": 13371,
+  "likes": 54,
+  "comments": 0,
+  "shares": 0,
+  "subs_gained": 9,
+  "stayed_to_watch_pct": 41.9,
+  "avg_view_s": 15,
+  "pct_viewed": 83.4,
+  "as_of_pt": "2026-12-06 11:13"
+ },
+ "retention": null,
+ "context": {
+  "family": "other_zoom",
+  "picture_key": "mandelbrot zoom, seahorse valley",
+  "use_of_picture": 1,
+  "formula_posts_prior_72h": 1
+ },
+ "knobs": {
+  "format": "zoom",
+  "slot": "Z1",
+  "title_style": "plain",
+  "cta": "none",
+  "set": "mandelbrot",
+  "region": "seahorse",
+  "palette": "unknown",
+  "saturation": "1",
+  "hue_shift": "0",
+  "duration_s": "18",
+  "depth_doublings": "unknown",
+  "speed_dbl_per_s": "unknown",
+  "pitch_semitones": "unknown",
+  "audio": "synth_riser",
+  "opening": "full_set",
+  "on_screen_text": "no",
+  "notes": "long-length test (18s)",
+  "loop_type": "unknown",
+  "audio_style": "riser",
+  "audio_bpm": "0"
+ },
+ "measured": null,
+ "files": {
+  "video": null,
+  "spec": null,
+  "decomposition": null
+ },
+ "pulled_reason": null
+}

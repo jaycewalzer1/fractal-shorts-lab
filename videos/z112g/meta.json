@@ -1,0 +1,61 @@
+{
+ "id": "z112g",
+ "status": "scheduled",
+ "youtube": {
+  "id": "eRXchOzfIp0",
+  "url": "https://www.youtube.com/shorts/eRXchOzfIp0",
+  "studio": "https://studio.youtube.com/video/eRXchOzfIp0/edit",
+  "title": "Julia set zoom: the spiral never ends",
+  "description": "Julia set zoom, a billion x in 9 seconds. Same math as the Mandelbrot set, different picture. Mandelbrot or Julia? Comment which one wins. #juliaset #fractal #math #shorts",
+  "hashtags": [
+   "#juliaset",
+   "#fractal",
+   "#math",
+   "#shorts"
+  ],
+  "when_pt": "2026-12-22 15:30",
+  "when_et": "2026-12-22 18:30",
+  "duration_s": 9.0
+ },
+ "results": null,
+ "retention": null,
+ "context": {
+  "family": "other_zoom",
+  "picture_key": "julia set zoom: the spiral never ends",
+  "use_of_picture": 1,
+  "formula_posts_prior_72h": 0
+ },
+ "knobs": {
+  "format": "zoom",
+  "slot": "15:30",
+  "title_style": "curiosity",
+  "cta": "set_vote",
+  "set": "julia",
+  "region": "julia_spiral_a",
+  "palette": "rainbow",
+  "saturation": "1.0",
+  "hue_shift": "0.0",
+  "duration_s": "9",
+  "depth_doublings": "30.0",
+  "speed_dbl_per_s": "3.33",
+  "pitch_semitones": "0",
+  "audio": "synth_riser",
+  "opening": "full_set",
+  "on_screen_text": "no",
+  "notes": "spec in specs/z112.json; black_frac_mean=n/a; re-uploaded at 1080p 2026-11-27, old 720p upload zoBphKSdWmI set to private; new youtube id to fill on next Studio pull; glass audio, -14 LUFS (plan/glass_swaps.csv), glass; picture re-rendered from spec (look_brightness 0.439 vs 0.432); replaces fcJKwwRe46g | glass copy set Private 2026-11-29; replan: riser at 2026-12-05 09:30 (riser_reupload) | rebalance 2026-11-30: moved from 2026-12-12 15:30",
+  "loop_type": "none",
+  "audio_style": "riser",
+  "audio_bpm": "0",
+  "resolution": "1080x1920",
+  "cadence": "4_per_day",
+  "final_file": "videos/z112g/video.mp4",
+  "arm": "experiment"
+ },
+ "measured": null,
+ "files": {
+  "video": "video.mp4",
+  "spec": null,
+  "decomposition": null
+ },
+ "pulled_reason": null
+}

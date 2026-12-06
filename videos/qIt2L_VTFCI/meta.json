@@ -1,0 +1,46 @@
+{
+ "id": "qIt2L_VTFCI",
+ "status": "public",
+ "youtube": {
+  "id": "qIt2L_VTFCI",
+  "url": "https://www.youtube.com/shorts/qIt2L_VTFCI",
+  "studio": "https://studio.youtube.com/video/qIt2L_VTFCI/edit",
+  "title": "Mandelbrot zoom: 5.6 billion x in 9 seconds",
+  "description": "Mandelbrot zoom, 5.6 billion x in 9 seconds. Where should the next zoom go? Comment a spot and I'll render it. #mandelbrot #fractal #math #shorts",
+  "hashtags": [
+   "#mandelbrot",
+   "#fractal",
+   "#math",
+   "#shorts"
+  ],
+  "when_pt": "2026-12-04 18:30",
+  "when_et": "2026-12-04 21:30",
+  "duration_s": 9.0
+ },
+ "results": {
+  "views": 7783,
+  "likes": 28,
+  "comments": 1,
+  "shares": 0,
+  "subs_gained": 4,
+  "stayed_to_watch_pct": 23.6,
+  "avg_view_s": 12,
+  "pct_viewed": 124.6,
+  "as_of_pt": "2026-12-06 11:13"
+ },
+ "retention": null,
+ "context": {
+  "family": "formula",
+  "picture_key": "mandelbrot 5.6 billion",
+  "use_of_picture": 1,
+  "formula_posts_prior_72h": 9
+ },
+ "knobs": {},
+ "measured": null,
+ "files": {
+  "video": null,
+  "spec": null,
+  "decomposition": null
+ },
+ "pulled_reason": null
+}

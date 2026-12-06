@@ -76,7 +76,7 @@ def thumb(i):
     names = [i] + ([SAME_PICTURE[i]] if i in SAME_PICTURE else [])
     src = None
     for n in names:
-        for pat in (f"rendered/final/{n}.mp4", f"out/hq/{n}.mp4", f"rendered/riser/{n}.mp4", f"rendered/glass/{n}.mp4", f"rendered/loopC/{n}.mp4", f"out/{n}.mp4",
+        for pat in (f"videos/{n}/video.mp4", f"rendered/final/{n}.mp4", f"out/hq/{n}.mp4", f"rendered/riser/{n}.mp4", f"rendered/glass/{n}.mp4", f"rendered/loopC/{n}.mp4", f"out/{n}.mp4",
                     f"out/phone_songs/*_{n}.mp4", f"rendered/*/{n}.mp4", f"out/*/{n}.mp4", f".claude/worktrees/*/out/{n}.mp4"):
             g = sorted(glob.glob(f"{ROOT}/{pat}"))
             if g:

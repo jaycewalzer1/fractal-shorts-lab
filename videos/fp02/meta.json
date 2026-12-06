@@ -1,0 +1,64 @@
+{
+ "id": "fp02",
+ "status": "scheduled",
+ "youtube": {
+  "id": "lD7tIRygmdI",
+  "url": "https://www.youtube.com/shorts/lD7tIRygmdI",
+  "studio": "https://studio.youtube.com/video/lD7tIRygmdI/edit",
+  "title": "180 m above a mandelbrot island. jump or stay? #mandelbrot #",
+  "description": "the whole set, one block per pixel. #mandelbrot #fractal #shorts",
+  "hashtags": [
+   "#mandelbrot",
+   "#fractal",
+   "#shorts"
+  ],
+  "when_pt": "2027-01-03 21:00",
+  "when_et": "2027-01-04 00:00",
+  "duration_s": 12.0
+ },
+ "results": null,
+ "retention": null,
+ "context": {
+  "family": "experiment",
+  "picture_key": "180 m above a mandelbrot island. jump or stay?  #",
+  "use_of_picture": 1,
+  "formula_posts_prior_72h": 0
+ },
+ "knobs": {
+  "format": "first_person_3d",
+  "slot": "21:00",
+  "title_style": "question",
+  "cta": "none",
+  "set": "mandel_voxels",
+  "region": "mandelbrot_island",
+  "palette": "scene",
+  "duration_s": "12",
+  "audio": "synth_ambience",
+  "opening": "sky_over_island",
+  "on_screen_text": "yes",
+  "notes": "FINAL rendered/final/fp02.mp4 (sheet fp02_sheet.jpg): 12 s, hook_black 0.0, worst black second 0.0, seam 0.048, audio 44100 Hz peak -2.97 dBFS; caption via render/post.py; loop variant none; -14.1 LUFS, true peak -2.6 dBTP | approved by Jayce 2026-11-29, uploaded full quality 2026-11-29 | rescheduled 2026-11-29 (replan) | rebalance 2026-11-30: moved from 2026-12-04 15:30",
+  "loop_type": "none",
+  "audio_style": "march_ambience",
+  "audio_bpm": "0",
+  "resolution": "1080x1920",
+  "format_detail": "march.py scene=mandel_voxels",
+  "spin": "block_world",
+  "view_mode": "first_person_3d",
+  "caption": "i jumped into the set",
+  "caption_kind": "relatable",
+  "hud": "altitude",
+  "payoff_end": "yes",
+  "ask_location": "title",
+  "loop_variant": "none",
+  "final_file": "videos/fp02/video.mp4",
+  "render_res": "1080x1920 ss2x2",
+  "arm": "experiment"
+ },
+ "measured": null,
+ "files": {
+  "video": "video.mp4",
+  "spec": "specs/fp02.json",
+  "decomposition": null
+ },
+ "pulled_reason": null
+}

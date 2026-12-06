@@ -1,6 +1,6 @@
 # fractal-shorts-lab
 
-> **Read first: [STALL.md](STALL.md)** (why views fell 85% on Dec 2 2026, and the rule that came out of it: never post the same picture twice, one formula post a day) and **[VARIATION.md](VARIATION.md)** (what to hold and what to change inside the winning recipe). The gate is `python3 tools/dupe_check.py --strict`. Weekly audit: [AUDIT.md](AUDIT.md). Reuse, density and retention tables: [reports/stall_study.md](reports/stall_study.md).
+> **Start here:** [OPTIMAL.md](OPTIMAL.md) (the best-supported video, how to vary it, when to post) · [STALL.md](STALL.md) (why views fell 85% on Dec 2 2026; never post the same picture twice) · [videos/](videos/INDEX.md) (every Short, one folder each; [t08](videos/t08/decomposition.md) is taken apart in full) · [workflows/](workflows/README.md) (how an agent runs the channel in Chrome) · [engines/](engines/README.md) (other fractal generators) · [AUDIT.md](AUDIT.md) (the weekly audit). Gate: `python3 tools/dupe_check.py --strict`.
 
 **A YouTube Shorts channel run as a data experiment: every fractal zoom is rendered from a JSON spec, every title and posting time is logged, and a small model reads the analytics to pick the next batch.**
 
@@ -10,11 +10,11 @@ Fork it for your own channel: swap `render/zoom.py` for any renderer that reads 
 
 Fractal zoom Shorts run as an experiment. **The metric being optimized is views** (age-adjusted views). Every chart on this page is regenerated from `data/` by `python3 model/charts.py`.
 
-*Last updated 2026-12-06. 28 videos with view data, 44 more scheduled. Views are modeled on a log scale because one hit would otherwise decide every fit.*
+*Last updated 2026-12-06. 28 videos with view data, 34 more scheduled. Views are modeled on a log scale because one hit would otherwise decide every fit.*
 
 ## Every reel
 
-41 posted with 509,734 views between them (the biggest: 53.5K), 44 scheduled and 17 phone songs to come. **[The board](BOARD.md) has a thumbnail of every one, posted and queued, and the same list as a table.**
+41 posted with 509,734 views between them (the biggest: 53.5K), 34 scheduled and 0 phone songs to come. **[The board](BOARD.md) has a thumbnail of every one, posted and queued, and the same list as a table.**
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="charts/reels_dark.png"><img alt="Posted reels by views and the queue by slot" src="charts/reels_light.png"></picture>
 
@@ -29,8 +29,8 @@ Strongest single relationships so far:
 | Motion, whole video | 0.14 | less is better | 0.2x | 17 |
 | Detail | 0.11 | less is better | 0.2x | 17 |
 | Worst black second | 0.09 | less is better | 0.3x | 17 |
-| Earlier posts of the same picture | 0.08 | less is better | 0.2x | 20 |
 | Size claim in title (0/1) | 0.08 | less is better | 0.5x | 28 |
+| Loudness | 0.07 | less is better | 0.3x | 17 |
 
 With 28 videos, an r² under about 0.14 is indistinguishable from noise, and several of these features move together (the short videos also have the time-promise titles), so no single row is a clean cause.
 
@@ -42,14 +42,9 @@ More than half of every day goes to the formula arm: plain Mandelbrot zooms in t
 
 | Day | Formula | Experiment | Formula share |
 |---|---|---|---|
-| Dec 1 | 0 | 1 | 0% |
-| Dec 2 | 1 | 0 | 100% |
-| Dec 4 | 0 | 2 | 0% |
-| Dec 5 | 0 | 2 | 0% |
-| Dec 6 | 0 | 1 | 0% |
-| Dec 7 | 1 | 2 | 33% |
+| Dec 7 | 1 | 0 | 100% |
 | Dec 8 | 0 | 1 | 0% |
-| Dec 9 | 2 | 1 | 67% |
+| Dec 9 | 2 | 0 | 100% |
 | Dec 10 | 2 | 1 | 67% |
 | Dec 11 | 0 | 1 | 0% |
 | Dec 12 | 1 | 1 | 50% |
@@ -99,12 +94,12 @@ Every post's publish time is logged and the time of day is one of the knobs bein
 
 | Slot | Zooms with data | Median views | Against the average | Scheduled: formula | Scheduled: experiment |
 |---|---|---|---|---|---|
-| 09:30 | 7 | 6,404 | 0.92x | 2 | 7 |
-| 12:30 | 2 | 2,311 | 0.65x | 3 | 9 |
+| 09:30 | 7 | 6,404 | 0.92x | 2 | 6 |
+| 12:30 | 2 | 2,311 | 0.65x | 2 | 6 |
 | 13:17 | 1 | 3,547 | 0.80x | 0 | 0 |
-| 15:30 | 12 | 22,473 | 1.27x | 0 | 8 |
-| 18:30 | 4 | 18,808 | 1.18x | 1 | 5 |
-| 21:00 | 2 | 7,105 | 0.83x | 4 | 5 |
+| 15:30 | 12 | 22,473 | 1.27x | 0 | 6 |
+| 18:30 | 4 | 18,808 | 1.18x | 1 | 4 |
+| 21:00 | 2 | 7,105 | 0.83x | 4 | 3 |
 
 Until the formula batch reports, a slot's number mostly reflects which videos happened to be posted there (four of the five "in 9 seconds" hits went out at 15:30), so it is not yet evidence about the time itself. A slot needs 5 or more formula posts before its number means anything.
 
@@ -161,7 +156,7 @@ Average views by level for the categorical knobs (palette, title style, comment 
 
 ## How this page updates
 
-1. `tools/studio_pull.js`, run in a logged-in Studio tab, reads per-video analytics, stayed-to-watch and the full Shorts list (steps in its header). The dump is saved to `data/pulls/`.
+1. `workflows/01_pull.md` (script `workflows/js/studio_pull.js`), run in a logged-in Studio tab, reads per-video analytics, stayed-to-watch and the full Shorts list. The dump is saved to `data/pulls/`.
 2. `python3 tools/ingest_studio.py data/pulls/<stamp>.txt` appends one timestamped row per public video to `data/snapshots.csv`, rewrites `data/studio_content.csv` and lists ids that `data/videos.csv` has wrong or is missing.
 3. `python3 model/charts.py` rebuilds every chart and this README. A GitHub Action does the same on any push that touches `data/` or `model/`.
 
@@ -173,10 +168,10 @@ MIT, see [LICENSE](LICENSE).
 
 ## More
 
-- [What the repo is and how the loop works](docs/ABOUT.md)
+- [Map of the repo](CLAUDE.md)
 - [Playbook for a review session](PLAYBOOK.md)
 - [Journal](notes/journal.md)
 - [What is known about the Shorts algorithm](notes/algorithm.md)
 - [Every reel, with thumbnails](BOARD.md)
-- [Current queue](queue.md)
+- [Every video and the current queue](videos/INDEX.md)
 - [Text report](reports/latest.md)

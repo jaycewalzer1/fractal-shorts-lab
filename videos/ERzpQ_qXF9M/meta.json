@@ -1,0 +1,34 @@
+{
+ "id": "ERzpQ_qXF9M",
+ "status": "pulled_private",
+ "youtube": {
+  "id": "ERzpQ_qXF9M",
+  "url": "https://www.youtube.com/shorts/ERzpQ_qXF9M",
+  "studio": "https://studio.youtube.com/video/ERzpQ_qXF9M/edit",
+  "title": "three rings of every color, then it pops #satisfying #simula",
+  "description": "",
+  "hashtags": [
+   "#satisfying",
+   "#simula"
+  ],
+  "when_pt": "2026-12-09 09:30",
+  "when_et": "2026-12-09 12:30",
+  "duration_s": 60.0
+ },
+ "results": null,
+ "retention": null,
+ "context": {
+  "family": "sim",
+  "picture_key": "three rings of every color, then it pops",
+  "use_of_picture": null,
+  "formula_posts_prior_72h": null
+ },
+ "knobs": {},
+ "measured": null,
+ "files": {
+  "video": null,
+  "spec": null,
+  "decomposition": null
+ },
+ "pulled_reason": "60 s ring sim; nothing over 14 s has passed 14K and sims are at the floor"
+}

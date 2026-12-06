@@ -1,0 +1,65 @@
+{
+ "id": "sp09b",
+ "status": "scheduled",
+ "youtube": {
+  "id": "FoLomAZJtuA",
+  "url": "https://www.youtube.com/shorts/FoLomAZJtuA",
+  "studio": "https://studio.youtube.com/video/FoLomAZJtuA/edit",
+  "title": "can you hear where it goes wrong? #mandelbrot #fractal #shor",
+  "description": "same dot, new path. calm inside, chaos at the edge. #mandelbrot #fractal #shorts",
+  "hashtags": [
+   "#mandelbrot",
+   "#fractal",
+   "#shorts",
+   "#shor"
+  ],
+  "when_pt": "2027-01-08 18:30",
+  "when_et": "2027-01-08 21:30",
+  "duration_s": 12.0
+ },
+ "results": null,
+ "retention": null,
+ "context": {
+  "family": "experiment",
+  "picture_key": "can you hear where it goes wrong?",
+  "use_of_picture": 1,
+  "formula_posts_prior_72h": 0
+ },
+ "knobs": {
+  "format": "orbit_sound",
+  "slot": "18:30",
+  "title_style": "question",
+  "set": "mandelbrot",
+  "region": "cardioid_to_seahorse_valley",
+  "palette": "orbit_day",
+  "saturation": "1.0",
+  "hue_shift": "0.0",
+  "duration_s": "12",
+  "audio": "synth_orbit",
+  "opening": "full_set",
+  "on_screen_text": "yes",
+  "notes": "FINAL rendered/final/sp09b.mp4 (sheet sp09b_sheet.jpg): 12 s, hook_black 0.0, worst black second 0.0, seam 0.007, audio 44100 Hz peak -11.77 dBFS; caption via render/post.py; loop variant none; -14.0 LUFS, true peak -11.8 dBTP | approved by Jayce 2026-11-29, uploaded full quality 2026-11-29 | rescheduled 2026-11-29 (replan) | rebalance 2026-11-30: moved from 2026-12-01 09:30",
+  "loop_type": "none",
+  "audio_style": "orbit_sonify",
+  "audio_bpm": "0",
+  "resolution": "1080x1920",
+  "format_detail": "orbit_sound: path cardioid -> seahorse valley",
+  "spin": "sound",
+  "view_mode": "orbit",
+  "caption": "fine until the edge",
+  "caption_kind": "dread",
+  "hud": "none",
+  "payoff_end": "yes",
+  "ask_location": "title",
+  "loop_variant": "none",
+  "final_file": "videos/sp09b/video.mp4",
+  "arm": "experiment"
+ },
+ "measured": null,
+ "files": {
+  "video": "video.mp4",
+  "spec": "specs/sp09b.json",
+  "decomposition": null
+ },
+ "pulled_reason": null
+}

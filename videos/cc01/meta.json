@@ -1,0 +1,67 @@
+{
+ "id": "cc01",
+ "status": "public",
+ "youtube": {
+  "id": "uoWcULkNO6Y",
+  "url": "https://www.youtube.com/shorts/uoWcULkNO6Y",
+  "studio": "https://studio.youtube.com/video/uoWcULkNO6Y/edit",
+  "title": "pause it at exactly 100% (it's only 1 frame)",
+  "description": "there's a tiny copy of the whole mandelbrot set 10 billion x deep. pause when it fits the outline and comment your number. #mandelbrot #fractal #shorts",
+  "hashtags": [
+   "#mandelbrot",
+   "#fractal",
+   "#shorts"
+  ],
+  "when_pt": "2026-12-03 09:30",
+  "when_et": "2026-12-03 12:30",
+  "duration_s": 8.7
+ },
+ "results": {
+  "views": 902,
+  "likes": 4,
+  "comments": 0,
+  "shares": 0,
+  "subs_gained": 0,
+  "stayed_to_watch_pct": 29.2,
+  "avg_view_s": 15,
+  "pct_viewed": 172.7,
+  "as_of_pt": "2026-12-06 11:13"
+ },
+ "retention": null,
+ "context": {
+  "family": "experiment",
+  "picture_key": "pause it at exactly 100% (it's only 1 frame)",
+  "use_of_picture": 1,
+  "formula_posts_prior_72h": 6
+ },
+ "knobs": {
+  "format": "pause_catch",
+  "slot": "09:30",
+  "title_style": "challenge",
+  "cta": "comment_number",
+  "set": "mandelbrot",
+  "region": "seahorse",
+  "palette": "rainbow",
+  "duration_s": "8.73",
+  "audio": "synth_riser",
+  "opening": "full_set",
+  "on_screen_text": "yes",
+  "notes": "tools/catch_copy.py cc01: outline + size readout, copy fits on frame 230 (100%, chime), overshoots to ~250%; Jayce approved the concept 2026-11-29",
+  "loop_type": "none",
+  "audio_style": "riser",
+  "resolution": "1080x1920",
+  "caption": "pause at exactly 100%",
+  "caption_kind": "challenge",
+  "hud": "size_readout",
+  "payoff_end": "yes",
+  "final_file": "out/pause/cc01.mp4",
+  "arm": "experiment"
+ },
+ "measured": null,
+ "files": {
+  "video": null,
+  "spec": null,
+  "decomposition": null
+ },
+ "pulled_reason": null
+}

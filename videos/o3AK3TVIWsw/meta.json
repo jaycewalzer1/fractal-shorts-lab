@@ -1,0 +1,34 @@
+{
+ "id": "o3AK3TVIWsw",
+ "status": "pulled_private",
+ "youtube": {
+  "id": "o3AK3TVIWsw",
+  "url": "https://www.youtube.com/shorts/o3AK3TVIWsw",
+  "studio": "https://studio.youtube.com/video/o3AK3TVIWsw/edit",
+  "title": "one ball vs a 12,000 brick diamond #satisfying #simulation #",
+  "description": "",
+  "hashtags": [
+   "#satisfying",
+   "#simulation"
+  ],
+  "when_pt": "2026-12-31 12:30",
+  "when_et": "2026-12-31 15:30",
+  "duration_s": 15.2
+ },
+ "results": null,
+ "retention": null,
+ "context": {
+  "family": "sim",
+  "picture_key": "one ball vs a 12,000 brick diamond   #",
+  "use_of_picture": null,
+  "formula_posts_prior_72h": null
+ },
+ "knobs": {},
+ "measured": null,
+ "files": {
+  "video": null,
+  "spec": null,
+  "decomposition": null
+ },
+ "pulled_reason": "brick sim look-alike"
+}

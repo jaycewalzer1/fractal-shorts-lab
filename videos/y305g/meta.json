@@ -1,0 +1,92 @@
+{
+ "id": "y305g",
+ "status": "public",
+ "youtube": {
+  "id": "0amni0kJSL0",
+  "url": "https://www.youtube.com/shorts/0amni0kJSL0",
+  "studio": "https://studio.youtube.com/video/0amni0kJSL0/edit",
+  "title": "The whole Mandelbrot set in 4 seconds",
+  "description": "From the full Mandelbrot set to a million x in 4 seconds. Comment what type of fractal I should do next. #fractal #math #shorts",
+  "hashtags": [
+   "#fractal",
+   "#math",
+   "#shorts"
+  ],
+  "when_pt": "2026-11-29 09:30",
+  "when_et": "2026-11-29 12:30",
+  "duration_s": 4.0
+ },
+ "results": {
+  "views": 5452,
+  "likes": 15,
+  "comments": 0,
+  "shares": 0,
+  "subs_gained": 3,
+  "stayed_to_watch_pct": 39.8,
+  "avg_view_s": 12,
+  "pct_viewed": 258.1,
+  "as_of_pt": "2026-12-06 11:13"
+ },
+ "retention": null,
+ "context": {
+  "family": "experiment",
+  "picture_key": "the whole mandelbrot set in 4 seconds",
+  "use_of_picture": 1,
+  "formula_posts_prior_72h": 4
+ },
+ "knobs": {
+  "format": "zoom",
+  "slot": "Z1",
+  "title_style": "time_promise",
+  "cta": "fractal_request",
+  "set": "mandelbrot",
+  "region": "north_bulb",
+  "palette": "rainbow",
+  "saturation": "1.0",
+  "hue_shift": "0.0",
+  "duration_s": "4",
+  "depth_doublings": "20.05",
+  "speed_dbl_per_s": "5.01",
+  "pitch_semitones": "5",
+  "audio": "synth",
+  "opening": "full_set",
+  "on_screen_text": "no",
+  "notes": "loop_wrap_diff=0.3078; re-uploaded at 1080p 2026-11-27, old 720p upload uvu_YBTj4RQ set to private; loop fix C re-render of y305 (seam ease, loop hygiene), replaces DKdSSF5xHhE 2026-11-28; glass audio (asmr_glass, Jayce's pick 2026-11-28), picture stream copied, -14 LUFS, seed 11; replaces D7UXe-7-fyw",
+  "loop_type": "mini_match",
+  "audio_style": "asmr_glass",
+  "audio_bpm": "0",
+  "resolution": "1080x1920",
+  "cadence": "4_per_day",
+  "final_file": "videos/y305g/video.mp4"
+ },
+ "measured": {
+  "dur_s": 4.0,
+  "hook_black_frac": 0.28,
+  "hook_saturation": 0.615,
+  "hook_brightness": 0.341,
+  "hook_motion": 0.0627,
+  "hook_detail": 0.0283,
+  "hold_black_frac_mean": 0.278,
+  "hold_worst_black_second": 0.555,
+  "hold_motion_mean": 0.0862,
+  "hold_motion_cv": 0.289,
+  "hold_color_change": 0.0269,
+  "loop_seam_diff": 0.283,
+  "loop_end_black_center": 0.247,
+  "loops_in_typical_attention": 3.5,
+  "look_saturation": 0.485,
+  "look_brightness": 0.281,
+  "look_colorfulness": 0.439,
+  "look_detail": 0.0605,
+  "audio_rms": 0.189,
+  "audio_onsets_per_s": 0.5,
+  "audio_dynamics": 2.85,
+  "audio_centroid_hz": 2198.0
+ },
+ "files": {
+  "video": "video.mp4",
+  "spec": null,
+  "decomposition": null
+ },
+ "pulled_reason": null
+}

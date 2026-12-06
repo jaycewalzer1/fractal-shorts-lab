@@ -1,0 +1,73 @@
+{
+ "id": "r3z_01",
+ "status": "public",
+ "youtube": {
+  "id": "IDDFX1QpvE0",
+  "url": "https://www.youtube.com/shorts/IDDFX1QpvE0",
+  "studio": "https://studio.youtube.com/video/IDDFX1QpvE0/edit",
+  "title": "how many arenas deep would you go? #fractal #survival #short",
+  "description": "12 on the pads, a gold sponge in the middle, and another arena inside it. it doesn't stop.",
+  "hashtags": [
+   "#fractal",
+   "#survival",
+   "#short"
+  ],
+  "when_pt": "2026-12-02 15:30",
+  "when_et": "2026-12-02 18:30",
+  "duration_s": 10.0
+ },
+ "results": {
+  "views": 197,
+  "likes": 1,
+  "comments": 0,
+  "shares": null,
+  "subs_gained": null,
+  "stayed_to_watch_pct": null,
+  "avg_view_s": null,
+  "pct_viewed": null,
+  "as_of_pt": "2026-12-06 11:13"
+ },
+ "retention": null,
+ "context": {
+  "family": "experiment",
+  "picture_key": "how many arenas deep would you go?",
+  "use_of_picture": 1,
+  "formula_posts_prior_72h": 6
+ },
+ "knobs": {
+  "format": "first_person_3d",
+  "slot": "15:30",
+  "title_style": "question",
+  "cta": "none",
+  "set": "menger",
+  "region": "arena_nest",
+  "palette": "scene",
+  "duration_s": "10",
+  "audio": "synth_ambience_glass",
+  "opening": "caption_over_scene",
+  "on_screen_text": "yes",
+  "notes": "FINAL rendered/final/r3z_01.mp4 (sheet r3z_01_sheet.jpg): 10 s, hook_black 0.0, worst black second 0.0, seam 0.032, -14.0 LUFS, true peak -2.2 dBTP; renderer zoom3d scene=arena_nest; wind bed + glass chimes, periodic so the loop wraps clean; a soft hush each time we pass into the next arena | approved by Jayce 2026-11-29 ('schedule and render everything'), uploaded 2026-11-29 | rescheduled 2026-11-29 (replan)",
+  "loop_type": "exact_zoom",
+  "audio_style": "r3_wind_asmr_glass_chimes",
+  "audio_bpm": "0",
+  "resolution": "1080x1920",
+  "format_detail": "zoom3d.py scene=arena_nest",
+  "spin": "arena_nest",
+  "view_mode": "first_person_3d",
+  "caption": "arena inside an arena",
+  "caption_kind": "relatable",
+  "hud": "arena_depth",
+  "payoff_end": "no",
+  "ask_location": "title",
+  "loop_variant": "exact 9x zoom per period",
+  "render_res": "720x1280 ss2x2 -> 1080x1920",
+  "arm": "experiment"
+ },
+ "measured": null,
+ "files": {
+  "video": null,
+  "spec": null,
+  "decomposition": null
+ },
+ "pulled_reason": null
+}

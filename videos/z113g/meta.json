@@ -1,0 +1,61 @@
+{
+ "id": "z113g",
+ "status": "scheduled",
+ "youtube": {
+  "id": "sfOxuZFc98o",
+  "url": "https://www.youtube.com/shorts/sfOxuZFc98o",
+  "studio": "https://studio.youtube.com/video/sfOxuZFc98o/edit",
+  "title": "Julia set zoom in 9 seconds",
+  "description": "Julia set zoom, 268 million x in 9 seconds. #juliaset #fractal #mathart #shorts",
+  "hashtags": [
+   "#juliaset",
+   "#fractal",
+   "#mathart",
+   "#shorts"
+  ],
+  "when_pt": "2027-01-10 21:00",
+  "when_et": "2027-01-11 00:00",
+  "duration_s": 9.0
+ },
+ "results": null,
+ "retention": null,
+ "context": {
+  "family": "other_zoom",
+  "picture_key": "julia set zoom in 9 seconds",
+  "use_of_picture": 1,
+  "formula_posts_prior_72h": 0
+ },
+ "knobs": {
+  "format": "zoom",
+  "slot": "21:00",
+  "title_style": "time_promise",
+  "cta": "none",
+  "set": "julia",
+  "region": "julia_spiral_b",
+  "palette": "neon",
+  "saturation": "1.0",
+  "hue_shift": "0.0",
+  "duration_s": "9",
+  "depth_doublings": "28.0",
+  "speed_dbl_per_s": "3.11",
+  "pitch_semitones": "4",
+  "audio": "synth_riser",
+  "opening": "full_set",
+  "on_screen_text": "no",
+  "notes": "spec in specs/z113.json; black_frac_mean=n/a; re-uploaded at 1080p 2026-11-27, old 720p upload b_cDMMlY2co set to private; glass audio, -14 LUFS (plan/glass_swaps.csv), kalimba; picture re-rendered (gap 0.001); replaces FGkyFNCy1Yk | glass copy set Private 2026-11-29; replan: riser at 2026-12-06 21:00 (riser_reupload) | rebalance 2026-11-30: moved from 2026-12-12 09:30",
+  "loop_type": "none",
+  "audio_style": "riser",
+  "audio_bpm": "0",
+  "resolution": "1080x1920",
+  "cadence": "4_per_day",
+  "final_file": "videos/z113g/video.mp4",
+  "arm": "experiment"
+ },
+ "measured": null,
+ "files": {
+  "video": "video.mp4",
+  "spec": null,
+  "decomposition": null
+ },
+ "pulled_reason": null
+}

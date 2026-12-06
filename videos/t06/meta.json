@@ -1,0 +1,79 @@
+{
+ "id": "t06",
+ "status": "pulled_private",
+ "youtube": {
+  "id": "QpOGQHPLv0U",
+  "url": "https://www.youtube.com/shorts/QpOGQHPLv0U",
+  "studio": "https://studio.youtube.com/video/QpOGQHPLv0U/edit",
+  "title": "Mandelbrot zoom: 9.6 billion x in 6 seconds",
+  "description": "9.6 billion x into the Mandelbrot set in 6 seconds. Where should the next zoom go? Comment a spot and I'll render it. #mandelbrot #fractal #math #shorts",
+  "hashtags": [
+   "#mandelbrot",
+   "#fractal",
+   "#math",
+   "#shorts"
+  ],
+  "when_pt": "2026-12-06 15:30",
+  "when_et": "2026-12-06 18:30",
+  "duration_s": 6.0
+ },
+ "results": null,
+ "retention": null,
+ "context": {
+  "family": "formula",
+  "picture_key": "mandelbrot 9.6 billion",
+  "use_of_picture": null,
+  "formula_posts_prior_72h": null
+ },
+ "knobs": {
+  "format": "zoom",
+  "slot": "15:30",
+  "title_style": "number_time",
+  "cta": "comment_where",
+  "set": "mandelbrot",
+  "region": "seahorse",
+  "palette": "rainbow",
+  "saturation": "1.0",
+  "hue_shift": "0.0",
+  "duration_s": "6",
+  "audio": "synth_riser",
+  "notes": "under-10 s test of z101's pinned picture (spec specs/t06.json); Jayce 2026-11-30 | rebalance 2026-11-30: moved from 2026-12-07 09:30 | rebalance 2026-11-30: all four length tests now post at 15:30, so length is the only thing that differs from z101 | title was 'Mandelbrot zoom in 6 seconds'; size claim restored so the title matches t08/t07/t05",
+  "loop_type": "mini_match",
+  "audio_style": "riser",
+  "resolution": "1080x1920",
+  "twin_of": "z101",
+  "twin_kind": "length",
+  "render_res": "1080x1920",
+  "arm": "formula"
+ },
+ "measured": {
+  "dur_s": 6.0,
+  "hook_black_frac": 0.42,
+  "hook_saturation": 0.421,
+  "hook_brightness": 0.252,
+  "hook_motion": 0.1175,
+  "hook_detail": 0.0367,
+  "hold_black_frac_mean": 0.09,
+  "hold_worst_black_second": 0.436,
+  "hold_motion_mean": 0.0644,
+  "hold_motion_cv": 0.458,
+  "hold_color_change": 0.0272,
+  "loop_seam_diff": 0.285,
+  "loop_end_black_center": 0.289,
+  "loops_in_typical_attention": 2.33,
+  "look_saturation": 0.413,
+  "look_brightness": 0.388,
+  "look_colorfulness": 0.356,
+  "look_detail": 0.0497,
+  "audio_rms": 0.313,
+  "audio_onsets_per_s": 0.0,
+  "audio_dynamics": 1.85,
+  "audio_centroid_hz": 1593.0
+ },
+ "files": {
+  "video": null,
+  "spec": "specs/t06.json",
+  "decomposition": null
+ },
+ "pulled_reason": "4th use of the 9.6 billion target (uses 1-3: 45.0K then 31.0K then 1.1K)"
+}

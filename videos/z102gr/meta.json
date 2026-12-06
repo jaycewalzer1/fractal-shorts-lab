@@ -1,0 +1,91 @@
+{
+ "id": "z102gr",
+ "status": "public",
+ "youtube": {
+  "id": "3TZfcUSI6kU",
+  "url": "https://www.youtube.com/shorts/3TZfcUSI6kU",
+  "studio": "https://studio.youtube.com/video/3TZfcUSI6kU/edit",
+  "title": "Mandelbrot zoom in 7 seconds",
+  "description": "Mandelbrot zoom, 9.6 billion x in 7 seconds. Comment what type of fractal I should do next. #fractal #satisfying #shorts",
+  "hashtags": [
+   "#fractal",
+   "#satisfying",
+   "#shorts"
+  ],
+  "when_pt": "2026-11-29 18:30",
+  "when_et": "2026-11-29 21:30",
+  "duration_s": 7.0
+ },
+ "results": {
+  "views": 26286,
+  "likes": 67,
+  "comments": 0,
+  "shares": 5,
+  "subs_gained": 10,
+  "stayed_to_watch_pct": 45.7,
+  "avg_view_s": 12,
+  "pct_viewed": 159.0,
+  "as_of_pt": "2026-12-06 11:13"
+ },
+ "retention": null,
+ "context": {
+  "family": "formula",
+  "picture_key": "mandelbrot zoom in 7 seconds",
+  "use_of_picture": 1,
+  "formula_posts_prior_72h": 3
+ },
+ "knobs": {
+  "format": "zoom",
+  "slot": "Z3",
+  "title_style": "time_promise",
+  "cta": "fractal_request",
+  "set": "mandelbrot",
+  "region": "seahorse",
+  "palette": "rainbow",
+  "saturation": "1.0",
+  "hue_shift": "0.0",
+  "duration_s": "7",
+  "depth_doublings": "33.16",
+  "speed_dbl_per_s": "4.74",
+  "pitch_semitones": "4",
+  "audio": "synth_riser",
+  "opening": "full_set",
+  "on_screen_text": "no",
+  "notes": "spec in specs/z102.json; black_frac_mean=0.217; re-uploaded at 1080p 2026-11-27, old 720p upload vCNvJfL-1aY set to private; loop fix C re-render (seam ease, loop hygiene), 2026-11-28; replaces QRFySE5S3B0; glass audio (asmr_glass, Jayce's pick 2026-11-28), picture stream copied, -14 LUFS, seed 37; replaces LeCtuPsoHBk; riser re-upload (Jayce 2026-11-29: 60% riser, glass max 3)",
+  "loop_type": "mini_match",
+  "audio_style": "asmr_glass",
+  "audio_bpm": "0",
+  "resolution": "1080x1920",
+  "cadence": "4_per_day"
+ },
+ "measured": {
+  "dur_s": 7.0,
+  "hook_black_frac": 0.356,
+  "hook_saturation": 0.531,
+  "hook_brightness": 0.298,
+  "hook_motion": 0.0892,
+  "hook_detail": 0.0307,
+  "hold_black_frac_mean": 0.091,
+  "hold_worst_black_second": 0.45,
+  "hold_motion_mean": 0.061,
+  "hold_motion_cv": 0.44,
+  "hold_color_change": 0.0239,
+  "loop_seam_diff": 0.252,
+  "loop_end_black_center": 0.366,
+  "loops_in_typical_attention": 2.0,
+  "look_saturation": 0.423,
+  "look_brightness": 0.389,
+  "look_colorfulness": 0.364,
+  "look_detail": 0.0495,
+  "audio_rms": 0.2,
+  "audio_onsets_per_s": 0.57,
+  "audio_dynamics": 2.89,
+  "audio_centroid_hz": 1800.0
+ },
+ "files": {
+  "video": null,
+  "spec": null,
+  "decomposition": null
+ },
+ "pulled_reason": null
+}

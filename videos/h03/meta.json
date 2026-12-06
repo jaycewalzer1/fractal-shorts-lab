@@ -1,0 +1,66 @@
+{
+ "id": "h03",
+ "status": "public",
+ "youtube": {
+  "id": "bu5ORDEaYng",
+  "url": "https://www.youtube.com/shorts/bu5ORDEaYng",
+  "studio": "https://studio.youtube.com/video/bu5ORDEaYng/edit",
+  "title": "Mandelbrot zoom, wait for the tiny one",
+  "description": "Mandelbrot zoom, wait for the tiny one #fractal #math #shorts",
+  "hashtags": [
+   "#fractal",
+   "#math",
+   "#shorts"
+  ],
+  "when_pt": "2026-11-24 09:30",
+  "when_et": "2026-11-24 12:30",
+  "duration_s": 13.0
+ },
+ "results": {
+  "views": 5419,
+  "likes": 22,
+  "comments": 5,
+  "shares": 0,
+  "subs_gained": 2,
+  "stayed_to_watch_pct": 43.1,
+  "avg_view_s": 14,
+  "pct_viewed": 104.9,
+  "as_of_pt": "2026-12-06 11:13"
+ },
+ "retention": null,
+ "context": {
+  "family": "other_zoom",
+  "picture_key": "mandelbrot zoom, wait for the tiny one",
+  "use_of_picture": 1,
+  "formula_posts_prior_72h": 0
+ },
+ "knobs": {
+  "format": "zoom",
+  "slot": "Z1",
+  "title_style": "curiosity",
+  "cta": "none",
+  "set": "mandelbrot",
+  "region": "unknown",
+  "palette": "unknown",
+  "saturation": "1",
+  "hue_shift": "0",
+  "duration_s": "14",
+  "depth_doublings": "unknown",
+  "speed_dbl_per_s": "unknown",
+  "pitch_semitones": "unknown",
+  "audio": "synth_riser",
+  "opening": "full_set",
+  "on_screen_text": "yes",
+  "notes": "on-screen hook text test",
+  "loop_type": "unknown",
+  "audio_style": "riser",
+  "audio_bpm": "0"
+ },
+ "measured": null,
+ "files": {
+  "video": null,
+  "spec": null,
+  "decomposition": null
+ },
+ "pulled_reason": null
+}

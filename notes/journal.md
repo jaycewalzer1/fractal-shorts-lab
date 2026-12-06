@@ -319,3 +319,30 @@ The weekly audit task ran in the cloud 25 minutes after the 19:13 UTC pull. It h
 **Not done, and why.** No pull, no week verdict, no cool-down read, no queue change (all need Studio). The chess sim still needs moving or pulling. The 15 videos missing from `data/videos.csv` still need their knobs.
 
 **Next.** For the task to reach Studio, open it in the Claude desktop app on the computer with Chrome signed in and turn on "Require this computer". Cool-down reads are still due Dec 9 and Dec 11.
+
+## 2026-12-06 (later): the repo rebuilt around videos, the optimal spec, engines and workflows
+
+Jayce asked for: a folder of other fractal generators, a folder that is a repository of all videos, one video fully decomposed (features plus what the YouTube link got), the most optimal video with how to vary it and the posting plan, clear browser workflows for every YouTube operation, and the old code removed.
+
+**Added.**
+- `videos/`: 102 folders (47 public, 38 queued, 17 pulled), each with `meta.json` (link, title, description, hashtags, results, retention where pulled, knobs, measured features). 31 have `video.mp4`. `videos/INDEX.md` is the table. Built by `tools/build_library.py`.
+- `videos/t08/`: the worked decomposition (30,951 views). Frames, contact sheet, 10-a-second series, timeline chart, and `decomposition.md`. Built by `tools/decompose.py t08`; the "Reading" section is hand-written in `reading.md`.
+- `OPTIMAL.md` and `optimal/spec.json`: the best-supported video with n on every line, the variation rotation, and the schedule (6:30 PM ET formula post daily, a second family at 9:30 PM four days a week, one test at 12:30 PM twice a week, after the cool-down passes).
+- `engines/`: 8 upstream generators as pinned submodules (Fractalshades, RFF_Super, RFF-2.0, XaoS, Mandelbulber2, FragM, PySpace, flam3). Fractalshades is the one that runs in a cloud session and is first to integrate.
+- `workflows/`: five pages plus scripts for pull, queue changes, upload, retention and metadata, with the rules for calls, tokens and checks.
+- `data/retention.csv` (4 curves), `data/descriptions.txt` (47 public descriptions).
+
+**New findings.**
+- Retention has the same shape on every video pulled: about 2.1 views of the opening, a steady fall of about 14 points a second, and an 18 to 27 point step at the loop seam.
+- The Dec 3 copy of the top hit holds viewers as well as the original (223% peak, 105% at the end). Clones are not watched worse; they are shown less. STALL.md says so now, and its "same file" wording is corrected to "built as a copy": the Dec 4 copy's description names a different magnification, so it was a re-render, not the same file.
+- Clean-sample slot medians: 18:30 ET n=10 29.6K, 21:30 n=4 27.6K, 12:30 n=8 5.9K, 15:30 n=3 3.5K. Confounded with what was posted in each slot; the slot test in OPTIMAL.md separates them.
+- t08's weak point is the hook: 43% black in the first second.
+
+**Removed** (in git history at 3cfdb6e and before): 37 one-off scripts in `tools/`, `rendered/` (about 1.4 GB of files for deleted, replaced and demo videos; files of public and queued videos moved to `videos/`), `plan/`, `run_*.sh`, `queue.md`, `docs/ABOUT.md`, `model/pairs.py`, `render/recreate`, `render/march.py`, `render/extras.py`, `render/looks.py`, old review reports. Working tree 1.5 GB to 423 MB, 798 tracked files to about 590. PLAYBOOK lost its retired formula-arm and round-2 sections.
+
+**Not done, and why.**
+- No source file for 37 of 47 public videos, including the top six. They were never committed and YouTube downloads are not part of the workflow, so the example is t08, the best hit that has a file.
+- The engines are pinned upstream repos, not forks on Jayce's account: forking creates repos under his name, which needs him.
+- No engine was run and no new video rendered. Renders wait for the cool-down read.
+- Git history still holds the old video files, so a fresh full clone is large; a shallow clone is not.
+- The spin and 3D videos still in the queue can no longer be re-rendered from this tree (their code is in history).

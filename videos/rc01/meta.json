@@ -1,0 +1,76 @@
+{
+ "id": "rc01",
+ "status": "pulled_private",
+ "youtube": {
+  "id": "NMmmzrW1Ve4",
+  "url": "https://www.youtube.com/shorts/NMmmzrW1Ve4",
+  "studio": "https://studio.youtube.com/video/NMmmzrW1Ve4/edit",
+  "title": "one ball vs 12,000 bricks",
+  "description": "Every brick a ball breaks turns into another ball. One ball at the start, 12,000 by the end. #satisfying #simulation #physics #shorts",
+  "hashtags": [
+   "#satisfying",
+   "#simulation",
+   "#physics",
+   "#shorts"
+  ],
+  "when_pt": "2026-12-30 18:30",
+  "when_et": "2026-12-30 21:30",
+  "duration_s": 15.2
+ },
+ "results": null,
+ "retention": null,
+ "context": {
+  "family": "sim",
+  "picture_key": "one ball vs 12,000 bricks",
+  "use_of_picture": null,
+  "formula_posts_prior_72h": null
+ },
+ "knobs": {
+  "format": "ball_wall",
+  "slot": "18:30",
+  "title_style": "plain",
+  "cta": "none",
+  "duration_s": "15.16",
+  "audio": "synth_pops",
+  "on_screen_text": "no",
+  "notes": "recreations 2026-11-30: recreation of what our viewers watch (7NSBDxAcofI), notes/audience_watch.md; render/recreate, file out/rec/eat_galaxy.mp4; not a zoom, approved by Jayce for the trial slots; took a phone-song slot; uploaded 2026-11-30",
+  "loop_type": "none",
+  "audio_style": "pops",
+  "audio_bpm": "0",
+  "resolution": "1080x1920",
+  "cadence": "5_per_day",
+  "render_res": "1080x1920",
+  "arm": "experiment",
+  "batch": "rc1"
+ },
+ "measured": {
+  "dur_s": 15.2,
+  "hook_black_frac": 0.004,
+  "hook_saturation": 0.728,
+  "hook_brightness": 0.277,
+  "hook_motion": 0.0002,
+  "hook_detail": 0.0191,
+  "hold_black_frac_mean": 0.015,
+  "hold_worst_black_second": 0.037,
+  "hold_motion_mean": 0.0804,
+  "hold_motion_cv": 0.952,
+  "hold_color_change": 0.0011,
+  "loop_seam_diff": 0.237,
+  "loop_end_black_center": 0.023,
+  "loops_in_typical_attention": 0.92,
+  "look_saturation": 0.643,
+  "look_brightness": 0.311,
+  "look_colorfulness": 0.31,
+  "look_detail": 0.1468,
+  "audio_rms": 0.229,
+  "audio_onsets_per_s": 0.92,
+  "audio_dynamics": 2.61,
+  "audio_centroid_hz": 658.0
+ },
+ "files": {
+  "video": null,
+  "spec": null,
+  "decomposition": null
+ },
+ "pulled_reason": "brick sim look-alike"
+}

@@ -13,6 +13,10 @@ n = 0
 for r in rows:
     s = studio.get(r["youtube_id"])
     if not s:
+        # Studio's public + scheduled list does not have it: it is no longer in the queue
+        if r["status"] == "scheduled":
+            r["status"] = "private"
+            n += 1
         continue
     if r["youtube_id"] in pulled and s["privacy"] != "PUBLIC":
         new, when = "pulled_private", r["publish_pt"]

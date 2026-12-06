@@ -1,0 +1,66 @@
+{
+ "id": "h00",
+ "status": "public",
+ "youtube": {
+  "id": "ym-EKCSOr84",
+  "url": "https://www.youtube.com/shorts/ym-EKCSOr84",
+  "studio": "https://studio.youtube.com/video/ym-EKCSOr84/edit",
+  "title": "Mandelbrot zoom, double spiral",
+  "description": "Mandelbrot zoom, double spiral #fractal #math #shorts",
+  "hashtags": [
+   "#fractal",
+   "#math",
+   "#shorts"
+  ],
+  "when_pt": "2026-11-18 15:30",
+  "when_et": "2026-11-18 18:30",
+  "duration_s": 26.0
+ },
+ "results": {
+  "views": 5339,
+  "likes": 31,
+  "comments": 0,
+  "shares": 0,
+  "subs_gained": 6,
+  "stayed_to_watch_pct": 47.5,
+  "avg_view_s": 20,
+  "pct_viewed": 77.1,
+  "as_of_pt": "2026-12-06 11:13"
+ },
+ "retention": null,
+ "context": {
+  "family": "other_zoom",
+  "picture_key": "mandelbrot zoom, double spiral",
+  "use_of_picture": 1,
+  "formula_posts_prior_72h": 0
+ },
+ "knobs": {
+  "format": "zoom",
+  "slot": "unknown",
+  "title_style": "plain",
+  "cta": "none",
+  "set": "mandelbrot",
+  "region": "double_spiral",
+  "palette": "unknown",
+  "saturation": "1",
+  "hue_shift": "0",
+  "duration_s": "27",
+  "depth_doublings": "unknown",
+  "speed_dbl_per_s": "unknown",
+  "pitch_semitones": "unknown",
+  "audio": "synth_riser",
+  "opening": "unknown",
+  "on_screen_text": "no",
+  "notes": "original long zoom; sits on one spiral ~15s, black stretch early, no payoff",
+  "loop_type": "unknown",
+  "audio_style": "riser",
+  "audio_bpm": "0"
+ },
+ "measured": null,
+ "files": {
+  "video": null,
+  "spec": null,
+  "decomposition": null
+ },
+ "pulled_reason": null
+}

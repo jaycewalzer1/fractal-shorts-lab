@@ -1,0 +1,92 @@
+{
+ "id": "z101",
+ "status": "public",
+ "youtube": {
+  "id": "Zz45xY0J0hw",
+  "url": "https://www.youtube.com/shorts/Zz45xY0J0hw",
+  "studio": "https://studio.youtube.com/video/Zz45xY0J0hw/edit",
+  "title": "Mandelbrot zoom: 9.6 billion x in 9 seconds",
+  "description": "Mandelbrot zoom, 9.6 billion x in 9 seconds. Where should the next zoom go? Comment a spot and I'll render it. #mandelbrot #fractal #math #shorts",
+  "hashtags": [
+   "#mandelbrot",
+   "#fractal",
+   "#math",
+   "#shorts"
+  ],
+  "when_pt": "2026-11-28 15:30",
+  "when_et": "2026-11-28 18:30",
+  "duration_s": 9.0
+ },
+ "results": {
+  "views": 44958,
+  "likes": 170,
+  "comments": 2,
+  "shares": 13,
+  "subs_gained": 28,
+  "stayed_to_watch_pct": 56.8,
+  "avg_view_s": 12,
+  "pct_viewed": 129.8,
+  "as_of_pt": "2026-12-06 11:13"
+ },
+ "retention": null,
+ "context": {
+  "family": "formula",
+  "picture_key": "mandelbrot 9.6 billion",
+  "use_of_picture": 1,
+  "formula_posts_prior_72h": 4
+ },
+ "knobs": {
+  "format": "zoom",
+  "slot": "Z2",
+  "title_style": "number_time",
+  "cta": "comment_where",
+  "set": "mandelbrot",
+  "region": "seahorse",
+  "palette": "rainbow",
+  "saturation": "1.0",
+  "hue_shift": "0.0",
+  "duration_s": "9",
+  "depth_doublings": "33.16",
+  "speed_dbl_per_s": "3.68",
+  "pitch_semitones": "0",
+  "audio": "synth_riser",
+  "opening": "full_set",
+  "on_screen_text": "no",
+  "notes": "spec in specs/z101.json; black_frac_mean=0.217; re-uploaded at 1080p 2026-11-27, old 720p upload 1JWZvFQ17s8 set to private",
+  "loop_type": "mini_match",
+  "audio_style": "riser",
+  "audio_bpm": "0",
+  "resolution": "1080x1920",
+  "cadence": "4_per_day"
+ },
+ "measured": {
+  "dur_s": 9.0,
+  "hook_black_frac": 0.443,
+  "hook_saturation": 0.431,
+  "hook_brightness": 0.249,
+  "hook_motion": 0.1061,
+  "hook_detail": 0.0337,
+  "hold_black_frac_mean": 0.07,
+  "hold_worst_black_second": 0.468,
+  "hold_motion_mean": 0.0579,
+  "hold_motion_cv": 0.428,
+  "hold_color_change": 0.0213,
+  "loop_seam_diff": 0.299,
+  "loop_end_black_center": 0.316,
+  "loops_in_typical_attention": 1.56,
+  "look_saturation": 0.419,
+  "look_brightness": 0.395,
+  "look_colorfulness": 0.343,
+  "look_detail": 0.0513,
+  "audio_rms": 0.272,
+  "audio_onsets_per_s": 0.0,
+  "audio_dynamics": 1.95,
+  "audio_centroid_hz": 1593.0
+ },
+ "files": {
+  "video": null,
+  "spec": "specs/z101.json",
+  "decomposition": null
+ },
+ "pulled_reason": null
+}

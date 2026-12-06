@@ -187,7 +187,7 @@ Zoom videos with data: **28**. Treat everything below as a hint, not a result, u
 | title_billion_x | 28 | -0.22 | weak |
 | audio_riser | 28 | -0.23 | weak |
 | family_prior_posts | 20 | -0.15 | weak |
-| hours_since_prev_post | 27 | +0.14 | weak |
+| hours_since_prev_post | 27 | -0.13 | weak |
 | hook_black_frac | 17 | +0.23 | weak |
 | hook_saturation | 17 | -0.00 | weak |
 | hook_brightness | 17 | -0.02 | weak |
@@ -238,7 +238,7 @@ No data yet for: saturation.
 | title_billion_x | -0.29 | +0.03 | 27 |
 | audio_riser | -0.21 | -0.60 | 27 |
 | family_prior_posts | -0.19 | -0.21 | 19 |
-| hours_since_prev_post | +0.13 | -0.28 | 26 |
+| hours_since_prev_post | +0.01 | -0.28 | 26 |
 | hook_black_frac | -0.11 | -0.52 | 16 |
 | hook_saturation | -0.06 | +0.30 | 16 |
 | hook_brightness | +0.52 | +0.54 | 16 |

@@ -1,0 +1,70 @@
+{
+ "id": "sp11",
+ "status": "scheduled",
+ "youtube": {
+  "id": "YX-rcHg8ncA",
+  "url": "https://www.youtube.com/shorts/YX-rcHg8ncA",
+  "studio": "https://studio.youtube.com/video/YX-rcHg8ncA/edit",
+  "title": "what do you doodle in class? #juliaset #fractal #shorts",
+  "description": "pencil on ruled paper. it kept going. #juliaset #fractal #shorts",
+  "hashtags": [
+   "#juliaset",
+   "#fractal",
+   "#shorts"
+  ],
+  "when_pt": "2026-12-12 15:30",
+  "when_et": "2026-12-12 18:30",
+  "duration_s": 12.8
+ },
+ "results": null,
+ "retention": null,
+ "context": {
+  "family": "experiment",
+  "picture_key": "what do you doodle in class?",
+  "use_of_picture": 1,
+  "formula_posts_prior_72h": 3
+ },
+ "knobs": {
+  "format": "notebook_doodle",
+  "slot": "15:30",
+  "title_style": "question",
+  "cta": "none",
+  "set": "julia",
+  "region": "julia_spiral_a",
+  "palette": "rasta",
+  "saturation": "1.0",
+  "hue_shift": "0.0",
+  "duration_s": "12.8",
+  "depth_doublings": "43.99",
+  "speed_dbl_per_s": "3.44",
+  "pitch_semitones": "0",
+  "audio": "synth_riser",
+  "opening": "deep_spiral",
+  "on_screen_text": "yes",
+  "notes": "FINAL rendered/final/sp11.mp4 (sheet sp11_sheet.jpg): 12.8 s, hook_black 0.0, worst black second 0.0, seam 0.075, audio 48000 Hz peak -1.99 dBFS; caption via render/post.py; loop variant C; -13.9 LUFS, true peak -1.9 dBTP; asmr_glass seed 16778; last 5 frames cross-fade from the desk back to frame one (seam 0.075 vs s406 0.149) | approved by Jayce 2026-11-29, uploaded full quality 2026-11-29 | glass copy set Private 2026-11-29; replan: riser at 2026-12-08 21:00 (riser_reupload) | rebalance 2026-11-30: moved from 2026-12-08 21:00",
+  "loop_type": "exact",
+  "audio_style": "riser",
+  "audio_bpm": "0",
+  "resolution": "1080x1920",
+  "twin_of": "s406",
+  "twin_kind": "notebook_doodle",
+  "format_detail": "notebook",
+  "spin": "doodle",
+  "view_mode": "zoom_2d",
+  "caption": "drew this in calc class",
+  "caption_kind": "relatable",
+  "hud": "none",
+  "payoff_end": "yes",
+  "ask_location": "title",
+  "loop_variant": "C",
+  "final_file": "videos/sp11/video.mp4",
+  "arm": "experiment"
+ },
+ "measured": null,
+ "files": {
+  "video": "video.mp4",
+  "spec": "specs/sp11.json",
+  "decomposition": null
+ },
+ "pulled_reason": null
+}

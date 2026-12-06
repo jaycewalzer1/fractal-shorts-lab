@@ -1,0 +1,76 @@
+{
+ "id": "rc05",
+ "status": "scheduled",
+ "youtube": {
+  "id": "Osyhg6KOHXQ",
+  "url": "https://www.youtube.com/shorts/Osyhg6KOHXQ",
+  "studio": "https://studio.youtube.com/video/Osyhg6KOHXQ/edit",
+  "title": "powers of 2 played on a piano",
+  "description": "Every line doubles the one before, from 2 up to 67,108,864 and back down. Each note lands on a key. #math #piano #satisfying #shorts",
+  "hashtags": [
+   "#math",
+   "#piano",
+   "#satisfying",
+   "#shorts"
+  ],
+  "when_pt": "2026-12-16 12:30",
+  "when_et": "2026-12-16 15:30",
+  "duration_s": 15.0
+ },
+ "results": null,
+ "retention": null,
+ "context": {
+  "family": "sim",
+  "picture_key": "powers of 2 played on a piano",
+  "use_of_picture": 1,
+  "formula_posts_prior_72h": 1
+ },
+ "knobs": {
+  "format": "midi_tunnel",
+  "slot": "12:30",
+  "title_style": "plain",
+  "cta": "none",
+  "duration_s": "15.0",
+  "audio": "synth_piano",
+  "on_screen_text": "no",
+  "notes": "recreations 2026-11-30: recreation of what our viewers watch (KkuJYgVAMNc), notes/audience_watch.md; render/recreate, file out/rec/tunnel.mp4; not a zoom, approved by Jayce for the trial slots; took a phone-song slot; uploaded 2026-11-30",
+  "loop_type": "none",
+  "audio_style": "piano",
+  "audio_bpm": "0",
+  "resolution": "1080x1920",
+  "cadence": "5_per_day",
+  "render_res": "1080x1920",
+  "arm": "experiment",
+  "batch": "rc1"
+ },
+ "measured": {
+  "dur_s": 15.0,
+  "hook_black_frac": 0.822,
+  "hook_saturation": 0.053,
+  "hook_brightness": 0.091,
+  "hook_motion": 0.0225,
+  "hook_detail": 0.0586,
+  "hold_black_frac_mean": 0.75,
+  "hold_worst_black_second": 0.856,
+  "hold_motion_mean": 0.0569,
+  "hold_motion_cv": 0.406,
+  "hold_color_change": 0.0128,
+  "loop_seam_diff": 0.003,
+  "loop_end_black_center": 1.0,
+  "loops_in_typical_attention": 0.93,
+  "look_saturation": 0.123,
+  "look_brightness": 0.11,
+  "look_colorfulness": 0.082,
+  "look_detail": 0.0829,
+  "audio_rms": 0.21,
+  "audio_onsets_per_s": 0.47,
+  "audio_dynamics": 2.33,
+  "audio_centroid_hz": 651.0
+ },
+ "files": {
+  "video": null,
+  "spec": null,
+  "decomposition": null
+ },
+ "pulled_reason": null
+}

@@ -1,0 +1,67 @@
+{
+ "id": "h06",
+ "status": "public",
+ "youtube": {
+  "id": "SLByZiNcKZs",
+  "url": "https://www.youtube.com/shorts/SLByZiNcKZs",
+  "studio": "https://studio.youtube.com/video/SLByZiNcKZs/edit",
+  "title": "Mandelbrot zoom: 34 billion x in 9 seconds",
+  "description": "Mandelbrot zoom, 34 billion x in 9 seconds. Where should the next zoom go? Comment a spot and I'll render it. Send this to someone who'd watch it 10 times. #mandelbrot #fractal #math #shorts",
+  "hashtags": [
+   "#mandelbrot",
+   "#fractal",
+   "#math",
+   "#shorts"
+  ],
+  "when_pt": "2026-11-25 15:30",
+  "when_et": "2026-11-25 18:30",
+  "duration_s": 9.0
+ },
+ "results": {
+  "views": 16357,
+  "likes": 52,
+  "comments": 2,
+  "shares": 2,
+  "subs_gained": 2,
+  "stayed_to_watch_pct": 46.6,
+  "avg_view_s": 13,
+  "pct_viewed": 137.5,
+  "as_of_pt": "2026-12-06 11:13"
+ },
+ "retention": null,
+ "context": {
+  "family": "formula",
+  "picture_key": "mandelbrot 34 billion",
+  "use_of_picture": 1,
+  "formula_posts_prior_72h": 1
+ },
+ "knobs": {
+  "format": "zoom",
+  "slot": "Z2",
+  "title_style": "number_time",
+  "cta": "comment_where+send",
+  "set": "mandelbrot",
+  "region": "seahorse",
+  "palette": "rainbow",
+  "saturation": "1",
+  "hue_shift": "0",
+  "duration_s": "9",
+  "depth_doublings": "35",
+  "speed_dbl_per_s": "3.9",
+  "pitch_semitones": "unknown",
+  "audio": "synth_riser",
+  "opening": "full_set",
+  "on_screen_text": "no",
+  "notes": "clone of the hit",
+  "loop_type": "unknown",
+  "audio_style": "riser",
+  "audio_bpm": "0"
+ },
+ "measured": null,
+ "files": {
+  "video": null,
+  "spec": null,
+  "decomposition": null
+ },
+ "pulled_reason": null
+}

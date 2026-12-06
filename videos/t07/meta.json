@@ -1,0 +1,90 @@
+{
+ "id": "t07",
+ "status": "public",
+ "youtube": {
+  "id": "CL92yJrqp3Q",
+  "url": "https://www.youtube.com/shorts/CL92yJrqp3Q",
+  "studio": "https://studio.youtube.com/video/CL92yJrqp3Q/edit",
+  "title": "Mandelbrot zoom: 9.6 billion x in 7 seconds",
+  "description": "Mandelbrot zoom, 9.6 billion x in 7 seconds. Where should the next zoom go? Comment a spot and I'll render it. #mandelbrot #fractal #math #shorts",
+  "hashtags": [
+   "#mandelbrot",
+   "#fractal",
+   "#math",
+   "#shorts"
+  ],
+  "when_pt": "2026-12-03 15:30",
+  "when_et": "2026-12-03 18:30",
+  "duration_s": 7.0
+ },
+ "results": {
+  "views": 1133,
+  "likes": 3,
+  "comments": 0,
+  "shares": 0,
+  "subs_gained": 0,
+  "stayed_to_watch_pct": 26.3,
+  "avg_view_s": 17,
+  "pct_viewed": 220.6,
+  "as_of_pt": "2026-12-06 11:13"
+ },
+ "retention": null,
+ "context": {
+  "family": "formula",
+  "picture_key": "mandelbrot 9.6 billion",
+  "use_of_picture": 3,
+  "formula_posts_prior_72h": 7
+ },
+ "knobs": {
+  "format": "zoom",
+  "slot": "15:30",
+  "title_style": "number_time",
+  "cta": "comment_where",
+  "set": "mandelbrot",
+  "region": "seahorse",
+  "palette": "rainbow",
+  "saturation": "1.0",
+  "hue_shift": "0.0",
+  "duration_s": "7",
+  "audio": "synth_riser",
+  "notes": "under-10 s test of z101's pinned picture (spec specs/t07.json); Jayce 2026-11-30 | rebalance 2026-11-30: moved from 2026-12-05 09:30 | rebalance 2026-11-30: all four length tests now post at 15:30, so length is the only thing that differs from z101",
+  "loop_type": "mini_match",
+  "audio_style": "riser",
+  "resolution": "1080x1920",
+  "twin_of": "z101",
+  "twin_kind": "length",
+  "final_file": "videos/t07/video.mp4",
+  "render_res": "1080x1920",
+  "arm": "formula"
+ },
+ "measured": {
+  "dur_s": 7.0,
+  "hook_black_frac": 0.442,
+  "hook_saturation": 0.431,
+  "hook_brightness": 0.249,
+  "hook_motion": 0.1059,
+  "hook_detail": 0.0336,
+  "hold_black_frac_mean": 0.09,
+  "hold_worst_black_second": 0.467,
+  "hold_motion_mean": 0.0615,
+  "hold_motion_cv": 0.436,
+  "hold_color_change": 0.0241,
+  "loop_seam_diff": 0.282,
+  "loop_end_black_center": 0.305,
+  "loops_in_typical_attention": 2.0,
+  "look_saturation": 0.413,
+  "look_brightness": 0.388,
+  "look_colorfulness": 0.356,
+  "look_detail": 0.0502,
+  "audio_rms": 0.323,
+  "audio_onsets_per_s": 0.0,
+  "audio_dynamics": 1.86,
+  "audio_centroid_hz": 1593.0
+ },
+ "files": {
+  "video": "video.mp4",
+  "spec": "specs/t07.json",
+  "decomposition": null
+ },
+ "pulled_reason": null
+}

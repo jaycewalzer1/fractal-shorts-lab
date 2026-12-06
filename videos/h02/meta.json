@@ -1,0 +1,66 @@
+{
+ "id": "h02",
+ "status": "public",
+ "youtube": {
+  "id": "bt3WyIh8G6w",
+  "url": "https://www.youtube.com/shorts/bt3WyIh8G6w",
+  "studio": "https://studio.youtube.com/video/bt3WyIh8G6w/edit",
+  "title": "Mandelbrot zoom that loops forever",
+  "description": "Mandelbrot zoom that loops forever #fractal #math #shorts",
+  "hashtags": [
+   "#fractal",
+   "#math",
+   "#shorts"
+  ],
+  "when_pt": "2026-11-23 15:30",
+  "when_et": "2026-11-23 18:30",
+  "duration_s": 13.0
+ },
+ "results": {
+  "views": 2962,
+  "likes": 12,
+  "comments": 0,
+  "shares": 1,
+  "subs_gained": 2,
+  "stayed_to_watch_pct": 37.2,
+  "avg_view_s": 15,
+  "pct_viewed": 109.4,
+  "as_of_pt": "2026-12-06 11:13"
+ },
+ "retention": null,
+ "context": {
+  "family": "other_zoom",
+  "picture_key": "mandelbrot zoom that loops forever",
+  "use_of_picture": 1,
+  "formula_posts_prior_72h": 0
+ },
+ "knobs": {
+  "format": "zoom",
+  "slot": "Z2",
+  "title_style": "rewatch",
+  "cta": "none",
+  "set": "mandelbrot",
+  "region": "spiral",
+  "palette": "unknown",
+  "saturation": "1",
+  "hue_shift": "0",
+  "duration_s": "14",
+  "depth_doublings": "unknown",
+  "speed_dbl_per_s": "unknown",
+  "pitch_semitones": "unknown",
+  "audio": "synth_riser",
+  "opening": "full_set",
+  "on_screen_text": "no",
+  "notes": "baseline: spiral, loop ending",
+  "loop_type": "unknown",
+  "audio_style": "riser",
+  "audio_bpm": "0"
+ },
+ "measured": null,
+ "files": {
+  "video": null,
+  "spec": null,
+  "decomposition": null
+ },
+ "pulled_reason": null
+}

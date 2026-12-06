@@ -1,0 +1,73 @@
+{
+ "id": "fp01",
+ "status": "public",
+ "youtube": {
+  "id": "pfPbHM6VeRA",
+  "url": "https://www.youtube.com/shorts/pfPbHM6VeRA",
+  "studio": "https://studio.youtube.com/video/pfPbHM6VeRA/edit",
+  "title": "day 1 inside the cube. would you keep walking? #liminal #fra",
+  "description": "i walked in. it kept going.",
+  "hashtags": [
+   "#liminal",
+   "#fra"
+  ],
+  "when_pt": "2026-11-30 21:00",
+  "when_et": "2026-12-01 00:00",
+  "duration_s": 12.0
+ },
+ "results": {
+  "views": 902,
+  "likes": 3,
+  "comments": 0,
+  "shares": 0,
+  "subs_gained": 1,
+  "stayed_to_watch_pct": 14.7,
+  "avg_view_s": 14,
+  "pct_viewed": 114.6,
+  "as_of_pt": "2026-12-06 11:13"
+ },
+ "retention": null,
+ "context": {
+  "family": "experiment",
+  "picture_key": "day 1 inside the cube. would you keep walking?",
+  "use_of_picture": 1,
+  "formula_posts_prior_72h": 4
+ },
+ "knobs": {
+  "format": "first_person_3d",
+  "slot": "Z4",
+  "title_style": "question",
+  "cta": "none",
+  "set": "menger",
+  "region": "menger_sponge_walk",
+  "palette": "grey_fog",
+  "duration_s": "12",
+  "audio": "synth_ambience",
+  "opening": "fog_cube_ahead",
+  "on_screen_text": "yes",
+  "notes": "FINAL rendered/final/fp01.mp4 (sheet fp01_sheet.jpg): 12 s, hook_black 0.0, worst black second 0.0, seam 0.347, audio 44100 Hz peak -2.06 dBFS; caption via render/post.py; loop variant none; -14.1 LUFS, true peak -2.0 dBTP; footsteps dropped (read as a metronome at ~0.55 s) | approved by Jayce 2026-11-29, uploaded full quality 2026-11-29 | rescheduled 2026-11-29 (replan)",
+  "loop_type": "none",
+  "audio_style": "march_ambience",
+  "audio_bpm": "0",
+  "resolution": "1080x1920",
+  "format_detail": "march.py scene=menger",
+  "spin": "the_cube",
+  "view_mode": "first_person_3d",
+  "caption": "day 1 inside the cube",
+  "caption_kind": "dread",
+  "hud": "depth",
+  "payoff_end": "yes",
+  "ask_location": "title",
+  "loop_variant": "none",
+  "final_file": "videos/fp01/video.mp4",
+  "render_res": "1080x1920 ss2x2",
+  "arm": "experiment"
+ },
+ "measured": null,
+ "files": {
+  "video": "video.mp4",
+  "spec": "specs/fp01.json",
+  "decomposition": null
+ },
+ "pulled_reason": null
+}

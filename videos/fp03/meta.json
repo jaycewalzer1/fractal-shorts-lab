@@ -1,0 +1,65 @@
+{
+ "id": "fp03",
+ "status": "scheduled",
+ "youtube": {
+  "id": "AtkhkRt-NoM",
+  "url": "https://www.youtube.com/shorts/AtkhkRt-NoM",
+  "studio": "https://studio.youtube.com/video/AtkhkRt-NoM/edit",
+  "title": "you have 12 seconds of air. do you make it? #mandelbulb #fra",
+  "description": "don't stop swimming. #mandelbulb #fractal #shorts",
+  "hashtags": [
+   "#mandelbulb",
+   "#fractal",
+   "#shorts",
+   "#fra"
+  ],
+  "when_pt": "2026-12-14 09:30",
+  "when_et": "2026-12-14 12:30",
+  "duration_s": 12.0
+ },
+ "results": null,
+ "retention": null,
+ "context": {
+  "family": "experiment",
+  "picture_key": "you have 12 seconds of air. do you make it?",
+  "use_of_picture": 1,
+  "formula_posts_prior_72h": 0
+ },
+ "knobs": {
+  "format": "first_person_3d",
+  "slot": "09:30",
+  "title_style": "question",
+  "cta": "none",
+  "set": "mandelbulb",
+  "region": "mandelbulb_cave",
+  "palette": "scene",
+  "duration_s": "12",
+  "audio": "synth_ambience",
+  "opening": "inside_cave",
+  "on_screen_text": "yes",
+  "notes": "FINAL rendered/final/fp03.mp4 (sheet fp03_sheet.jpg): 12 s, hook_black 0.0, worst black second 0.0, seam 0.466, audio 48000 Hz peak -3.38 dBFS; caption via render/post.py; loop variant end ease 0.5 s to 15% + hygiene | approved by Jayce 2026-11-29, uploaded full quality 2026-11-29 | rescheduled 2026-11-29 (replan) | rebalance 2026-11-30: moved from 2026-12-08 15:30",
+  "loop_type": "light_burst",
+  "audio_style": "march_ambience",
+  "audio_bpm": "0",
+  "resolution": "1080x1920",
+  "format_detail": "march.py scene=mandelbulb",
+  "spin": "air_12s",
+  "view_mode": "first_person_3d",
+  "caption": "12 seconds of air",
+  "caption_kind": "dread",
+  "hud": "oxygen",
+  "payoff_end": "yes",
+  "ask_location": "title",
+  "loop_variant": "end ease 0.5 s to 15% + hygiene",
+  "final_file": "videos/fp03/video.mp4",
+  "render_res": "1080x1920 ss2x2",
+  "arm": "experiment"
+ },
+ "measured": null,
+ "files": {
+  "video": "video.mp4",
+  "spec": "specs/fp03.json",
+  "decomposition": null
+ },
+ "pulled_reason": null
+}

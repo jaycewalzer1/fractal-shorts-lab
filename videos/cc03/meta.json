@@ -1,0 +1,57 @@
+{
+ "id": "cc03",
+ "status": "scheduled",
+ "youtube": {
+  "id": "IO-qukcdc0Q",
+  "url": "https://www.youtube.com/shorts/IO-qukcdc0Q",
+  "studio": "https://studio.youtube.com/video/IO-qukcdc0Q/edit",
+  "title": "pause on exactly 100% (harder than it looks)",
+  "description": "a tiny copy of the mandelbrot set, 5 million x deep. stop it when it fills the outline and comment your number. #mandelbrot #fractal #shorts",
+  "hashtags": [
+   "#mandelbrot",
+   "#fractal",
+   "#shorts"
+  ],
+  "when_pt": "2027-01-05 12:30",
+  "when_et": "2027-01-05 15:30",
+  "duration_s": 8.7
+ },
+ "results": null,
+ "retention": null,
+ "context": {
+  "family": "experiment",
+  "picture_key": "pause on exactly 100% (harder than it looks)",
+  "use_of_picture": 1,
+  "formula_posts_prior_72h": 0
+ },
+ "knobs": {
+  "format": "pause_catch",
+  "slot": "09:30",
+  "title_style": "challenge",
+  "cta": "comment_number",
+  "set": "mandelbrot",
+  "region": "cardioid_edge",
+  "palette": "ice",
+  "duration_s": "8.73",
+  "audio": "synth_riser",
+  "opening": "full_set",
+  "on_screen_text": "yes",
+  "notes": "tools/catch_copy.py cc03: outline + size readout, copy fits on frame 230 (100%, chime), overshoots to ~250%; Jayce approved the concept 2026-11-29",
+  "loop_type": "none",
+  "audio_style": "riser",
+  "resolution": "1080x1920",
+  "caption": "pause at exactly 100%",
+  "caption_kind": "challenge",
+  "hud": "size_readout",
+  "payoff_end": "yes",
+  "final_file": "out/pause/cc03.mp4",
+  "arm": "experiment"
+ },
+ "measured": null,
+ "files": {
+  "video": null,
+  "spec": null,
+  "decomposition": null
+ },
+ "pulled_reason": null
+}

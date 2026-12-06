@@ -1,0 +1,72 @@
+{
+ "id": "sp09a",
+ "status": "public",
+ "youtube": {
+  "id": "YNN1qPdduuk",
+  "url": "https://www.youtube.com/shorts/YNN1qPdduuk",
+  "studio": "https://studio.youtube.com/video/YNN1qPdduuk/edit",
+  "title": "what does the mandelbrot set sound like? #mandelbrot #fracta",
+  "description": "the sound is the real orbit of the dot. left ear is x, right ear is y.",
+  "hashtags": [
+   "#mandelbrot",
+   "#fracta"
+  ],
+  "when_pt": "2026-11-30 12:30",
+  "when_et": "2026-11-30 15:30",
+  "duration_s": 12.0
+ },
+ "results": {
+  "views": 2948,
+  "likes": 15,
+  "comments": 0,
+  "shares": 0,
+  "subs_gained": 1,
+  "stayed_to_watch_pct": 36.4,
+  "avg_view_s": 15,
+  "pct_viewed": 119.3,
+  "as_of_pt": "2026-12-06 11:13"
+ },
+ "retention": null,
+ "context": {
+  "family": "experiment",
+  "picture_key": "what does the mandelbrot set sound like?",
+  "use_of_picture": 1,
+  "formula_posts_prior_72h": 4
+ },
+ "knobs": {
+  "format": "orbit_sound",
+  "slot": "Z4",
+  "title_style": "question",
+  "set": "mandelbrot",
+  "region": "cardioid_to_period3_bulb_to_outside",
+  "palette": "orbit_day",
+  "saturation": "1.0",
+  "hue_shift": "0.0",
+  "duration_s": "12",
+  "audio": "synth_orbit",
+  "opening": "full_set",
+  "on_screen_text": "yes",
+  "notes": "FINAL rendered/final/sp09a.mp4 (sheet sp09a_sheet.jpg): 12 s, hook_black 0.0, worst black second 0.0, seam 0.006, audio 44100 Hz peak -3.03 dBFS; caption via render/post.py; loop variant none; -14.0 LUFS, true peak -3.1 dBTP | approved by Jayce 2026-11-29, uploaded full quality 2026-11-29 | rescheduled 2026-11-29 (replan)",
+  "loop_type": "none",
+  "audio_style": "orbit_sonify",
+  "audio_bpm": "0",
+  "resolution": "1080x1920",
+  "format_detail": "orbit_sound: path cardioid -> period-3 bulb -> outside",
+  "spin": "sound",
+  "view_mode": "orbit",
+  "caption": "listen to the mandelbrot",
+  "caption_kind": "label",
+  "hud": "none",
+  "payoff_end": "yes",
+  "ask_location": "title",
+  "loop_variant": "none",
+  "final_file": "videos/sp09a/video.mp4"
+ },
+ "measured": null,
+ "files": {
+  "video": "video.mp4",
+  "spec": "specs/sp09a.json",
+  "decomposition": null
+ },
+ "pulled_reason": null
+}

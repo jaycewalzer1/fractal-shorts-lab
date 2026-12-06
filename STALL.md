@@ -35,14 +35,14 @@ Every post under the line worked. Every post over it did not, including ones on 
 | Picture | Use | Posted | Views |
 |---|---|---|---|
 | "Mandelbrot zoom in 9 seconds" | 1st | Nov 24 | 53,414 |
-| same file, same title | 2nd | Dec 3 | 793 |
+| re-post built as a copy: same title, description, colours and sound | 2nd | Dec 3 | 793 |
 | "... (watch it twice)" | 1st | Nov 27 | 32,731 |
-| same file, same title | 2nd | Dec 4 | 1,017 |
+| re-post built as a copy: same title, colours and sound | 2nd | Dec 4 | 1,017 |
 | 9.6 billion x target | 1st, 9 s | Nov 28 | 44,958 |
 | same target | 2nd, 8 s | Nov 30 | 30,951 |
 | same target | 3rd, 7 s | Dec 3 | 1,133 |
 
-Copying the winner exactly (same colours, sound, title) was the Dec 2 plan. It returned 2% of the original. A re-post has nothing new for the feed to test, and the people most likely to be shown it are the ones who already saw the original.
+Copying the winner exactly (same colours, sound, title) was the Dec 2 plan. It returned 2% of the original. A re-post has nothing new for the feed to test, and the people most likely to be shown it are the ones who already saw the original. The retention curve says the same thing from the other side: the Dec 3 copy holds viewers exactly as well as the 53K original (223% at the peak, 105% at the end, `data/retention.csv`). It was not watched worse. It was shown less.
 
 **3. What the duplicates did not do.** They did not start the stall. The first dead post (Dec 2, 12:30 PM ET, 699 views) went up about 33 hours before the first exact duplicate (Dec 3, 9:30 PM ET). The duplicates made a saturated feed worse; the saturation came first.
 

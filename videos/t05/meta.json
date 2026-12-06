@@ -1,0 +1,79 @@
+{
+ "id": "t05",
+ "status": "pulled_private",
+ "youtube": {
+  "id": "GSqlj1OIKe4",
+  "url": "https://www.youtube.com/shorts/GSqlj1OIKe4",
+  "studio": "https://studio.youtube.com/video/GSqlj1OIKe4/edit",
+  "title": "Mandelbrot zoom: 9.6 billion x in 5 seconds",
+  "description": "Mandelbrot zoom, 9.6 billion x in 5 seconds. Where should the next zoom go? Comment a spot and I'll render it. #mandelbrot #fractal #math #shorts",
+  "hashtags": [
+   "#mandelbrot",
+   "#fractal",
+   "#math",
+   "#shorts"
+  ],
+  "when_pt": "2026-12-08 15:30",
+  "when_et": "2026-12-08 18:30",
+  "duration_s": 5.0
+ },
+ "results": null,
+ "retention": null,
+ "context": {
+  "family": "formula",
+  "picture_key": "mandelbrot 9.6 billion",
+  "use_of_picture": null,
+  "formula_posts_prior_72h": null
+ },
+ "knobs": {
+  "format": "zoom",
+  "slot": "15:30",
+  "title_style": "number_time",
+  "cta": "comment_where",
+  "set": "mandelbrot",
+  "region": "seahorse",
+  "palette": "rainbow",
+  "saturation": "1.0",
+  "hue_shift": "0.0",
+  "duration_s": "5",
+  "audio": "synth_riser",
+  "notes": "under-10 s test of z101's pinned picture (spec specs/t05.json); Jayce 2026-11-30 | rebalance 2026-11-30: moved from 2026-12-10 21:00 | rebalance 2026-11-30: all four length tests now post at 15:30, so length is the only thing that differs from z101",
+  "loop_type": "mini_match",
+  "audio_style": "riser",
+  "resolution": "1080x1920",
+  "twin_of": "z101",
+  "twin_kind": "length",
+  "render_res": "1080x1920",
+  "arm": "formula"
+ },
+ "measured": {
+  "dur_s": 5.0,
+  "hook_black_frac": 0.386,
+  "hook_saturation": 0.409,
+  "hook_brightness": 0.262,
+  "hook_motion": 0.1268,
+  "hook_detail": 0.0399,
+  "hold_black_frac_mean": 0.09,
+  "hold_worst_black_second": 0.406,
+  "hold_motion_mean": 0.0674,
+  "hold_motion_cv": 0.497,
+  "hold_color_change": 0.0319,
+  "loop_seam_diff": 0.289,
+  "loop_end_black_center": 0.272,
+  "loops_in_typical_attention": 2.8,
+  "look_saturation": 0.412,
+  "look_brightness": 0.388,
+  "look_colorfulness": 0.355,
+  "look_detail": 0.049,
+  "audio_rms": 0.311,
+  "audio_onsets_per_s": 0.0,
+  "audio_dynamics": 1.85,
+  "audio_centroid_hz": 1590.0
+ },
+ "files": {
+  "video": null,
+  "spec": "specs/t05.json",
+  "decomposition": null
+ },
+ "pulled_reason": "5th use of the 9.6 billion target"
+}

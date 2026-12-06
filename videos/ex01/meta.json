@@ -1,0 +1,50 @@
+{
+ "id": "ex01",
+ "status": "public",
+ "youtube": {
+  "id": "y55Vfx4K5UY",
+  "url": "https://www.youtube.com/shorts/y55Vfx4K5UY",
+  "studio": "https://studio.youtube.com/video/y55Vfx4K5UY/edit",
+  "title": "Every level is a different fractal. What's at the bottom?",
+  "description": "29 levels in 9 seconds. Each one is 10x deeper and a different fractal family. Comment what should be at the bottom next time and I'll actually make it. #fractal #mandelbrot #math #shorts",
+  "hashtags": [
+   "#fractal",
+   "#mandelbrot",
+   "#math",
+   "#shorts"
+  ],
+  "when_pt": "2026-11-29 09:21",
+  "when_et": "2026-11-29 12:21",
+  "duration_s": 9.5
+ },
+ "results": {
+  "views": 2345,
+  "likes": 14,
+  "comments": 2,
+  "shares": 0,
+  "subs_gained": 1,
+  "stayed_to_watch_pct": 40.0,
+  "avg_view_s": 15,
+  "pct_viewed": 150.1,
+  "as_of_pt": "2026-12-06 11:13"
+ },
+ "retention": null,
+ "context": {
+  "family": "experiment",
+  "picture_key": "every level is a different fractal. what's at the bottom?",
+  "use_of_picture": 1,
+  "formula_posts_prior_72h": 4
+ },
+ "knobs": {
+  "format": "unknown",
+  "duration_s": "9.5",
+  "notes": "public in Studio but not made through this repo (found 2026-11-30 pull); format and audio unknown"
+ },
+ "measured": null,
+ "files": {
+  "video": null,
+  "spec": null,
+  "decomposition": null
+ },
+ "pulled_reason": null
+}

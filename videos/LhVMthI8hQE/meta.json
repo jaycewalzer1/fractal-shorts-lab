@@ -1,0 +1,34 @@
+{
+ "id": "LhVMthI8hQE",
+ "status": "scheduled",
+ "youtube": {
+  "id": "LhVMthI8hQE",
+  "url": "https://www.youtube.com/shorts/LhVMthI8hQE",
+  "studio": "https://studio.youtube.com/video/LhVMthI8hQE/edit",
+  "title": "one ball breaks out of the Mandelbrot set #mandelbrot #satis",
+  "description": "",
+  "hashtags": [
+   "#mandelbrot",
+   "#satis"
+  ],
+  "when_pt": "2026-12-07 21:00",
+  "when_et": "2026-12-08 00:00",
+  "duration_s": 15.2
+ },
+ "results": null,
+ "retention": null,
+ "context": {
+  "family": "sim",
+  "picture_key": "one ball breaks out of the mandelbrot set",
+  "use_of_picture": 1,
+  "formula_posts_prior_72h": 5
+ },
+ "knobs": {},
+ "measured": null,
+ "files": {
+  "video": null,
+  "spec": null,
+  "decomposition": null
+ },
+ "pulled_reason": null
+}

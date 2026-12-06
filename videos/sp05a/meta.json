@@ -1,0 +1,70 @@
+{
+ "id": "sp05a",
+ "status": "scheduled",
+ "youtube": {
+  "id": "CKW2h3tbFWs",
+  "url": "https://www.youtube.com/shorts/CKW2h3tbFWs",
+  "studio": "https://studio.youtube.com/video/CKW2h3tbFWs/edit",
+  "title": "finals week brain in 15 seconds. which class is this? #julia",
+  "description": "it's been spinning since monday. #juliaset #fractal #shorts",
+  "hashtags": [
+   "#juliaset",
+   "#fractal",
+   "#shorts",
+   "#julia"
+  ],
+  "when_pt": "2026-12-10 15:30",
+  "when_et": "2026-12-10 18:30",
+  "duration_s": 15.0
+ },
+ "results": null,
+ "retention": null,
+ "context": {
+  "family": "experiment",
+  "picture_key": "finals week brain in 15 seconds. which class is this?",
+  "use_of_picture": 1,
+  "formula_posts_prior_72h": 2
+ },
+ "knobs": {
+  "format": "spin_2d",
+  "slot": "15:30",
+  "title_style": "question",
+  "set": "julia",
+  "region": "julia_spiral_b",
+  "palette": "rainbow",
+  "saturation": "1.0",
+  "hue_shift": "0.6",
+  "duration_s": "15",
+  "depth_doublings": "21.99",
+  "speed_dbl_per_s": "2.89",
+  "pitch_semitones": "0",
+  "audio": "synth_riser",
+  "opening": "deep_spiral",
+  "on_screen_text": "yes",
+  "notes": "FINAL rendered/final/sp05a.mp4 (sheet sp05a_sheet.jpg): 15 s, hook_black 0.0, worst black second 0.0, seam 0.156, audio 48000 Hz peak -2.0 dBFS; caption via render/post.py; loop variant B; -14.0 LUFS, true peak -2.0 dBTP; asmr_glass_kalimba seed 77360 | approved by Jayce 2026-11-29, uploaded full quality 2026-11-29 | glass copy set Private 2026-11-29; replan: riser at 2026-12-09 15:30 (riser_reupload) | rebalance 2026-11-30: moved from 2026-12-09 15:30",
+  "loop_type": "exact",
+  "audio_style": "riser",
+  "audio_bpm": "0",
+  "resolution": "1080x1920",
+  "twin_of": "s403",
+  "twin_kind": "finals",
+  "format_detail": "none, exact loop",
+  "spin": "finals",
+  "view_mode": "zoom_2d",
+  "caption": "my brain during finals",
+  "caption_kind": "relatable",
+  "hud": "none",
+  "payoff_end": "no",
+  "ask_location": "title",
+  "loop_variant": "B",
+  "final_file": "videos/sp05a/video.mp4",
+  "arm": "experiment"
+ },
+ "measured": null,
+ "files": {
+  "video": "video.mp4",
+  "spec": "specs/sp05a.json",
+  "decomposition": null
+ },
+ "pulled_reason": null
+}

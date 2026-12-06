@@ -1,0 +1,34 @@
+{
+ "id": "ZQfHfhr7Gfg",
+ "status": "pulled_private",
+ "youtube": {
+  "id": "ZQfHfhr7Gfg",
+  "url": "https://www.youtube.com/shorts/ZQfHfhr7Gfg",
+  "studio": "https://studio.youtube.com/video/ZQfHfhr7Gfg/edit",
+  "title": "one ball unwinds a 12,000 brick spiral #satisfying #simulati",
+  "description": "",
+  "hashtags": [
+   "#satisfying",
+   "#simulati"
+  ],
+  "when_pt": "2026-12-06 21:00",
+  "when_et": "2026-12-07 00:00",
+  "duration_s": 15.2
+ },
+ "results": null,
+ "retention": null,
+ "context": {
+  "family": "sim",
+  "picture_key": "one ball unwinds a 12,000 brick spiral",
+  "use_of_picture": null,
+  "formula_posts_prior_72h": null
+ },
+ "knobs": {},
+ "measured": null,
+ "files": {
+  "video": null,
+  "spec": null,
+  "decomposition": null
+ },
+ "pulled_reason": "brick sim; the three posted got 396 to 493 views and six more look-alikes were queued"
+}

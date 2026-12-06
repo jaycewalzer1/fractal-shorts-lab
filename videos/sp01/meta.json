@@ -1,0 +1,77 @@
+{
+ "id": "sp01",
+ "status": "public",
+ "youtube": {
+  "id": "2fPasMy15aU",
+  "url": "https://www.youtube.com/shorts/2fPasMy15aU",
+  "studio": "https://studio.youtube.com/video/2fPasMy15aU/edit",
+  "title": "one more zoom then bed. what time is it for you? #mandelbrot",
+  "description": "the clock was not supposed to say 6.",
+  "hashtags": [
+   "#mandelbrot"
+  ],
+  "when_pt": "2026-12-01 12:30",
+  "when_et": "2026-12-01 15:30",
+  "duration_s": 9.0
+ },
+ "results": {
+  "views": 5042,
+  "likes": 13,
+  "comments": 2,
+  "shares": 0,
+  "subs_gained": 3,
+  "stayed_to_watch_pct": 44.8,
+  "avg_view_s": 12,
+  "pct_viewed": 124.6,
+  "as_of_pt": "2026-12-06 11:13"
+ },
+ "retention": null,
+ "context": {
+  "family": "other_zoom",
+  "picture_key": "one more zoom then bed. what time is it for you?",
+  "use_of_picture": 1,
+  "formula_posts_prior_72h": 4
+ },
+ "knobs": {
+  "format": "spin_2d",
+  "slot": "12:30",
+  "title_style": "question",
+  "set": "mandelbrot",
+  "region": "seahorse",
+  "palette": "rainbow",
+  "saturation": "1.0",
+  "hue_shift": "0.0",
+  "duration_s": "9",
+  "depth_doublings": "33.16",
+  "speed_dbl_per_s": "4.74",
+  "pitch_semitones": "4",
+  "audio": "synth_riser",
+  "opening": "full_set",
+  "on_screen_text": "yes",
+  "notes": "FINAL rendered/final/sp01.mp4 (sheet sp01_sheet.jpg): 9 s, hook_black 0.0, worst black second 0.09, seam 0.204, audio 48000 Hz peak -1.99 dBFS; caption via render/post.py; loop variant C; -14.0 LUFS, true peak -2.0 dBTP; asmr_glass_bowl seed 16124 | approved by Jayce 2026-11-29, uploaded full quality 2026-11-29 | glass copy set Private 2026-11-29; replan: riser at 2026-12-01 12:30 (riser_reupload)",
+  "loop_type": "payoff_tail",
+  "audio_style": "riser",
+  "audio_bpm": "0",
+  "resolution": "1080x1920",
+  "twin_of": "z102",
+  "twin_kind": "2am",
+  "format_detail": "clock flips to 6:00 AM and the frame warms to a sunrise; alarm cue",
+  "spin": "2am",
+  "view_mode": "zoom_2d",
+  "caption": "one more zoom then bed",
+  "caption_kind": "relatable",
+  "hud": "clock",
+  "payoff_end": "yes",
+  "ask_location": "title",
+  "loop_variant": "C",
+  "final_file": "videos/sp01/video.mp4",
+  "arm": "experiment"
+ },
+ "measured": null,
+ "files": {
+  "video": "video.mp4",
+  "spec": "specs/sp01.json",
+  "decomposition": null
+ },
+ "pulled_reason": null
+}

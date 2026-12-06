@@ -1,0 +1,53 @@
+{
+ "id": "sp14d",
+ "status": "scheduled",
+ "youtube": {
+  "id": "ro56nA8J1Rg",
+  "url": "https://www.youtube.com/shorts/ro56nA8J1Rg",
+  "studio": "https://studio.youtube.com/video/ro56nA8J1Rg/edit",
+  "title": "day 4: i finally hit the bottom #mandelbrot #fractal #shorts",
+  "description": "the mini set at 10^59. same shape as where day 1 started. #mandelbrot #fractal #shorts",
+  "hashtags": [
+   "#mandelbrot",
+   "#fractal",
+   "#shorts"
+  ],
+  "when_pt": "2026-12-20 18:30",
+  "when_et": "2026-12-20 21:30",
+  "duration_s": 12.5
+ },
+ "results": null,
+ "retention": null,
+ "context": {
+  "family": "experiment",
+  "picture_key": "day 4: i finally hit the bottom",
+  "use_of_picture": 1,
+  "formula_posts_prior_72h": 0
+ },
+ "knobs": {
+  "format": "spin_2d",
+  "slot": "18:30",
+  "set": "mandelbrot",
+  "duration_s": "12.5",
+  "audio": "synth_riser",
+  "notes": "FINAL rendered/final/sp14d.mp4: deep.py episode 4 of 4 (10^45 to 3.5x10^59), ends on the mini set with end card 'the bottom is / the whole set again', no tomorrow card; -14.0 LUFS TP -2.0 (a9b1e4e) | uploaded 2026-11-29 | glass copy set Private 2026-11-29; replan: riser at 2026-12-05 21:00 (riser_reupload) | rebalance 2026-11-30: moved from 2026-12-05 21:00 | held back to Dec 18-20 until sp14a (day 1, Dec 2 21:00) reports: pull forward if day 1 clears the channel median, cut if not. sp14b also collided with Jayce's own 'what's inside the last pixel?' (Zq2zMOKVfqA, Dec 3 21:00)",
+  "audio_style": "riser",
+  "resolution": "1080x1920",
+  "spin": "day_series",
+  "view_mode": "zoom_2d",
+  "caption": "day 4. hit the bottom",
+  "caption_kind": "label",
+  "hud": "depth",
+  "payoff_end": "yes",
+  "ask_location": "none",
+  "final_file": "videos/sp14d/video.mp4",
+  "arm": "experiment"
+ },
+ "measured": null,
+ "files": {
+  "video": "video.mp4",
+  "spec": "specs/sp14d.json",
+  "decomposition": null
+ },
+ "pulled_reason": null
+}

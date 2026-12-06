@@ -1,0 +1,71 @@
+{
+ "id": "n507ag",
+ "status": "public",
+ "youtube": {
+  "id": "B96QRnJ66ik",
+  "url": "https://www.youtube.com/shorts/B96QRnJ66ik",
+  "studio": "https://studio.youtube.com/video/B96QRnJ66ik/edit",
+  "title": "Neon Mandelbrot zoom: 83 million x in 7 seconds",
+  "description": "Mandelbrot zoom, 83 million x in 7 seconds. Comment if you want to see how I actually make these vids. #mandelbrot #fractal #shorts",
+  "hashtags": [
+   "#mandelbrot",
+   "#fractal",
+   "#shorts"
+  ],
+  "when_pt": "2026-12-02 18:30",
+  "when_et": "2026-12-02 21:30",
+  "duration_s": 7.0
+ },
+ "results": {
+  "views": 1659,
+  "likes": 5,
+  "comments": 0,
+  "shares": 0,
+  "subs_gained": 0,
+  "stayed_to_watch_pct": 41.5,
+  "avg_view_s": 12,
+  "pct_viewed": 153.0,
+  "as_of_pt": "2026-12-06 11:13"
+ },
+ "retention": null,
+ "context": {
+  "family": "formula",
+  "picture_key": "mandelbrot 83 million",
+  "use_of_picture": 1,
+  "formula_posts_prior_72h": 6
+ },
+ "knobs": {
+  "format": "zoom",
+  "slot": "18:30",
+  "title_style": "number_time",
+  "cta": "how_its_made",
+  "set": "mandelbrot",
+  "region": "north_bulb",
+  "palette": "neon",
+  "saturation": "1.0",
+  "hue_shift": "0.0",
+  "duration_s": "7.0",
+  "depth_doublings": "26.3",
+  "speed_dbl_per_s": "3.76",
+  "pitch_semitones": "0",
+  "audio": "synth_riser",
+  "opening": "full_set",
+  "on_screen_text": "no",
+  "notes": "replaces n507: arp banned. same picture, riser audio (pitch 0, rate 1.073, seamless loop); audio peak -1.34 dBFS after AAC; audio 7.0 s = video 7.0 s; md5 d9469878901832370c37c6f2c5ea0fd5, 4 parts; glass audio, -14 LUFS (plan/glass_swaps.csv), bowl; loop C; replaces --wPfn7K6OU | glass copy set Private 2026-11-29; replan: riser at 2026-12-09 09:30 (riser_reupload) | 2026-11-30 retitled from \"Neon Mandelbrot zoom in 7 seconds\" to match the time-promise + size-claim finding | rebalance 2026-11-30: moved from 2026-12-12 12:30 | counted in the formula arm as an already-uploaded variant (not part of the designed batch)",
+  "loop_type": "mini_match",
+  "audio_style": "riser",
+  "audio_bpm": "0",
+  "resolution": "1080x1920",
+  "cadence": "4_per_day",
+  "final_file": "videos/n507ag/video.mp4",
+  "arm": "formula",
+  "batch": "f0"
+ },
+ "measured": null,
+ "files": {
+  "video": "video.mp4",
+  "spec": null,
+  "decomposition": null
+ },
+ "pulled_reason": null
+}

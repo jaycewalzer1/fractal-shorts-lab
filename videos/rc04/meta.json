@@ -1,0 +1,76 @@
+{
+ "id": "rc04",
+ "status": "scheduled",
+ "youtube": {
+  "id": "BQcCRR9IbdQ",
+  "url": "https://www.youtube.com/shorts/BQcCRR9IbdQ",
+  "studio": "https://studio.youtube.com/video/BQcCRR9IbdQ/edit",
+  "title": "every chess piece lands on its own note",
+  "description": "Six lanes, six notes. Pawns play the low C, kings play the high one. Wait for the pile to go over. #chess #piano #satisfying #shorts",
+  "hashtags": [
+   "#chess",
+   "#piano",
+   "#satisfying",
+   "#shorts"
+  ],
+  "when_pt": "2027-01-07 12:30",
+  "when_et": "2027-01-07 15:30",
+  "duration_s": 14.2
+ },
+ "results": null,
+ "retention": null,
+ "context": {
+  "family": "sim",
+  "picture_key": "every chess piece lands on its own note",
+  "use_of_picture": 1,
+  "formula_posts_prior_72h": 0
+ },
+ "knobs": {
+  "format": "chess_piano",
+  "slot": "12:30",
+  "title_style": "plain",
+  "cta": "none",
+  "duration_s": "14.2",
+  "audio": "synth_piano",
+  "on_screen_text": "no",
+  "notes": "recreations 2026-11-30: recreation of what our viewers watch (3IiIqbzwsFc), notes/audience_watch.md; render/recreate, file out/rec/chess.mp4; not a zoom, approved by Jayce for the trial slots; took a phone-song slot; uploaded 2026-11-30",
+  "loop_type": "none",
+  "audio_style": "piano",
+  "audio_bpm": "0",
+  "resolution": "1080x1920",
+  "cadence": "5_per_day",
+  "render_res": "1080x1920",
+  "arm": "experiment",
+  "batch": "rc1"
+ },
+ "measured": {
+  "dur_s": 14.2,
+  "hook_black_frac": 0.289,
+  "hook_saturation": 0.488,
+  "hook_brightness": 0.252,
+  "hook_motion": 0.0197,
+  "hook_detail": 0.093,
+  "hold_black_frac_mean": 0.287,
+  "hold_worst_black_second": 0.289,
+  "hold_motion_mean": 0.0244,
+  "hold_motion_cv": 0.451,
+  "hold_color_change": 0.002,
+  "loop_seam_diff": 0.049,
+  "loop_end_black_center": 0.001,
+  "loops_in_typical_attention": 0.99,
+  "look_saturation": 0.519,
+  "look_brightness": 0.265,
+  "look_colorfulness": 0.201,
+  "look_detail": 0.1057,
+  "audio_rms": 0.217,
+  "audio_onsets_per_s": 1.41,
+  "audio_dynamics": 2.27,
+  "audio_centroid_hz": 1067.0
+ },
+ "files": {
+  "video": null,
+  "spec": null,
+  "decomposition": null
+ },
+ "pulled_reason": null
+}

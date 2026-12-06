@@ -1,0 +1,76 @@
+{
+ "id": "rc06",
+ "status": "pulled_private",
+ "youtube": {
+  "id": "wIjz2ejVaeI",
+  "url": "https://www.youtube.com/shorts/wIjz2ejVaeI",
+  "studio": "https://studio.youtube.com/video/wIjz2ejVaeI/edit",
+  "title": "every brick it breaks becomes another ball",
+  "description": "One ball in the middle of a rainbow wall. The balls take the color of whatever they are eating. #satisfying #simulation #physics #shorts",
+  "hashtags": [
+   "#satisfying",
+   "#simulation",
+   "#physics",
+   "#shorts"
+  ],
+  "when_pt": "2027-01-11 09:30",
+  "when_et": "2027-01-11 12:30",
+  "duration_s": 15.2
+ },
+ "results": null,
+ "retention": null,
+ "context": {
+  "family": "sim",
+  "picture_key": "every brick it breaks becomes another ball",
+  "use_of_picture": null,
+  "formula_posts_prior_72h": null
+ },
+ "knobs": {
+  "format": "ball_wall",
+  "slot": "09:30",
+  "title_style": "plain",
+  "cta": "none",
+  "duration_s": "15.16",
+  "audio": "synth_pops",
+  "on_screen_text": "no",
+  "notes": "recreations 2026-11-30: recreation of what our viewers watch (JXC7h6kY-eQ), notes/audience_watch.md; render/recreate, file out/rec/eat_rainbow.mp4; not a zoom, approved by Jayce for the trial slots; took a phone-song slot; uploaded 2026-11-30",
+  "loop_type": "none",
+  "audio_style": "pops",
+  "audio_bpm": "0",
+  "resolution": "1080x1920",
+  "cadence": "5_per_day",
+  "render_res": "1080x1920",
+  "arm": "experiment",
+  "batch": "rc1"
+ },
+ "measured": {
+  "dur_s": 15.2,
+  "hook_black_frac": 0.003,
+  "hook_saturation": 0.769,
+  "hook_brightness": 0.312,
+  "hook_motion": 0.0002,
+  "hook_detail": 0.0148,
+  "hold_black_frac_mean": 0.021,
+  "hold_worst_black_second": 0.046,
+  "hold_motion_mean": 0.0777,
+  "hold_motion_cv": 0.933,
+  "hold_color_change": 0.0012,
+  "loop_seam_diff": 0.208,
+  "loop_end_black_center": 0.041,
+  "loops_in_typical_attention": 0.92,
+  "look_saturation": 0.623,
+  "look_brightness": 0.328,
+  "look_colorfulness": 0.317,
+  "look_detail": 0.1416,
+  "audio_rms": 0.239,
+  "audio_onsets_per_s": 1.05,
+  "audio_dynamics": 2.49,
+  "audio_centroid_hz": 661.0
+ },
+ "files": {
+  "video": null,
+  "spec": null,
+  "decomposition": null
+ },
+ "pulled_reason": "brick sim look-alike"
+}

@@ -1,0 +1,20 @@
+{
+ "_comment": "The best-supported single video as of 2026-12-06. Evidence and n for every line: OPTIMAL.md. The target must be NEW: never a seed, region crop or title that tools/dupe_check.py has seen.",
+ "format": "zoom",
+ "set": "mandelbrot",
+ "region": "seahorse (or another region with dense colour from the first frame)",
+ "seed": "NEW: find with find_target; must end on a centred mini-set",
+ "duration_s": 9,
+ "depth_doublings": "30 to 36 (3.5 to 4.25 doublings a second)",
+ "palette": "rainbow, unless either of the last two posts was rainbow",
+ "saturation": 1.0,
+ "opening": "whole set or a recognisable shape in frame 1; under 15% black in the first second",
+ "ending": "centred mini-set, coloured to match frame 1 so the seam is a true loop (seam difference under 0.15)",
+ "audio_style": "riser (or a glass-family variant), ends with the picture, no beat",
+ "resolution": "1080x1920",
+ "title": "Mandelbrot zoom: <N> billion x in 9 seconds",
+ "description": "Mandelbrot zoom, <N> billion x in 9 seconds. Where should the next zoom go? Comment a spot and I'll render it. #mandelbrot #fractal #math #shorts",
+ "hashtags_in_title": false,
+ "post_time_et": "18:30",
+ "max_formula_posts_prior_72h": 3
+}

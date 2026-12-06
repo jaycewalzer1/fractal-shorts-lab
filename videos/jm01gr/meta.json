@@ -1,0 +1,85 @@
+{
+ "id": "jm01gr",
+ "status": "public",
+ "youtube": {
+  "id": "DZptTULEiI0",
+  "url": "https://www.youtube.com/shorts/DZptTULEiI0",
+  "studio": "https://studio.youtube.com/video/DZptTULEiI0/edit",
+  "title": "Every frame is a different Julia set",
+  "description": "One number goes around a circle and the whole fractal reshapes. It loops forever. Comment what type of fractal I should do next. #juliaset #fractal #math #shorts",
+  "hashtags": [
+   "#juliaset",
+   "#fractal",
+   "#math",
+   "#shorts"
+  ],
+  "when_pt": "2026-11-29 12:30",
+  "when_et": "2026-11-29 15:30",
+  "duration_s": 10.0
+ },
+ "results": {
+  "views": 3524,
+  "likes": 17,
+  "comments": 0,
+  "shares": 0,
+  "subs_gained": 2,
+  "stayed_to_watch_pct": 47.1,
+  "avg_view_s": 12,
+  "pct_viewed": 115.2,
+  "as_of_pt": "2026-12-06 11:13"
+ },
+ "retention": null,
+ "context": {
+  "family": "experiment",
+  "picture_key": "every frame is a different julia set",
+  "use_of_picture": 1,
+  "formula_posts_prior_72h": 3
+ },
+ "knobs": {
+  "format": "julia_morph",
+  "slot": "X",
+  "title_style": "curiosity",
+  "cta": "fractal_request",
+  "set": "julia",
+  "palette": "blue_gold",
+  "duration_s": "10.0",
+  "audio": "synth",
+  "on_screen_text": "yes",
+  "notes": "non-zoom format, one of each to start; riser audio (pad banned 2026-11-28), re-rendered with extras.py, same picture by features; replaces o52KWq1e_oE; glass audio (asmr_glass, Jayce's pick 2026-11-28), picture stream copied, -14 LUFS, seed 53; replaces tmSaRUd8HS0; riser re-upload (Jayce 2026-11-29: 60% riser, glass max 3)",
+  "loop_type": "exact",
+  "audio_style": "asmr_glass",
+  "audio_bpm": "0",
+  "resolution": "1080x1920",
+  "cadence": "4_per_day"
+ },
+ "measured": {
+  "dur_s": 10.0,
+  "hook_black_frac": 0.0,
+  "hook_saturation": 0.844,
+  "hook_brightness": 0.422,
+  "hook_motion": 0.0062,
+  "hook_detail": 0.027,
+  "hold_black_frac_mean": 0.022,
+  "hold_worst_black_second": 0.121,
+  "hold_motion_mean": 0.0411,
+  "hold_motion_cv": 0.824,
+  "hold_color_change": 0.0182,
+  "loop_seam_diff": 0.005,
+  "loop_end_black_center": 0.0,
+  "loops_in_typical_attention": 1.4,
+  "look_saturation": 0.746,
+  "look_brightness": 0.461,
+  "look_colorfulness": 0.434,
+  "look_detail": 0.0594,
+  "audio_rms": 0.197,
+  "audio_onsets_per_s": 0.7,
+  "audio_dynamics": 2.8,
+  "audio_centroid_hz": 1747.0
+ },
+ "files": {
+  "video": null,
+  "spec": null,
+  "decomposition": null
+ },
+ "pulled_reason": null
+}

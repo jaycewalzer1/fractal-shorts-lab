@@ -1,0 +1,67 @@
+{
+ "id": "h07",
+ "status": "public",
+ "youtube": {
+  "id": "u3XhgAgGfIw",
+  "url": "https://www.youtube.com/shorts/u3XhgAgGfIw",
+  "studio": "https://studio.youtube.com/video/u3XhgAgGfIw/edit",
+  "title": "Mandelbrot zoom, smaller than an atom in 9 seconds",
+  "description": "Mandelbrot zoom in 9 seconds, blue and gold. Rainbow or blue and gold? Comment which palette wins. Send this to someone who needs 9 seconds of calm. #mandelbrot #fractal #math #shorts",
+  "hashtags": [
+   "#mandelbrot",
+   "#fractal",
+   "#math",
+   "#shorts"
+  ],
+  "when_pt": "2026-11-26 09:30",
+  "when_et": "2026-11-26 12:30",
+  "duration_s": 9.0
+ },
+ "results": {
+  "views": 25504,
+  "likes": 76,
+  "comments": 0,
+  "shares": 2,
+  "subs_gained": 7,
+  "stayed_to_watch_pct": 44.1,
+  "avg_view_s": 13,
+  "pct_viewed": 134.3,
+  "as_of_pt": "2026-12-06 11:13"
+ },
+ "retention": null,
+ "context": {
+  "family": "formula",
+  "picture_key": "mandelbrot zoom, smaller than an atom in 9 seconds",
+  "use_of_picture": 1,
+  "formula_posts_prior_72h": 2
+ },
+ "knobs": {
+  "format": "zoom",
+  "slot": "Z1",
+  "title_style": "curiosity",
+  "cta": "palette_vote+send",
+  "set": "mandelbrot",
+  "region": "unknown",
+  "palette": "blue_gold",
+  "saturation": "1",
+  "hue_shift": "0",
+  "duration_s": "9",
+  "depth_doublings": "unknown",
+  "speed_dbl_per_s": "unknown",
+  "pitch_semitones": "unknown",
+  "audio": "synth_riser",
+  "opening": "full_set",
+  "on_screen_text": "no",
+  "notes": "palette test",
+  "loop_type": "unknown",
+  "audio_style": "riser",
+  "audio_bpm": "0"
+ },
+ "measured": null,
+ "files": {
+  "video": null,
+  "spec": null,
+  "decomposition": null
+ },
+ "pulled_reason": null
+}

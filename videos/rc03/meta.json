@@ -1,0 +1,78 @@
+{
+ "id": "rc03",
+ "status": "scheduled",
+ "youtube": {
+  "id": "_-kWe2dY1-w",
+  "url": "https://www.youtube.com/shorts/_-kWe2dY1-w",
+  "studio": "https://studio.youtube.com/video/_-kWe2dY1-w/edit",
+  "title": "8 balls break out of the Mandelbrot set",
+  "description": "The wall is the Mandelbrot set's color bands. Every brick a ball breaks turns into another ball. #mandelbrot #satisfying #simulation #shorts",
+  "hashtags": [
+   "#mandelbrot",
+   "#satisfying",
+   "#simulation",
+   "#shorts"
+  ],
+  "when_pt": "2027-01-04 21:00",
+  "when_et": "2027-01-05 00:00",
+  "duration_s": 15.2
+ },
+ "results": null,
+ "retention": null,
+ "context": {
+  "family": "sim",
+  "picture_key": "8 balls break out of the mandelbrot set",
+  "use_of_picture": 1,
+  "formula_posts_prior_72h": 0
+ },
+ "knobs": {
+  "format": "ball_wall",
+  "slot": "21:00",
+  "title_style": "plain",
+  "cta": "none",
+  "set": "mandelbrot",
+  "region": "full_set",
+  "duration_s": "15.16",
+  "audio": "synth_pops",
+  "on_screen_text": "no",
+  "notes": "recreations 2026-11-30: recreation of what our viewers watch (ours (mechanic of 7NSBDxAcofI)), notes/audience_watch.md; render/recreate, file out/rec/eat_mandel.mp4; not a zoom, approved by Jayce for the trial slots; took a phone-song slot; uploaded 2026-11-30",
+  "loop_type": "none",
+  "audio_style": "pops",
+  "audio_bpm": "0",
+  "resolution": "1080x1920",
+  "cadence": "5_per_day",
+  "render_res": "1080x1920",
+  "arm": "experiment",
+  "batch": "rc1"
+ },
+ "measured": {
+  "dur_s": 15.2,
+  "hook_black_frac": 0.116,
+  "hook_saturation": 0.776,
+  "hook_brightness": 0.265,
+  "hook_motion": 0.0006,
+  "hook_detail": 0.0211,
+  "hold_black_frac_mean": 0.084,
+  "hold_worst_black_second": 0.116,
+  "hold_motion_mean": 0.081,
+  "hold_motion_cv": 0.907,
+  "hold_color_change": 0.001,
+  "loop_seam_diff": 0.215,
+  "loop_end_black_center": 0.075,
+  "loops_in_typical_attention": 0.92,
+  "look_saturation": 0.65,
+  "look_brightness": 0.282,
+  "look_colorfulness": 0.3,
+  "look_detail": 0.1485,
+  "audio_rms": 0.224,
+  "audio_onsets_per_s": 0.92,
+  "audio_dynamics": 2.68,
+  "audio_centroid_hz": 1265.0
+ },
+ "files": {
+  "video": null,
+  "spec": null,
+  "decomposition": null
+ },
+ "pulled_reason": null
+}

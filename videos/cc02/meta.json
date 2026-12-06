@@ -1,0 +1,57 @@
+{
+ "id": "cc02",
+ "status": "scheduled",
+ "youtube": {
+  "id": "fAIo-Xn_b3A",
+  "url": "https://www.youtube.com/shorts/fAIo-Xn_b3A",
+  "studio": "https://studio.youtube.com/video/fAIo-Xn_b3A/edit",
+  "title": "only 1 frame says 100%. can you pause on it?",
+  "description": "a copy of the whole mandelbrot set is hiding 23 million x deep. pause when it fits the outline exactly and comment what you got. #mandelbrot #fractal #shorts",
+  "hashtags": [
+   "#mandelbrot",
+   "#fractal",
+   "#shorts"
+  ],
+  "when_pt": "2027-01-02 15:30",
+  "when_et": "2027-01-02 18:30",
+  "duration_s": 8.7
+ },
+ "results": null,
+ "retention": null,
+ "context": {
+  "family": "experiment",
+  "picture_key": "only 1 frame says 100%. can you pause on it?",
+  "use_of_picture": 1,
+  "formula_posts_prior_72h": 0
+ },
+ "knobs": {
+  "format": "pause_catch",
+  "slot": "21:00",
+  "title_style": "challenge",
+  "cta": "comment_number",
+  "set": "mandelbrot",
+  "region": "elephant",
+  "palette": "holiday",
+  "duration_s": "8.73",
+  "audio": "synth_riser",
+  "opening": "full_set",
+  "on_screen_text": "yes",
+  "notes": "tools/catch_copy.py cc02: outline + size readout, copy fits on frame 230 (100%, chime), overshoots to ~250%; Jayce approved the concept 2026-11-29",
+  "loop_type": "none",
+  "audio_style": "riser",
+  "resolution": "1080x1920",
+  "caption": "pause at exactly 100%",
+  "caption_kind": "challenge",
+  "hud": "size_readout",
+  "payoff_end": "yes",
+  "final_file": "out/pause/cc02.mp4",
+  "arm": "experiment"
+ },
+ "measured": null,
+ "files": {
+  "video": null,
+  "spec": null,
+  "decomposition": null
+ },
+ "pulled_reason": null
+}

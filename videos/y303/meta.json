@@ -1,0 +1,91 @@
+{
+ "id": "y303",
+ "status": "public",
+ "youtube": {
+  "id": "TFmeso2KVnM",
+  "url": "https://www.youtube.com/shorts/TFmeso2KVnM",
+  "studio": "https://studio.youtube.com/video/TFmeso2KVnM/edit",
+  "title": "Mandelbrot zoom in 4 seconds",
+  "description": "A million x into the Mandelbrot set in 4 seconds, and it loops. Comment if you want to see how I actually make these vids. #mandelbrot #fractal #shorts",
+  "hashtags": [
+   "#mandelbrot",
+   "#fractal",
+   "#shorts"
+  ],
+  "when_pt": "2026-11-28 09:30",
+  "when_et": "2026-11-28 12:30",
+  "duration_s": 4.0
+ },
+ "results": {
+  "views": 6382,
+  "likes": 14,
+  "comments": 0,
+  "shares": 2,
+  "subs_gained": 0,
+  "stayed_to_watch_pct": 37.2,
+  "avg_view_s": 13,
+  "pct_viewed": 272.6,
+  "as_of_pt": "2026-12-06 11:13"
+ },
+ "retention": null,
+ "context": {
+  "family": "formula",
+  "picture_key": "mandelbrot zoom in 4 seconds",
+  "use_of_picture": 1,
+  "formula_posts_prior_72h": 3
+ },
+ "knobs": {
+  "format": "zoom",
+  "slot": "Z1",
+  "title_style": "time_promise",
+  "cta": "how_its_made",
+  "set": "mandelbrot",
+  "region": "double_spiral_center",
+  "palette": "rainbow",
+  "saturation": "1.0",
+  "hue_shift": "0.4",
+  "duration_s": "4",
+  "depth_doublings": "19.95",
+  "speed_dbl_per_s": "4.99",
+  "pitch_semitones": "0",
+  "audio": "synth",
+  "opening": "deep_spiral",
+  "on_screen_text": "no",
+  "notes": "loop_wrap_diff=0.0648",
+  "loop_type": "exact",
+  "audio_style": "arp",
+  "audio_bpm": "150.0",
+  "resolution": "1080x1920",
+  "cadence": "4_per_day"
+ },
+ "measured": {
+  "dur_s": 4.0,
+  "hook_black_frac": 0.0,
+  "hook_saturation": 0.723,
+  "hook_brightness": 0.431,
+  "hook_motion": 0.0936,
+  "hook_detail": 0.059,
+  "hold_black_frac_mean": 0.0,
+  "hold_worst_black_second": 0.0,
+  "hold_motion_mean": 0.0944,
+  "hold_motion_cv": 0.073,
+  "hold_color_change": 0.0379,
+  "loop_seam_diff": 0.2,
+  "loop_end_black_center": 0.0,
+  "loops_in_typical_attention": 3.5,
+  "look_saturation": 0.724,
+  "look_brightness": 0.433,
+  "look_colorfulness": 0.578,
+  "look_detail": 0.0584,
+  "audio_rms": 0.105,
+  "audio_onsets_per_s": 1.5,
+  "audio_dynamics": 3.63,
+  "audio_centroid_hz": 1977.0
+ },
+ "files": {
+  "video": null,
+  "spec": "specs/y303.json",
+  "decomposition": null
+ },
+ "pulled_reason": null
+}

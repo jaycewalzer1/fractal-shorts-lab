@@ -1,0 +1,69 @@
+{
+ "id": "q01",
+ "status": "public",
+ "youtube": {
+  "id": "i8R_KNMAAro",
+  "url": "https://www.youtube.com/shorts/i8R_KNMAAro",
+  "studio": "https://studio.youtube.com/video/i8R_KNMAAro/edit",
+  "title": "Mandelbrot zoom in 9 seconds (watch it twice)",
+  "description": "Mandelbrot zoom in 9 seconds, seahorse valley. Where should the next zoom go? Comment a spot and I'll render it. Send this to someone who'd watch it 10 times. #mandelbrot #fractal #math #shorts",
+  "hashtags": [
+   "#mandelbrot",
+   "#fractal",
+   "#math",
+   "#shorts"
+  ],
+  "when_pt": "2026-11-27 15:30",
+  "when_et": "2026-11-27 18:30",
+  "duration_s": 9.0
+ },
+ "results": {
+  "views": 32731,
+  "likes": 105,
+  "comments": 2,
+  "shares": 2,
+  "subs_gained": 17,
+  "stayed_to_watch_pct": 44.1,
+  "avg_view_s": 13,
+  "pct_viewed": 133.2,
+  "as_of_pt": "2026-12-06 11:13"
+ },
+ "retention": null,
+ "context": {
+  "family": "formula",
+  "picture_key": "mandelbrot zoom in 9 seconds (watch it twice)",
+  "use_of_picture": 1,
+  "formula_posts_prior_72h": 3
+ },
+ "knobs": {
+  "format": "zoom",
+  "slot": "Z2",
+  "title_style": "rewatch",
+  "cta": "comment_where+send",
+  "set": "mandelbrot",
+  "region": "seahorse",
+  "palette": "unknown",
+  "saturation": "1",
+  "hue_shift": "0",
+  "duration_s": "9",
+  "depth_doublings": "unknown",
+  "speed_dbl_per_s": "unknown",
+  "pitch_semitones": "unknown",
+  "audio": "synth_riser",
+  "opening": "full_set",
+  "on_screen_text": "no",
+  "notes": "rendered Nov 25 in a session whose spec files were not kept; fields marked unknown were not recorded",
+  "loop_type": "unknown",
+  "audio_style": "riser",
+  "audio_bpm": "0",
+  "resolution": "720x1280",
+  "cadence": "4_per_day"
+ },
+ "measured": null,
+ "files": {
+  "video": null,
+  "spec": null,
+  "decomposition": null
+ },
+ "pulled_reason": null
+}
