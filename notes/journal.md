@@ -305,3 +305,17 @@ Jayce, after an audit showed views down 85% in two days: "full creative freedom 
 - The 40-odd one-off scripts in `tools/` were left in place; `CLAUDE.md` marks them as history.
 
 **Next.** Dec 9 and Dec 11: read the cool-down posts at 48 h. First weekly audit: Dec 13.
+
+## 2026-12-06 19:40 UTC: scheduled audit fired, no Studio access, nothing changed
+
+The weekly audit task ran in the cloud 25 minutes after the 19:13 UTC pull. It had no Chrome and no link to Jayce's computer, so no Studio pull was possible.
+
+**What the data says.** Nothing new. The latest pull is still `data/pulls/2026-12-06T19-13Z.txt`. `stall_study.py`, `analyze.py` and `charts.py` were rerun on it and gave the same tables (charts not recommitted).
+
+**Gate.** `dupe_check.py --strict` exits 1 with the same 3 flags the entry above left on purpose: double spiral Dec 7 (D3), Mandelbrot-wall sim (D5), chess sim Jan 7 (D5). No new flag.
+
+**Done.** This note only.
+
+**Not done, and why.** No pull, no week verdict, no cool-down read, no queue change (all need Studio). The chess sim still needs moving or pulling. The 15 videos missing from `data/videos.csv` still need their knobs.
+
+**Next.** For the task to reach Studio, open it in the Claude desktop app on the computer with Chrome signed in and turn on "Require this computer". Cool-down reads are still due Dec 9 and Dec 11.
