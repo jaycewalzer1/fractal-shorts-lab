@@ -338,7 +338,7 @@ Jayce asked for: a folder of other fractal generators, a folder that is a reposi
 - Clean-sample slot medians: 18:30 ET n=10 29.6K, 21:30 n=4 27.6K, 12:30 n=8 5.9K, 15:30 n=3 3.5K. Confounded with what was posted in each slot; the slot test in OPTIMAL.md separates them.
 - t08's weak point is the hook: 43% black in the first second.
 
-**Removed** (in git history at 3cfdb6e and before): 37 one-off scripts in `tools/`, `rendered/` (about 1.4 GB of files for deleted, replaced and demo videos; files of public and queued videos moved to `videos/`), `plan/`, `run_*.sh`, `queue.md`, `docs/ABOUT.md`, `model/pairs.py`, `render/recreate`, `render/march.py`, `render/extras.py`, `render/looks.py`, old review reports. Working tree 1.5 GB to 423 MB, 798 tracked files to about 590. PLAYBOOK lost its retired formula-arm and round-2 sections.
+**Removed** (in git history at 3cfdb6e and before): 37 one-off scripts in `tools/`, `rendered/` (about 1.4 GB of files for deleted, replaced and demo videos; files of public and queued videos moved to `videos/`), `plan/`, `run_*.sh`, `queue.md`, `docs/ABOUT.md`, `model/pairs.py`, `render/recreate`, `render/march.py`, `render/extras.py`, `render/looks.py`, old review reports. Working tree 1.5 GB to 423 MB, 798 tracked files to 533. PLAYBOOK lost its retired formula-arm and round-2 sections.
 
 **Not done, and why.**
 - No source file for 37 of 47 public videos, including the top six. They were never committed and YouTube downloads are not part of the workflow, so the example is t08, the best hit that has a file.
