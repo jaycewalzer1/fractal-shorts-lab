@@ -13,8 +13,8 @@
    "#math",
    "#shorts"
   ],
-  "when_pt": "2026-12-24 09:30",
-  "when_et": "2026-12-24 12:30",
+  "when_pt": "2026-12-21 09:30",
+  "when_et": "2026-12-21 12:30",
   "duration_s": 10.0
  },
  "results": null,
@@ -23,7 +23,7 @@
   "family": "experiment",
   "picture_key": "from a kilometer to a single cell in 10 seconds",
   "use_of_picture": 1,
-  "formula_posts_prior_72h": 0
+  "formula_posts_prior_72h": 1
  },
  "knobs": {
   "format": "scale_counter",

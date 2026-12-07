@@ -13,8 +13,8 @@
    "#math",
    "#shorts"
   ],
-  "when_pt": "2026-12-10 21:00",
-  "when_et": "2026-12-11 00:00",
+  "when_pt": "2026-12-17 15:30",
+  "when_et": "2026-12-17 18:30",
   "duration_s": 9.0
  },
  "results": null,
@@ -23,7 +23,7 @@
   "family": "formula",
   "picture_key": "mandelbrot 570 million",
   "use_of_picture": 1,
-  "formula_posts_prior_72h": 2
+  "formula_posts_prior_72h": 0
  },
  "knobs": {
   "format": "zoom",

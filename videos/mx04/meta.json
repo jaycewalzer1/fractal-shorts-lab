@@ -13,8 +13,8 @@
    "#math",
    "#shorts"
   ],
-  "when_pt": "2026-12-10 09:30",
-  "when_et": "2026-12-10 12:30",
+  "when_pt": "2026-12-19 15:30",
+  "when_et": "2026-12-19 18:30",
   "duration_s": 9.0
  },
  "results": null,
@@ -23,7 +23,7 @@
   "family": "formula",
   "picture_key": "mandelbrot 3.9 billion",
   "use_of_picture": 1,
-  "formula_posts_prior_72h": 2
+  "formula_posts_prior_72h": 1
  },
  "knobs": {
   "format": "zoom",

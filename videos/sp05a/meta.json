@@ -5,25 +5,24 @@
   "id": "CKW2h3tbFWs",
   "url": "https://www.youtube.com/shorts/CKW2h3tbFWs",
   "studio": "https://studio.youtube.com/video/CKW2h3tbFWs/edit",
-  "title": "finals week brain in 15 seconds. which class is this? #julia",
+  "title": "Brain in 15 seconds. Which class is this?",
   "description": "it's been spinning since monday. #juliaset #fractal #shorts",
   "hashtags": [
    "#juliaset",
    "#fractal",
-   "#shorts",
-   "#julia"
+   "#shorts"
   ],
-  "when_pt": "2026-12-10 15:30",
-  "when_et": "2026-12-10 18:30",
+  "when_pt": "2026-12-25 15:30",
+  "when_et": "2026-12-25 18:30",
   "duration_s": 15.0
  },
  "results": null,
  "retention": null,
  "context": {
   "family": "experiment",
-  "picture_key": "finals week brain in 15 seconds. which class is this?",
+  "picture_key": "brain in 15 seconds. which class is this?",
   "use_of_picture": 1,
-  "formula_posts_prior_72h": 2
+  "formula_posts_prior_72h": 0
  },
  "knobs": {
   "format": "spin_2d",

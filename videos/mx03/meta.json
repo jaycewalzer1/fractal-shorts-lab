@@ -13,8 +13,8 @@
    "#math",
    "#shorts"
   ],
-  "when_pt": "2026-12-09 21:00",
-  "when_et": "2026-12-10 00:00",
+  "when_pt": "2026-12-09 15:30",
+  "when_et": "2026-12-09 18:30",
   "duration_s": 9.0
  },
  "results": null,
@@ -23,7 +23,7 @@
   "family": "other_zoom",
   "picture_key": "julia 4.3 billion",
   "use_of_picture": 1,
-  "formula_posts_prior_72h": 2
+  "formula_posts_prior_72h": 0
  },
  "knobs": {
   "format": "zoom",

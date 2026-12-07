@@ -1,0 +1,455 @@
+{
+  "pulled_at": "2026-12-07T19:48:14.769065+00:00",
+  "rows": [
+    {
+      "id": "uS4jB6GsX6s",
+      "title": "Burning Ship fractal: there's a tiny ship out there",
+      "vis": "Scheduled",
+      "dtCell": "Dec 28, 2026 Scheduled",
+      "views": "0",
+      "comments": "0",
+      "likes": "",
+      "dur": "0:07"
+    },
+    {
+      "id": "IO-qukcdc0Q",
+      "title": "pause on exactly 100% (harder than it looks)",
+      "vis": "Scheduled",
+      "dtCell": "Dec 27, 2026 Scheduled",
+      "views": "1",
+      "comments": "0",
+      "likes": "",
+      "dur": "0:09"
+    },
+    {
+      "id": "lD7tIRygmdI",
+      "title": "180 m above a Mandelbrot island. Jump or stay?",
+      "vis": "Scheduled",
+      "dtCell": "Dec 27, 2026 Scheduled",
+      "views": "0",
+      "comments": "0",
+      "likes": "",
+      "dur": "0:13"
+    },
+    {
+      "id": "YX-rcHg8ncA",
+      "title": "What do you doodle in class?",
+      "vis": "Scheduled",
+      "dtCell": "Dec 26, 2026 Scheduled",
+      "views": "0",
+      "comments": "0",
+      "likes": "",
+      "dur": "0:13"
+    },
+    {
+      "id": "fAIo-Xn_b3A",
+      "title": "only 1 frame says 100%. can you pause on it?",
+      "vis": "Scheduled",
+      "dtCell": "Dec 26, 2026 Scheduled",
+      "views": "0",
+      "comments": "0",
+      "likes": "",
+      "dur": "0:09"
+    },
+    {
+      "id": "CKW2h3tbFWs",
+      "title": "Brain in 15 seconds. Which class is this?",
+      "vis": "Scheduled",
+      "dtCell": "Dec 25, 2026 Scheduled",
+      "views": "0",
+      "comments": "0",
+      "likes": "",
+      "dur": "0:16"
+    },
+    {
+      "id": "sfOxuZFc98o",
+      "title": "Julia set zoom in 9 seconds",
+      "vis": "Scheduled",
+      "dtCell": "Dec 24, 2026 Scheduled",
+      "views": "0",
+      "comments": "0",
+      "likes": "",
+      "dur": "0:10"
+    },
+    {
+      "id": "Zq2zMOKVfqA",
+      "title": "What's inside the last pixel?",
+      "vis": "Scheduled",
+      "dtCell": "Dec 23, 2026 Scheduled",
+      "views": "2",
+      "comments": "0",
+      "likes": "",
+      "dur": "0:10"
+    },
+    {
+      "id": "x9NIUgWEZms",
+      "title": "Julia set zoom that loops forever",
+      "vis": "Scheduled",
+      "dtCell": "Dec 23, 2026 Scheduled",
+      "views": "0",
+      "comments": "0",
+      "likes": "",
+      "dur": "0:07"
+    },
+    {
+      "id": "AtkhkRt-NoM",
+      "title": "You have 12 seconds of air. Do you make it?",
+      "vis": "Scheduled",
+      "dtCell": "Dec 23, 2026 Scheduled",
+      "views": "1",
+      "comments": "0",
+      "likes": "",
+      "dur": "0:13"
+    },
+    {
+      "id": "fSAVI7w04oc",
+      "title": "The Philippines as a Mandelbrot zoom. Which country next?",
+      "vis": "Scheduled",
+      "dtCell": "Dec 22, 2026 Scheduled",
+      "views": "0",
+      "comments": "0",
+      "likes": "",
+      "dur": "0:10"
+    },
+    {
+      "id": "sKg1zM6PaeQ",
+      "title": "Mandelbrot zoom: 13 billion x in 9 seconds",
+      "vis": "Scheduled",
+      "dtCell": "Dec 21, 2026 Scheduled",
+      "views": "0",
+      "comments": "0",
+      "likes": "",
+      "dur": "0:10"
+    },
+    {
+      "id": "uT5C8YOKbn4",
+      "title": "From a kilometer to a single cell in 10 seconds",
+      "vis": "Scheduled",
+      "dtCell": "Dec 21, 2026 Scheduled",
+      "views": "0",
+      "comments": "0",
+      "likes": "",
+      "dur": "0:11"
+    },
+    {
+      "id": "ocvu0uEeCXE",
+      "title": "Elephant valley zoom: 20 million x in 6 seconds",
+      "vis": "Scheduled",
+      "dtCell": "Dec 20, 2026 Scheduled",
+      "views": "0",
+      "comments": "0",
+      "likes": "",
+      "dur": "0:07"
+    },
+    {
+      "id": "eRXchOzfIp0",
+      "title": "Julia set zoom: the spiral never ends",
+      "vis": "Scheduled",
+      "dtCell": "Dec 20, 2026 Scheduled",
+      "views": "0",
+      "comments": "0",
+      "likes": "",
+      "dur": "0:10"
+    },
+    {
+      "id": "P61TbBiI_jA",
+      "title": "Mandelbrot zoom: 3.9 billion x in 9 seconds",
+      "vis": "Scheduled",
+      "dtCell": "Dec 19, 2026 Scheduled",
+      "views": "0",
+      "comments": "0",
+      "likes": "",
+      "dur": "0:10"
+    },
+    {
+      "id": "osIQeIGvjeE",
+      "title": "Julia set spiral on an endless loop",
+      "vis": "Scheduled",
+      "dtCell": "Dec 19, 2026 Scheduled",
+      "views": "1",
+      "comments": "0",
+      "likes": "",
+      "dur": "0:08"
+    },
+    {
+      "id": "KnCElJN13iY",
+      "title": "Burning Ship fractal zoom in 7 seconds",
+      "vis": "Scheduled",
+      "dtCell": "Dec 18, 2026 Scheduled",
+      "views": "0",
+      "comments": "0",
+      "likes": "",
+      "dur": "0:08"
+    },
+    {
+      "id": "FhlQDjUrpZc",
+      "title": "Did you see it at 0:06?",
+      "vis": "Scheduled",
+      "dtCell": "Dec 18, 2026 Scheduled",
+      "views": "0",
+      "comments": "0",
+      "likes": "",
+      "dur": "0:10"
+    },
+    {
+      "id": "f9BjibJDjSM",
+      "title": "Mandelbrot zoom: 570 million x in 9 seconds",
+      "vis": "Scheduled",
+      "dtCell": "Dec 17, 2026 Scheduled",
+      "views": "0",
+      "comments": "0",
+      "likes": "",
+      "dur": "0:10"
+    },
+    {
+      "id": "efXnNuUxlu0",
+      "title": "Julia set zoom: 4 million x in 9 seconds",
+      "vis": "Scheduled",
+      "dtCell": "Dec 17, 2026 Scheduled",
+      "views": "0",
+      "comments": "0",
+      "likes": "",
+      "dur": "0:10"
+    },
+    {
+      "id": "yd_x0W8dwqY",
+      "title": "Julia set zoom: 1.1 billion x in 9 seconds",
+      "vis": "Scheduled",
+      "dtCell": "Dec 16, 2026 Scheduled",
+      "views": "0",
+      "comments": "0",
+      "likes": "",
+      "dur": "0:10"
+    },
+    {
+      "id": "km7TONFuO_E",
+      "title": "Quartic Mandelbrot zoom: 2 million x in 9 seconds",
+      "vis": "Scheduled",
+      "dtCell": "Dec 13, 2026 Scheduled",
+      "views": "0",
+      "comments": "0",
+      "likes": "",
+      "dur": "0:10"
+    },
+    {
+      "id": "dxV0tN6Wv68",
+      "title": "Julia set zoom: 2.1 billion x in 9 seconds",
+      "vis": "Scheduled",
+      "dtCell": "Dec 12, 2026 Scheduled",
+      "views": "0",
+      "comments": "0",
+      "likes": "",
+      "dur": "0:10"
+    },
+    {
+      "id": "Mlyj0BLKp0U",
+      "title": "5-root Newton fractal zoom: 2.1 billion x (perfect loop)",
+      "vis": "Scheduled",
+      "dtCell": "Dec 11, 2026 Scheduled",
+      "views": "0",
+      "comments": "0",
+      "likes": "",
+      "dur": "0:10"
+    },
+    {
+      "id": "BdHurs7zf5g",
+      "title": "3D Mandelbrot spiral zoom: 18 million x in 9 seconds",
+      "vis": "Scheduled",
+      "dtCell": "Dec 10, 2026 Scheduled",
+      "views": "0",
+      "comments": "0",
+      "likes": "",
+      "dur": "0:10"
+    },
+    {
+      "id": "aVLFKB4hanw",
+      "title": "Julia set zoom: 4.3 billion x in 9 seconds",
+      "vis": "Scheduled",
+      "dtCell": "Dec 9, 2026 Scheduled",
+      "views": "0",
+      "comments": "0",
+      "likes": "",
+      "dur": "0:10"
+    },
+    {
+      "id": "rWJSZW6_Ltc",
+      "title": "Mandelbrot zoom: 1.8 billion x in 9 seconds",
+      "vis": "Public",
+      "dtCell": "Dec 6, 2026 Published",
+      "views": "709",
+      "comments": "0",
+      "likes": "",
+      "dur": "0:10"
+    },
+    {
+      "id": "XMcZhYYzINg",
+      "title": "Mandelbrot zoom: 1.1 billion x in 8 seconds",
+      "vis": "Public",
+      "dtCell": "Dec 6, 2026 Published",
+      "views": "980",
+      "comments": "0",
+      "likes": "",
+      "dur": "0:09"
+    },
+    {
+      "id": "8G_Oa-Xuwgk",
+      "title": "one ball eats a rainbow from the bottom up #satisfying #simulation #shorts",
+      "vis": "Public",
+      "dtCell": "Dec 5, 2026 Published",
+      "views": "703",
+      "comments": "0",
+      "likes": "",
+      "dur": "0:16"
+    },
+    {
+      "id": "AEPLAjlccHU",
+      "title": "Newton fractal zoom (it loops perfectly)",
+      "vis": "Public",
+      "dtCell": "Nov 28, 2026 Published",
+      "views": "38701",
+      "comments": "2",
+      "likes": "",
+      "dur": "0:10"
+    },
+    {
+      "id": "Zz45xY0J0hw",
+      "title": "Mandelbrot zoom: 9.6 billion x in 9 seconds",
+      "vis": "Public",
+      "dtCell": "Nov 28, 2026 Published",
+      "views": "45269",
+      "comments": "2",
+      "likes": "",
+      "dur": "0:10"
+    },
+    {
+      "id": "TFmeso2KVnM",
+      "title": "Mandelbrot zoom in 4 seconds",
+      "vis": "Public",
+      "dtCell": "Nov 28, 2026 Published",
+      "views": "6403",
+      "comments": "0",
+      "likes": "",
+      "dur": "0:05"
+    },
+    {
+      "id": "pnISGLVn0L4",
+      "title": "From a kilometer to a single cell in 10 seconds",
+      "vis": "Private",
+      "dtCell": "Nov 27, 2026 Uploaded",
+      "views": "0",
+      "comments": "0",
+      "likes": "",
+      "dur": "0:11"
+    },
+    {
+      "id": "i8R_KNMAAro",
+      "title": "Mandelbrot zoom in 9 seconds (watch it twice)",
+      "vis": "Public",
+      "dtCell": "Nov 27, 2026 Published",
+      "views": "32909",
+      "comments": "2",
+      "likes": "",
+      "dur": "0:10"
+    },
+    {
+      "id": "Dze4-w-sAkE",
+      "title": "Counting to a billion on the Mandelbrot set",
+      "vis": "Public",
+      "dtCell": "Nov 27, 2026 Published",
+      "views": "2645",
+      "comments": "2",
+      "likes": "",
+      "dur": "0:11"
+    },
+    {
+      "id": "ziDcnUBhL_s",
+      "title": "Can you spot where this Mandelbrot zoom loops?",
+      "vis": "Public",
+      "dtCell": "Nov 26, 2026 Published",
+      "views": "11279",
+      "comments": "0",
+      "likes": "",
+      "dur": "0:10"
+    },
+    {
+      "id": "u3XhgAgGfIw",
+      "title": "Mandelbrot zoom, smaller than an atom in 9 seconds",
+      "vis": "Public",
+      "dtCell": "Nov 26, 2026 Published",
+      "views": "25541",
+      "comments": "0",
+      "likes": "",
+      "dur": "0:10"
+    },
+    {
+      "id": "SLByZiNcKZs",
+      "title": "Mandelbrot zoom: 34 billion x in 9 seconds",
+      "vis": "Public",
+      "dtCell": "Nov 25, 2026 Published",
+      "views": "16383",
+      "comments": "2",
+      "likes": "",
+      "dur": "0:10"
+    },
+    {
+      "id": "GioivfNjB7E",
+      "title": "Mandelbrot zoom, seahorse valley",
+      "vis": "Public",
+      "dtCell": "Nov 25, 2026 Published",
+      "views": "13415",
+      "comments": "0",
+      "likes": "",
+      "dur": "0:19"
+    },
+    {
+      "id": "_2mnREorMq4",
+      "title": "Mandelbrot zoom in 9 seconds",
+      "vis": "Public",
+      "dtCell": "Nov 24, 2026 Published",
+      "views": "53495",
+      "comments": "0",
+      "likes": "",
+      "dur": "0:10"
+    },
+    {
+      "id": "bu5ORDEaYng",
+      "title": "Mandelbrot zoom, wait for the tiny one",
+      "vis": "Public",
+      "dtCell": "Nov 24, 2026 Published",
+      "views": "5464",
+      "comments": "5",
+      "likes": "",
+      "dur": "0:14"
+    },
+    {
+      "id": "bt3WyIh8G6w",
+      "title": "Mandelbrot zoom that loops forever",
+      "vis": "Public",
+      "dtCell": "Nov 23, 2026 Published",
+      "views": "2981",
+      "comments": "0",
+      "likes": "",
+      "dur": "0:14"
+    },
+    {
+      "id": "DA2K02rwbtg",
+      "title": "v03 elephant 13s",
+      "vis": "Public",
+      "dtCell": "Nov 23, 2026 Published",
+      "views": "3566",
+      "comments": "0",
+      "likes": "",
+      "dur": "0:14"
+    },
+    {
+      "id": "ym-EKCSOr84",
+      "title": "Mandelbrot zoom, double spiral",
+      "vis": "Public",
+      "dtCell": "Nov 18, 2026 Published",
+      "views": "5375",
+      "comments": "0",
+      "likes": "",
+      "dur": "0:27"
+    }
+  ]
+}

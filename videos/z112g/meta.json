@@ -13,8 +13,8 @@
    "#math",
    "#shorts"
   ],
-  "when_pt": "2026-12-22 15:30",
-  "when_et": "2026-12-22 18:30",
+  "when_pt": "2026-12-20 09:30",
+  "when_et": "2026-12-20 12:30",
   "duration_s": 9.0
  },
  "results": null,
@@ -23,7 +23,7 @@
   "family": "other_zoom",
   "picture_key": "julia set zoom: the spiral never ends",
   "use_of_picture": 1,
-  "formula_posts_prior_72h": 0
+  "formula_posts_prior_72h": 2
  },
  "knobs": {
   "format": "zoom",

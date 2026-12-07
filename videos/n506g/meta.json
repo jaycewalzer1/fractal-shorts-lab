@@ -12,8 +12,8 @@
    "#fractal",
    "#shorts"
   ],
-  "when_pt": "2026-12-17 15:30",
-  "when_et": "2026-12-17 18:30",
+  "when_pt": "2026-12-18 15:30",
+  "when_et": "2026-12-18 18:30",
   "duration_s": 7.0
  },
  "results": null,
@@ -22,7 +22,7 @@
   "family": "other_zoom",
   "picture_key": "burning ship fractal zoom in 7 seconds",
   "use_of_picture": 1,
-  "formula_posts_prior_72h": 0
+  "formula_posts_prior_72h": 1
  },
  "knobs": {
   "format": "zoom",

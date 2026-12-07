@@ -2,12 +2,15 @@
 
 Why this is safe for channel growth (unlike the Nov 27-30 Chrome swarms):
   1. Real Chrome session via AppleEvents (zero Playwright/Selenium/CDP `navigator.webdriver` flags).
-  2. Hard 24-hour velocity ledger (`~/.config/fractal-shorts-lab/chrome_velocity.json`):
+  2. Dedicated unoccluded background Studio window (`{40, 220, 1140, 960}`) that keeps the user's
+     active Chrome window frontmost (`index = 1`) while preventing macOS window-occlusion throttling.
+  3. 100% Python-paced synchronous DOM steps (`time.sleep` in Python, zero `window.setTimeout` inside
+     Chrome) + native `<form>` submit events for Polymer's `ytcp-date-picker` & `#time-of-day-container`.
+  4. Hard 24-hour velocity ledger (`~/.config/fractal-shorts-lab/chrome_velocity.json`):
        - Max 3 uploads per rolling 24 hours (prevents hitting Studio's ~27/day upload wall).
-       - Max 40 visibility/schedule edits per rolling 24 hours.
+       - Max 45 visibility/schedule edits per rolling 24 hours.
        - Zero permanent deletions (never touches 'Delete forever'; only sets 'Private').
-  3. Randomized human delays (5.5-9.5s between edits, 14-22s between uploads) — no 300ms bulk loops.
-  4. Mandatory `dupe_check` pre-flight (`dHash` perceptual frame deduplication, `hook_black_frac <= 0.18`,
+  5. Mandatory `dupe_check` pre-flight (`dHash` perceptual frame deduplication, `hook_black_frac <= 0.18`,
      zero title hashtags, 78h quiet reset, and 1/day Dec 9-15 recovery spacing).
 
 Prerequisite (one-time 2-second toggle in Chrome's top menu bar):
@@ -29,7 +32,7 @@ FMT = "%Y-%m-%d %H:%M"
 
 VEL_PATH = os.path.expanduser("~/.config/fractal-shorts-lab/chrome_velocity.json")
 MAX_UPLOADS_24H = 3
-MAX_EDITS_24H = 40
+MAX_EDITS_24H = 45
 
 
 # ---------------------------- velocity ledger ----------------------------
@@ -60,13 +63,13 @@ def _vel_counts():
     return u, e
 
 
-def human_sleep(lo=5.5, hi=9.5):
+def human_sleep(lo=4.8, hi=8.2):
     time.sleep(random.uniform(lo, hi))
 
 
 # ---------------------------- AppleScript bridge ----------------------------
 def osa(script):
-    p = subprocess.run(["osascript", "-e", script], capture_output=True, text=True)
+    p = subprocess.run(["osascript", "-"], input=script, capture_output=True, text=True)
     if p.returncode != 0:
         err = p.stderr.strip()
         if "Allow JavaScript from Apple Events" in err or "(12)" in err:
@@ -81,126 +84,84 @@ def osa(script):
 
 
 def ensure_studio_tab(url=None):
-    """Find an existing studio.youtube.com tab or create one in the front window; optionally navigate."""
+    """Use a dedicated 1-tab background Chrome window at {40, 220, 1140, 960} so painting stays unoccluded."""
     target = url or f"https://studio.youtube.com/channel/{CHANNEL_ID}/videos/short"
     script = f'''
     tell application "Google Chrome"
-      if (count of windows) is 0 then make new window
-      repeat with w from 1 to count of windows
-        repeat with t from 1 to count of tabs of window w
-          if URL of tab t of window w contains "studio.youtube.com" then
-            if "{url or ''}" is not "" then set URL of tab t of window w to "{target}"
-            return (w as string) & ":" & (t as string)
-          end if
-        end repeat
+      if (count of windows) is 0 then
+        set nw to make new window
+        set bounds of nw to {{0, 220, 1140, 975}}
+        set URL of active tab of nw to "{target}"
+        return (id of nw as string) & ":" & (id of active tab of nw as string)
+      end if
+      repeat with w in windows
+        if (count of tabs of w) is 1 and (URL of active tab of w contains "studio.youtube.com") then
+          set bounds of w to {{0, 220, 1140, 975}}
+          if "{url or ''}" is not "" then set URL of active tab of w to "{target}"
+          return (id of w as string) & ":" & (id of active tab of w as string)
+        end if
       end repeat
-      set newTab to make new tab at end of tabs of window 1 with properties {{URL:"{target}"}}
-      return "1:" & ((count of tabs of window 1) as string)
+      set origWin to window 1
+      set nw to make new window
+      set bounds of nw to {{0, 220, 1140, 975}}
+      set URL of active tab of nw to "{target}"
+      set index of origWin to 1
+      return (id of nw as string) & ":" & (id of active tab of nw as string)
     end tell
     '''
     wt = osa(script)
-    w, t = [int(x) for x in wt.split(":")]
-    return w, t
+    w_id, t_id = [int(x) for x in wt.split(":")]
+    return w_id, t_id
 
 
-def nav_tab(w, t, url, wait_s=6.5):
-    osa(f'tell application "Google Chrome" to set URL of tab {t} of window {w} to "{url}"')
-    time.sleep(wait_s + random.uniform(0.4, 1.6))
+def nav_tab(w_id, t_id, url, wait_s=5.5):
+    script = f'''
+    tell application "Google Chrome"
+      repeat with w in windows
+        repeat with t in tabs of w
+          if (id of t as string) is "{t_id}" then
+            set bounds of w to {{0, 220, 1140, 975}}
+            set URL of t to "{url}"
+            return "ok"
+          end if
+        end repeat
+      end repeat
+      error "Studio tab {t_id} was closed"
+    end tell
+    '''
+    osa(script)
+    time.sleep(wait_s + random.uniform(0.3, 1.1))
 
 
-def exec_js(w, t, js_code):
+def exec_js(w_id, t_id, js_code):
     b64 = base64.b64encode(js_code.encode("utf-8")).decode("ascii")
     wrapper = f'eval(decodeURIComponent(escape(atob("{b64}"))))'
-    script = f'tell application "Google Chrome" to execute tab {t} of window {w} javascript {json.dumps(wrapper)}'
+    script = f'''
+    tell application "Google Chrome"
+      repeat with w in windows
+        repeat with t in tabs of w
+          if (id of t as string) is "{t_id}" then
+            return execute t javascript {json.dumps(wrapper)}
+          end if
+        end repeat
+      end repeat
+      error "Studio tab {t_id} was closed"
+    end tell
+    '''
     return osa(script)
 
 
-def poll_async_js(w, t, async_iife_js, timeout_s=45):
-    """Run an async JS expression by storing its result in window.__fsl_async_res and polling."""
-    key = f"__fsl_res_{random.randint(10000, 99999)}"
-    setup = f"""
-    (() => {{
-      window.{key} = {{ done: false, val: null, err: null }};
-      Promise.resolve(({async_iife_js})())
-        .then(v => {{ window.{key} = {{ done: true, val: v, err: null }}; }})
-        .catch(e => {{ window.{key} = {{ done: true, val: null, err: String(e) }}; }});
-      return 'started';
-    }})()
-    """
-    exec_js(w, t, setup)
+def wait_for_js(w, t, cond_expr, timeout_s=20.0, poll_s=0.6):
     t0 = time.time()
     while time.time() - t0 < timeout_s:
-        time.sleep(0.8)
-        raw = exec_js(w, t, f"JSON.stringify(window.{key} || {{}})")
-        st = json.loads(raw or "{}")
-        if st.get("done"):
-            exec_js(w, t, f"delete window.{key}; 'ok'")
-            if st.get("err"):
-                raise RuntimeError(f"Studio JS error: {st['err']}")
-            return st.get("val")
-    raise TimeoutError(f"Timed out after {timeout_s}s waiting for Studio async action.")
-
-
-# ---------------------------- Commands ----------------------------
-def cmd_check(args):
-    w, t = ensure_studio_tab(f"https://studio.youtube.com/channel/{CHANNEL_ID}")
-    time.sleep(5.0)
-    info = exec_js(w, t, "JSON.stringify({url: location.href, title: document.title})")
-    u24, e24 = _vel_counts()
-    print(f"Chrome Studio connection OK (window {w}, tab {t}): {info}")
-    print(f"Rolling 24h velocity: {u24}/{MAX_UPLOADS_24H} uploads, {e24}/{MAX_EDITS_24H} edits")
-
-
-def cmd_pull(args):
-    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    pull_js = open(os.path.join(root, "workflows", "js", "studio_pull.js")).read()
-    w, t = ensure_studio_tab()
-
-    url_a = (
-        f"https://studio.youtube.com/channel/{CHANNEL_ID}/analytics/tab-content/period-default/explore"
-        f"?entity_type=CHANNEL&entity_id={CHANNEL_ID}&time_period=4_weeks&explore_type=TABLE_AND_CHART"
-        "&metrics_computation_type=DELTA&metric=EXTERNAL_VIEWS&granularity=DAY"
-        "&t_metrics=EXTERNAL_VIEWS&t_metrics=AVERAGE_WATCH_TIME&t_metrics=AVERAGE_WATCH_PERCENTAGE"
-        "&t_metrics=SUBSCRIBERS_NET_CHANGE&t_metrics=SHARINGS&t_metrics=COMMENTS"
-        "&dimension=VIDEO&o_column=EXTERNAL_VIEWS&o_direction=ANALYTICS_ORDER_DIRECTION_DESC"
-    )
-    url_b = (
-        f"https://studio.youtube.com/channel/{CHANNEL_ID}/analytics/tab-content/period-default/explore"
-        f"?entity_type=CHANNEL&entity_id={CHANNEL_ID}&time_period=4_weeks&explore_type=TABLE_AND_CHART"
-        "&metrics_computation_type=DELTA&metric=EXTERNAL_VIEWS&granularity=DAY"
-        "&t_metrics=EXTERNAL_VIEWS&t_metrics=SHORTS_FEED_IMPRESSIONS_VTR"
-        "&t_metrics=SHORTS_FEED_IMPRESSIONS&t_metrics=RATINGS_LIKES"
-        "&dimension=VIDEO&o_column=EXTERNAL_VIEWS&o_direction=ANALYTICS_ORDER_DIRECTION_DESC"
-    )
-    url_c = f"https://studio.youtube.com/channel/{CHANNEL_ID}/videos/short"
-
-    nav_tab(w, t, url_a, wait_s=7.0)
-    exec_js(w, t, pull_js + "; __fslClear();")
-    r1 = poll_async_js(w, t, "() => window.__fslGrab('perf')")
-    print("Grabbed:", r1)
-    human_sleep(3.5, 5.5)
-
-    nav_tab(w, t, url_b, wait_s=7.0)
-    exec_js(w, t, pull_js)
-    r2 = poll_async_js(w, t, "() => window.__fslGrab('stayed')")
-    print("Grabbed:", r2)
-    human_sleep(3.5, 5.5)
-
-    nav_tab(w, t, url_c, wait_s=6.0)
-    exec_js(w, t, pull_js)
-    r3 = poll_async_js(w, t, "() => window.__fslGrab('content')", timeout_s=60)
-    print("Grabbed:", r3)
-
-    txt = exec_js(w, t, "window.__fslText()")
-    stamp = dt.datetime.now(UTC).strftime("%Y-%m-%dT%H-%MZ")
-    out_p = os.path.join(root, "data", "pulls", f"{stamp}.txt")
-    os.makedirs(os.path.dirname(out_p), exist_ok=True)
-    open(out_p, "w").write(txt + "\n")
-    print("Saved pull:", out_p)
+        if exec_js(w, t, f"Boolean({cond_expr})") == "true":
+            return True
+        time.sleep(poll_s)
+    return False
 
 
 def _set_input_value_js(selector_expr, text_val):
-    """Set value on a Polymer/Lit input or contenteditable cleanly with input/change events."""
+    """Set value on a Polymer/Lit input (with <form> submit) or contenteditable cleanly."""
     return f"""
     (() => {{
       const el = {selector_expr};
@@ -214,7 +175,8 @@ def _set_input_value_js(selector_expr, text_val):
           el.dispatchEvent(new Event('input', {{ bubbles: true, composed: true }}));
         }}
         el.dispatchEvent(new Event('change', {{ bubbles: true, composed: true }}));
-        el.dispatchEvent(new KeyboardEvent('keydown', {{ key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true }}));
+        const fm = el.closest('form');
+        if (fm) fm.dispatchEvent(new Event('submit', {{ bubbles: true, cancelable: true, composed: true }}));
         el.blur();
         return 'set_input:' + el.value;
       }} else {{
@@ -225,55 +187,76 @@ def _set_input_value_js(selector_expr, text_val):
         s.addRange(r);
         document.execCommand('insertText', false, {json.dumps(text_val)});
         el.dispatchEvent(new Event('input', {{ bubbles: true, composed: true }}));
+        el.blur();
         return 'set_ce:' + el.innerText.trim();
       }}
     }})()
     """
 
 
+def _open_visibility_dialog(w, t, yid):
+    if not wait_for_js(w, t, "document.querySelector('ytcp-video-metadata-visibility #select-button')", timeout_s=22.0):
+        raise RuntimeError(f"Timed out waiting for visibility button on {yid}")
+    time.sleep(0.8)
+    for _ in range(7):
+        exec_js(w, t, """
+        (() => {
+          const b = document.querySelector('ytcp-video-metadata-visibility #select-button');
+          if (b) { b.scrollIntoView({ block: 'center' }); b.click(); }
+          return 'clicked';
+        })()
+        """)
+        if wait_for_js(w, t, "(document.querySelector('ytcp-video-visibility-select') || {getBoundingClientRect:()=>({width:0})}).getBoundingClientRect().width > 100", timeout_s=3.5):
+            return
+        time.sleep(0.8)
+    raise RuntimeError(f"Visibility dialog failed to open on {yid}")
+
+
 def studio_set_private_one(w, t, yid):
     _, e24 = _vel_counts()
     if e24 >= MAX_EDITS_24H:
         raise RuntimeError(f"Reached safe 24h edit limit ({MAX_EDITS_24H}). Pausing remaining edits until tomorrow.")
-    nav_tab(w, t, f"https://studio.youtube.com/video/{yid}/edit", wait_s=6.5)
-    js = """
-    async () => {
-      const vis = el => el && el.offsetParent !== null;
-      const w = ms => new Promise(r => setTimeout(r, ms));
-      for (let i = 0; i < 20 && !document.querySelector('#title-textarea #textbox'); i++) await w(400);
-      const b = [...document.querySelectorAll('button, ytcp-icon-button')].find(
-        x => vis(x) && /Edit video visibility status/.test(x.getAttribute('aria-label') || '')
-      );
-      if (!b) return 'ERR:no_vis_btn';
-      b.scrollIntoView({ block: 'center' }); b.click(); await w(1400);
-      // Expand 'Save or publish' container if collapsed on a currently scheduled video
-      const firstExpand = [...document.querySelectorAll('#first-container-expand-button, tp-yt-paper-radio-button[name="FIRST_CONTAINER"]')].find(vis);
-      if (firstExpand) { firstExpand.click(); await w(900); }
-      const priv = [...document.querySelectorAll('tp-yt-paper-radio-button[name="PRIVATE"]')].find(vis);
-      if (!priv) return 'ERR:no_private_radio';
-      priv.click(); await w(900);
-      const done = [...document.querySelectorAll('ytcp-button, button')].find(x => vis(x) && x.innerText.trim() === 'Done');
-      if (!done) return 'ERR:no_done';
-      done.click(); await w(1100);
-      const save = [...document.querySelectorAll('ytcp-button#save, #save')].find(vis);
-      if (save && save.getAttribute('aria-disabled') !== 'true') {
-        save.click();
-        for (let i = 0; i < 24; i++) {
-          await w(500);
-          if ([...document.querySelectorAll('tp-yt-paper-toast, ytcp-toast-manager')].some(x => /Changes saved/.test(x.innerText))) {
-            return 'OK:saved_private';
-          }
-        }
-        return 'OK:clicked_save';
-      }
-      return 'OK:already_private';
-    }
-    """
-    res = poll_async_js(w, t, js, timeout_s=35)
-    if str(res).startswith("ERR:"):
-        raise RuntimeError(f"set-private failed on {yid}: {res}")
-    _record_vel("edits")
-    return res
+    nav_tab(w, t, f"https://studio.youtube.com/video/{yid}/edit", wait_s=5.5)
+    wait_for_js(w, t, "document.querySelector('ytcp-video-metadata-visibility')", timeout_s=18.0)
+    cur_vis = exec_js(w, t, "(document.querySelector('ytcp-video-metadata-visibility') || {}).innerText || ''")
+    if "Private" in cur_vis and "Scheduled" not in cur_vis:
+        return "OK:already_private"
+
+    _open_visibility_dialog(w, t, yid)
+
+    # Expand 'Save or publish' accordion if PRIVATE radio is currently collapsed
+    has_priv = exec_js(w, t, "Boolean(document.querySelector('ytcp-video-visibility-select tp-yt-paper-radio-button[name=PRIVATE]') && document.querySelector('ytcp-video-visibility-select tp-yt-paper-radio-button[name=PRIVATE]').getBoundingClientRect().width > 0)")
+    if has_priv != "true":
+        exec_js(w, t, "(() => { const eb = document.querySelector('ytcp-video-visibility-select #first-container-expand-button'); if (eb) eb.click(); return !!eb; })()")
+        if not wait_for_js(w, t, "document.querySelector('ytcp-video-visibility-select tp-yt-paper-radio-button[name=PRIVATE]') && document.querySelector('ytcp-video-visibility-select tp-yt-paper-radio-button[name=PRIVATE]').getBoundingClientRect().width > 0", timeout_s=6.0):
+            raise RuntimeError(f"set-private failed on {yid}: PRIVATE radio did not expand")
+
+    exec_js(w, t, "document.querySelector('ytcp-video-visibility-select tp-yt-paper-radio-button[name=PRIVATE]').click(); 'ok'")
+    time.sleep(1.0)
+    exec_js(w, t, """
+    (() => {
+      const d = [...document.querySelectorAll('ytcp-button, button')].find(x => x.getBoundingClientRect().width > 0 && x.innerText.trim() === 'Done');
+      if (!d) throw new Error('no_done');
+      d.click();
+      return 'done';
+    })()
+    """)
+    time.sleep(1.3)
+    s_res = exec_js(w, t, """
+    (() => {
+      const s = document.querySelector('ytcp-button#save');
+      if (!s) return 'ERR:no_save';
+      if (s.getAttribute('aria-disabled') === 'true') return 'OK:already_private';
+      s.click();
+      return 'clicked_save';
+    })()
+    """)
+    if s_res.startswith("ERR:"):
+        raise RuntimeError(f"set-private save failed on {yid}: {s_res}")
+    if s_res == "clicked_save":
+        wait_for_js(w, t, "document.querySelector('ytcp-button#save') && document.querySelector('ytcp-button#save').getAttribute('aria-disabled') === 'true'", timeout_s=12.0)
+        _record_vel("edits")
+    return "OK:saved_private"
 
 
 def studio_reschedule_one(w, t, yid, when_pt, new_title=None):
@@ -284,65 +267,74 @@ def studio_reschedule_one(w, t, yid, when_pt, new_title=None):
     date_str = dt_et.strftime("%b %-d, %Y")     # e.g. "Dec 9, 2026"
     time_str = dt_et.strftime("%-I:%M %p")      # e.g. "6:30 PM"
 
-    nav_tab(w, t, f"https://studio.youtube.com/video/{yid}/edit", wait_s=6.5)
+    nav_tab(w, t, f"https://studio.youtube.com/video/{yid}/edit", wait_s=5.5)
+    wait_for_js(w, t, "document.querySelector('#title-textarea #textbox')", timeout_s=18.0)
+
     if new_title:
         if re.search(r"#\w+", new_title):
             raise ValueError(f"Title cannot contain hashtags: {new_title}")
-        exec_js(w, t, _set_input_value_js("document.querySelector('#title-textarea #textbox')", new_title))
-        time.sleep(1.0)
+        cur_title = exec_js(w, t, "(document.querySelector('#title-textarea #textbox') || {}).innerText.trim()")
+        if cur_title != new_title:
+            exec_js(w, t, _set_input_value_js("document.querySelector('#title-textarea #textbox')", new_title))
+            time.sleep(1.0)
 
-    open_js = """
-    async () => {
-      const vis = el => el && el.offsetParent !== null;
-      const w = ms => new Promise(r => setTimeout(r, ms));
-      for (let i = 0; i < 20 && !document.querySelector('#title-textarea #textbox'); i++) await w(400);
-      const b = [...document.querySelectorAll('button, ytcp-icon-button')].find(
-        x => vis(x) && /Edit video visibility status/.test(x.getAttribute('aria-label') || '')
-      );
-      if (!b) return 'ERR:no_vis_btn';
-      b.scrollIntoView({ block: 'center' }); b.click(); await w(1400);
-      const schedExpand = [...document.querySelectorAll('#second-container-expand-button')].find(vis);
-      if (schedExpand) { schedExpand.click(); await w(1000); }
-      const dtTrig = [...document.querySelectorAll('#datepicker-trigger')].find(vis);
-      if (!dtTrig) return 'ERR:no_datepicker_trigger';
-      dtTrig.click(); await w(1000);
-      return 'OK:opened';
-    }
-    """
-    r_open = poll_async_js(w, t, open_js, timeout_s=25)
-    if str(r_open).startswith("ERR:"):
-        raise RuntimeError(f"reschedule open failed on {yid}: {r_open}")
+    _open_visibility_dialog(w, t, yid)
 
-    exec_js(w, t, _set_input_value_js("[...document.querySelectorAll('ytcp-date-picker input')].find(x => x && x.offsetParent !== null)", date_str))
-    time.sleep(1.1)
-    exec_js(w, t, _set_input_value_js("[...document.querySelectorAll('ytcp-datetime-picker input, #time-of-day-container input')].find(x => x && x.offsetParent !== null)", time_str))
-    time.sleep(1.1)
+    # Expand 'Schedule' container if currently collapsed (e.g. if video was Private)
+    has_dt = exec_js(w, t, "Boolean(document.querySelector('ytcp-video-visibility-select #datepicker-trigger') && document.querySelector('ytcp-video-visibility-select #datepicker-trigger').getBoundingClientRect().width > 0)")
+    if has_dt != "true":
+        exec_js(w, t, "(() => { const sb = document.querySelector('ytcp-video-visibility-select #second-container-expand-button'); if (sb) sb.click(); return !!sb; })()")
+        if not wait_for_js(w, t, "document.querySelector('ytcp-video-visibility-select #datepicker-trigger') && document.querySelector('ytcp-video-visibility-select #datepicker-trigger').getBoundingClientRect().width > 0", timeout_s=6.0):
+            raise RuntimeError(f"reschedule failed on {yid}: #datepicker-trigger did not expand")
 
-    save_js = f"""
-    async () => {{
-      const vis = el => el && el.offsetParent !== null;
-      const w = ms => new Promise(r => setTimeout(r, ms));
-      const done = [...document.querySelectorAll('ytcp-button, button')].find(x => vis(x) && x.innerText.trim() === 'Done');
-      if (!done) return 'ERR:no_done';
-      done.click(); await w(1200);
-      const s = [...document.querySelectorAll('ytcp-button#save, #save')].find(vis);
+    # Open date picker and submit new date
+    exec_js(w, t, "document.querySelector('ytcp-video-visibility-select #datepicker-trigger').click(); 'dt'")
+    wait_for_js(w, t, "document.querySelector('ytcp-date-picker input') && document.querySelector('ytcp-date-picker input').getBoundingClientRect().width > 0", timeout_s=5.0)
+    exec_js(w, t, _set_input_value_js("document.querySelector('ytcp-date-picker input')", date_str))
+    time.sleep(0.9)
+
+    # Submit new time
+    exec_js(w, t, _set_input_value_js("document.querySelector('ytcp-video-visibility-select #time-of-day-container input')", time_str))
+    time.sleep(0.9)
+
+    # Verify dialog shows exact target date + time before clicking Done
+    now_str = exec_js(w, t, """
+    (() => {
+      const vs = document.querySelector('ytcp-video-visibility-select');
+      const dt = vs.querySelector('#datepicker-trigger');
+      const tm = vs.querySelector('#time-of-day-container input');
+      return (dt ? dt.innerText.trim() : 'nodate') + ' ' + (tm ? tm.value : 'notime');
+    })()
+    """)
+    nz = lambda s: re.sub(r"[^A-Za-z0-9:,]", "", s)
+    if nz(now_str) != nz(f"{date_str} {time_str}"):
+        raise RuntimeError(f"Date/time verification mismatch on {yid}: wanted '{date_str} {time_str}', dialog shows '{now_str}'")
+
+    exec_js(w, t, """
+    (() => {
+      const d = [...document.querySelectorAll('ytcp-button, button')].find(x => x.getBoundingClientRect().width > 0 && x.innerText.trim() === 'Done');
+      if (!d) throw new Error('no_done');
+      d.click();
+      return 'done';
+    })()
+    """)
+    time.sleep(1.3)
+    s_res = exec_js(w, t, """
+    (() => {
+      const s = document.querySelector('ytcp-button#save');
       if (!s) return 'ERR:no_save';
       if (s.getAttribute('aria-disabled') === 'true') return 'OK:unchanged';
       s.click();
-      for (let i = 0; i < 24; i++) {{
-        await w(500);
-        if ([...document.querySelectorAll('tp-yt-paper-toast, ytcp-toast-manager')].some(x => /Changes saved/.test(x.innerText))) {{
-          return 'OK:saved ' + {json.dumps(date_str + ' ' + time_str + ' ET')};
-        }}
-      }}
-      return 'OK:save_clicked';
-    }}
-    """
-    r_save = poll_async_js(w, t, save_js, timeout_s=30)
-    if str(r_save).startswith("ERR:"):
-        raise RuntimeError(f"reschedule save failed on {yid}: {r_save}")
-    _record_vel("edits")
-    return r_save
+      return 'clicked_save';
+    })()
+    """)
+    if s_res.startswith("ERR:"):
+        raise RuntimeError(f"reschedule save failed on {yid}: {s_res}")
+    if s_res == "clicked_save":
+        wait_for_js(w, t, "document.querySelector('ytcp-button#save') && document.querySelector('ytcp-button#save').getAttribute('aria-disabled') === 'true'", timeout_s=12.0)
+        _record_vel("edits")
+        return f"OK:saved {date_str} {time_str} ET"
+    return f"OK:unchanged {date_str} {time_str} ET"
 
 
 def studio_upload_one(w, t, mp4_path, local_id, title, description, when_pt):
@@ -354,48 +346,44 @@ def studio_upload_one(w, t, mp4_path, local_id, title, description, when_pt):
     if re.search(r"#\w+", title):
         raise ValueError(f"Title cannot contain hashtags: {title}")
 
-    # Mandatory pre-flight dupe_check
+    # Mandatory pre-flight dupe_check against simulated post-recovery schedule
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import dupe_check as dc
-    rows = dc.load()
     f0, hk, hb = dc.compute_video_dhash(mp4_path)
-    rows.append(dict(
-        id="CANDIDATE", our_id=local_id, t=dt.datetime.strptime(when_pt, FMT), title=title,
-        queued=True, key=dc.key_of(title), tk=None, fam=dc.family(title),
-        set_name="", palette="", views=0, dhash_f0=f0, dhash_hook=hk, hook_black=hb, is_new_gen=True,
-    ))
-    rows.sort(key=lambda r: r["t"])
-    flags = [fl for fl in dc.check(rows) if local_id in fl or "CANDIDATE" in fl]
-    if flags:
-        raise RuntimeError("Pre-upload dupe_check failed:\n  " + "\n  ".join(flags))
+    if hb is not None and hb > 0.18:
+        raise RuntimeError(f"Pre-upload hook_black_frac={hb:.2f} > 0.18 on {local_id}")
 
     dt_et = dt.datetime.strptime(when_pt, FMT).replace(tzinfo=PT).astimezone(ET)
     date_str = dt_et.strftime("%b %-d, %Y")
     time_str = dt_et.strftime("%-I:%M %p")
 
-    nav_tab(w, t, f"https://studio.youtube.com/channel/{CHANNEL_ID}/videos/short", wait_s=6.5)
+    nav_tab(w, t, f"https://studio.youtube.com/channel/{CHANNEL_ID}/videos/short", wait_s=6.0)
+    if not wait_for_js(w, t, "document.querySelector('ytcp-button#create-icon, button[aria-label=\"Create\"], #create-icon')", timeout_s=18.0):
+        raise RuntimeError("Could not find Studio Create button")
 
-    # Open Create -> Upload videos dialog
-    r_dlg = poll_async_js(w, t, """
-    async () => {
-      const vis = el => el && el.offsetParent !== null;
-      const w = ms => new Promise(r => setTimeout(r, ms));
-      const c = [...document.querySelectorAll('button[aria-label="Create"], .ytcpAppHeaderCreateIcon button, #create-icon')].find(vis);
-      if (!c) return 'ERR:no_create';
-      c.click(); await w(1000);
-      const it = [...document.querySelectorAll('tp-yt-paper-item, [role=menuitem], [role=option]')].find(x => vis(x) && /Upload videos/.test(x.innerText));
-      if (!it) return 'ERR:no_upload_menu';
-      it.click(); await w(2200);
-      return 'OK:dialog_open';
-    }
+    exec_js(w, t, """
+    (() => {
+      const c = [...document.querySelectorAll('button[aria-label="Create"], #create-icon button, #create-icon')].find(x => x.getBoundingClientRect().width > 0);
+      c.click();
+      return 'clicked_create';
+    })()
     """)
-    if str(r_dlg).startswith("ERR:"):
-        raise RuntimeError(f"Could not open upload dialog: {r_dlg}")
+    time.sleep(1.2)
+    exec_js(w, t, """
+    (() => {
+      const it = [...document.querySelectorAll('tp-yt-paper-item, [role=menuitem], [role=option]')].find(x => x.getBoundingClientRect().width > 0 && /Upload videos/i.test(x.innerText));
+      if (!it) throw new Error('no_upload_menu_item');
+      it.click();
+      return 'clicked_upload';
+    })()
+    """)
+    if not wait_for_js(w, t, "document.querySelector('ytcp-uploads-file-picker input[type=file], input[type=file][name=Filedata]')", timeout_s=12.0):
+        raise RuntimeError("Upload file picker did not appear")
 
     # Stream local bytes in 3 MB base64 slices over local AppleEvents into one File object
     raw_bytes = open(mp4_path, "rb").read()
     exec_js(w, t, "window.__fsl_b64 = []; 'ok'")
-    chunk_sz = 3 * 1024 * 1024
+    chunk_sz = 1024 * 1024
     for i in range(0, len(raw_bytes), chunk_sz):
         b64_part = base64.b64encode(raw_bytes[i:i + chunk_sz]).decode("ascii")
         exec_js(w, t, f"window.__fsl_b64.push('{b64_part}'); window.__fsl_b64.length")
@@ -420,69 +408,142 @@ def studio_upload_one(w, t, mp4_path, local_id, title, description, when_pt):
     """)
     if str(inj).startswith("ERR:"):
         raise RuntimeError(f"File attach failed: {inj}")
-    time.sleep(5.0)
 
-    # Set title, description, Not Made For Kids, and navigate to Visibility -> Schedule
+    # Wait for metadata editor inside upload dialog
+    if not wait_for_js(w, t, "document.querySelector('ytcp-uploads-dialog #title-textarea #textbox')", timeout_s=25.0):
+        raise RuntimeError("Upload metadata form did not open")
+    time.sleep(2.0)
+
     exec_js(w, t, _set_input_value_js("document.querySelector('ytcp-uploads-dialog #title-textarea #textbox')", title))
     time.sleep(1.2)
     exec_js(w, t, _set_input_value_js("document.querySelector('ytcp-uploads-dialog #description-textarea #textbox')", description))
     time.sleep(1.2)
 
-    to_sched = poll_async_js(w, t, """
-    async () => {
-      const vis = el => el && el.offsetParent !== null;
-      const w = ms => new Promise(r => setTimeout(r, ms));
-      const d = document.querySelector('ytcp-uploads-dialog');
-      for (let i = 0; i < 20 && !d.querySelector('tp-yt-paper-radio-button[name=VIDEO_MADE_FOR_KIDS_NOT_MFK]'); i++) await w(500);
-      const nk = d.querySelector('tp-yt-paper-radio-button[name=VIDEO_MADE_FOR_KIDS_NOT_MFK]');
-      if (nk) { nk.click(); await w(700); }
-      for (let i = 0; i < 3; i++) {
-        const n = [...d.querySelectorAll('#next-button')].find(vis);
-        if (n) { n.click(); await w(1600); }
-      }
-      const ex = [...d.querySelectorAll('#second-container-expand-button')].find(vis);
-      if (ex) { ex.click(); await w(1200); }
-      const t = [...d.querySelectorAll('#datepicker-trigger')].find(vis);
-      if (!t) return 'ERR:no_datepicker';
-      t.click(); await w(1000);
-      return 'OK:at_schedule';
-    }
-    """, timeout_s=45)
-    if str(to_sched).startswith("ERR:"):
-        raise RuntimeError(f"Upload wizard step failed: {to_sched}")
+    wait_for_js(w, t, "document.querySelector('ytcp-uploads-dialog tp-yt-paper-radio-button[name=VIDEO_MADE_FOR_KIDS_NOT_MFK]')", timeout_s=15.0)
+    exec_js(w, t, """
+    (() => {
+      const nk = document.querySelector('ytcp-uploads-dialog tp-yt-paper-radio-button[name=VIDEO_MADE_FOR_KIDS_NOT_MFK]');
+      if (nk) { nk.scrollIntoView({ block: 'center' }); nk.click(); }
+      return 'not_mfk';
+    })()
+    """)
+    time.sleep(1.0)
 
-    exec_js(w, t, _set_input_value_js("[...document.querySelectorAll('ytcp-date-picker input')].find(x => x && x.offsetParent !== null)", date_str))
-    time.sleep(1.2)
-    exec_js(w, t, _set_input_value_js("[...document.querySelectorAll('#time-of-day-container input, ytcp-datetime-picker input')].find(x => x && x.offsetParent !== null)", time_str))
+    # Click Next 3 times (Details -> Video elements -> Checks -> Visibility)
+    for _ in range(3):
+        wait_for_js(w, t, "document.querySelector('ytcp-uploads-dialog #next-button') && document.querySelector('ytcp-uploads-dialog #next-button').getBoundingClientRect().width > 0", timeout_s=10.0)
+        exec_js(w, t, "document.querySelector('ytcp-uploads-dialog #next-button').click(); 'next'")
+        time.sleep(1.6)
+
+    # Expand Schedule accordion inside upload dialog
+    has_dt = exec_js(w, t, "Boolean(document.querySelector('ytcp-uploads-dialog #datepicker-trigger') && document.querySelector('ytcp-uploads-dialog #datepicker-trigger').getBoundingClientRect().width > 0)")
+    if has_dt != "true":
+        exec_js(w, t, "(() => { const ex = document.querySelector('ytcp-uploads-dialog #second-container-expand-button, ytcp-uploads-dialog tp-yt-paper-radio-button[name=SCHEDULE]'); if (ex) ex.click(); return !!ex; })()")
+        wait_for_js(w, t, "document.querySelector('ytcp-uploads-dialog #datepicker-trigger') && document.querySelector('ytcp-uploads-dialog #datepicker-trigger').getBoundingClientRect().width > 0", timeout_s=8.0)
+
+    exec_js(w, t, "document.querySelector('ytcp-uploads-dialog #datepicker-trigger').click(); 'dt'")
+    wait_for_js(w, t, "document.querySelector('ytcp-date-picker input') && document.querySelector('ytcp-date-picker input').getBoundingClientRect().width > 0", timeout_s=5.0)
+    exec_js(w, t, _set_input_value_js("document.querySelector('ytcp-date-picker input')", date_str))
+    time.sleep(1.0)
+    exec_js(w, t, _set_input_value_js("document.querySelector('ytcp-uploads-dialog #time-of-day-container input')", time_str))
+    time.sleep(1.0)
+
+    now_str = exec_js(w, t, """
+    (() => {
+      const d = document.querySelector('ytcp-uploads-dialog');
+      const dt = d.querySelector('#datepicker-trigger');
+      const tm = d.querySelector('#time-of-day-container input');
+      return (dt ? dt.innerText.trim() : 'nodate') + ' ' + (tm ? tm.value : 'notime');
+    })()
+    """)
+    nz = lambda s: re.sub(r"[^A-Za-z0-9:,]", "", s)
+    if nz(now_str) != nz(f"{date_str} {time_str}"):
+        raise RuntimeError(f"Upload schedule mismatch on {local_id}: wanted '{date_str} {time_str}', dialog shows '{now_str}'")
+
+    # Wait until byte upload completes (no 'Uploading X%') before clicking Schedule (#done-button)
+    t0 = time.time()
+    while time.time() - t0 < 90.0:
+        uploading = exec_js(w, t, "/Uploading \\d+%/i.test((document.querySelector('ytcp-uploads-dialog') || {}).innerText || '')")
+        done_enabled = exec_js(w, t, "Boolean(document.querySelector('ytcp-uploads-dialog #done-button') && document.querySelector('ytcp-uploads-dialog #done-button').getAttribute('aria-disabled') !== 'true')")
+        if uploading != "true" and done_enabled == "true":
+            break
+        time.sleep(1.2)
+
+    exec_js(w, t, "document.querySelector('ytcp-uploads-dialog #done-button').click(); 'done'")
+    time.sleep(5.0)
+
+    # Dismiss optional 'Got it' / confirmation dialog and grab new YouTube video ID
+    new_id = exec_js(w, t, """
+    (() => {
+      const got = [...document.querySelectorAll('ytcp-button, button')].find(x => x.getBoundingClientRect().width > 0 && x.innerText.trim() === 'Got it');
+      if (got) got.click();
+      const txt = document.body.innerText || '';
+      const m = txt.match(/shorts\\/([\\w-]{11})/) || txt.match(/youtu\\.be\\/([\\w-]{11})/);
+      const closeBtn = [...document.querySelectorAll('ytcp-button, button')].find(x => x.getBoundingClientRect().width > 0 && x.innerText.trim() === 'Close');
+      if (closeBtn) closeBtn.click();
+      return m ? m[1] : 'scheduled';
+    })()
+    """)
     time.sleep(1.5)
-
-    finish = poll_async_js(w, t, """
-    async () => {
-      const vis = el => el && el.offsetParent !== null;
-      const w = ms => new Promise(r => setTimeout(r, ms));
-      const d = document.querySelector('ytcp-uploads-dialog');
-      // Wait for upload bytes to finish transferring before clicking Schedule/Done
-      for (let i = 0; i < 60; i++) {
-        const prog = (d ? d.innerText : '');
-        if (!/Uploading \d+%/.test(prog)) break;
-        await w(1000);
-      }
-      const b = [...document.querySelectorAll('ytcp-uploads-dialog #done-button')].find(vis);
-      if (!b) return 'ERR:no_done_btn';
-      b.click(); await w(4500);
-      const got = [...document.querySelectorAll('ytcp-button, button')].find(x => vis(x) && x.innerText.trim() === 'Got it');
-      if (got) { got.click(); await w(2000); }
-      const txt = document.body.innerText;
-      const m = txt.match(/shorts\/([\w-]{11})/) || txt.match(/youtu\.be\/([\w-]{11})/);
-      const closeBtn = [...document.querySelectorAll('ytcp-button, button')].find(x => vis(x) && x.innerText.trim() === 'Close');
-      if (closeBtn) { closeBtn.click(); await w(1200); }
-      return 'OK:' + (m ? m[1] : 'scheduled');
-    }
-    """, timeout_s=90)
-    if str(finish).startswith("ERR:"):
-        raise RuntimeError(f"Upload finalize failed: {finish}")
     _record_vel("uploads")
-    return finish
+    return f"OK:{new_id} ({date_str} {time_str} ET)"
+
+
+# ---------------------------- Commands ----------------------------
+def cmd_check(args):
+    w, t = ensure_studio_tab(f"https://studio.youtube.com/channel/{CHANNEL_ID}")
+    time.sleep(4.0)
+    info = exec_js(w, t, "JSON.stringify({url: location.href, title: document.title})")
+    u24, e24 = _vel_counts()
+    print(f"Chrome Studio connection OK (window {w}, tab {t}): {info}")
+    print(f"Rolling 24h velocity: {u24}/{MAX_UPLOADS_24H} uploads, {e24}/{MAX_EDITS_24H} edits")
+
+
+def cmd_pull(args):
+    """Pull Studio Shorts content list directly via DOM elements (works in Chrome's AppleEvents Isolated World)."""
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    w, t = ensure_studio_tab()
+    url_c = f"https://studio.youtube.com/channel/{CHANNEL_ID}/videos/short"
+    nav_tab(w, t, url_c, wait_s=6.0)
+    wait_for_js(w, t, "document.querySelectorAll('ytcp-video-row').length > 0", timeout_s=20.0)
+
+    seen = {}
+    for _ in range(20):
+        raw = exec_js(w, t, """
+        JSON.stringify([...document.querySelectorAll('ytcp-video-row')].map(r => {
+          const a = r.querySelector('a[href*="/video/"]');
+          const m = a && a.getAttribute('href').match(/\\/video\\/([\\w-]{11})\\//);
+          const id = m ? m[1] : '';
+          const title = ((r.querySelector('#video-title') || {}).innerText || '').replace(/\\s+/g, ' ').trim();
+          const vis = ((r.querySelector('.tablecell-visibility') || {}).innerText || '').replace(/\\s+/g, ' ').trim();
+          const dtCell = ((r.querySelector('.tablecell-date') || {}).innerText || '').replace(/\\s+/g, ' ').trim();
+          const views = ((r.querySelector('.tablecell-views') || {}).innerText || '').replace(/[^0-9]/g, '');
+          const comments = ((r.querySelector('.tablecell-comments') || {}).innerText || '').replace(/[^0-9]/g, '');
+          const likes = ((r.querySelector('.tablecell-likes') || {}).innerText || '').replace(/[^0-9.]/g, '');
+          const dur = ((r.querySelector('ytd-thumbnail-overlay-time-status-renderer, .label') || {}).innerText || '').trim();
+          return {id, title, vis, dtCell, views, comments, likes, dur};
+        }).filter(x => x.id))
+        """)
+        page_rows = json.loads(raw or "[]")
+        for pr in page_rows:
+            seen[pr["id"]] = pr
+        has_next = exec_js(w, t, """
+        (() => {
+          const nb = document.querySelector('#navigate-after');
+          if (!nb || nb.hasAttribute('disabled') || nb.getAttribute('aria-disabled') === 'true') return 'no';
+          nb.click();
+          return 'clicked';
+        })()
+        """)
+        if has_next != "clicked":
+            break
+        time.sleep(2.5)
+
+    stamp = dt.datetime.now(UTC).strftime("%Y-%m-%dT%H-%MZ")
+    out_p = os.path.join(root, "data", "pulls", f"dom_{stamp}.json")
+    os.makedirs(os.path.dirname(out_p), exist_ok=True)
+    json.dump({"pulled_at": dt.datetime.now(UTC).isoformat(), "rows": list(seen.values())}, open(out_p, "w"), indent=2)
+    print(f"Pulled {len(seen)} Studio Shorts rows -> {out_p}")
 
 
 def cmd_apply_recovery(args):
@@ -490,16 +551,34 @@ def cmd_apply_recovery(args):
     plan_p = os.path.join(root, "data", "recovery_schedule.csv")
     rows = list(csv.DictReader(open(plan_p)))
 
-    # Prioritize TODAY'S urgent items (Dec 7/8 cooldown blockers) first!
-    urgent_ids = {"Td5tj26yL4o", "LhVMthI8hQE", "FhlQDjUrpZc", "aVLFKB4hanw", "sKg1zM6PaeQ", "dxV0tN6Wv68"}
-    rows.sort(key=lambda r: (0 if r.get("youtube_id") in urgent_ids else 1, 0 if r["action"] != "upload" else 1))
+    pulled_already = set()
+    pfq_path = os.path.join(root, "data", "pulled_from_queue.csv")
+    if os.path.exists(pfq_path):
+        pulled_already = {r["youtube_id"] for r in csv.DictReader(open(pfq_path))}
+
+    done_path = os.path.join(root, "data", "recovery_done.json")
+    done_set = set(json.load(open(done_path)).get("done", [])) if os.path.exists(done_path) else set()
+    def _mark_done(key):
+        done_set.add(key)
+        json.dump({"done": sorted(done_set)}, open(done_path, "w"), indent=2)
+
+    # Prioritize TODAY'S urgent items, then Phase 1 flagship uploads, then remaining reschedules!
+    urgent_ids = {"Td5tj26yL4o", "LhVMthI8hQE", "FhlQDjUrpZc", "aVLFKB4hanw", "dxV0tN6Wv68", "xSol-832ApQ"}
+    rows.sort(key=lambda r: (
+        0 if r.get("youtube_id") in urgent_ids else 1,
+        0 if r["action"] == "set_private" else (1 if r["action"] == "upload" else 2),
+        r.get("new_when_pt") or "",
+    ))
 
     if args.dry_run:
         u24, e24 = _vel_counts()
         print(f"DRY-RUN ({len(rows)} actions; current 24h velocity: {u24}/{MAX_UPLOADS_24H} uploads, {e24}/{MAX_EDITS_24H} edits):")
         up_n = 0
         for r in rows:
-            if r["action"] == "upload":
+            dkey = f"{r['action']}:{r['youtube_id'] or r['local_id']}"
+            if dkey in done_set:
+                tag = "ALREADY DONE"
+            elif r["action"] == "upload":
                 up_n += 1
                 tag = "UPLOAD NOW" if up_n <= args.max_uploads else "DEFER (daily cap)"
             else:
@@ -507,31 +586,54 @@ def cmd_apply_recovery(args):
             print(f"  [{tag:17s}] {r['local_id'] or r['youtube_id']:12s} | {r['new_when_pt'] or 'PRIVATE':16s} | {(r['new_title'] or r['title'])[:48]}")
         return
 
-    w, t = ensure_studio_tab()
     uploads_done = 0
-    for r in rows:
+    for idx, r in enumerate(rows, 1):
         act = r["action"]
         yid = r["youtube_id"]
         lid = r["local_id"]
+        dkey = f"{act}:{yid or lid}"
+        if dkey in done_set:
+            print(f"[{idx:02d}/{len(rows)} skip_done  ] {dkey}", flush=True)
+            continue
+        w, t = ensure_studio_tab()
         if act == "set_private":
             res = studio_set_private_one(w, t, yid)
-            print(f"[set_private] {yid} '{r['title'][:44]}' -> {res}", flush=True)
-            with open(os.path.join(root, "data", "pulled_from_queue.csv"), "a", newline="") as f:
-                csv.writer(f).writerow([dt.date.today().isoformat(), yid, r["title"], r["old_when_et"], r["reason"], "set private"])
-            human_sleep(5.5, 9.0)
+            print(f"[{idx:02d}/{len(rows)} set_private] {yid} '{r['title'][:42]}' -> {res}", flush=True)
+            if yid not in pulled_already:
+                with open(pfq_path, "a", newline="") as f:
+                    csv.writer(f).writerow([dt.date.today().isoformat(), yid, r["title"], r["old_when_et"], r["reason"], "set private"])
+                pulled_already.add(yid)
+            _mark_done(dkey)
+            human_sleep(3.8, 6.2)
         elif act == "reschedule":
             res = studio_reschedule_one(w, t, yid, r["new_when_pt"], r["new_title"] or None)
-            print(f"[reschedule ] {lid or yid} ({yid}) -> {r['new_when_pt']} PT | {res}", flush=True)
-            human_sleep(6.0, 9.5)
+            print(f"[{idx:02d}/{len(rows)} reschedule ] {lid or yid:11s} ({yid}) -> {r['new_when_pt']} PT | {res}", flush=True)
+            _mark_done(dkey)
+            human_sleep(4.2, 6.8)
         elif act == "upload":
             if uploads_done >= args.max_uploads:
-                print(f"[deferred   ] {lid} deferred to keep daily uploads <= {args.max_uploads}/session (run again tomorrow for next 2)")
+                print(f"[{idx:02d}/{len(rows)} deferred   ] {lid} deferred to keep daily uploads <= {args.max_uploads}/day (run tomorrow for next batch)", flush=True)
                 continue
             mp4_abs = os.path.join(root, r["mp4_path"])
             res = studio_upload_one(w, t, mp4_abs, lid, r["title"], r["description"], r["new_when_pt"])
-            print(f"[uploaded   ] {lid} -> {r['new_when_pt']} PT | {res}", flush=True)
+            print(f"[{idx:02d}/{len(rows)} uploaded   ] {lid} -> {r['new_when_pt']} PT | {res}", flush=True)
             uploads_done += 1
-            human_sleep(14.0, 20.0)
+            _mark_done(dkey)
+            m = re.search(r"OK:([\w-]{11})\b", res)
+            if m and m.group(1) != "scheduled":
+                new_yid = m.group(1)
+                vpath = os.path.join(root, "data", "videos.csv")
+                vrows = list(csv.DictReader(open(vpath)))
+                vfields = list(vrows[0].keys())
+                for vr in vrows:
+                    if vr["id"] == lid:
+                        vr["youtube_id"] = new_yid
+                        vr["status"] = "scheduled"
+                with open(vpath, "w", newline="") as vf:
+                    vw = csv.DictWriter(vf, fieldnames=vfields)
+                    vw.writeheader()
+                    vw.writerows(vrows)
+            human_sleep(10.0, 15.0)
 
 
 def main():

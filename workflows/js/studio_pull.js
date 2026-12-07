@@ -32,7 +32,8 @@
     title: (v.title || '').replace(/\s+/g, ' '),
   }));
   window.__fslGrab = async kind => {
-    for (let i = 0; i < 20 && !(kind === 'content' ? document.querySelector('ytcp-video-row') : document.querySelector('yta-explore-table-row')); i++) await w(500);
+    for (let i = 0; i < 40 && !(kind === 'content' ? contentRows().length > 0 : tableRows().length > 0); i++) await w(500);
+    await w(800);
     const o = load(); o.pulled_at = new Date().toISOString();
     if (kind !== 'content') { o[kind] = tableRows(); save(o); return kind + ' ' + o[kind].length; }
     // walk every page of the content list; wait for the first row id to change after each click

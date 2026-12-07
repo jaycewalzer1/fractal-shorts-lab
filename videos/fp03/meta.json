@@ -5,16 +5,15 @@
   "id": "AtkhkRt-NoM",
   "url": "https://www.youtube.com/shorts/AtkhkRt-NoM",
   "studio": "https://studio.youtube.com/video/AtkhkRt-NoM/edit",
-  "title": "you have 12 seconds of air. do you make it? #mandelbulb #fra",
+  "title": "You have 12 seconds of air. Do you make it?",
   "description": "don't stop swimming. #mandelbulb #fractal #shorts",
   "hashtags": [
    "#mandelbulb",
    "#fractal",
-   "#shorts",
-   "#fra"
+   "#shorts"
   ],
-  "when_pt": "2026-12-14 09:30",
-  "when_et": "2026-12-14 12:30",
+  "when_pt": "2026-12-23 09:30",
+  "when_et": "2026-12-23 12:30",
   "duration_s": 12.0
  },
  "results": null,
@@ -23,7 +22,7 @@
   "family": "experiment",
   "picture_key": "you have 12 seconds of air. do you make it?",
   "use_of_picture": 1,
-  "formula_posts_prior_72h": 0
+  "formula_posts_prior_72h": 1
  },
  "knobs": {
   "format": "first_person_3d",

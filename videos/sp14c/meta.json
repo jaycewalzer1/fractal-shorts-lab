@@ -1,6 +1,6 @@
 {
  "id": "sp14c",
- "status": "scheduled",
+ "status": "pulled_private",
  "youtube": {
   "id": "90LgOtYMcyY",
   "url": "https://www.youtube.com/shorts/90LgOtYMcyY",
@@ -75,5 +75,5 @@
   "spec": "spec.json",
   "decomposition": null
  },
- "pulled_reason": null
+ "pulled_reason": "sp14c (day 3): gated on sp14a clearing channel median; sp14a got 874 views"
 }

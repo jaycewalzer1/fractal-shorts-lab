@@ -1,6 +1,6 @@
 {
  "id": "sp08b",
- "status": "scheduled",
+ "status": "pulled_private",
  "youtube": {
   "id": "3IPM9tcJd_g",
   "url": "https://www.youtube.com/shorts/3IPM9tcJd_g",
@@ -93,5 +93,5 @@
   "spec": "spec.json",
   "decomposition": null
  },
- "pulled_reason": null
+ "pulled_reason": "sp08b (Frame-0/0.5s dHash dist=(8,7) visual near-clone of posted s402g)"
 }

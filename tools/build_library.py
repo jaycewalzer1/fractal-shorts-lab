@@ -120,6 +120,17 @@ def main():
           "- Source files for most public videos. They were rendered in sessions whose output was never committed, and YouTube downloads are not part of the workflow. New renders go straight into `videos/<id>/video.mp4`.",
           "- Videos listed under their YouTube id have no row in `data/videos.csv`, so their knobs are blank.",
           "- Retention curves exist only for the videos in `data/retention.csv`. `workflows/04_retention.md` pulls more."]
+    active_folders = {v["key"] for v in vids}
+    for d in os.listdir("videos"):
+        mp = f"videos/{d}/meta.json"
+        if d not in active_folders and os.path.exists(mp):
+            m = json.load(open(mp))
+            if m.get("status") == "scheduled":
+                m["status"] = "pulled_private"
+                yid = (m.get("youtube") or {}).get("id", "")
+                if yid in pulled:
+                    m["pulled_reason"] = pulled[yid].get("reason")
+                json.dump(m, open(mp, "w"), indent=1)
     open("videos/INDEX.md", "w").write("\n".join(L) + "\n")
     print(f"{len(index)} folders, {sum(1 for _, _, f in index if f)} with video.mp4")
 
