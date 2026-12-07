@@ -1,0 +1,26 @@
+{
+ "id": "nx02",
+ "set": "newton5",
+ "region": "newton5_origin",
+ "loop": "exact",
+ "start_width": 0.28,
+ "depth_doublings": 31.0,
+ "duration_s": 9.0,
+ "palette": "cyber_orchid",
+ "color_cycles": 4,
+ "shade": "relief",
+ "relief_strength": 1.5,
+ "specular": 0.34,
+ "light_angle_deg": 55.0,
+ "open_angle_deg": 18.0,
+ "spin_turns": 0.0,
+ "exact_full_iter": true,
+ "audio_style": "riser",
+ "pitch_semitones": 2.0,
+ "loop_hygiene": true,
+ "seam_ease": {
+  "half_s": 0.3,
+  "floor": 0.35
+ },
+ "out_dir": "/Users/jaycewalzer/.gemini/antigravity-cli/brain/304dae0e-58f6-4881-ab4c-079c03de9978/scratch/fsl-github/videos/nx02"
+}

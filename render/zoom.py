@@ -20,16 +20,21 @@ KW, KH = (1620, 2880) if HQ else (1080, 1920)   # keyframe size
 OW, OH = (1080, 1920) if HQ else (720, 1280)    # output size
 FPS = 30
 
-KINDS = {"mandelbrot": 0, "julia": 1, "burning_ship": 2, "multibrot3": 3, "newton": 4}
+KINDS = {"mandelbrot": 0, "julia": 1, "burning_ship": 2, "multibrot3": 3, "newton": 4,
+         "newton4": 5, "newton5": 6, "multibrot4": 7}
 # opening shot per set: (center, width of the 9:16 frame in the complex plane)
 OPEN = {"mandelbrot": (-0.75 + 0j, 3.0), "julia": (0j, 3.3),
-        "burning_ship": (-0.45 - 0.55j, 4.0), "multibrot3": (0j, 2.9), "newton": (0j, 3.0)}
+        "burning_ship": (-0.45 - 0.55j, 4.0), "multibrot3": (0j, 2.9), "multibrot4": (0j, 2.8),
+        "newton": (0j, 3.0), "newton4": (0j, 3.0), "newton5": (0j, 3.0)}
+NEWTON_DEG = {"newton": 3, "newton4": 4, "newton5": 5}
+MULTIBROT_DEG = {"mandelbrot": 2, "multibrot3": 3, "multibrot4": 4}
 
 
 @nb.njit(parallel=True, fastmath=True, cache=True)
-def escape(cx0, cy0, ux, uy, W, H, maxiter, kind, jx, jy):
-    """Smooth escape count per pixel, -1 for interior. Pixel step is the
-    complex number u=(ux,uy); rows step by i*u."""
+def escape(cx0, cy0, ux, uy, W, H, maxiter, kind, jx, jy, stripe_freq=0.0, stripe_amp=0.0, interior_glow=0.0):
+    """Smooth escape count per pixel, < 0 for interior. Pixel step is the
+    complex number u=(ux,uy); rows step by i*u. Supports stripe-average micro-texture
+    and orbit-trap distance encoding on interior points."""
     out = np.empty((H, W), np.float32)
     for j in nb.prange(H):
         for i in range(W):
@@ -37,59 +42,137 @@ def escape(cx0, cy0, ux, uy, W, H, maxiter, kind, jx, jy):
             b = j - H * 0.5
             x = cx0 + a * ux - b * uy
             y = cy0 + a * uy + b * ux
-            if kind == 4:
-                # Newton's method on z^3 - 1: colour by which root the point falls to and how fast
+            if kind == 4 or kind == 5 or kind == 6:
+                # Newton's method on z^d - 1 (d = 3, 4, 5): colour by root basin and smooth convergence
+                deg = 3 if kind == 4 else (4 if kind == 5 else 5)
+                dm1 = deg - 1
                 zx, zy = x, y
                 n = 0
                 f2 = 1.0
+                st_prev, st_cur = 0.0, 0.0
                 while n < maxiter:
-                    ax2 = zx * zx - zy * zy
-                    ay2 = 2 * zx * zy
-                    fx = ax2 * zx - ay2 * zy - 1.0
-                    fy = ax2 * zy + ay2 * zx
+                    r2_n = zx * zx + zy * zy
+                    if r2_n < 1e-12:
+                        if r2_n == 0.0:
+                            zx = 1e-9
+                            r2_n = 1e-18
+                        ang0 = -(deg - 1.0) * math.atan2(zy, zx)
+                        mag0 = (r2_n ** (-0.5 * (deg - 1.0))) / float(deg)
+                        zx = mag0 * math.cos(ang0)
+                        zy = mag0 * math.sin(ang0)
+                        n += 1
+                        continue
+                    if r2_n > 1e12:
+                        ratio = float(deg - 1) / float(deg)
+                        # Analytic O(1) fast-forward down to |z| ~ 1e4
+                        r_cur = math.sqrt(r2_n)
+                        k_skip = int(math.floor(math.log(r_cur / 1e4) / math.log(float(deg) / float(deg - 1))))
+                        if k_skip > 1:
+                            if n + k_skip >= maxiter:
+                                k_skip = maxiter - n
+                            sc_k = ratio ** k_skip
+                            zx *= sc_k
+                            zy *= sc_k
+                            n += k_skip
+                        else:
+                            zx *= ratio
+                            zy *= ratio
+                            n += 1
+                        if stripe_freq > 0.0:
+                            st_prev = st_cur
+                            st_cur = 0.5 * (1.0 + math.sin(stripe_freq * math.atan2(zy, zx)))
+                        continue
+                    # Compute z^(deg-1) and z^deg
+                    if deg == 3:
+                        pz_x = zx * zx - zy * zy
+                        pz_y = 2.0 * zx * zy
+                    elif deg == 4:
+                        x2, y2 = zx * zx, zy * zy
+                        pz_x = zx * (x2 - 3.0 * y2)
+                        pz_y = zy * (3.0 * x2 - y2)
+                    else:
+                        x2, y2 = zx * zx, zy * zy
+                        x3, y3 = zx * (x2 - 3.0 * y2), zy * (3.0 * x2 - y2)
+                        pz_x = x3 * zx - y3 * zy
+                        pz_y = x3 * zy + y3 * zx
+                    zd_x = pz_x * zx - pz_y * zy
+                    zd_y = pz_x * zy + pz_y * zx
+                    fx = zd_x - 1.0
+                    fy = zd_y
                     f2 = fx * fx + fy * fy
                     if f2 < 1e-12:
                         break
-                    den = 3.0 * (ax2 * ax2 + ay2 * ay2)
+                    den = float(deg * deg) * (pz_x * pz_x + pz_y * pz_y)
                     if den == 0.0:
                         zx += 1e-9
                         continue
-                    zx -= (fx * ax2 + fy * ay2) / den
-                    zy -= (fy * ax2 - fx * ay2) / den
+                    # step = (z^d - 1) / (d * z^(d-1)) = (fx + i fy)(pz_x - i pz_y) / (d * |pz|^2)
+                    inv = float(deg) / den
+                    zx -= (fx * pz_x + fy * pz_y) * inv
+                    zy -= (fy * pz_x - fx * pz_y) * inv
+                    if stripe_freq > 0.0:
+                        st_prev = st_cur
+                        st_cur = 0.5 * (1.0 + math.sin(stripe_freq * math.atan2(zy, zx)))
                     n += 1
                 frac = math.log2(max(math.log(max(f2, 1e-300)) / math.log(1e-12), 1.0))
+                frac_clamped = min(max(frac, 0.0), 1.0)
                 ang = math.atan2(zy, zx)
-                root = 0.0 if abs(ang) < 1.0 else (1.0 if ang > 0 else 2.0)
-                out[j, i] = (n - frac) + 1000.0 * root
+                if ang < 0.0:
+                    ang += 2.0 * math.pi
+                root = math.floor(((ang + math.pi / deg) % (2.0 * math.pi)) / (2.0 * math.pi / deg))
+                val = (n - frac)
+                if stripe_freq > 0.0 and stripe_amp != 0.0:
+                    val += stripe_amp * ((1.0 - frac_clamped) * st_cur + frac_clamped * st_prev)
+                out[j, i] = val + 1000.0 * root
                 continue
             if kind == 1:
                 zx, zy, cx, cy = x, y, jx, jy
             else:
                 zx, zy, cx, cy = 0.0, 0.0, x, y
+            in_main = False
             if kind == 0:
                 q = (cx - 0.25) ** 2 + cy * cy
                 if q * (q + (cx - 0.25)) < 0.25 * cy * cy or (cx + 1.0) ** 2 + cy * cy < 0.0625:
-                    out[j, i] = -1.0
-                    continue
+                    if interior_glow <= 0.0:
+                        out[j, i] = -1.0
+                        continue
+                    in_main = True
+            lim = 28 if in_main else maxiter
             n = 0
             px, py = zx, zy
             chk, lam = 8, 0
             esc = False
-            while n < maxiter:
+            min_trap = 1e9
+            s0, s1, s2 = 0.0, 0.0, 0.0
+            while n < lim:
                 if kind == 2:
                     zx, zy = abs(zx), abs(zy)
                 if kind == 3:
                     x2 = zx * zx
                     y2 = zy * zy
-                    zx, zy = zx * (x2 - 3 * y2) + cx, zy * (3 * x2 - y2) + cy
+                    zx, zy = zx * (x2 - 3.0 * y2) + cx, zy * (3.0 * x2 - y2) + cy
+                elif kind == 7:
+                    x2 = zx * zx
+                    y2 = zy * zy
+                    zx, zy = x2 * x2 - 6.0 * x2 * y2 + y2 * y2 + cx, 4.0 * zx * zy * (x2 - y2) + cy
                 else:
-                    zx, zy = zx * zx - zy * zy + cx, 2 * zx * zy + cy
+                    zx, zy = zx * zx - zy * zy + cx, 2.0 * zx * zy + cy
                 n += 1
                 r2 = zx * zx + zy * zy
+                if interior_glow > 0.0 and n > 1:
+                    # Orbit trap to origin + cross axes + unit ring for rich interior filaments
+                    ring = abs(math.sqrt(r2) - 0.45)
+                    cross = min(abs(zx), abs(zy))
+                    tr = min(ring, cross * 1.4)
+                    if tr < min_trap:
+                        min_trap = tr
+                if stripe_freq > 0.0:
+                    s0, s1 = s1, s2
+                    s2 = 0.5 * (1.0 + math.sin(stripe_freq * math.atan2(zy, zx)))
                 if r2 > 65536.0:
                     esc = True
                     break
-                if (zx - px) ** 2 + (zy - py) ** 2 < 1e-26:
+                if (zx - px) ** 2 + (zy - py) ** 2 < 1e-28:
                     break
                 lam += 1
                 if lam == chk:
@@ -97,10 +180,19 @@ def escape(cx0, cy0, ux, uy, W, H, maxiter, kind, jx, jy):
                     lam = 0
                     chk *= 2
             if esc:
-                p = 3.0 if kind == 3 else 2.0
-                out[j, i] = n + 1 - math.log(0.5 * math.log(r2)) / math.log(p) + math.log(math.log(256.0)) / math.log(p)
+                p = 3.0 if kind == 3 else (4.0 if kind == 7 else 2.0)
+                frac = 1.0 - math.log(0.5 * math.log(r2)) / math.log(p) + math.log(math.log(256.0)) / math.log(p)
+                nu_val = n + frac
+                if stripe_freq > 0.0 and stripe_amp != 0.0 and n >= 3:
+                    w = min(max(frac, 0.0), 1.0)
+                    st_avg = 0.5 * ((1.0 - w) * (s0 + s1) + w * (s1 + s2))
+                    nu_val += stripe_amp * (st_avg - 0.5)
+                out[j, i] = nu_val
             else:
-                out[j, i] = -1.0
+                if interior_glow > 0.0 and min_trap < 1e8:
+                    out[j, i] = -1.0 - min(min_trap, 4.0)
+                else:
+                    out[j, i] = -1.0
     return out
 
 
@@ -108,7 +200,11 @@ def escape(cx0, cy0, ux, uy, W, H, maxiter, kind, jx, jy):
 def step(z, c, kind):
     if kind == "burning_ship":
         z = complex(abs(z.real), abs(z.imag))
-    return z ** 3 + c if kind == "multibrot3" else z * z + c
+    if kind == "multibrot3":
+        return z ** 3 + c
+    if kind == "multibrot4":
+        return z ** 4 + c
+    return z * z + c
 
 
 def atom_periods(c, kind, N=20000):
@@ -136,9 +232,9 @@ def zp(c, p, kind):
 def nucleus(c, p, kind):
     """Newton for z_p(c)=0. Analytic for holomorphic sets, finite differences for the ship."""
     for _ in range(80):
-        if kind in ("mandelbrot", "multibrot3"):
+        if kind in ("mandelbrot", "multibrot3", "multibrot4"):
             z, dz = 0j, 0j
-            d = 3 if kind == "multibrot3" else 2
+            d = MULTIBROT_DEG[kind]
             for _ in range(p):
                 dz = d * z ** (d - 1) * dz + 1
                 z = z ** d + c
@@ -324,6 +420,12 @@ PALETTES = {
     # psychedelic / jam-band look (generic tie-dye, no logos)
     "tie_dye": [(255, 20, 110), (255, 140, 0), (255, 235, 0), (30, 220, 90), (0, 150, 255), (140, 40, 255)],
     "rose": [(120, 0, 20), (230, 20, 50), (255, 245, 240), (30, 70, 200), (5, 10, 60)],
+    # high-contrast jewel / metallic palettes for 3D relief shading
+    "gold_obsidian": [(12, 18, 58), (35, 95, 210), (245, 250, 255), (255, 190, 40), (130, 45, 10)],
+    "cyber_orchid": [(18, 6, 48), (165, 20, 210), (255, 65, 175), (250, 245, 255), (20, 225, 255)],
+    "emerald_gold": [(8, 36, 32), (18, 155, 105), (185, 255, 210), (255, 205, 65), (35, 65, 95)],
+    "solar_flare": [(24, 6, 38), (155, 18, 65), (255, 95, 20), (255, 240, 175), (70, 35, 145)],
+    "arctic_aurora": [(10, 20, 56), (20, 165, 220), (140, 255, 215), (255, 245, 255), (175, 55, 225)],
 }
 
 
@@ -342,18 +444,62 @@ def build_lut(name, saturation=1.0, hue_shift=0.0, n=2048):
     return (out * 255).astype(np.uint8)
 
 
-def colorize(nu, lut, density, phase, linear=False, newton=False):
+def colorize(nu, lut, density, phase, linear=False, newton_roots=0, shade="flat",
+             light_angle_deg=45.0, relief_strength=1.35, specular=0.28, interior_glow=0.0):
     # linear mode: colour repeats every 1/density iterations, so a zoom that adds a whole number of
     # palette cycles' worth of iterations comes back to exactly the same colours
-    v = np.maximum(nu, 0) if linear else np.sqrt(np.maximum(nu, 0))
-    if newton:
-        root = np.floor(v / 1000.0)
-        v = v - 1000.0 * root
-        phase = phase + root / 3.0
-    idx = ((v * density + phase) % 1.0 * len(lut)).astype(np.int32) % len(lut)
-    img = lut[idx]
-    img[nu < 0] = 0
-    return img
+    ext = nu >= 0
+    raw_v = np.maximum(nu, 0.0)
+    if newton_roots:
+        root = np.floor(raw_v / 1000.0)
+        iter_v = raw_v - 1000.0 * root
+        v = iter_v if linear else np.sqrt(np.maximum(iter_v, 0.0))
+        ph = phase + root / float(newton_roots)
+    else:
+        iter_v = raw_v
+        v = iter_v if linear else np.sqrt(raw_v)
+        ph = phase
+    idx = ((v * density + ph) % 1.0 * len(lut)).astype(np.int32) % len(lut)
+    img = lut[idx].astype(np.float32)
+
+    if shade in ("relief", "relief_stripe"):
+        # Continuous height field for normal-map / slope shading.
+        # In linear (exact-loop) mode, iter_v * 0.12 has an additive-invariant gradient across loop wraps!
+        if linear:
+            h = np.where(ext, iter_v * 0.12, -2.0 * np.clip(-(nu + 1.0), 0.0, 4.0))
+        else:
+            h = np.where(ext, np.log2(iter_v + 2.0) * 1.6, -1.5 * np.clip(-(nu + 1.0), 0.0, 4.0))
+        gy, gx = np.gradient(h)
+        # Soft-clamp extreme singular spikes right on the 1-pixel boundary
+        scale = 1.0 / np.sqrt(1.0 + 0.25 * (gx * gx + gy * gy))
+        gx = gx * scale * relief_strength
+        gy = gy * scale * relief_strength
+        inv_n = 1.0 / np.sqrt(gx * gx + gy * gy + 1.0)
+        nx, ny, nz = -gx * inv_n, -gy * inv_n, inv_n
+        az = math.radians(light_angle_deg)
+        el = math.radians(38.0)
+        lx, ly, lz = math.cos(az) * math.cos(el), math.sin(az) * math.cos(el), math.sin(el)
+        hx, hy, hz = lx, ly, lz + 1.0
+        hn = math.sqrt(hx * hx + hy * hy + hz * hz)
+        hx, hy, hz = hx / hn, hy / hn, hz / hn
+        ndotl = np.maximum(0.0, nx * lx + ny * ly + nz * lz)
+        ndoth = np.maximum(0.0, nx * hx + ny * hy + nz * hz)
+        diff = 0.42 + 0.76 * ndotl
+        spec_hl = specular * (ndoth ** 20)
+        img = img * diff[..., None] + 255.0 * spec_hl[..., None]
+
+    if interior_glow > 0.0:
+        # Deep velvet obsidian/jewel interior (high contrast against bright 3D boundary ridges, never flat grey)
+        trap = np.clip(-(nu + 1.0), 0.0, 4.0)
+        glow_idx = ((trap * 0.35 + phase + 0.15) % 1.0 * len(lut)).astype(np.int32) % len(lut)
+        glow_col = lut[glow_idx].astype(np.float32)
+        rim = np.exp(-3.2 * trap)
+        interior_rgb = glow_col * (0.04 + 0.16 * rim)[..., None] * float(interior_glow) + np.array([6.0, 8.0, 18.0], dtype=np.float32)
+        img = np.where(ext[..., None], img, np.clip(interior_rgb, 6.0, 90.0))
+    else:
+        img[~ext] = 0.0
+
+    return np.clip(img, 0, 255).astype(np.uint8)
 
 
 # ---------- audio ----------
@@ -448,37 +594,51 @@ def geometry(spec):
     """Where the zoom goes. Specs that share set/seed/depth/valley share keyframes."""
     kind = spec["set"]
     C0, W0 = OPEN[kind]
+    if spec.get("open_offset"):
+        C0 = C0 + complex(*spec["open_offset"])
+    if spec.get("open_scale"):
+        W0 = W0 * float(spec["open_scale"])
+    rot0 = cmath.exp(1j * math.radians(float(spec.get("open_angle_deg", 0.0))))
     if spec.get("loop") == "exact":
         # Exact loop: sit on a point where the set is self-similar under multiplication by lam, and zoom
         # by exactly lam^m. Frame at t=1 is then the frame at t=0 (up to an error that shrinks with the
         # starting scale), and each lam-step adds exactly p iterations to every pixel's escape count.
         if kind == "julia":
             jc = complex(*spec["julia_c"])
-            c0 = (1 - cmath.sqrt(1 - 4 * jc)) / 2
+            sign = -1 if spec.get("julia_fixed_branch", "-") == "-" else 1
+            c0 = (1 + sign * cmath.sqrt(1 - 4 * jc)) / 2
             lam, k, p = 2 * c0, 0, 1
-        elif kind == "newton":
-            # near z=0 Newton's map for z^3-1 looks like 1/(3z^2), and far out it looks like 2z/3,
-            # so the picture around 0 repeats every time you zoom by sqrt(3/2), one iteration deeper
-            jc, c0, lam, k, p = 0j, 0j, complex(math.sqrt(1.5), 0), 0, 1
+        elif kind in NEWTON_DEG:
+            # near z=0 Newton's map for z^d-1 scales by (d/(d-1))^(1/(d-1)) per extra outer iteration
+            deg = NEWTON_DEG[kind]
+            lam_real = (deg / (deg - 1.0)) ** (1.0 / (deg - 1.0))
+            jc, c0, lam, k, p = 0j, 0j, complex(lam_real, 0), 0, 1
         else:
             jc = 0j
-            c0, lam, k, p = misiurewicz(complex(*spec["seed"]), radius=spec.get("search_radius", 0.03), d=3 if kind == "multibrot3" else 2)
+            deg = MULTIBROT_DEG.get(kind, 2)
+            raw_seed = complex(*spec["seed"])
+            # Make sure outer point actually escapes (|c| = 2.0 along seed ray) before bisecting to boundary
+            ray_out = 2.0 * raw_seed / max(abs(raw_seed), 1e-9) if abs(raw_seed) > 1e-9 else (2.0 + 0j)
+            m_seed = to_boundary(ray_out, 0j, kind, T=300) if spec.get("snap_boundary", True) else raw_seed
+            c0, lam, k, p = misiurewicz(m_seed, radius=spec.get("search_radius", 0.25), d=deg)
         m = max(2, round(spec["depth_doublings"] * math.log(2) / math.log(abs(lam))))
         theta = m * cmath.phase(lam)
         j = round((spec.get("spin_turns", 0) * 2 * math.pi - theta) / (2 * math.pi))
         L = complex(-m * math.log(abs(lam)), -(theta + 2 * math.pi * j))
         D = -L.real / math.log(2)
         cycles = spec.get("color_cycles") or max(1, round(m * p * 0.035))
-        return dict(kind=kind, C0=c0, W0=spec.get("start_width", 2e-3), jc=jc, nuc=c0, P=c0, L=L, D=D, period=p,
-                    nk=math.ceil(D) + 1, full_iter=bool(spec.get("exact_full_iter")), exact=dict(m=m, p=p, k=k, lam=[lam.real, lam.imag], density=cycles / (m * p),
-                                                    maxiter=int(600 + 4 * (k + math.log(1e3 / spec.get("start_width", 2e-3) * 2 ** D) / math.log(abs(lam)) * p))))
+        sw = spec.get("start_width", 2e-3)
+        return dict(kind=kind, C0=c0, W0=sw, rot0=rot0, jc=jc, nuc=c0, P=c0, L=L, D=D, period=p,
+                    nk=math.ceil(D) + 1, full_iter=bool(spec.get("exact_full_iter")),
+                    exact=dict(m=m, p=p, k=k, lam=[lam.real, lam.imag], density=cycles / (m * p),
+                               maxiter=int(600 + 4 * (k + math.log(1e3 / sw * 2 ** D) / math.log(abs(lam)) * p))))
     if spec.get("loop") == "plain":
         # straight zoom from the full set to a chosen spot, no loop matching
         center = complex(*spec["center"])
         sc = spec["end_width"] / W0
         P = (center - C0 * sc) / (1 - sc)
         L = cmath.log(sc) + 2j * math.pi * spec.get("spin_turns", 0)
-        return dict(kind=kind, C0=C0, W0=W0, jc=0j, nuc=center, P=P, L=L, D=-L.real / math.log(2), period=1,
+        return dict(kind=kind, C0=C0, W0=W0, rot0=rot0, jc=0j, nuc=center, P=P, L=L, D=-L.real / math.log(2), period=1,
                     nk=math.ceil(-L.real / math.log(2)) + 1, maxiter=spec.get("maxiter", 2000))
     if kind == "julia":
         jc = complex(*spec["julia_c"])
@@ -501,40 +661,82 @@ def geometry(spec):
         P = nuc / (1 - s)
         L = cmath.log(s) + 2j * math.pi * spec.get("spin_turns", 0)
     D = -L.real / math.log(2)
-    return dict(kind=kind, C0=C0, W0=W0, jc=jc, nuc=nuc, P=P, L=L, D=D, period=period, nk=math.ceil(D) + 1)
+    return dict(kind=kind, C0=C0, W0=W0, rot0=rot0, jc=jc, nuc=nuc, P=P, L=L, D=D, period=period, nk=math.ceil(D) + 1)
 
 
-def keyframes(g, only=None):
+def keyframes(g, only=None, spec=None):
     nk, L, P, C0 = g["nk"], g["L"], g["P"], g["C0"]
-    u0 = g["W0"] / KW
-    m_end = max(4000, 8 * g["period"]) if g["kind"] != "julia" else 1200
+    u0 = (g["W0"] / KW) * g.get("rot0", 1.0)
+    m_end = min(9000, max(4000, 6 * g["period"])) if g["kind"] != "julia" else 1200
     if g.get("exact"):
         m_end = g["exact"]["maxiter"]
     if g.get("maxiter"):
         m_end = g["maxiter"]
+    sp = spec or {}
+    shade = sp.get("shade", "flat")
+    stripe_freq = float(sp.get("stripe_freq", 3.0 if shade == "relief_stripe" else 0.0))
+    stripe_amp = float(sp.get("stripe_amp", 0.85 if stripe_freq > 0 else 0.0))
+    iglow = float(sp.get("interior_glow", 0.0))
     out = []
     for k in (only or range(nk)):
         sk = cmath.exp(L * k / (nk - 1))
         ck = P + (C0 - P) * sk
         u = u0 * sk
         mi = seamloop.keyframe_maxiter(g, k, nk, m_end, int(500 + (m_end - 500) * k / (nk - 1)))
-        out.append(escape(ck.real, ck.imag, u.real, u.imag, KW, KH, mi, KINDS[g["kind"]], g["jc"].real, g["jc"].imag))
+        out.append(escape(ck.real, ck.imag, u.real, u.imag, KW, KH, mi, KINDS[g["kind"]],
+                          g["jc"].real, g["jc"].imag, stripe_freq, stripe_amp, iglow))
     return out
+
+
+def _best_seam_phase_delta(nu0, nu_end, lut, dens, phase0, linear, n_roots, color_kw):
+    """Find delta in [0, 1) so colorize(nu_end, phase0 + delta) best matches colorize(nu0, phase0)."""
+    step_y, step_x = max(1, nu0.shape[0] // 160), max(1, nu0.shape[1] // 90)
+    s0 = nu0[::step_y, ::step_x]
+    s1 = nu_end[::step_y, ::step_x]
+    ref = colorize(s0, lut, dens, phase0, linear=linear, newton_roots=n_roots, **color_kw).astype(np.float32)
+    best_d, best_err = 0.0, 1e9
+    for d in np.linspace(0.0, 1.0, 64, endpoint=False):
+        cand = colorize(s1, lut, dens, phase0 + float(d), linear=linear, newton_roots=n_roots, **color_kw).astype(np.float32)
+        err = float(np.abs(ref - cand).mean())
+        if err < best_err:
+            best_err, best_d = err, float(d)
+    return best_d
 
 
 def render(spec, g=None, nus=None, preview=False):
     t0 = time.time()
     g = g or geometry(spec)
     kind, dur, L, D, nk, P, C0 = g["kind"], spec["duration_s"], g["L"], g["D"], g["nk"], g["P"], g["C0"]
-    u0 = g["W0"] / KW
+    u0 = (g["W0"] / KW) * g.get("rot0", 1.0)
     lut = build_lut(spec["palette"], spec.get("saturation", 1.0), spec.get("hue_shift", 0.0))
     dens, phase = spec.get("color_density", 0.09), spec.get("color_phase", 0.0)
     ex = g.get("exact")
     if ex:
         dens = ex["density"]
     if nus is None:
-        nus = keyframes(g, [0, nk // 2, nk - 1] if preview else None)
-    kimgs = [Image.fromarray(colorize(nu, lut, dens, phase, linear=bool(ex), newton=(kind == "newton"))) for nu in nus]
+        nus = keyframes(g, [0, nk // 2, nk - 1] if preview else None, spec=spec)
+    n_roots = NEWTON_DEG.get(kind, 0)
+    color_kw = dict(
+        shade=spec.get("shade", "flat"),
+        light_angle_deg=float(spec.get("light_angle_deg", 45.0)),
+        relief_strength=float(spec.get("relief_strength", 1.35)),
+        specular=float(spec.get("specular", 0.28)),
+        interior_glow=float(spec.get("interior_glow", 0.0)),
+    )
+    phase_delta = 0.0
+    if spec.get("color_phase_lock") and not ex and len(nus) >= 2:
+        d_opt = _best_seam_phase_delta(nus[0], nus[-1], lut, dens, phase, bool(ex), n_roots, color_kw)
+        extra_cycles = int(spec.get("phase_cycles", 1))
+        phase_delta = d_opt + extra_cycles
+    n_k = len(nus)
+    kimgs = [
+        Image.fromarray(colorize(
+            nu, lut, dens,
+            phase + phase_delta * (idx_k / max(1, n_k - 1)),
+            linear=bool(ex), newton_roots=n_roots, **color_kw
+        ))
+        for idx_k, nu in enumerate(nus)
+    ]
     out_dir = spec.get("out_dir", "out")
     os.makedirs(out_dir, exist_ok=True)
     vid = spec["id"]
@@ -623,7 +825,7 @@ def render(spec, g=None, nus=None, preview=False):
 def render_group(specs):
     """Render several specs that share a zoom path, computing the keyframes once."""
     g = geometry(specs[0])
-    nus = keyframes(g)
+    nus = keyframes(g, spec=specs[0])
     return [render(sp, g, nus) for sp in specs]
 
 

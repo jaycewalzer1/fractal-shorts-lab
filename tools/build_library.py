@@ -92,7 +92,7 @@ def main():
             context=dict(family=v["fam"], picture_key=v["pkey"], use_of_picture=v["use_n"],
                          formula_posts_prior_72h=v.get("prior72")),
             knobs={k: x for k, x in o.items() if x and k not in ("id", "youtube_id", "title", "description", "hashtags", "status", "publish_pt")},
-            measured={k: num(x) for k, x in feats.get(v["key"], {}).items() if k != "id"} or None,
+            measured={k: (x if k.startswith("dhash_") else num(x)) for k, x in feats.get(v["key"], {}).items() if k != "id" and x != ""} or None,
             files=dict(video="video.mp4" if has_file else None,
                        spec="spec.json" if os.path.exists(f"{folder}/spec.json") else None,
                        decomposition="decomposition.md" if os.path.exists(f"{folder}/decomposition.md") else None),

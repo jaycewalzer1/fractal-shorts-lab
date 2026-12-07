@@ -1,0 +1,34 @@
+{
+ "id": "nx01",
+ "set": "mandelbrot",
+ "region": "south_seahorse_misiurewicz",
+ "loop": "exact",
+ "seed": [
+  -0.74529,
+  -0.11308
+ ],
+ "snap_boundary": false,
+ "search_radius": 0.04,
+ "start_width": 0.0012,
+ "depth_doublings": 24.0,
+ "duration_s": 9.0,
+ "palette": "gold_obsidian",
+ "color_cycles": 4,
+ "shade": "relief_stripe",
+ "stripe_freq": 3.0,
+ "stripe_amp": 0.75,
+ "relief_strength": 1.45,
+ "specular": 0.3,
+ "light_angle_deg": 42.0,
+ "interior_glow": 1.0,
+ "exact_full_iter": true,
+ "open_angle_deg": 128.0,
+ "audio_style": "riser",
+ "pitch_semitones": 0.0,
+ "loop_hygiene": true,
+ "seam_ease": {
+  "half_s": 0.3,
+  "floor": 0.3
+ },
+ "out_dir": "/Users/jaycewalzer/.gemini/antigravity-cli/brain/304dae0e-58f6-4881-ab4c-079c03de9978/scratch/fsl-github/videos/nx01"
+}

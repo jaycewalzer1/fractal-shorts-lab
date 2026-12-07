@@ -1,0 +1,33 @@
+{
+ "id": "nx03",
+ "set": "multibrot4",
+ "region": "quartic_crown_spiral",
+ "loop": "exact",
+ "seed": [
+  0.2905,
+  1.0842
+ ],
+ "snap_boundary": false,
+ "search_radius": 0.12,
+ "start_width": 2e-05,
+ "depth_doublings": 20.5,
+ "duration_s": 9.0,
+ "palette": "emerald_gold",
+ "color_cycles": 4,
+ "shade": "relief_stripe",
+ "stripe_freq": 3.0,
+ "stripe_amp": 0.65,
+ "relief_strength": 1.4,
+ "specular": 0.28,
+ "light_angle_deg": 35.0,
+ "interior_glow": 1.0,
+ "exact_full_iter": true,
+ "audio_style": "riser",
+ "pitch_semitones": -2.0,
+ "loop_hygiene": true,
+ "seam_ease": {
+  "half_s": 0.3,
+  "floor": 0.32
+ },
+ "out_dir": "/Users/jaycewalzer/.gemini/antigravity-cli/brain/304dae0e-58f6-4881-ab4c-079c03de9978/scratch/fsl-github/videos/nx03"
+}

@@ -58,7 +58,8 @@ def main():
     pub.sort(key=lambda m: m["t"])
     asof = dt.datetime.strptime(max(m["results"]["as_of_pt"] for m in pub), "%Y-%m-%d %H:%M").replace(tzinfo=zoneinfo.ZoneInfo("America/Los_Angeles")).astimezone(ET)
     old = [m for m in pub if (asof - m["t"]).total_seconds() >= 86400]
-    link = lambda m: f"[{re.sub(r'#\w+', '', m['youtube']['title']).strip()[:48]}]({m['youtube']['url']})"
+    strip_tags = lambda s: re.sub(r"#\w+", "", s).strip()
+    link = lambda m: f"[{strip_tags(m['youtube']['title'])[:48]}]({m['youtube']['url']})"
     views = lambda m: m["results"]["views"]
     stay = lambda m: "" if m["results"]["stayed_to_watch_pct"] is None else f"{m['results']['stayed_to_watch_pct']:.0f}%"
     mark = lambda m: "🟢" if views(m) >= WORKING else "🔴" if views(m) < DEAD else "🟡"
@@ -97,10 +98,11 @@ def main():
     L += ["", "## Going out next", "", "| When (ET) | Video | Length |", "|---|---|---|"]
     for m in q[:8]:
         t = dt.datetime.strptime(m["youtube"]["when_et"], "%Y-%m-%d %H:%M")
-        L.append(f"| {t:%a %b %-d, %-I:%M %p} | {re.sub(r'#\w+', '', m['youtube']['title']).strip()[:60]} | {m['youtube']['duration_s']:.0f} s |")
+        L.append(f"| {t:%a %b %-d, %-I:%M %p} | {strip_tags(m['youtube']['title'])[:60]} | {m['youtube']['duration_s']:.0f} s |")
     L += ["", f"{len(q)} queued in all: [videos/INDEX.md](videos/INDEX.md).", "",
           "## Where things are", "",
           "| | |", "|---|---|",
+          "| [RECOVERY_100K.md](RECOVERY_100K.md) | 100K+/day recovery & 3D-relief pipeline, safe Studio/API automation, curated Dec 9-30 schedule |",
           "| [OPTIMAL.md](OPTIMAL.md) | The best-supported video, how to vary it, when to post, the rules |",
           "| [insights/INSIGHTS.md](insights/INSIGHTS.md) | Every current belief with its evidence, the tests running, what was retired |",
           "| [insights/STALL.md](insights/STALL.md) | Why views fell 85% on Dec 2, 2026 |",

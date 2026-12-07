@@ -29,14 +29,16 @@ Confidence: **high** = n of 10 or more and a clean split, or a direct measuremen
 | I11 | A comment ask and 4 hashtags in the description go with the better posts | Comment ask: n=9, median 28.2K; none: n=6, 5.4K. 4 hashtags: n=11, 29.0K; 3: n=7, 6.4K | low (tangled with which videos got them) | Dec 6 | Dec 6 | A twin test shows no gap |
 | I12 | Hashtags in the title go with the worst posts | n=4, median 2.5K, all experiments | low (confounded) | Dec 6 | Dec 6 | A formula post with a hashtag title lands in range |
 | I13 | The channel does not build an audience | 98.3% new viewers, 0.0% regular, 0.38 subs per 1K views, 30 comments on 515K views | high | Dec 6 | Dec 6 | Regular viewers pass 2% or subs per 1K pass 1.0 |
+| I14 | Identical Frame-0 Mandelbrot openings erode Stayed-to-Watch across a batch | Every `zoom.py` Mandelbrot opened at `(-0.75+0j, w=3.0)` (30-43% black); VTR degraded monotonically `56.8% -> 52.8% -> 34.4% -> 28.3% -> 21.2% -> 18.8%`, and Dec 6 uploads (`opt06` 903, `opt01` 581 at 22-35h) got no day-after spike | high | Dec 7 | Dec 7 | 3 consecutive identical-Frame-0 posts hold VTR >= 48% |
+| I15 | High-velocity Chrome DOM Studio churn (256+ uploads, 163 deletions) triggers Studio warnings & velocity caps | Hit daily upload cap Nov 29, 59 DOM chunk uploads Nov 30, 163 permanent deletions Nov 29-30, Studio warning dialog Dec 2; switched all mutations to official OAuth Data API v3 (`tools/yt_api.py`) + 78h quiet reset | medium | Dec 7 | Dec 7 | Stays as permanent operational rule |
 
 ## Testing
 
 | id | question | test | reads out | pass / fail |
 |---|---|---|---|---|
-| T01 | Was the stall saturation, or something channel-level (the warning)? | Cool-down: no seahorse formula post Dec 6 night to Dec 9, then at most one a day to Dec 14 | Dec 9 to Dec 16, each post at 48 h | Pass: 2 or more over 10K. Fail: all under 2K with stayed-to-watch near 30% |
+| T01 | Was the stall saturation, or something channel-level (the warning)? | 78h quiet reset (Dec 6 12:30 -> Dec 9 18:30 ET), then strictly 1 Short/day at 6:30 PM ET Dec 9-15 alternating families (`data/recovery_schedule.csv`) | Dec 11 to Dec 17, each post at 48 h | Pass: VTR >= 45% and 2+ posts over 10K. Fail: VTR >= 45% but all capped under 1.5K |
 | T02 | Does 6:30 PM ET beat 12:30 PM? | Alternate the daily formula post between the two slots for two weeks, 7 each | After T01 passes | A gap under 2x means slot does not matter |
-| T03 | Does a hook with no black lift stayed-to-watch? | One recipe post opening under 15% black | First post after T01 | Stayed-to-watch above the week's formula median |
+| T03 | Do 3D relief + stripe texture + low-black (<12%) unique Frame-0 hooks push VTR past 55% toward 100K+/video? | Flagship batch `nx01`-`nx06` (3D relief, Blinn-Phong specular, stripe average, phase-locked loop seams across `mandelbrot`, `newton5`, `multibrot4`, `julia`, `newton4`, `multibrot3`) | Dec 12 to Dec 19 | Pass: median VTR >= 52% and at least one post > 40K |
 | T04 | Does a true colour loop shrink the seam step? | One recipe post with the ending coloured to match frame 1 | First post after T01 | Seam step under 10 points |
 
 ## Open questions (no test designed yet)

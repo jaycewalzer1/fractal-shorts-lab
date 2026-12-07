@@ -11,11 +11,12 @@ Machine-readable: `data/optimal_spec.json`.
 | Format | One continuous zoom, plain, no text on screen | Formula posts: n=11, median 28.2K. Other zooms: n=9, 5.4K. Experiments: n=9, 2.9K |
 | Length | 9 s (8 is as good) | Formula posts: 9 s n=6 median 30.5K; 8 s n=2 32.9K; 7 s n=1 26.3K; 10 s n=1 10.0K; 4 s n=1 6.4K. All videos by band in `insights/stall_study.md` |
 | Speed | 3.5 to 4.25 doublings a second | t08: 34 doublings in 8 s, no second with motion under 0.108 |
-| Opening | Recognisable shape in frame 1, under 15% black in the first second | t08 opened 43% black and was mid-table on stayed-to-watch (36.5%); this is the weakest measured part of the hits |
-| Ending | Centred mini-set, coloured to match frame 1 | Retention steps down 18 points at the seam on t08, 18 on the top hit, 27 on Newton: the seam is where viewers leave |
-| Set and region | Mandelbrot, seahorse valley, on a **new target** | Seahorse: n=12, median 27.3K. But Newton (38.5K) and cubic (32.7K) each won as the first of their kind, n=1 each |
-| Palette | Rainbow | n=10, median 27.3K. Neon 34.8K, blue-gold 25.5K, ember 10.0K, n=1 each: not enough to rank |
-| Sound | Riser, constant loudness, no beat | The only family the hits used |
+| Opening | Unique Frame 0 (dHash dist >= 10), under 12% black (`interior_glow=1.0`, `open_scale`, `open_angle_deg`) | Every prior Mandelbrot opened at `(-0.75+0j, w=3.0)` (30-43% black); VTR degraded `56.8% -> 18.8%` across repeated Frame-0 openings |
+| Shading | 3D normal-map relief + Blinn-Phong specular + Härkönen stripe average (`shade="relief_stripe"`) | Breaks flat 2D template look and creates high-contrast 3D ridges from Frame 0 (`nx01`-`nx06`) |
+| Ending | Exact mathematical self-similarity (`loop="exact"`) or phase-locked mini-set (`color_phase_lock=true`) | Retention stepped down 18-27 points at un-locked colour seams (`data/retention.csv`) |
+| Set and region | Rotate across 6 families: Mandelbrot, Newton ($z^3, z^4, z^5$), Multibrot ($z^3, z^4$), Julia exact loops | Seahorse: n=12, 27.3K; Newton: 38.5K (#3 all-time); Cubic: 32.7K (#6 all-time). Never repeat a family on consecutive posts |
+| Palette | Rotate across 10+ palettes (`gold_obsidian`, `cyber_orchid`, `emerald_gold`, `solar_flare`, `arctic_aurora`, `rainbow`, `neon`, `ice`, `rose`, `tie_dye`) | Never repeat a palette within the last 3 posts |
+| Sound | ~60% Riser (48 kHz seamless loop hygiene), <=3 Glass ASMR, + mobile-app trending songs | Riser carried every 28K-53K hit; `arp`, `pulse`, `pad`, `sfx` stay banned |
 | Title | "Mandelbrot zoom: N billion x in 9 seconds" | With the x-number: n=6, median 29.6K. "in 9 seconds" alone: n=5, 26.3K. No real gap. Hashtags in the title: n=4, median 2.5K (all experiments) |
 | Description | One line restating the title, one comment ask, 4 hashtags | Comment ask: n=9, median 28.2K. Comment + send ask: n=5, 25.5K. Neither: n=6, 5.4K (includes the 53K hit). 4 hashtags: n=11, 29.0K; 3: n=7, 6.4K |
 | Post time | 6:30 PM ET | All posts at 18:30: n=10, median 29.6K. 21:30: n=4, 27.6K. 12:30: n=8, 5.9K. 15:30: n=3, 3.5K. Formula posts only: 18:30 n=6 31.8K, 12:30 n=3 25.5K, 21:30 n=2 18.1K |
@@ -41,12 +42,13 @@ Hold section 1. Change the picture every time: the feed stopped testing uploads 
 
 One change per post against the last good one, so a result can be read. A level needs 3 posts before it moves the plan.
 
-## 3. Posting schedule
+## 3. Posting schedule & channel automation
 
-**Now to Dec 14: the cool-down test (already queued).** This is the test that tells saturation from a channel-level problem.
-- Dec 6 evening to Dec 9: no seahorse formula post. Queued: double spiral (Dec 7), Mandelbrot-wall sim and Burning Ship (Dec 8), north bulb in ice (Dec 9 night).
-- Dec 10 to 14: at most one Mandelbrot formula post a day, each a new region or palette, with Julia zooms between.
-- Read each at 48 hours. **Pass:** two or more over 10K. **Fail:** all under 2K with stayed-to-watch still near 30%. **In between:** hold one a day for another week.
+**All programmatic channel pulls, reschedules, privacy changes and uploads use Google's official OAuth 2.0 YouTube Data API v3 & Analytics API (`python3 tools/yt_api.py`), NEVER Chrome DOM chunk-injection scripts (`workflows/js/*`).** Full execution playbook: `RECOVERY_100K.md` and `data/recovery_schedule.csv`.
+
+1. **Dec 6 12:30 PM ET → Wed Dec 9 6:30 PM ET (78-hour quiet reset):** 0 uploads, 0 deletions, 0 Chrome agent sessions in YouTube Studio. Off-niche brick/ring/piano sims and gated `sp14b-d` are set Private.
+2. **Wed Dec 9 → Tue Dec 15 (7-day trust & VTR rebuild):** Strictly **1 Short/day at 6:30 PM ET (`15:30 PT`)**, alternating fractal families and palettes every day (`mx03` Julia → `nx01` 3D Mandelbrot → `nx02` 5-root Newton → `mx02` North-Bulb → `nx03` Quartic Multibrot → `mx05` Julia → `nx04` 3D Julia Dragon).
+3. **Wed Dec 16 onward (ramp toward 100K+ views/day):** **2 Shorts/day** (`12:30 PM ET` + `6:30 PM ET`), never two Mandelbrot formula posts on the same day (`MAX_72H = 2`), pairing 1 synth-riser API upload with 1 mobile-app trending-song upload 2-3x/week.
 
 **If the cool-down passes (two or more posts over 10K):**
 

@@ -1,0 +1,32 @@
+{
+ "id": "nx04",
+ "set": "julia",
+ "region": "julia_dragon_spiral",
+ "loop": "exact",
+ "julia_c": [
+  0.36,
+  0.1
+ ],
+ "julia_fixed_branch": "+",
+ "start_width": 0.004,
+ "depth_doublings": 28.0,
+ "duration_s": 9.0,
+ "palette": "solar_flare",
+ "color_cycles": 4,
+ "shade": "relief_stripe",
+ "stripe_freq": 4.0,
+ "stripe_amp": 0.6,
+ "relief_strength": 1.35,
+ "specular": 0.3,
+ "light_angle_deg": 60.0,
+ "interior_glow": 1.0,
+ "exact_full_iter": true,
+ "audio_style": "asmr_glass",
+ "pitch_semitones": 0.0,
+ "loop_hygiene": true,
+ "seam_ease": {
+  "half_s": 0.3,
+  "floor": 0.35
+ },
+ "out_dir": "/Users/jaycewalzer/.gemini/antigravity-cli/brain/304dae0e-58f6-4881-ab4c-079c03de9978/scratch/fsl-github/videos/nx04"
+}

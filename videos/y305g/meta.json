@@ -81,7 +81,10 @@
   "audio_rms": 0.189,
   "audio_onsets_per_s": 0.5,
   "audio_dynamics": 2.85,
-  "audio_centroid_hz": 2198.0
+  "audio_centroid_hz": 2198.0,
+  "dhash_f0": "f0f8e38383e3f8f8",
+  "dhash_hook": "0100606081c0f9fe",
+  "dhash_mid": "00000001f9d967e3"
  },
  "files": {
   "video": "video.mp4",

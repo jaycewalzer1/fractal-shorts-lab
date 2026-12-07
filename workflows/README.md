@@ -1,14 +1,19 @@
-# YouTube workflows (for an agent driving Chrome)
+# YouTube operations (`tools/yt_api.py` first; Chrome DOM scripts retired)
 
-Every routine operation on the channel, written so it takes the fewest tool calls and the fewest tokens and can be checked afterwards. Channel id `CH = UCGhF_Cz9We0LlKhHhxwLzQA`. Studio is `https://studio.youtube.com`.
+> **IMPORTANT (2026-12-07):** Programmatic Chrome DOM mutation inside YouTube Studio (`studio_helpers.js` hidden chunk-input `DataTransfer` uploads, `queue_select.js` bulk edits, `studio_resched.js` rapid row loops) is **DEPRECATED**. Driving 256+ chunked uploads and 163 deletions through Studio's DOM coincided with the Dec 2 Studio warning and velocity throttle.
+>
+> **Use `python3 tools/yt_api.py` (official Google OAuth 2.0 YouTube Data API v3 + YouTube Analytics API v2) for all pulls, reschedules, privacy changes, and uploads**, or upload manually via the YouTube mobile app when attaching trending licensed songs. See [RECOVERY_100K.md](../RECOVERY_100K.md).
 
-| # | Workflow | Calls (typical) | Changes YouTube? |
-|---|---|---|---|
-| [01](01_pull.md) | Pull all numbers (analytics, stayed-to-watch, full content list) | 3 batches | No |
-| [02](02_queue.md) | Take videos out of the queue, re-date, check the queue | 4 per 30 videos | Yes |
-| [03](03_upload.md) | Upload a video at full quality and schedule it | about 8 per video | Yes |
-| [04](04_retention.md) | Retention curve, descriptions, per-day views for a video | 1 batch per 3 videos | No |
-| [05](05_metadata.md) | Edit title, description, hashtags on a queued video | 2 to 3 per video | Yes |
+Channel id `CH = UCGhF_Cz9We0LlKhHhxwLzQA`.
+
+| Operation | Sanctioned Command (`tools/yt_api.py`) | Legacy Chrome Doc (Fallback Only) |
+|---|---|---|
+| Authorize OAuth 2.0 once | `python3 tools/yt_api.py auth` | — |
+| Pull analytics + full Shorts list | `python3 tools/yt_api.py pull` | [01_pull.md](01_pull.md) (read-only) |
+| Reschedule / clean title | `python3 tools/yt_api.py reschedule <id> --when-pt "YYYY-MM-DD HH:MM"` | [02_queue.md](02_queue.md) |
+| Pull from queue (set Private) | `python3 tools/yt_api.py set-private <id> --reason "..."` | [02_queue.md](02_queue.md) |
+| Full-quality upload + schedule | `python3 tools/yt_api.py upload <mp4> --id <id> --title "..." --when-pt "..."` | [03_upload.md](03_upload.md) (**retired**) |
+| Apply full recovery schedule | `python3 tools/yt_api.py apply-plan data/recovery_schedule.csv` | — |
 
 ## Rules that apply to all of them
 

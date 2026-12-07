@@ -366,3 +366,22 @@ Jayce: "this is a lot of code, what of this can be taken out", plus: a dedicated
 - The weekly task is still cloud-only. No computer is linked to this chat, and binding a task to a computer needs Jayce's approval in the desktop app.
 - `pip install fractalshades` failed to build in the cloud session (Python 3.13). Untested on his machine.
 - Git history still holds the removed files.
+
+## 2026-12-07: deep-dive post-mortem, 3D relief + new sets in zoom.py, dHash gate, official YouTube API, flagship batch nx01-nx06
+
+Jayce asked why views tanked (duplicates and/or Chrome agent usage) and gave full creative freedom across code, video generation, channel management and automation to get back to and surpass 100K views/day.
+
+**What fresh Dec 7 live telemetry added.**
+- Both Dec 6 uploads (`opt06` `XMcZhYYzINg` at 35h old: 903 views; `opt01` `rWJSZW6_Ltc` at 22h old: 581 views) missed their day-after spike overnight.
+- Chrome upload scripts did NOT cause a hard 0-view bot shadowban (`opt10` 34.9K, `t08` 31.0K, `opt00` 28.4K, `opt13` 14.1K and `qIt2L_VTFCI` 8.8K all went up via Chrome chunk injection). Instead, two things collided:
+  1. **Frame-0 perceptual duplication + 3-5/day density:** every Mandelbrot render opened at `(-0.75+0j, width=3.0)` (30-43% black), fatiguing the 98.3% non-subscriber seed cohort (`Stayed-to-Watch` fell `56.8% -> 52.8% -> 34.4% -> 28.3% -> 21.2% -> 18.8%`), compounded by two literal hit clones (`CT8vCborduo` 831, `1kOeTmutfhs` 1,078) and off-niche brick sims (`396-671`).
+  2. **Extreme Studio DOM velocity churn:** 256+ draft uploads, daily upload limit hit Nov 29, 59 chunk-injected uploads Nov 30, 163 permanent deletions Nov 29-30, and a Dec 2 Studio warning dialog matched the Tier-2 velocity seed-cap (~500-1,300 views) reported across creator communities.
+- Yesterday's Dec 6 queue trim still left 3 `dupe_check.py` violations scheduled right inside the supposed cool-down (`z111cg` Dec 7 3:30 PM ET, brick sim `LhVMthI8hQE` Dec 8 12:00 AM ET, hashtag-titled `sp12` Dec 8 12:30 PM ET) and 5 posts crammed into 26.5h on Dec 9-11.
+
+**What was built.**
+- **`render/zoom.py` upgraded:** added 3D normal-map slope relief + Blinn-Phong specular highlights (`shade: "relief"` / `"relief_stripe"`), Jussi Härkönen smooth stripe-average micro-texture, deep velvet orbit-trap interiors (`interior_glow`, dropping `hook_black_frac` from ~0.40 to <0.05), rotated/zoomed Frame-0 camera framing (`open_scale`, `open_angle_deg`), phase-locked color seam matching (`color_phase_lock`), 5 high-contrast jewel palettes, and three new fractal sets (`newton4` $z^4-1$, `newton5` $z^5-1$, `multibrot4` $z^4+c$).
+- **`tools/dupe_check.py` & `tools/extract.py` hardened:** added 64-bit perceptual difference hashing (`dhash_f0`, `dhash_hook`, `dhash_mid`), blocking visual near-duplicates (Hamming distance < 10), `#hashtags` in titles, dark hooks (`hook_black_frac > 0.18`), off-niche sims, and violations of the 78h quiet reset (until Wed Dec 9 6:30 PM ET) + 1/day recovery cap (Dec 9-15).
+- **Official YouTube API CLI (`tools/yt_api.py`):** zero-dependency OAuth 2.0 PKCE client for YouTube Data API v3 (`pull`, `reschedule`, `set-private`, resumable full-bitrate `upload`, `apply-plan`) and YouTube Analytics API v2, retiring Studio Chrome DOM injection (`workflows/js/*`).
+- **Zero-flag recovery & 100K/day ramp plan (`tools/plan_recovery.py` -> `data/recovery_schedule.csv`, `RECOVERY_100K.md`):** unschedules remaining sims and gated `sp14b-d`, enforces a 78h quiet break until Wed Dec 9 6:30 PM ET, runs 1 Short/day Dec 9-15 alternating 5 fractal families, and ramps to 2 visually distinct Shorts/day Dec 16+.
+- **Flagship batch `nx01`-`nx06` (`tools/make_flagship_batch.py`):** 6 full-quality 1080x1920 3D-relief Shorts rendered into `videos/nx01..nx06/video.mp4` and verified against `dupe_check.py --strict`.
+- **Rescued local renders:** synced local `~/Desktop/fractal-shorts-lab` with `main` while preserving local `rendered/final/` MP4s (`opt00-16`, `mx01-06`, etc.) into `videos/<id>/video.mp4` on disk and measuring their perceptual hashes into `data/features.csv`.

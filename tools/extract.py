@@ -43,6 +43,18 @@ def detail(f):                             # edge density: how busy the picture 
     return float(np.abs(np.diff(g, axis=-1)).mean() + np.abs(np.diff(g, axis=-2)).mean())
 
 
+def dhash_hex(rgb_frame):
+    """64-bit horizontal difference perceptual hash (16-char hex) from an (H, W, 3) float frame."""
+    from PIL import Image
+    im = Image.fromarray((np.clip(rgb_frame, 0, 1) * 255).astype(np.uint8)).convert("L").resize((9, 8), Image.BILINEAR)
+    arr = np.asarray(im, dtype=np.float32)
+    bits = (arr[:, 1:] > arr[:, :-1]).flatten()
+    val = 0
+    for b in bits:
+        val = (val << 1) | int(bool(b))
+    return f"{val:016x}"
+
+
 def onsets(a, dur, sr=22050):
     """Beats per second, from jumps in short-window energy. 0 for drones and risers."""
     if len(a) < sr:
@@ -68,8 +80,10 @@ def measure(path):
     a = audio(path)
     spec = np.abs(np.fft.rfft(a[: 22050 * 2] * np.hanning(min(len(a), 44100)))) if len(a) >= 44100 else np.array([0.0])
     freqs = np.fft.rfftfreq(44100, 1 / 22050) if len(a) >= 44100 else np.array([0.0])
+    stem = os.path.basename(path).split(".")[0]
+    vid_id = os.path.basename(os.path.dirname(os.path.abspath(path))) if stem == "video" else stem
     return {
-        "id": os.path.basename(path).split(".")[0],
+        "id": vid_id,
         "dur_s": round(dur, 1),
         "hook_black_frac": round(float(black[hook].mean()), 3),
         "hook_saturation": round(float(s[hook].mean()), 3),
@@ -92,6 +106,9 @@ def measure(path):
         "audio_onsets_per_s": onsets(a, dur),
         "audio_dynamics": round(float(np.percentile(np.abs(a), 99) / max(np.sqrt((a ** 2).mean()), 1e-6)), 2) if len(a) else 0,
         "audio_centroid_hz": round(float((freqs * spec).sum() / max(spec.sum(), 1e-9)), 0),
+        "dhash_f0": dhash_hex(f[0]),
+        "dhash_hook": dhash_hex(f[min(5, n - 1)]),
+        "dhash_mid": dhash_hex(f[n // 2]),
     }
 
 
@@ -99,11 +116,16 @@ if __name__ == "__main__":
     rows = [measure(p) for p in sys.argv[1:]]
     old = {}
     if os.path.exists("data/features.csv"):
-        old = {r["id"]: r for r in csv.DictReader(open("data/features.csv"))}
+        old = {r["id"]: r for r in csv.DictReader(open("data/features.csv")) if r["id"] != "video"}
     for r in rows:
         old[r["id"]] = r
     with open("data/features.csv", "w", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
+        all_keys = list(rows[0].keys())
+        for r in old.values():
+            for k in r.keys():
+                if k not in all_keys:
+                    all_keys.append(k)
+        w = csv.DictWriter(fh, fieldnames=all_keys)
         w.writeheader()
         w.writerows([old[k] for k in sorted(old)])
     print(f"{len(rows)} measured, {len(old)} total")

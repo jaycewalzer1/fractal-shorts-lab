@@ -92,6 +92,7 @@ The short version: one plain 8-10 second zoom on a new target, not more than one
 
 | | |
 |---|---|
+| [RECOVERY_100K.md](RECOVERY_100K.md) | 100K+/day recovery & 3D-relief pipeline, safe Studio/API automation, curated Dec 9-30 schedule |
 | [OPTIMAL.md](OPTIMAL.md) | The best-supported video, how to vary it, when to post, the rules |
 | [insights/INSIGHTS.md](insights/INSIGHTS.md) | Every current belief with its evidence, the tests running, what was retired |
 | [insights/STALL.md](insights/STALL.md) | Why views fell 85% on Dec 2, 2026 |

@@ -1,0 +1,57 @@
+action,local_id,youtube_id,old_when_pt,old_when_et,new_when_pt,title,new_title,description,mp4_path,reason
+set_private,,LhVMthI8hQE,2026-12-07 21:00,2026-12-08 00:00,,one ball breaks out of the Mandelbrot set #mandelbrot #satis,,,,off-niche brick/ball sim scheduled during Dec 7 cooldown (prior sims got 396-671 views)
+set_private,,Jw8uZLK0rxE,2026-12-26 12:30,2026-12-26 15:30,,one ring of every color in 20 seconds #satisfying #simulatio,,,,off-niche 20s ring sim (sims averaged 500 views and confuse fractal seed audience)
+set_private,,K8oHC82oY-4,2026-12-28 12:30,2026-12-28 15:30,,"10 shades of blue, then it pops #satisfying #simulation #sho",,,,off-niche 30s blue ring sim (long + off-niche)
+set_private,,_-kWe2dY1-w,2027-01-04 21:00,2027-01-05 00:00,,8 balls break out of the Mandelbrot set,,,,rc03 ball-wall sim (off-niche sim mechanic)
+set_private,,BQcCRR9IbdQ,2027-01-07 12:30,2027-01-07 15:30,,every chess piece lands on its own note,,,,rc04 chess-piano sim (off-niche non-fractal sim)
+set_private,,Osyhg6KOHXQ,2026-12-16 12:30,2026-12-16 15:30,,powers of 2 played on a piano,,,,rc05 midi-tunnel piano sim (off-niche non-fractal sim)
+set_private,,Td5tj26yL4o,2026-12-07 12:30,2026-12-07 15:30,,Double spiral Mandelbrot zoom: 10 million x in 7 seconds,,,,"z111cg (7s wrong-length zoom scheduled Dec 7 cooldown + Frame-0/0.5s dHash dist=(8,7) visual near-clone of posted sp03)"
+set_private,,3IPM9tcJd_g,2026-12-13 09:30,2026-12-13 12:30,,indonesia as a mandelbrot zoom. which country next? #mandelb,,,,"sp08b (Frame-0/0.5s dHash dist=(8,7) visual near-clone of posted s402g)"
+set_private,,xo_oy2EKtqU,2026-12-11 12:30,2026-12-11 15:30,,"technically this is math homework, right? #juliaset #fractal",,,,"sp05b (Frame-0/0.5s dHash dist=(6,6) visual near-clone colliding with z112g; gimmick overlay)"
+set_private,,FoLomAZJtuA,2027-01-08 18:30,2027-01-08 21:30,,can you hear where it goes wrong? #mandelbrot #fractal #shor,,,,"sp09b (Frame-0/0.5s dHash dist=(6,6) visual near-clone of posted sp09a)"
+set_private,,xSol-832ApQ,2026-12-14 12:30,2026-12-14 15:30,,Mandelbrot zoom: 83 billion x in 10 seconds,,,,"opt11 (Frame-0/0.5s dHash dist=(4,6) visual near-clone of posted opt07 + 34.5% black opening)"
+set_private,,hckMgTzY-hI,2026-12-18 18:30,2026-12-18 21:30,,day 2 of zooming until i hit the bottom #mandelbrot #fractal,,,,sp14b (day 2): gated on sp14a clearing channel median; sp14a got 874 views
+set_private,,90LgOtYMcyY,2026-12-19 12:30,2026-12-19 15:30,,day 3 of zooming until i hit the bottom #mandelbrot #fractal,,,,sp14c (day 3): gated on sp14a clearing channel median; sp14a got 874 views
+set_private,,ro56nA8J1Rg,2026-12-20 18:30,2026-12-20 21:30,,day 4: i finally hit the bottom #mandelbrot #fractal #shorts,,,,sp14d (day 4): gated on sp14a clearing channel median; sp14a got 874 views
+reschedule,mx03,aVLFKB4hanw,2026-12-09 21:00,2026-12-10 00:00,2026-12-09 15:30,Julia set zoom: 4.3 billion x in 9 seconds,,,,"Phase 1 Day 1: Julia rose 9s (0.0% black Frame 0, breaks Mandelbrot fatigue)"
+upload,nx01,,,,2026-12-10 15:30,3D Mandelbrot spiral zoom: 18 million x in 9 seconds,,"3D relief Mandelbrot spiral zoom, 18 million x in 9 seconds on an exact loop. Which fractal or color palette should I render next?
+
+#mandelbrot #fractal #math #shorts",videos/nx01/video.mp4,"Phase 1 Day 2: 3D Relief Mandelbrot spiral gold-obsidian 9s (0.0% black, phase-locked loop)"
+upload,nx02,,,,2026-12-11 15:30,5-root Newton fractal zoom: 2.1 billion x (perfect loop),,"Newton's method on z^5 - 1, zooming 2.1 billion x on an exact self-similar loop. Can you spot the seam?
+
+#newtonfractal #fractal #math #shorts",videos/nx02/video.mp4,Phase 1 Day 3: 5-root Newton z^5-1 3D cyber-orchid exact loop (sequel to 38.5K Newton hit)
+reschedule,mx05,dxV0tN6Wv68,2026-12-18 09:30,2026-12-18 12:30,2026-12-12 15:30,Julia set zoom: 2.1 billion x in 9 seconds,,,,Phase 1 Day 4: Julia frost 9s (0.0% black Frame 0)
+upload,nx03,,,,2026-12-13 15:30,Quartic Mandelbrot zoom: 2 million x in 9 seconds,,"The z^4 + c quartic Mandelbrot set in 3D emerald and gold relief (2 million x exact spiral loop). Which power of z next?
+
+#mandelbrot #fractal #math #shorts",videos/nx03/video.mp4,Phase 1 Day 5: Quartic Multibrot z^4+c 3D emerald-gold exact spiral (sequel to 32.7K cubic hit)
+upload,nx04,,,,2026-12-14 15:30,Julia dragon fractal zoom: 303 million x on an endless loop,,"3D Julia dragon spiral at c = -0.7269 + 0.1889i, zooming 303 million x and landing right where it started. How many loops did you watch?
+
+#juliaset #fractal #satisfying #shorts",videos/nx04/video.mp4,Phase 1 Day 6: 3D Relief Julia Dragon exact loop in solar-flare + glass ASMR
+upload,nx05,,,,2026-12-15 15:30,4-root Newton fractal zoom: 1.4 billion x in 8 seconds,,"Newton's method on z^4 - 1 in 3D aurora relief, 1.4 billion x in 8.5 seconds. Comment which fractal equation I should try next.
+
+#newtonfractal #fractal #mathart #shorts",videos/nx05/video.mp4,Phase 1 Day 7: 4-root Newton z^4-1 3D arctic-aurora exact loop (0.0% black)
+reschedule,mx01,yd_x0W8dwqY,2026-12-17 21:00,2026-12-18 00:00,2026-12-16 09:30,Julia set zoom: 1.1 billion x in 9 seconds,,,,Phase 2 Ramp: Julia tie-dye 9s (0.0% black Frame 0)
+upload,nx06,,,,2026-12-16 15:30,3D cubic Mandelbrot zoom: 34 million x in 9 seconds,,"The z^3 + c cubic Mandelbrot set in 3D relief, zooming 34 million x on a seamless spiral loop. Where should the next zoom go?
+
+#fractal #mandelbrot #math #shorts",videos/nx06/video.mp4,Phase 2 Ramp: 3D Cubic Mandelbrot z^3+c relief zoom 9s (0.0% black)
+reschedule,y302cg,efXnNuUxlu0,2027-01-06 18:30,2027-01-06 21:30,2026-12-17 09:30,Julia set zoom: 4 million x in 9 seconds,,,,Phase 2 Ramp: Julia neon 4M x in 9s exact loop
+reschedule,mx06,f9BjibJDjSM,2026-12-10 21:00,2026-12-11 00:00,2026-12-17 15:30,Mandelbrot zoom: 570 million x in 9 seconds,,,,Phase 2 Ramp: Mandelbrot needle rasta 9s (15.4% black)
+reschedule,sp12,FhlQDjUrpZc,2026-12-08 09:30,2026-12-08 12:30,2026-12-18 09:30,did you see it at 0:06? #burningship #fractal #shorts,Did you see it at 0:06?,,,Cleaned hashtags from title
+reschedule,n506g,KnCElJN13iY,2026-12-17 15:30,2026-12-17 18:30,2026-12-18 15:30,Burning Ship fractal zoom in 7 seconds,,,,Burning Ship ice zoom in 7s
+reschedule,s403ag,osIQeIGvjeE,2026-12-21 12:30,2026-12-21 15:30,2026-12-19 09:30,Julia set spiral on an endless loop,,,,Julia rainbow spiral endless loop
+reschedule,mx04,P61TbBiI_jA,2026-12-10 09:30,2026-12-10 12:30,2026-12-19 15:30,Mandelbrot zoom: 3.9 billion x in 9 seconds,,,,"Mandelbrot period-2 forest 9s (17.5% black, spaced 48h)"
+reschedule,z112g,eRXchOzfIp0,2026-12-22 15:30,2026-12-22 18:30,2026-12-20 09:30,Julia set zoom: the spiral never ends,,,,Julia rainbow spiral 9s
+reschedule,s405g,ocvu0uEeCXE,2026-12-12 21:00,2026-12-13 00:00,2026-12-20 15:30,Elephant valley zoom: 20 million x in 6 seconds,,,,Elephant valley zoom 20M x in 6s
+reschedule,sc02,uT5C8YOKbn4,2026-12-24 09:30,2026-12-24 12:30,2026-12-21 09:30,From a kilometer to a single cell in 10 seconds,,,,Scale counter: kilometer to single cell in 10s
+reschedule,mx02,sKg1zM6PaeQ,2026-12-09 18:30,2026-12-09 21:30,2026-12-21 15:30,Mandelbrot zoom: 13 billion x in 9 seconds,,,,Mandelbrot north-bulb ice 9s (spaced 48h)
+reschedule,s406ag,x9NIUgWEZms,2026-12-23 09:30,2026-12-23 12:30,2026-12-22 09:30,Julia set zoom that loops forever,,,,Julia rasta zoom loops forever
+reschedule,sp08c,fSAVI7w04oc,2026-12-15 15:30,2026-12-15 18:30,2026-12-22 15:30,the philippines as a mandelbrot zoom. which country next? #m,The Philippines as a Mandelbrot zoom. Which country next?,,,Cleaned hashtags from title
+reschedule,fp03,AtkhkRt-NoM,2026-12-14 09:30,2026-12-14 12:30,2026-12-23 09:30,you have 12 seconds of air. do you make it? #mandelbulb #fra,You have 12 seconds of air. Do you make it?,,,3D Mandelbulb cave (cleaned title hashtags)
+reschedule,Zq2zMOKVfqA,Zq2zMOKVfqA,2026-12-25 21:00,2026-12-26 00:00,2026-12-23 15:30,what's inside the last pixel? #fractal #pixelart #shorts,What's inside the last pixel?,,,Jayce's Short (cleaned title hashtags)
+reschedule,z113g,sfOxuZFc98o,2027-01-10 21:00,2027-01-11 00:00,2026-12-24 15:30,Julia set zoom in 9 seconds,,,,Julia neon zoom in 9s
+reschedule,sp05a,CKW2h3tbFWs,2026-12-10 15:30,2026-12-10 18:30,2026-12-25 15:30,finals week brain in 15 seconds. which class is this? #julia,Brain in 15 seconds. Which class is this?,,,Cleaned title hashtags
+reschedule,cc02,fAIo-Xn_b3A,2027-01-02 15:30,2027-01-02 18:30,2026-12-26 09:30,only 1 frame says 100%. can you pause on it?,,,,Pause catch challenge #2
+reschedule,sp11,YX-rcHg8ncA,2026-12-12 15:30,2026-12-12 18:30,2026-12-26 15:30,what do you doodle in class? #juliaset #fractal #shorts,What do you doodle in class?,,,Notebook Julia zoom (cleaned title hashtags)
+reschedule,fp02,lD7tIRygmdI,2027-01-03 21:00,2027-01-04 00:00,2026-12-27 09:30,180 m above a mandelbrot island. jump or stay? #mandelbrot #,180 m above a Mandelbrot island. Jump or stay?,,,3D Mandelbrot island (cleaned title hashtags)
+reschedule,cc03,IO-qukcdc0Q,2027-01-05 12:30,2027-01-05 15:30,2026-12-27 15:30,pause on exactly 100% (harder than it looks),,,,Pause catch challenge #3
+reschedule,n505g,uS4jB6GsX6s,2027-01-12 09:30,2027-01-12 12:30,2026-12-28 15:30,Burning Ship fractal: there's a tiny ship out there,,,,Burning Ship mini-ship zoom
